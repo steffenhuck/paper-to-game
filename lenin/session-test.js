@@ -1,0 +1,42 @@
+// A full session in headless Chromium at phone width, at real speed: a plausible strategy, the help page opened
+// and closed mid-play, a tap on a bar, a failed reel (the game rolls the fitting rule), a replay. Run: node session-test.js
+const { chromium } = require('playwright');
+const path = require('path');
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 380, height: 700 } });
+  const errs = [], log = s => console.log(s); p.on('pageerror', e => errs.push(String(e)));
+  await p.route('**/gc.zgo.at/**', r => r.abort());
+  await p.goto('file://' + path.join(__dirname, 'the-slow-wall.html'));
+  const t0 = Date.now();
+  const wait = () => p.waitForFunction(() => window.__state().phase !== 'rolling', null, { timeout: 20000 });
+  const says = async tag => log(tag + ' | ' + (await p.textContent('#todo')).replace(/Aim:.*/, '').trim() + ' | ' + (await p.textContent('#says')).trim());
+  const noScroll = async tag => { const w = await p.evaluate(() => document.documentElement.scrollWidth); if (w > 380) errs.push('horizontal scroll at ' + tag + ': ' + w); };
+  const fits = async tag => { const d = await p.evaluate(() => { const g = document.getElementById('go').getBoundingClientRect(); return Math.round(g.bottom); }); log('   [' + tag + '] commit button bottom at ' + d + ' px of 700'); return d; };
+  await p.click('#b-start'); await says('reel 1 set'); await noScroll('reel1'); const b1 = await fits('reel 1 set');
+  await p.click('[data-lever="state"] [data-v="-2"]'); await p.click('#go'); await wait(); await says('reel 1 after');
+  await p.click('#go'); await says('reel 2 set'); const b2 = await fits('reel 2 set');
+  await p.click('#head [data-open="help"]'); if (!(await p.isVisible('#help'))) errs.push('help did not open');
+  await p.click('#help [data-close]'); if ((await p.evaluate(() => window.__state().reel)) !== 2) errs.push('help lost the place');
+  await p.click('[data-lever="age"] [data-v="2"]'); await p.click('[data-lever="state"] [data-v="2"]'); await p.click('#go'); await wait(); await says('reel 2 take 1');
+  const box = await p.locator('#pic').boundingBox(); await p.mouse.click(box.x + box.width * 0.8, box.y + box.height * 0.25); await says('   tapped East, born 1922');
+  await p.click('#go'); await p.click('[data-lever="age"] [data-v="5"]'); await p.click('#go'); await wait(); await says('reel 2 take 2');
+  await p.click('#go'); await p.click('[data-lever="state"] [data-v="2"]'); await p.click('#go'); await wait(); await says('reel 2 take 3');
+  await p.click('#go'); await wait(); await says('reel 2 shown');
+  await p.click('#go'); await says('reel 3 set'); await noScroll('reel3'); const b3 = await fits('reel 3 set');
+  if (!(await p.isDisabled('#go'))) errs.push('reel 3 commit enabled before a pace was chosen');
+  await p.click('[data-pace] [data-v="2"]'); await p.click('#go'); await wait(); await says('reel 3 take 1');
+  await p.click('#go'); await p.click('[data-pace] [data-v="1"]'); await p.click('#go'); await wait(); await says('reel 3 take 2');
+  await p.click('#go'); await says('reel 4 set'); const b4 = await fits('reel 4 set');
+  if (!(await p.isDisabled('#go'))) errs.push('reel 4 commit enabled before the flag was planted');
+  await p.fill('#flag', '2024'); await p.click('#go'); await wait(); await says('reel 4 after'); await noScroll('reel4');
+  await p.click('#go'); log('end | ' + (await p.textContent('#vhead')).trim()); log('    | ' + (await p.textContent('#vlines')).trim().slice(0, 400)); await noScroll('end');
+  log('session at real film speed, no reading time: ' + Math.round((Date.now() - t0) / 1000) + ' s');
+  await p.click('#b-again'); await p.click('#b-start');
+  const st = await p.evaluate(() => { const s = window.__state(); return [s.reel, s.phase, s.rule.state, s.h.fits.length]; });
+  if (st.join() !== '1,set,0,0') errs.push('replay did not start clean: ' + st);
+  log('replay starts clean: ' + st.join());
+  if (Math.max(b1, b2, b3, b4) > 700) errs.push('a commit button is below 700 px: ' + [b1, b2, b3, b4]);
+  log(errs.length ? 'ERRORS: ' + errs.join('; ') : 'NO ERRORS');
+  await b.close(); process.exit(errs.length ? 1 : 0);
+})();

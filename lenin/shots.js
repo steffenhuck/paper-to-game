@@ -1,0 +1,32 @@
+// Drives the built page in headless Chromium at phone width and takes screenshots. Usage: node shots.js
+const { chromium } = require('playwright');
+const path = require('path');
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 380, height: 700 }, deviceScaleFactor: 2 });
+  const errs = []; p.on('pageerror', e => errs.push(String(e)));
+  await p.route('**/gc.zgo.at/**', r => r.abort());
+  await p.goto('file://' + path.join(__dirname, 'the-slow-wall.html') + '?fast=1');
+  const shot = n => p.screenshot({ path: path.join(__dirname, 'screenshot-' + n + '.png') });
+  const wait = () => p.waitForFunction(() => window.__state() && window.__state().phase !== 'rolling');
+  const lever = (k, v) => p.click(`[data-lever="${k}"] [data-v="${v}"]`);
+  await shot('start');
+  await p.click('#b-start'); await shot('reel1-set');
+  await lever('state', -5); await shot('reel1-lever');
+  await p.click('#go'); await wait(); await shot('reel1-after');
+  await p.click('#go'); await shot('reel2-set');
+  await lever('age', 5); await p.click('#go'); await wait(); await shot('reel2-age');
+  await p.mouse.click(60, 170); await shot('reel2-sum');
+  await p.click('#go'); await lever('state', 5); await shot('reel2-set2'); await p.click('#go'); await wait(); await shot('reel2-fit');
+  await p.click('#go'); await shot('reel3-set');
+  await p.click('[data-pace] [data-v="0"]'); await p.click('#go'); await wait(); await shot('reel3-never');
+  await p.click('#go'); await p.click('[data-pace] [data-v="1"]'); await p.click('#go'); await wait(); await shot('reel3-fit');
+  await p.click('#go'); await shot('reel4-set');
+  await p.fill('#flag', '2012'); await shot('reel4-flag');
+  await p.click('#go'); await wait(); await shot('reel4-after');
+  await p.click('#go'); await p.screenshot({ path: path.join(__dirname, 'screenshot-end.png'), fullPage: true });
+  await p.click('#end [data-open="about"]'); await p.screenshot({ path: path.join(__dirname, 'screenshot-about.png'), fullPage: true });
+  await p.click('#about [data-close]'); await p.click('#b-again'); await p.click('[data-open="help"]'); await p.screenshot({ path: path.join(__dirname, 'screenshot-help.png'), fullPage: true });
+  console.log('errors:', errs.length ? errs : 'none');
+  await b.close();
+})();

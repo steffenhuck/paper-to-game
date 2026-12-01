@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Slow Wall</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:Jost;font-weight:400;src:url(data:font/woff2;base64,/*__F_JOST400__*/) format('woff2')}
+@font-face{font-family:Jost;font-weight:600;src:url(data:font/woff2;base64,/*__F_JOST600__*/) format('woff2')}
+@font-face{font-family:Barlow;font-weight:800;font-style:italic;src:url(data:font/woff2;base64,/*__F_BARLOW__*/) format('woff2')}
+:root{--w-white:#fff;--magenta:#E5007D;--cyan:#00A3E0;--yellow:#FFE500;--cream:#F2E7CB;--mustard:#D9A21B;--orange:#D9601A;--brown:#5A3A22;
+  --concrete:#9A9A94;--slab:#D5D4CC;--asphalt:#1D1D1B;--red:#E3231B;--green:#1F9D55}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;color:var(--asphalt);font-size:15px;line-height:1.3;min-height:100vh;
+  background:
+    linear-gradient(90deg,transparent calc(50% - 9px),#7d7d77 calc(50% - 9px),var(--concrete) calc(50% - 6px),var(--concrete) calc(50% + 6px),#b4b4ad calc(50% + 9px),transparent calc(50% + 9px)),
+    linear-gradient(90deg,transparent 50%,var(--cream) 50%),
+    radial-gradient(circle at 12px 14px,var(--magenta) 0 4px,transparent 4.5px) 0 0/58px 62px,
+    radial-gradient(circle at 40px 44px,var(--cyan) 0 3px,transparent 3.5px) 0 0/58px 62px,
+    linear-gradient(45deg,transparent 46%,var(--yellow) 46% 54%,transparent 54%) 22px 6px/58px 62px,
+    #fff}
+body::after{content:"";position:fixed;top:0;bottom:0;left:50%;right:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 20px 20px,transparent 0 8px,var(--mustard) 8px 11px,transparent 11.5px 15px,var(--orange) 15px 17px,transparent 17.5px) 0 0/40px 40px,var(--cream)}
+main{max-width:380px;margin:0 auto;padding:6px 16px 18px}
+.screen{display:none}.screen.on{display:block}
+.slab{background:var(--slab);border:2px solid var(--asphalt);border-radius:12px 12px 3px 3px;box-shadow:inset 0 7px 0 #bdbcb4,0 3px 0 rgba(0,0,0,.35);padding:16px 12px 12px}
+h1{margin:0;font-family:Barlow,Jost,sans-serif;font-style:italic;font-weight:800;font-size:54px;line-height:.9;text-transform:uppercase;letter-spacing:.5px}
+h1 .wst{color:var(--magenta);text-shadow:3px 3px 0 var(--cyan)}
+h1 .est{font-family:Jost,sans-serif;font-style:normal;font-weight:600;font-size:42px;letter-spacing:6px;color:var(--brown);border-bottom:5px solid var(--orange);display:inline-block;line-height:1.05;margin-top:6px}
+.titleplate{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:26px;margin:14px 0 14px}
+.titleplate div:first-child{text-align:right}
+p{margin:0 0 8px}
+.acts{font-weight:600;margin:10px 0 4px}
+.aim{font-weight:600;font-size:17px;border-left:6px solid var(--red);padding:2px 0 2px 9px;margin:8px 0 12px}
+button{font-family:Jost,sans-serif;font-weight:600;font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--asphalt);cursor:pointer}
+.btn{display:block;width:100%;min-height:48px;background:var(--slab);border:2px solid var(--asphalt);border-radius:14px 14px 3px 3px;box-shadow:inset 0 8px 0 #bdbcb4,0 3px 0 rgba(0,0,0,.4);padding:13px 8px 6px;margin-top:8px}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 8px 0 #bdbcb4,0 1px 0 rgba(0,0,0,.4)}
+.btn.go{background:var(--red);color:#fff;box-shadow:inset 0 8px 0 #b81c15,0 3px 0 rgba(0,0,0,.4)}
+.btn[disabled]{opacity:.45;cursor:default}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:12px;letter-spacing:.14em}
+.top span{background:var(--asphalt);color:#fff;padding:3px 8px;border-radius:2px}
+.q{width:40px;height:40px;border-radius:50%;background:var(--slab);border:2px solid var(--asphalt);font-size:17px;padding:0;letter-spacing:0}
+#head{display:flex;gap:8px;align-items:center;background:var(--slab);border:2px solid var(--asphalt);border-radius:3px;padding:4px 6px 4px 9px;margin:0 0 5px;min-height:50px}
+#todo{font-weight:600;font-size:17px;line-height:1.15;flex:1}
+#where{font-size:10.5px;letter-spacing:.14em;background:var(--asphalt);color:#fff;padding:1px 6px;border-radius:2px;margin-right:6px;vertical-align:2px}
+.q{flex:none}
+#aimline{font-size:12px;font-weight:400;display:block;opacity:.8}
+#pic{display:block;width:100%;height:auto;border:2px solid var(--asphalt);background:#fff;touch-action:manipulation}
+#legend{font-size:11px;line-height:1.2;background:var(--slab);border:2px solid var(--asphalt);border-top:0;padding:4px 8px}
+#legend i{font-style:normal;font-weight:600;color:var(--red)}
+#says{background:var(--asphalt);color:#fff;font-size:13.5px;line-height:1.25;padding:6px 9px;margin-top:6px;border-radius:3px;min-height:44px}
+#says b{color:var(--yellow);font-weight:600}
+#says .sum{display:block;margin-top:4px;color:#d9d9d2;font-size:12.5px}
+#panel{background:var(--slab);border:2px solid var(--asphalt);border-radius:3px;padding:6px 8px 7px;margin-top:6px}
+#panel:empty{display:none}
+.lev{margin-bottom:6px}.lev:last-child{margin-bottom:0}
+.lev .t{font-size:12.5px;line-height:1.2;margin-bottom:4px}.lev .t b{font-weight:600;letter-spacing:.04em}
+.stops{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:2px solid var(--asphalt);border-radius:3px;overflow:hidden;background:#bdbcb4}
+.stops.three{grid-template-columns:repeat(3,1fr)}
+.stops button{min-height:40px;border:0;border-right:2px solid var(--asphalt);background:transparent;font-size:12px;letter-spacing:.02em;text-transform:none;line-height:1.05;padding:2px 1px}
+.stops button:last-child{border-right:0}
+.stops button.sel{background:var(--asphalt);color:var(--yellow)}
+.stops button[disabled]{cursor:default}
+.log{font-size:11.5px;line-height:1.3;margin-top:5px}
+.log div{border-top:1px dashed #77766f;padding-top:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red)}
+.flagyear{font-weight:600;font-size:20px;text-align:center}
+.over{display:none;position:fixed;inset:0;background:rgba(29,29,27,.82);z-index:5;overflow:auto;padding:14px 16px}
+.over.on{display:block}
+.over .slab{max-width:348px;margin:0 auto}
+.over h2{font-family:Barlow,Jost,sans-serif;font-style:italic;font-weight:800;font-size:28px;text-transform:uppercase;margin:0 0 6px;color:var(--magenta);text-shadow:2px 2px 0 var(--cyan)}
+.over h3{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:12px 0 4px;color:var(--brown);border-bottom:3px solid var(--orange);display:inline-block}
+.over ol,.over ul{margin:0 0 8px;padding-left:20px}.over li{margin-bottom:5px}
+.over a{color:var(--asphalt)}
+#vhead{font-weight:600;font-size:21px;line-height:1.2;margin:0 0 4px}
+#vhead .you{display:block;border-left:8px solid var(--magenta);padding-left:9px;margin-bottom:8px}
+#vhead .sur{display:block;border-left:8px solid var(--red);padding-left:9px}
+#vhead em{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block;opacity:.75}
+#vpic{display:block;width:100%;height:auto;border:2px solid var(--asphalt);background:#fff;margin:10px 0}
+#vlines p{border-top:2px solid var(--asphalt);padding-top:6px}
+#vlines b{font-weight:600}
+.small{font-size:12.5px}
+footer.sig{text-align:center;font-style:italic;font-size:13px;margin-top:14px}
+footer.sig a{color:#5d5d57;text-decoration:none;background:rgba(255,255,255,.75);padding:1px 8px;border-radius:2px}
+</style>
+</head>
+<body>
+<main>
+
+<section id="start" class="screen on">
+  <div class="titleplate"><div><h1><span class="wst">The Slow</span></h1></div><div><h1><span class="est">Wall</span></h1></div></div>
+  <div class="slab">
+    <p><b>9 November 1989.</b> The Berlin Wall comes down in one night.</p>
+    <p>Behind it, for 45 years, the East German state ran everything: your job, your flat, your pension. So what do East Germans want from the state now?</p>
+    <p class="acts">Set a rule. Roll 45 years of film. Hold it against what 18,000 Germans answered.</p>
+    <p class="aim">Your aim: make a film of Germany that matches the survey.</p>
+    <button class="btn go" id="b-start">Start reel 1</button>
+    <div class="row2"><button class="btn" data-open="help">How to play</button><button class="btn" data-open="about">About</button></div>
+  </div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<section id="play" class="screen">
+  <div id="head"><div id="todo"></div><button class="q" data-open="help" aria-label="How to play">?</button></div>
+  <svg id="pic" viewBox="0 0 348 270" role="img" aria-label="West on the left, East on the right, the Wall between"></svg>
+  <div id="legend"></div>
+  <div id="says"></div>
+  <div id="panel"></div>
+  <button class="btn go" id="go"></button>
+</section>
+
+<section id="end" class="screen">
+  <div class="slab">
+    <div id="vhead"></div>
+    <svg id="vpic" viewBox="0 0 348 190" role="img" aria-label="Two walls on one calendar"></svg>
+    <div id="vlines"></div>
+    <div class="row2"><button class="btn" id="b-again">Play again</button><button class="btn" data-open="about">About</button></div>
+  </div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+</main>
+
+<div id="help" class="over"><div class="slab">
+  <h2>How to play</h2>
+  <p><b>Your aim: make a film of Germany that matches the survey.</b></p>
+  <p>The screen is cut in two by the Wall: West on the left, East on the right. Each row is the Germans born in one year. A red bar shows how many of a hundred of them say <b>the state</b> should look after people who are out of work, sick or old. Hatched bars are a real survey from 1997. Solid red bars are your film.</p>
+  <h3>Reel 1</h3>
+  <p>Set the lever: what do ten years under the East German state do to a mind? Roll the film. It starts in 1945 with both sides alike and plays your rule, year by year. Then the East's survey appears under your bars.</p>
+  <h3>Reel 2</h3>
+  <p>Two clocks now. Age ticks on both sides. Years under the East German state tick only in the East, 1945 to 1990. Set what ten years on each clock do, and roll. A bar fits when it ends within 5 of the survey's. You have three takes to make all ten fit. Tap a bar to see its sum.</p>
+  <h3>Reel 3</h3>
+  <p>Seventeen lamps: in 1997, of every hundred, 17 more East Germans than West Germans said <b>the state</b>. Five years later the survey found 11. Set how fast minds change after the Wall, and roll the five years. Time also puts lamps out by itself: the old die, the young come of age.</p>
+  <h3>Reel 4</h3>
+  <p>Plant the flag on the year you think the last lamp goes out, and roll the film on.</p>
+  <button class="btn" data-close>Back to the game</button>
+</div></div>
+
+<div id="about" class="over"><div class="slab">
+/*__ABOUT__*/
+  <button class="btn" data-close>Back</button>
+</div></div>
+
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var FAST = /[?&]fast=1/.test(location.search);
+var C = CONFIG, NG = C.gens.length;
+var WX0 = 146, WX1 = 202, SC = 140 / 90, ROW0 = 42, ROWH = 42, HB = 270;
+var RED = '#E3231B', ASPH = '#1D1D1B', GREEN = '#1F9D55';
+var STOPWORDS = { '-5': '5<br>fewer', '-2': '2<br>fewer', '0': 'no<br>change', '2': '2<br>more', '5': '5<br>more' };
+var STOPTEXT = { '-5': '5 fewer', '-2': '2 fewer', '0': 'no change', '2': '2 more', '5': '5 more' };
+var PACE = ['never', 'a twentieth a year', 'a tenth a year'];
+var S;
+
+function fresh() { return { reel: 1, phase: 'set', rule: { age: 0, state: 0 }, take: 0, last: null, sel: null, pace: null, flag: null, flagTouched: false,
+  h: { blind: null, fits: [], fades: [], flag: null }, eastShown: false, lamps: null, year: 1945 }; }
+function show(id) { ['start', 'play', 'end'].forEach(function (s) { $(s).classList.toggle('on', s === id); }); window.scrollTo(0, 0); }
+function rowY(g) { return ROW0 + (NG - 1 - g) * ROWH; }
+function len(v) { return Math.max(0, Math.min(90, v)) * SC; }
+function esc(s) { return String(s); }
+
+// ---------------------------------------------------------------- picture: the two sides and the Wall
+function defs() {
+  return '<defs>' +
+    '<pattern id="hw" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="2" height="5" fill="' + ASPH + '"/></pattern>' +
+    '<pattern id="he" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="5" height="5" fill="#F2E7CB"/><rect width="2" height="5" fill="#5A3A22"/></pattern>' +
+    '<pattern id="wp" width="29" height="29" patternUnits="userSpaceOnUse"><rect width="29" height="29" fill="#F2E7CB"/><rect x="5" y="5" width="19" height="19" rx="6" fill="none" stroke="#D9A21B" stroke-width="2.5" opacity=".55"/><rect x="11" y="11" width="7" height="7" rx="2" fill="#D9601A" opacity=".4"/></pattern>' +
+    '</defs>';
+}
+function confetti(h) {
+  var s = '', P = [[14, 60, 'm'], [96, 34, 'c'], [60, 118, 'y'], [22, 170, 'c'], [112, 196, 'm'], [50, 244, 'y'], [120, 100, 'y'], [30, 270, 'm'], [100, 262, 'c']];
+  P.forEach(function (p, i) {
+    if (p[1] > h - 8) return;
+    var col = p[2] === 'm' ? '#E5007D' : p[2] === 'c' ? '#00A3E0' : '#FFE500';
+    if (i % 3 === 0) s += '<path d="M' + p[0] + ' ' + p[1] + 'l11 -4l-3 12z" fill="' + col + '" opacity=".5"/>';
+    else if (i % 3 === 1) s += '<path d="M' + p[0] + ' ' + p[1] + 'q4 -7 8 0t8 0t8 0" fill="none" stroke="' + col + '" stroke-width="3" opacity=".5"/>';
+    else s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="' + col + '" opacity=".6"/>';
+  });
+  return s;
+}
+function sides(h, year, wall, nSeg) {
+  var s = defs() + '<rect x="0" y="0" width="' + WX0 + '" height="' + h + '" fill="#fff"/>' + confetti(h) +
+    '<rect x="' + WX1 + '" y="0" width="' + (348 - WX1) + '" height="' + h + '" fill="url(#wp)"/>';
+  // headings
+  s += '<text x="10" y="31" font-family="Barlow,Jost" font-style="italic" font-weight="800" font-size="30" fill="#00A3E0">WEST</text>' +
+       '<text x="8" y="29" font-family="Barlow,Jost" font-style="italic" font-weight="800" font-size="30" fill="#E5007D">WEST</text>';
+  s += '<text x="338" y="28" text-anchor="end" font-family="Jost" font-weight="600" font-size="21" letter-spacing="5" fill="#5A3A22">EAST</text><rect x="268" y="33" width="68" height="4" fill="#D9601A"/>';
+  // the Wall
+  if (wall === 'border') {
+    s += '<rect x="' + WX0 + '" y="0" width="56" height="' + h + '" fill="#e9e8e2"/>' +
+      '<line x1="174" y1="40" x2="174" y2="' + h + '" stroke="' + ASPH + '" stroke-width="3" stroke-dasharray="7 6"/>';
+  } else {
+    s += '<rect x="' + WX0 + '" y="0" width="56" height="' + h + '" fill="' + (wall === 'open' ? '#e9e8e2' : '#9A9A94') + '"/>';
+    for (var g = 0; g < nSeg; g++) {
+      var y = ROW0 + g * ROWH, gap = wall === 'open' ? 5 : 0.6;
+      s += '<rect x="' + WX0 + '" y="' + (y + gap) + '" width="56" height="' + (ROWH - 2 * gap) + '" fill="#9A9A94" stroke="#6f6f69" stroke-width="1"/>' +
+        '<rect x="' + WX0 + '" y="' + (y + gap) + '" width="56" height="5" rx="2.5" fill="#b9b9b2"/>' +
+        '<path d="M' + (WX0 + 1) + ' ' + (y + 14 + g % 2 * 6) + 'q5 -8 8 2t7 0" fill="none" stroke="' + ['#E5007D', '#00A3E0', '#FFE500', '#E5007D', '#00A3E0'][g] + '" stroke-width="3" stroke-linecap="round"/>';
+    }
+  }
+  // the year stands on the Wall
+  s += '<rect x="' + (WX0 + 2) + '" y="5" width="52" height="30" rx="3" fill="' + ASPH + '"/>' +
+    '<text id="yr" x="174" y="27" text-anchor="middle" font-family="Jost" font-weight="600" font-size="19" fill="#FFE500">' + year + '</text>';
+  return s;
+}
+function plate(g, year) {
+  var y = rowY(g), born = C.gens[g].born, alive = year >= born;
+  return '<rect x="' + (WX0 + 5) + '" y="' + (y + 6) + '" width="46" height="30" rx="2" fill="' + ASPH + '" opacity="' + (alive ? 1 : .35) + '"/>' +
+    '<text x="174" y="' + (y + 17) + '" text-anchor="middle" font-family="Jost" font-size="8.5" fill="#fff" opacity="' + (alive ? 1 : .5) + '">born</text>' +
+    '<text x="174" y="' + (y + 31) + '" text-anchor="middle" font-family="Jost" font-weight="600" font-size="14" fill="#fff" opacity="' + (alive ? 1 : .5) + '">' + born + '</text>';
+}
+// o: { year, wall, film:[[..],[..]], surveyWest, surveyEast, fits, preview:{age,state}, sel:{side,g} }
+function drawBars(o) {
+  var s = sides(HB, o.year, o.wall, NG), g, side; $('pic').setAttribute('viewBox', '0 0 348 ' + HB);
+  for (g = 0; g < NG; g++) {
+    var y = rowY(g), born = C.gens[g].born, alive = o.year >= born;
+    s += plate(g, o.year);
+    for (side = 0; side < 2; side++) {
+      var sv = side ? RECORD.east[g] : RECORD.west[g], showS = side ? o.surveyEast : o.surveyWest;
+      var x0 = side ? WX1 : WX0, dir = side ? 1 : -1;
+      if (o.sel && o.sel.side === side && o.sel.g === g) s += '<rect x="' + (side ? WX1 : 0) + '" y="' + (y + 2) + '" width="146" height="' + (ROWH - 4) + '" fill="#FFE500" opacity=".45"/>';
+      if (showS) {
+        var L = len(sv);
+        s += '<rect x="' + (side ? x0 : x0 - L) + '" y="' + (y + 6) + '" width="' + L + '" height="24" fill="url(#' + (side ? 'he' : 'hw') + ')" stroke="' + ASPH + '" stroke-width="1.5"/>';
+      } else if (side === 1) {
+        s += '<rect x="' + (x0 + 1) + '" y="' + (y + 6) + '" width="118" height="24" fill="none" stroke="#5A3A22" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+          '<text x="' + (x0 + 128) + '" y="' + (y + 24) + '" font-family="Jost" font-weight="600" font-size="17" fill="#5A3A22">?</text>';
+      }
+      var v = o.film ? o.film[side][g] : null;
+      if (v !== null && v !== undefined && alive) {
+        var F = len(v);
+        s += '<rect x="' + (side ? x0 : x0 - F) + '" y="' + (y + 11) + '" width="' + Math.max(F, 1) + '" height="14" fill="' + RED + '" stroke="' + ASPH + '" stroke-width="1"/>';
+        var end = x0 + dir * F;
+        if (o.preview) {
+          var n = (side ? o.preview.state : 0) + o.preview.age, k = Math.abs(n) >= 5 ? 2 : Math.abs(n) > 0 ? 1 : 0, out = n > 0;
+          for (var c = 0; c < k; c++) {
+            var cx = end + dir * (out ? 5 + c * 9 : -(5 + c * 9)) , tip = dir * (out ? 6 : -6);
+            s += '<path d="M' + cx + ' ' + (y + 10) + 'l' + tip + ' 8l' + (-tip) + ' 8" fill="none" stroke="' + (out ? ASPH : '#fff') + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+          }
+        }
+        if (o.fits && o.fits[side][g]) {
+          var fx = Math.max(10, Math.min(338, x0 + dir * (Math.max(F, len(sv)) + 11)));
+          s += '<circle cx="' + fx + '" cy="' + (y + 18) + '" r="8" fill="' + GREEN + '" stroke="#fff" stroke-width="1.5"/><path d="M' + (fx - 4) + ' ' + (y + 18) + 'l3 3l5 -6" fill="none" stroke="#fff" stroke-width="2.2"/>';
+        }
+      } else if (!alive && side === 1 && !showS) {
+        s += '<text x="' + (side ? x0 + 8 : x0 - 8) + '" y="' + (y + 22) + '" text-anchor="' + (side ? 'start' : 'end') + '" font-family="Jost" font-size="10" fill="#77766f">not born yet</text>';
+      }
+      if (side === 1 && alive) {
+        s += '<text x="' + (x0 + 3) + '" y="' + (y + 39.5) + '" font-family="Jost" font-size="9.5" fill="#5A3A22">' + yearsUnder(born, o.year) + ' years under the state</text>';
+      } else if (side === 0 && alive && o.showAge) {
+        s += '<text x="' + (x0 - 3) + '" y="' + (y + 39.5) + '" text-anchor="end" font-family="Jost" font-size="9.5" fill="#555">age ' + (o.year - born) + '</text>';
+      }
+    }
+  }
+  // scale
+  [0, 50].forEach(function (t) {
+    s += '<text x="' + (WX0 - t * SC - (t ? 0 : 2)) + '" y="266" text-anchor="' + (t ? 'middle' : 'end') + '" font-family="Jost" font-size="9" fill="#555">' + (t ? '50 in 100' : '0') + '</text>' +
+         '<text x="' + (WX1 + t * SC + (t ? 0 : 2)) + '" y="266" text-anchor="' + (t ? 'middle' : 'start') + '" font-family="Jost" font-size="9" fill="#5A3A22">' + (t ? '50 in 100' : '0') + '</text>';
+    if (t) s += '<line x1="' + (WX0 - t * SC) + '" y1="' + ROW0 + '" x2="' + (WX0 - t * SC) + '" y2="256" stroke="#999" stroke-width="1" stroke-dasharray="2 4"/><line x1="' + (WX1 + t * SC) + '" y1="' + ROW0 + '" x2="' + (WX1 + t * SC) + '" y2="256" stroke="#9b8a6a" stroke-width="1" stroke-dasharray="2 4"/>';
+  });
+  $('pic').innerHTML = s;
+}
+
+// ---------------------------------------------------------------- picture: the lamps
+function lampFig(x, y, st) {
+  var col = st === 'lit' ? RED : st === 'mind' ? GREEN : '#55554f', s = '<g transform="translate(' + x + ',' + y + ')">';
+  s += '<rect x="0" y="0" width="21" height="36" rx="5" fill="' + ASPH + '" stroke="' + (st === 'gen' ? '#77766f' : ASPH) + '" stroke-width="1"/>';
+  if (st === 'mind') {
+    s += '<g stroke="' + col + '" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M6 8h10"/><path d="M11.5 16l-1 9"/><path d="M10.5 25l-5 8"/><path d="M10.5 25l6 7"/><path d="M5 22l12 -5"/></g><rect x="8" y="3.5" width="6" height="4" fill="' + col + '"/><circle cx="11.5" cy="12" r="3.3" fill="' + col + '"/>';
+  } else {
+    s += '<g stroke="' + col + '" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M5 8h11"/><path d="M3 18h15"/><path d="M8.5 27v6"/><path d="M12.5 27v6"/></g><rect x="7.5" y="3.5" width="6" height="4" fill="' + col + '"/><circle cx="10.5" cy="12" r="3.3" fill="' + col + '"/><rect x="7" y="16" width="7" height="11" rx="2" fill="' + col + '"/>';
+    if (st === 'gen') s += '<circle cx="17" cy="31" r="2.6" fill="#F2E7CB"/>';
+  }
+  return s + '</g>';
+}
+function lampXY(i) { return [WX1 + 4 + (i % 6) * 23.6, 96 + Math.floor(i / 6) * 42]; }
+// o: { year, lamps:[status], bracket:n, tl:{flag, film, band} }
+function drawLamps(o) {
+  var s = sides(290, o.year, 'open', o.tl ? 4 : 5), i; $('pic').setAttribute('viewBox', '0 0 348 290');
+  var w = Math.round(100 * mean(CONFIG.westState97));
+  // the two crowds, one row
+  s += '<rect x="' + (WX0 - len(w)) + '" y="50" width="' + len(w) + '" height="20" fill="' + RED + '" stroke="' + ASPH + '"/>' +
+       '<rect x="' + WX1 + '" y="50" width="' + len(w) + '" height="20" fill="' + RED + '" stroke="' + ASPH + '"/>';
+  var lit = o.lamps.filter(function (x) { return x === 'lit'; }).length;
+  s += '<rect x="' + (WX1 + len(w)) + '" y="50" width="' + len(lit) + '" height="20" fill="#FFE500" stroke="' + ASPH + '"/>';
+  s += '<text x="' + (WX0 - 4) + '" y="84" text-anchor="end" font-family="Jost" font-size="10.5" fill="' + ASPH + '">' + w + ' in 100 say the state</text>' +
+       '<text x="' + (WX1 + 4) + '" y="84" font-family="Jost" font-size="10.5" fill="#5A3A22">the same ' + w + ', plus <tspan font-weight="600">' + lit + ' extra</tspan></text>';
+  // survey bracket
+  if (o.bracket) {
+    var a = lampXY(0), b = lampXY(5), c2 = lampXY(o.bracket - 1), d = lampXY(6);
+    s += '<path d="M' + (a[0] - 3) + ' ' + (a[1] - 3) + 'H' + (b[0] + 24) + 'V' + (a[1] + 39.5) + 'H' + (c2[0] + 24) + 'V' + (d[1] + 39) + 'H' + (a[0] - 3) + 'Z" fill="#fff" fill-opacity=".8" stroke="' + ASPH + '" stroke-width="2" stroke-dasharray="5 3"/>';
+  }
+  for (i = 0; i < o.lamps.length; i++) { var p = lampXY(i); s += lampFig(p[0], p[1], o.lamps[i]); }
+  // West half: what the lamps mean
+  s += '<g font-family="Jost" font-size="11" fill="' + ASPH + '">' + lampFig(8, 100, 'lit') + '<text x="36" y="114">one more in 100</text><text x="36" y="127">who says <tspan font-weight="600">the state</tspan></text>' +
+    lampFig(8, 142, 'mind') + '<text x="36" y="156">changed</text><text x="36" y="169">their mind</text>' +
+    lampFig(8, 184, 'gen') + '<text x="36" y="198">an old one died,</text><text x="36" y="211">a young one came</text></g>';
+  if (o.bracket) s += '<path d="M112 236h30" stroke="' + ASPH + '" stroke-width="2" stroke-dasharray="5 3"/><text x="8" y="240" font-family="Jost" font-size="11" font-weight="600" fill="' + ASPH + '">survey 2002: ' + o.bracket + ' lit</text>';
+  // calendar
+  if (o.tl) {
+    var X = function (yr) { return 14 + (yr - 2000) / 62 * 320; };
+    s += '<rect x="0" y="246" width="348" height="44" fill="#D5D4CC" stroke="' + ASPH + '"/>';
+    if (o.tl.band) s += '<rect x="' + X(o.tl.band[0]) + '" y="250" width="' + (X(o.tl.band[1]) - X(o.tl.band[0])) + '" height="22" fill="#FFE500" stroke="' + ASPH + '"/><text x="' + (X(o.tl.band[0]) + X(o.tl.band[1])) / 2 + '" y="265" text-anchor="middle" font-family="Jost" font-weight="600" font-size="10" fill="' + ASPH + '">the paper</text>';
+    s += '<line x1="' + X(2000) + '" y1="272" x2="' + X(2062) + '" y2="272" stroke="' + ASPH + '" stroke-width="2"/>';
+    for (var yr = 2010; yr <= 2060; yr += 10) s += '<line x1="' + X(yr) + '" y1="268" x2="' + X(yr) + '" y2="276" stroke="' + ASPH + '" stroke-width="2"/><text x="' + X(yr) + '" y="287" text-anchor="middle" font-family="Jost" font-size="9.5" fill="' + ASPH + '">' + yr + '</text>';
+    if (o.year > 2002) s += '<line x1="' + X(2002) + '" y1="272" x2="' + X(Math.min(o.year, 2062)) + '" y2="272" stroke="' + RED + '" stroke-width="5"/>';
+    if (o.tl.film) s += '<circle cx="' + X(o.tl.film) + '" cy="272" r="6" fill="' + ASPH + '"/><text x="' + X(o.tl.film) + '" y="262" text-anchor="middle" font-family="Jost" font-weight="600" font-size="9.5" fill="' + ASPH + '"></text>';
+    if (o.tl.flag) s += '<line x1="' + X(o.tl.flag) + '" y1="248" x2="' + X(o.tl.flag) + '" y2="274" stroke="' + ASPH + '" stroke-width="2.5"/><path d="M' + X(o.tl.flag) + ' 248l15 5l-15 5z" fill="#E5007D" stroke="' + ASPH + '"/>';
+  }
+  $('pic').innerHTML = s;
+}
+
+// ---------------------------------------------------------------- animation
+function animate(ms, step, done) {
+  if (FAST) ms = 60;
+  var t0 = null;
+  function f(t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / ms); step(k); if (k < 1) requestAnimationFrame(f); else done(); }
+  requestAnimationFrame(f);
+}
+function wallAt(y) { return y < 1961 ? 'border' : y < 1989 ? 'wall' : 'open'; }
+function filmAt(rule, year) {
+  return [0, 1].map(function (side) { return C.gens.map(function (_, g) { return filmLevel(side, g, rule, year); }); });
+}
+
+// ---------------------------------------------------------------- the play screen
+function setTodo(t) { $('todo').innerHTML = '<span id="where">REEL ' + S.reel + ' OF 4</span>' + t + '<span id="aimline">Aim: make a film of Germany that matches the survey.</span>'; }
+function leverHTML(key, title) {
+  var h = '<div class="lev"><div class="t">' + title + '</div><div class="stops" data-lever="' + key + '">';
+  C.leverSteps.forEach(function (v) { h += '<button data-v="' + v + '" class="' + (S.rule[key] === v ? 'sel' : '') + '"' + (S.phase !== 'set' ? ' disabled' : '') + '>' + STOPWORDS[v] + '</button>'; });
+  return h + '</div></div>';
+}
+function takeLog() {
+  if (S.reel !== 2 || !S.h.fits.length) return '';
+  return '<div class="log">' + S.h.fits.map(function (t, i) { return '<div>Take ' + (i + 1) + ': age, ' + STOPTEXT[t.rule.age] + ' · the state, ' + STOPTEXT[t.rule.state] + ' → <b>' + t.nFit + ' of 10 fit</b></div>'; }).join('') + '</div>';
+}
+var LEG = '<i>Red bar:</i> of 100 born that year, how many say <b>the state</b> should look after the jobless, the sick and the old. Hatched: a real survey, 1997. Solid red: your film.';
+function render() {
+  var r = S.reel, p = S.phase;
+  if (r <= 2) {
+    var pre = p === 'set', film = pre ? filmAt({ age: 0, state: 0 }, 1997) : S.last.film;
+    drawBars({ year: pre ? 1945 : 1997, wall: pre ? 'border' : 'open', film: film, surveyWest: true, surveyEast: r === 2 || S.eastShown,
+      fits: pre ? null : S.last.fits, preview: pre ? S.rule : null, sel: S.sel, showAge: r === 2 });
+    $('legend').innerHTML = LEG;
+  }
+  if (r === 1) {
+    if (p === 'set') {
+      setTodo('Set the lever. Then roll the film.');
+      $('says').innerHTML = '1945: both sides alike. Then, for 45 years, the East has a state that runs everything. <b>What does each year under it do to a mind?</b> The East\'s survey stays covered until your film has run.';
+      $('panel').innerHTML = leverHTML('state', 'Every <b>10 YEARS UNDER THE EAST GERMAN STATE</b> (East only, 1945 to 1990), of 100 people:');
+      $('go').textContent = 'Roll the film: 1945 to 1997';
+    } else {
+      setTodo('Read the hatched bars under yours. Then go on.');
+      $('panel').innerHTML = '';
+      $('go').textContent = 'Next: reel 2';
+    }
+  } else if (r === 2) {
+    var left = C.takesFit - S.h.fits.length;
+    if (p === 'set') {
+      setTodo('Make all ten bars fit. ' + (left === 1 ? 'Last take.' : left + ' takes left.'));
+      if (!S.h.fits.length) $('says').innerHTML = 'A doubter: <b>"Old people want the state everywhere. It is age."</b> Two clocks now: age ticks on both sides, the state\'s only in the East. A bar fits when it ends within 5 of the survey\'s.';
+      $('panel').innerHTML = leverHTML('age', 'Every <b>10 YEARS OF AGE</b> past twenty (both sides):') +
+        leverHTML('state', 'Every <b>10 YEARS UNDER THE STATE</b> (East only):') + takeLog();
+      $('go').textContent = 'Roll take ' + (S.h.fits.length + 1);
+    } else if (p === 'after') {
+      var won = S.last.allFit;
+      setTodo(won ? 'All ten fit. Tap a bar to see its sum.' : left > 0 ? 'Not all fit. Tap a bar to see its sum, then try again.' : 'Three takes, no fit. Roll the rule that fits.');
+      $('panel').innerHTML = takeLog();
+      $('go').textContent = won || S.shownFit ? 'Next: reel 3' : left > 0 ? 'Set take ' + (S.h.fits.length + 1) : 'Roll the rule that fits';
+    }
+  } else if (r === 3) {
+    drawLamps({ year: p === 'set' ? 1997 : 2002, lamps: S.lamps, bracket: RECORD_LAMPS[1] });
+    $('legend').innerHTML = '<i>Each lamp:</i> in 1997, of every 100, one more East German than West German who says <b>the state</b>. The dashed box: how many the survey still found in 2002.';
+    var leftF = C.takesFade - S.h.fades.length;
+    if (p === 'set') {
+      setTodo('Set how fast minds change. Then roll five years.');
+      if (!S.h.fades.length) $('says').innerHTML = 'The Wall is gone. <b>17 lamps in 1997; the survey found 11 in 2002.</b> Time does one thing by itself: the oldest die, and the young who come of age lived few years under the state, or none. What do minds do?';
+      var h = '<div class="lev"><div class="t">After the Wall, each year, a mind gives up this much of its <b>EXTRA</b>:</div><div class="stops three" data-pace="1">';
+      PACE.forEach(function (w, i) { h += '<button data-v="' + i + '" class="' + (S.pace === i ? 'sel' : '') + '">' + (i ? w : 'nothing: minds never change') + '</button>'; });
+      $('panel').innerHTML = h + '</div></div>';
+      $('go').textContent = 'Roll the film: 1997 to 2002';
+      $('go').disabled = S.pace === null;
+    } else {
+      var ok = S.lastFade.match;
+      setTodo(ok ? 'Your film leaves what the survey found.' : leftF > 0 ? 'Not what the survey found. Try another pace.' : 'Two takes, no fit. Roll the pace that fits.');
+      $('panel').innerHTML = '<div class="log">' + S.h.fades.map(function (t, i) { return '<div>Take ' + (i + 1) + ': ' + (t.option ? PACE[t.option] : 'minds never change') + ' → <b>' + t.lit02 + ' lit</b> (survey: ' + t.survey02 + ')</div>'; }).join('') + '</div>';
+      $('go').textContent = ok || S.shownFade ? 'Next: reel 4' : leftF > 0 ? 'Set take ' + (S.h.fades.length + 1) : 'Roll the pace that fits';
+    }
+  } else if (r === 4) {
+    var res = S.h.flag;
+    drawLamps({ year: res ? res.filmYear : 2002, lamps: S.lamps, tl: { flag: S.flagTouched ? S.flag : null, film: res ? res.filmYear : null, band: res ? res.band : null } });
+    $('legend').innerHTML = '<i>The calendar:</i> the film will run on from 2002 at the pace that fitted: a twentieth a year, and the generations. The flag is yours.';
+    if (p === 'set') {
+      setTodo('Plant the flag on the year the last lamp goes out.');
+      $('says').innerHTML = '<b>11 lamps left in 2002.</b> If minds keep the same pace (a straight line: the paper\'s own assumption), when is the East\'s extra gone?';
+      $('panel').innerHTML = '<div class="flagyear" id="fy">' + (S.flagTouched ? 'Flag on ' + S.flag : 'Slide to plant the flag') + '</div><input type="range" id="flag" min="' + C.flagRange[0] + '" max="' + C.flagRange[1] + '" step="1" value="' + (S.flag || C.flagRange[0]) + '" aria-label="Year of the flag">';
+      $('go').textContent = 'Roll the film on';
+      $('go').disabled = !S.flagTouched;
+    } else {
+      setTodo('The last lamp is out. See what it adds up to.');
+      $('panel').innerHTML = '<div class="flagyear">Flag: ' + res.flag + ' · last lamp: ' + res.filmYear + '</div>';
+      $('go').textContent = 'The end';
+    }
+  }
+  if (r !== 3 && r !== 4) $('go').disabled = false;
+  if ((r === 3 || r === 4) && p !== 'set') $('go').disabled = false;
+}
+
+function sumText(side, g) {
+  var q = S.last.sums[side][g], born = C.gens[g].born, t = 'Born ' + born + ', ' + SIDES[side] + ': start ' + q.start;
+  if (S.reel === 2) t += ' + age, ' + q.agePast + ' years past twenty × ' + STOPTEXT[S.last.rule.age] + ' per ten';
+  t += side ? ' + ' + q.yearsUnder + ' years under the state × ' + STOPTEXT[S.last.rule.state] + ' per ten' : ' + no years under the East German state';
+  return t + ' = <b>' + q.total + '</b>. Survey: <b>' + q.survey + '</b>.' + (Math.abs(q.total - q.survey) <= C.fitTolerance ? ' Fits.' : ' Does not fit.');
+}
+function worst(t) {
+  var w = null;
+  for (var side = 0; side < 2; side++) for (var g = 0; g < NG; g++) { var q = t.sums[side][g], d = Math.abs(q.total - q.survey); if (!w || d > w.d) w = { d: d, side: side, g: g, q: q }; }
+  return 'Furthest off: ' + SIDES[w.side] + ', born ' + C.gens[w.g].born + ': your film ' + w.q.total + ', the survey ' + w.q.survey + '.';
+}
+function fitLine() { return 'Every ten years under the state: <b>five more in a hundred</b>. Age: nothing. Born 1922 and born 1938 end level: nobody could live more than 45 years under a state that lasted 45.'; }
+
+function rollBars(rule, ms, done) {
+  S.phase = 'rolling'; S.sel = null; $('go').disabled = true;
+  [].forEach.call(document.querySelectorAll('.stops button'), function (b) { b.disabled = true; });
+  setTodo('The film is running.');
+  var showE = S.reel === 2 || S.eastShown;
+  animate(ms, function (k) {
+    var year = Math.round(1945 + k * 52);
+    drawBars({ year: year, wall: wallAt(year), film: filmAt(rule, year), surveyWest: true, surveyEast: showE, showAge: S.reel === 2 });
+    $('says').innerHTML = year < 1961 ? 'Both sides start alike. The clocks tick.' : year < 1989 ? '<b>1961:</b> the Wall goes up.' : year < 1991 ? '<b>1989:</b> the Wall comes down. The state\'s clock stops.' : 'On to 1997, the year of the survey.';
+  }, done);
+}
+
+function go() {
+  var r = S.reel, p = S.phase;
+  if (p === 'rolling') return;
+  if (r === 1 && p === 'set') {
+    var rule = { age: 0, state: S.rule.state };
+    rollBars(rule, 7000, function () {
+      S.last = playTake(rule); S.h.blind = S.last; S.eastShown = true; S.phase = 'after';
+      var top = NG - 1, v = S.last.film[1][top], sv = RECORD.east[top], w = RECORD.west[top], st = rule.state, m;
+      if (st < 0) m = 'Your film: the oldest East Germans end at <b>' + v + ' in a hundred</b>, below the West. The survey: <b>' + sv + '</b>, far above the West\'s ' + w + '. They wanted the state <b>more</b>, and the older, the more.';
+      else if (st === 0) m = 'Your film: East and West alike, ' + v + ' in a hundred. The survey: the oldest East Germans, <b>' + sv + '</b>; the West\'s, ' + w + '. They wanted the state <b>more</b>, and the older, the more.';
+      else if (st === 2) m = 'Your film: the oldest East Germans end at <b>' + v + ' in a hundred</b>. The survey: <b>' + sv + '</b>. The right way, and not far enough: they wanted the state more, and the older, the more.';
+      else m = 'Your film: the oldest East Germans end at <b>' + v + ' in a hundred</b>. The survey: <b>' + sv + '</b>; the West\'s, ' + w + '. Your rule fits. They wanted the state <b>more</b>, and the older, the more.';
+      $('says').innerHTML = m + '<span class="sum">' + S.last.nFit + ' of 10 bars fit. ' + sumText(1, top) + '</span>';
+      render();
+    });
+  } else if (r === 1) { S.reel = 2; S.phase = 'set'; S.rule = { age: 0, state: 0 }; S.sel = null; render(); }
+  else if (r === 2 && p === 'set') {
+    var rl = { age: S.rule.age, state: S.rule.state };
+    rollBars(rl, 4000, function () {
+      S.last = playTake(rl); S.h.fits.push(S.last); S.phase = 'after';
+      var m2 = '<b>' + S.last.nFit + ' of 10 bars fit.</b> ';
+      if (S.last.allFit) m2 += 'One rule, five generations. ' + fitLine();
+      else {
+        m2 += worst(S.last);
+        if (rl.age !== 0 && S.last.fits[0].some(function (x) { return !x; })) m2 += ' The age clock ticks in the West too, and the West\'s survey bars are nearly level.';
+      }
+      $('says').innerHTML = m2; render();
+    });
+  } else if (r === 2 && p === 'after') {
+    if (S.last.allFit || S.shownFit) { S.reel = 3; S.phase = 'set'; S.pace = null; S.lamps = lampsFor(17, 0, 0); render(); }
+    else if (S.h.fits.length < C.takesFit) { S.phase = 'set'; S.rule = { age: 0, state: 0 }; S.sel = null; $('says').innerHTML = 'Both levers are back at no change. ' + worst(S.last); render(); }
+    else {
+      S.rule = { age: C.fitRule.age, state: C.fitRule.state };
+      rollBars(C.fitRule, 4000, function () { S.last = playTake(C.fitRule); S.shownFit = true; S.phase = 'after'; $('says').innerHTML = '<b>The rule that fits all ten.</b> ' + fitLine(); render(); });
+    }
+  } else if (r === 3 && p === 'set') { rollFade(S.pace, false); }
+  else if (r === 3 && p === 'after') {
+    if (S.lastFade.match || S.shownFade) { S.reel = 4; S.phase = 'set'; S.flag = null; S.flagTouched = false; S.lamps = lampsFor(17, 2, 4); render(); }
+    else if (S.h.fades.length < C.takesFade) { S.phase = 'set'; S.pace = null; S.lamps = lampsFor(17, 0, 0); render(); }
+    else rollFade(C.fadeFit, true);
+  } else if (r === 4 && p === 'set') { rollOn(); }
+  else if (r === 4) { showEnd(); }
+}
+// lamps: the last ones go out first; generations and minds alternate so both are seen
+function lampsFor(n, gen, mind) {
+  var a = [], i; for (i = 0; i < n; i++) a.push('lit');
+  var order = []; for (i = 0; i < gen + mind; i++) order.push(null);
+  var gi = 0; for (i = 0; i < gen; i++) { order[Math.min(order.length - 1, Math.round((i + .5) * order.length / gen - .5))] = 'gen'; }
+  for (i = 0; i < order.length; i++) if (!order[i]) order[i] = 'mind';
+  for (i = 0; i < order.length; i++) a[n - 1 - i] = order[i];
+  return a;
+}
+function rollFade(i, shown) {
+  var res = playFade(i), total = res.byGenerations + res.byMinds, fin = lampsFor(res.lit97, res.byGenerations, res.byMinds);
+  S.phase = 'rolling'; $('go').disabled = true; setTodo('The film is running.');
+  [].forEach.call(document.querySelectorAll('.stops button'), function (b) { b.disabled = true; });
+  animate(900 * 5, function (k) {
+    var nOut = Math.floor(k * total + 1e-9), cur = [], j;
+    for (j = 0; j < res.lit97; j++) cur.push(j >= res.lit97 - nOut ? fin[j] : 'lit');
+    drawLamps({ year: 1997 + Math.round(k * 5), lamps: cur, bracket: RECORD_LAMPS[1] });
+    $('says').innerHTML = 'Five years pass. Hollow: an old East German died, a young one came of age. Green: a mind changed.';
+  }, function () {
+    S.lamps = fin; S.lastFade = res; S.phase = 'after';
+    if (shown) S.shownFade = true; else S.h.fades.push(res);
+    var m = '<b>17 − ' + res.byGenerations + ' by generations − ' + res.byMinds + ' by changed minds = ' + res.lit02 + ' still lit.</b> The survey: ' + res.survey02 + '. ';
+    if (res.match) m += 'It fits. Of every three lamps that went out, one was a funeral and a birthday, and two were people changing their minds.';
+    else if (res.option === 0) m += 'Time alone is not enough: minds must have changed too.';
+    else m += 'Too many went out: minds did not change that fast.';
+    $('says').innerHTML = m; render();
+  });
+}
+function rollOn() {
+  var res = playFlag(S.flag), n0 = RECORD_LAMPS[1], base = lampsFor(17, 2, 4);
+  S.phase = 'rolling'; $('go').disabled = true; setTodo('The film is running on.'); $('flag').disabled = true;
+  animate(6000, function (k) {
+    var year = Math.round(2002 + k * (res.filmYear - 2002)), out = res.lamps.filter(function (y) { return y <= year; }).length, cur = base.slice(), j;
+    for (j = 0; j < out; j++) cur[n0 - 1 - j] = (j % 3 === 1) ? 'gen' : 'mind';
+    drawLamps({ year: year, lamps: cur, tl: { flag: S.flag, film: null, band: null } });
+    $('says').innerHTML = 'The same pace, year after year.';
+  }, function () {
+    var cur = base.slice(), j; for (j = 0; j < n0; j++) cur[n0 - 1 - j] = (j % 3 === 1) ? 'gen' : 'mind';
+    S.lamps = cur; S.h.flag = res; S.phase = 'after';
+    var d = res.flagVsFilm, m = '<b>The last lamp goes out in ' + res.filmYear + '.</b> Your flag: ' + res.flag + (d === 0 ? ', on the year.' : Math.abs(d) <= 3 ? ', close.' : d < 0 ? ', too soon.' : ', too late.') +
+      ' The paper: somewhere between ' + res.band[0] + ' and ' + res.band[1] + ', twenty to forty years after the Wall. If minds slowed as the extra shrank, it would take longer.';
+    $('says').innerHTML = m; render();
+  });
+}
+
+// ---------------------------------------------------------------- the end
+function showEnd() {
+  var v = verdict(S.h), you, sur;
+  if (v.firstBelief === 'against') you = 'You thought 45 years under a state that ran everything would turn people against it.';
+  else if (v.firstBelief === 'nothing') you = 'You thought 45 years under a state that ran everything would leave people as they were.';
+  else you = 'You thought 45 years under a state that ran everything would make people lean on it' + (v.firstBeliefStrength === 5 ? ', and a lot.' : ', a little.');
+  sur = (v.firstBelief === 'toward' ? (v.firstBeliefStrength === 5 ? 'So did they: ' : 'They leaned harder: ') : 'They leaned on it: ') + 'for every ten years lived under it, about five more in a hundred wanted the state to look after them.';
+  $('vhead').innerHTML = '<span class="you"><em>Your first rule</em>' + you + '</span><span class="sur"><em>The survey</em>' + sur + '</span>';
+  // two walls on one calendar
+  var X = function (y) { return 12 + (y - 1940) / (2064 - 1940) * 324; }, base = 150, top = 66, s = '';
+  s += '<rect width="348" height="190" fill="#fff"/><rect x="' + X(1990) + '" y="0" width="' + (348 - X(1990)) + '" height="190" fill="#F2E7CB" opacity=".0"/>';
+  s += '<rect x="' + X(v.band[0]) + '" y="' + (base - 16) + '" width="' + (X(v.band[1]) - X(v.band[0])) + '" height="16" fill="#FFE500" stroke="' + ASPH + '"/><text x="' + (X(v.band[0]) + X(v.band[1])) / 2 + '" y="' + (base - 4.5) + '" text-anchor="middle" font-family="Jost" font-weight="600" font-size="9.5">the paper</text>';
+  // the wall in the heads: built 1945-1990 (dashed: no survey), measured 1997 and 2002, then the film
+  var e97 = extra(1997, 0), H = function (e) { return base - (base - top) * e / e97; }, pts = X(1945) + ',' + base + ' ' + X(1990) + ',' + top + ' ' + X(1997) + ',' + top, y;
+  for (y = 1998; y <= v.filmYear; y++) pts += ' ' + X(y) + ',' + H(Math.max(0, extra(y, C.fadeOptions[C.fadeFit])));
+  pts += ' ' + X(v.filmYear) + ',' + base;
+  s += '<polygon points="' + pts + '" fill="' + RED + '" fill-opacity=".85" stroke="' + ASPH + '" stroke-width="1.5"/>';
+  s += '<circle cx="' + X(1997) + '" cy="' + top + '" r="4" fill="#fff" stroke="' + ASPH + '" stroke-width="2"/><circle cx="' + X(2002) + '" cy="' + H(extra(2002, C.fadeOptions[C.fadeFit])) + '" r="4" fill="#fff" stroke="' + ASPH + '" stroke-width="2"/>';
+  s += '<text x="' + X(1981) + '" y="' + (base - 10) + '" text-anchor="middle" font-family="Jost" font-weight="600" font-size="10.5" fill="#fff">the wall in the heads</text>';
+  // the concrete
+  s += '<rect x="' + X(1961) + '" y="18" width="' + (X(1989.85) - X(1961)) + '" height="26" fill="#9A9A94" stroke="' + ASPH + '" stroke-width="1.5"/><rect x="' + X(1961) + '" y="18" width="' + (X(1989.85) - X(1961)) + '" height="5" fill="#b9b9b2"/>';
+  for (y = 1965; y < 1989; y += 4) s += '<line x1="' + X(y) + '" y1="23" x2="' + X(y) + '" y2="44" stroke="#6f6f69"/>';
+  s += '<text x="' + X(1975) + '" y="38" text-anchor="middle" font-family="Jost" font-weight="600" font-size="10.5" fill="' + ASPH + '">the concrete</text>';
+  s += '<text x="' + (X(1990) + 4) + '" y="28" font-family="Barlow,Jost" font-style="italic" font-weight="800" font-size="13" fill="#E5007D">DOWN IN ONE NIGHT</text><text x="' + (X(1990) + 4) + '" y="41" font-family="Jost" font-size="10">9 November 1989</text>';
+  s += '<text x="' + (X(1997) + 6) + '" y="' + (top - 2) + '" font-family="Jost" font-size="9.5">surveys: 1997, 2002</text>';
+  // calendar, flag, last lamp
+  s += '<line x1="8" y1="' + base + '" x2="340" y2="' + base + '" stroke="' + ASPH + '" stroke-width="2"/>';
+  [1945, 1961, 1989, v.filmYear].forEach(function (yy) { s += '<line x1="' + X(yy) + '" y1="' + base + '" x2="' + X(yy) + '" y2="' + (base + 5) + '" stroke="' + ASPH + '" stroke-width="2"/><text x="' + X(yy) + '" y="' + (base + 16) + '" text-anchor="middle" font-family="Jost" font-size="10">' + yy + '</text>'; });
+  s += '<line x1="' + X(v.flag) + '" y1="' + (base - 44) + '" x2="' + X(v.flag) + '" y2="' + base + '" stroke="' + ASPH + '" stroke-width="2.5"/><path d="M' + X(v.flag) + ' ' + (base - 44) + 'l16 5l-16 5z" fill="#E5007D" stroke="' + ASPH + '"/><text x="' + (v.flag > 2030 ? X(v.flag) - 3 : X(v.flag) + 3) + '" y="' + (base - 48) + '" text-anchor="' + (v.flag > 2030 ? 'end' : 'start') + '" font-family="Jost" font-weight="600" font-size="10">your flag, ' + v.flag + '</text>';
+  s += '<text x="12" y="' + (base + 32) + '" font-family="Jost" font-size="10.5">' + v.yearsBuilt + ' years in the building. About ' + v.yearsDown + ' in the taking down.</text>';
+  $('vpic').innerHTML = s;
+  var L = '';
+  L += '<p><b>The Wall came down in a night. The other one is coming down a lamp at a time.</b> In your film the last goes out in ' + v.filmYear + '. Your flag stood on ' + v.flag + ': ' + (v.flagVsBand < 0 ? 'sooner than the paper thinks possible.' : v.flagVsBand > 0 ? 'later than the paper reckons.' : 'inside the paper\'s own window.') + ' The paper says one to two generations, somewhere between ' + v.band[0] + ' and ' + v.band[1] + ', and only if the pace holds.</p>';
+  L += '<p><b>It was not age.</b> ' + (v.triedAge ? 'You ran the age clock and the West broke. ' : 'You left the age clock alone, and the West agreed. ') + 'In the survey the old in the West want the state slightly less than the young, if anything. Only in the East do the old want it more, and they are the ones who lived longest under it.' + (v.foundRule ? '' : ' (No take of yours fitted all ten bars; the rule shown was the survey\'s.)') + '</p>';
+  L += '<p><b>Who took it down.</b> ' + (v.firstFade === 0 ? 'You first let time do it alone, and it was not enough. ' : v.firstFade === 2 ? 'You first thought minds would change fast; they did not. ' : '') + 'Of every three lamps that went out between 1997 and 2002, two were people changing their minds and one was a funeral and a birthday. The paper finds the same split.</p>';
+  L += '<p class="small"><b>Left out of the film:</b> money. The paper finds that about a quarter of the East\'s extra is the East being poorer and receiving transfers, not the years. And East Germans who moved West wanted the state less than those who stayed. The film\'s rules are this game\'s; the survey\'s bars are rebuilt from the paper\'s tables. See About.</p>';
+  $('vlines').innerHTML = L;
+  show('end');
+}
+
+// ---------------------------------------------------------------- wiring
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('button,[data-open]') : null;
+  if (t && t.dataset.open) { $(t.dataset.open).classList.add('on'); return; }
+  if (t && 'close' in t.dataset) { t.closest('.over').classList.remove('on'); return; }
+  if (t && t.parentNode && t.parentNode.dataset.lever && S.phase === 'set') { S.rule[t.parentNode.dataset.lever] = +t.dataset.v; render(); return; }
+  if (t && t.parentNode && t.parentNode.dataset.pace && S.phase === 'set') { S.pace = +t.dataset.v; render(); return; }
+});
+$('pic').addEventListener('click', function (e) {
+  if (!S || S.reel > 2 || S.phase !== 'after') return;
+  var b = $('pic').getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 348, y = (e.clientY - b.top) / b.height * HB;
+  if (y < ROW0 || y > ROW0 + NG * ROWH || (x > WX0 && x < WX1)) return;
+  var g = NG - 1 - Math.floor((y - ROW0) / ROWH), side = x < WX0 ? 0 : 1;
+  S.sel = { side: side, g: g };
+  var cur = $('says').innerHTML.replace(/<span class="sum">[\s\S]*<\/span>$/, '');
+  render();
+  $('says').innerHTML = cur + '<span class="sum">' + sumText(side, g) + '</span>';
+});
+document.addEventListener('input', function (e) {
+  if (e.target.id !== 'flag') return;
+  S.flag = +e.target.value; S.flagTouched = true; $('fy').textContent = 'Flag on ' + S.flag; $('go').disabled = false;
+  drawLamps({ year: 2002, lamps: S.lamps, tl: { flag: S.flag } });
+});
+$('go').addEventListener('click', go);
+$('b-start').addEventListener('click', function () { S = fresh(); show('play'); render(); });
+$('b-again').addEventListener('click', function () { S = fresh(); show('start'); });
+window.__state = function () { return S; };
+})();
+</script>
+</body>
+</html>
