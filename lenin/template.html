@@ -2,356 +2,473 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Wall in the Head</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ring Twice in Leipzig</title>
 <script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
-  :root { --paper:#f3f0e8; --card:#fffdf7; --ink:#26241f; --dim:#6d6a62; --line:#d6d1c4; --concrete:#9a9890; --concrete2:#b9b7ae;
-          --east:#b23a26; --west:#355c86; --gold:#b88a1b; --ok:#2f6b3a; }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size:16px; line-height:1.45; }
-  .screen { display:none; max-width:560px; margin:0 auto; padding:40px 16px 40px; }
-  .screen.on { display:block; }
-  .wall { display:block; width:calc(100% + 32px); margin:0 -16px 10px; height:180px; }
-  .bigwall { display:block; width:calc(100% + 32px); margin:0 -16px; height:420px; }
-  h1 { font-size:34px; line-height:1.1; margin:22px 0 6px; letter-spacing:-.01em; }
-  h2 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin:18px 0 6px; font-weight:600; }
-  p { margin:8px 0; }
-  .lede { font-size:18px; }
-  .aim { font-size:19px; font-weight:600; margin:16px 0; padding:10px 0; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); }
-  .aimbar { font-size:13px; color:var(--dim); margin:0 0 6px; }
-  .row { display:flex; gap:10px; flex-wrap:wrap; }
-  button { font:inherit; font-size:16px; background:var(--card); color:var(--ink); border:2px solid var(--ink); border-radius:10px; padding:12px 14px; min-height:48px; cursor:pointer; flex:1; }
-  button.primary { background:var(--ink); color:var(--paper); }
-  button.east { border-color:var(--east); color:var(--east); font-weight:600; }
-  button.q { flex:0 0 auto; width:40px; min-height:40px; height:40px; padding:0; border-radius:50%; font-weight:700; color:var(--dim); border-color:var(--dim); }
-  .hud { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:2px 0; }
-  .pips { display:flex; gap:6px; }
-  .pip { width:22px; height:22px; border-radius:50%; border:2px solid var(--line); font-size:13px; line-height:18px; text-align:center; color:#fff; font-weight:700; }
-  .pip.now { border-color:var(--ink); }
-  .pip.first { background:var(--gold); border-color:var(--gold); }
-  .pip.later { background:var(--concrete); border-color:var(--concrete); }
-  .pip.lost { background:var(--east); border-color:var(--east); }
-  .answer { margin-top:12px; padding-top:10px; border-top:2px dashed var(--line); }
-  .doubter { display:flex; gap:10px; align-items:flex-start; margin:10px 0 6px; }
-  .doubter svg { flex:0 0 52px; }
-  .bubble { position:relative; background:var(--card); border:2px solid var(--ink); border-radius:14px; padding:10px 12px; font-size:17px; flex:1; }
-  .bubble b { display:block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin-bottom:2px; }
-  .orient { font-size:14px; color:var(--dim); margin:6px 0 8px; }
-  .cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .cardb { text-align:left; padding:10px; border-radius:10px; border:2px solid var(--line); background:var(--card); min-height:96px; display:flex; flex-direction:column; justify-content:flex-start; position:relative; }
-  .cardb .t { font-weight:700; font-size:16px; line-height:1.2; margin-bottom:4px; }
-  .cardb .c { font-size:13px; color:var(--dim); line-height:1.3; }
-  .cardb .tag { position:absolute; top:6px; right:8px; font-size:11px; color:var(--dim); }
-  .cardb.used { opacity:.55; }
-  .result { background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:12px; margin:8px 0; }
-  .result .t { font-weight:700; font-size:18px; }
-  .result .src { font-size:12px; color:var(--dim); }
-  .result .unit { font-size:13px; color:var(--dim); margin:6px 0 2px; }
-  .finding { font-size:15px; margin:6px 0 0; }
-  .reply { margin:10px 0 6px; padding:10px 12px; border-radius:10px; font-size:16px; }
-  .reply.ok { background:#e5efe2; border-left:5px solid var(--ok); }
-  .reply.no { background:#f4e4df; border-left:5px solid var(--east); }
-  .yard { font-size:20px; font-weight:700; margin:8px 0 4px; }
-  .yard.ok { color:var(--ok); } .yard.no { color:var(--east); }
-  .legend { font-size:13px; display:flex; gap:14px; margin:2px 0; }
-  .legend i { display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
-  .flip { animation: flip .45s ease-out; transform-origin:top; }
-  @keyframes flip { from { transform:rotateX(70deg); opacity:0; } to { transform:none; opacity:1; } }
-  .fade { animation: fade .4s ease-out; }
-  @keyframes fade { from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
-  .qcard { background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:12px 14px; font-size:17px; margin:10px 0; }
-  .qcard .opt { display:flex; justify-content:space-between; font-size:14px; color:var(--dim); margin-top:6px; gap:8px; }
-  .jars { display:flex; gap:14px; justify-content:center; margin:10px 0 2px; }
-  .jar { flex:1; max-width:180px; text-align:center; }
-  .jar .n { font-size:34px; font-weight:800; line-height:1; }
-  .jar .l { font-size:14px; font-weight:600; }
-  .big { font-size:22px; font-weight:700; margin:10px 0 4px; }
-  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:48px; background:transparent; margin:0; }
-  input[type=range]::-webkit-slider-runnable-track { height:4px; background:var(--ink); border-radius:2px; }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:34px; height:34px; margin-top:-15px; border-radius:50%; background:var(--gold); border:3px solid var(--ink); }
-  input[type=range]::-moz-range-track { height:4px; background:var(--ink); }
-  input[type=range]::-moz-range-thumb { width:30px; height:30px; border-radius:50%; background:var(--gold); border:3px solid var(--ink); }
-  .verdict div { margin:10px 0; }
-  .verdict .you { font-size:24px; font-weight:800; line-height:1.25; }
-  .verdict .paper { font-size:18px; }
-  .verdict .means { font-size:18px; font-style:italic; }
-  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:6px; }
-  td { padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
-  td:first-child { width:18px; } td:last-child { width:38%; color:var(--dim); }
-  .about p, .about li { font-size:15px; }
-  .about h3 { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin:18px 0 4px; }
-  .attr { font-size:13px; color:var(--dim); margin-top:18px; border-top:1px solid var(--line); padding-top:8px; }
-  .muted { color:var(--dim); font-size:14px; }
-  a { color:var(--west); }
+@font-face { font-family: 'Form'; font-weight: 500; src: url(data:font/woff2;base64,/*__F_SOFIA500__*/) format('woff2'); }
+@font-face { font-family: 'Form'; font-weight: 800; src: url(data:font/woff2;base64,/*__F_SOFIA800__*/) format('woff2'); }
+@font-face { font-family: 'Typed'; src: url(data:font/woff2;base64,/*__F_ELITE__*/) format('woff2'); }
+@font-face { font-family: 'Hand'; src: url(data:font/woff2;base64,/*__F_CEDAR__*/) format('woff2'); }
+:root {
+  --white: #FBF9F2;   /* the top sheet, 1997 */
+  --green: #3E7C64;   /* everything printed */
+  --green-2: #9DBFB0; /* printed hairlines */
+  --blue: #2238C4;    /* a signature, and nothing else */
+  --red: #CF3A2E;     /* the state, and nothing else */
+  --yellow: #F7E58A;  /* the 2002 copy; the highlighter */
+  --pink: #F5C3CF;    /* the head-office copy */
+  --ink: #23302B;     /* the rep's typewriter */
+  --sheet: var(--white);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body { background: #D9D4C4; color: var(--ink); font-family: 'Form', 'Arial Narrow', sans-serif; font-weight: 500; font-size: 16px; line-height: 1.3; }
+.pad { max-width: 420px; margin: 0 auto; min-height: 100vh; background: var(--sheet); position: relative; padding: 10px 14px 18px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.12); transition: background .5s; }
+.pad.y2002 { --sheet: var(--yellow); }
+.pad.copy { --sheet: var(--pink); }
+/* the perforated top edge of a pad */
+.pad::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: radial-gradient(circle at 6px 0, #D9D4C4 3px, transparent 3.5px) 0 0 / 12px 6px repeat-x; }
+.screen { display: none; } .screen.on { display: block; }
+.printed { color: var(--green); }
+.formhead { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--green); padding: 6px 0 4px; margin-bottom: 6px;
+  color: var(--green); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.formhead .no { font-family: 'Typed'; color: var(--ink); font-weight: 400; letter-spacing: 0; font-size: 13px; text-transform: none; }
+.help { flex: none; width: 34px; height: 34px; margin: -4px 0 0 8px; border: 2px solid var(--green); background: var(--sheet); color: var(--green);
+  font: 800 18px 'Form'; display: grid; place-items: center; cursor: pointer; border-radius: 0; }
+.aim { font-weight: 800; color: var(--green); font-size: 13px; letter-spacing: .02em; flex: 1; text-transform: none; }
+.label { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--green); font-weight: 800; }
+.box { border: 1.5px solid var(--green); position: relative; padding: 13px 9px 6px; margin: 6px 0; }
+.box > .label { position: absolute; top: 2px; left: 6px; }
+.typed { font-family: 'Typed'; color: var(--ink); }
+.now { font-weight: 800; font-size: 21px; line-height: 1.12; color: var(--ink); margin: 0 0 2px; }
+.now small { display: block; font-size: 12px; font-weight: 800; color: var(--green); letter-spacing: .1em; text-transform: uppercase; }
+.q { font-family: 'Typed'; font-size: 14px; line-height: 1.25; }
+.legend { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 13px; color: var(--ink); align-items: center; margin: 4px 0 2px; }
+.legend i { display: inline-block; width: 22px; height: 16px; vertical-align: -3px; margin-right: 4px; border: 1.5px solid var(--green); background: #fff; }
+.legend i.s { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'%3E%3Cpath d='M2 11 C4 3 6 14 9 7 S13 13 15 6 S19 10 20 5' fill='none' stroke='%232238C4' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+.legend i.r { background: var(--red); border-color: var(--red); }
+/* ---------- the street: two buildings and the line between them ---------- */
+.street { display: grid; grid-template-columns: 1fr 66px 1fr; align-items: end; margin-top: 4px; position: relative; padding: 0 25px; }
+.bldg { position: relative; }
+.bldg .city { text-align: center; font-weight: 800; font-size: 15px; letter-spacing: .08em; color: var(--ink); line-height: 1; }
+.bldg .half { text-align: center; font-size: 10px; letter-spacing: .14em; color: var(--green); font-weight: 800; margin-bottom: 3px; }
+.roof { display: block; width: 100%; height: 26px; }
+.floors { border: 2px solid var(--green); border-top: none; background: var(--sheet); }
+.fl { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; padding: 4px 5px; border-top: 2px solid var(--green); height: 41px; cursor: pointer; }
+.fl .cnt { position: absolute; top: -2px; bottom: 0; width: 25px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: 'Typed'; font-size: 19px; line-height: 1; color: var(--blue); pointer-events: none; }
+.fl[data-side="0"] .cnt { left: -29px; } .fl[data-side="1"] .cnt { right: -29px; }
+.fl .cnt small { font-family: 'Typed'; font-size: 10.5px; color: #6F7D76; margin-top: 2px; white-space: nowrap; }
+.fl .cnt .old { color: #7D8B85; }
+.fl.off { cursor: default; }
+.fl.sel { background: var(--yellow); box-shadow: inset 0 0 0 2px #C8A800; }
+.pad.y2002 .fl.sel { background: #FFF6C8; }
+.fl .w { border: 1.5px solid var(--green); background: #fff; height: 14px; position: relative; overflow: hidden; }
+.fl .w svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fl .w.r { background: var(--red); border-color: var(--red); animation: stamp .28s ease-out; }
+.fl .w.s path { stroke: var(--blue); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: write .35s ease-out forwards; }
+.fl .w.s.done path { animation: none; stroke-dashoffset: 0; }
+.fl.dim .w { opacity: .35; }
+.fl.dim .w.s, .fl.dim .w.r { opacity: .45; }
+@keyframes write { to { stroke-dashoffset: 0; } }
+@keyframes stamp { 0% { transform: scale(1.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.door { height: 12px; border: 2px solid var(--green); border-top: none; display: flex; justify-content: center; }
+.door span { width: 22px; border-left: 2px solid var(--green); border-right: 2px solid var(--green); }
+.mid { display: flex; flex-direction: column; padding-bottom: 12px; }
+.mid .lab { height: 41px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative;
+  border-top: 1px dashed var(--green-2); font-size: 11px; line-height: 1.05; color: var(--green); font-weight: 800; }
+.mid .lab:first-child { border-top: none; }
+.mid .lab b, .mid .lab em { background: var(--sheet); padding: 0 2px; font-style: normal; }
+.mid .lab b { font-size: 12.5px; color: var(--ink); }
+.mid .lab em { font-size: 10.5px; }
+.mid .cnt { position: absolute; top: 50%; transform: translateY(-50%); font-family: 'Typed'; font-size: 17px; font-weight: 400; color: var(--blue); }
+.mid .cnt.l { left: -2px; } .mid .cnt.r { right: -2px; }
+.mid .cnt small { display: block; font-size: 10px; color: var(--green); font-family: 'Form'; font-weight: 800; letter-spacing: .02em; text-align: center; }
+.mid .head { height: 40px; display: flex; align-items: flex-end; justify-content: center; font-size: 9px; letter-spacing: .12em; color: var(--green); font-weight: 800; padding-bottom: 4px; text-align: center; }
+.border { position: absolute; top: 40px; bottom: 0; left: 50%; width: 0; border-left: 2px dotted var(--green-2); z-index: 0; }
+.mid .lab, .mid .head { z-index: 1; background: transparent; }
+.ghost { font-family: 'Typed'; color: #6F7D76; font-size: 11px; }
+/* result strip */
+.result { min-height: 58px; margin: 6px 0 2px; }
+.result .typed { font-size: 15px; line-height: 1.25; }
+.result .say { font-size: 14px; color: var(--green); margin-top: 3px; font-style: italic; }
+/* buttons: printed form boxes, pressed like a stamp */
+.btn { display: block; width: 100%; text-align: left; border: 2px solid var(--green); background: var(--sheet); color: var(--green); padding: 15px 12px 10px; position: relative;
+  font: 800 17px 'Form'; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; border-radius: 0; margin: 6px 0; min-height: 50px; }
+.btn::before { content: attr(data-k); position: absolute; top: 2px; left: 5px; font-size: 9px; letter-spacing: .14em; color: var(--green); font-weight: 800; }
+.btn.go { background: var(--green); color: #fff; }
+.btn.go::before { color: #DDEBE4; }
+.btn:active { transform: translateY(1px); filter: brightness(.92); }
+.btn[disabled] { opacity: .38; cursor: default; }
+.link { background: none; border: none; color: var(--green); font: 800 14px 'Form'; letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; padding: 10px 6px; cursor: pointer; }
+.tally { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px solid var(--green); padding-top: 6px; font-size: 13px; color: var(--green); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.tally .sigs { font-family: 'Hand'; color: var(--blue); font-size: 16px; letter-spacing: 0; text-transform: none; font-weight: 400; max-width: 62%; text-align: right; line-height: 1; overflow: hidden; white-space: nowrap; }
+.tally b { font-family: 'Typed'; color: var(--blue); font-size: 20px; font-weight: 400; }
+/* start */
+.title { font-weight: 800; font-size: 44px; line-height: .95; color: var(--ink); margin: 18px 0 6px; letter-spacing: -.01em; text-transform: uppercase; }
+.title span { color: var(--blue); font-family: 'Hand'; text-transform: none; font-weight: 400; font-size: 40px; display: inline-block; transform: rotate(-4deg); }
+.lead { font-family: 'Typed'; font-size: 16px; line-height: 1.35; margin: 10px 0; }
+.acts { font-size: 15px; color: var(--green); font-weight: 800; letter-spacing: .04em; margin: 12px 0 4px; text-transform: uppercase; }
+.aimline { font-weight: 800; font-size: 20px; line-height: 1.2; margin: 4px 0 12px; }
+.startpic { margin: 10px 0 4px; }
+footer.sig { text-align: center; font-size: 12px; color: var(--green); margin-top: 18px; font-family: 'Form'; font-style: italic; }
+/* between */
+.tear { border-top: 2px dashed var(--green); margin: 14px 0; }
+.big { font-weight: 800; font-size: 26px; line-height: 1.1; margin: 10px 0; }
+/* verdict */
+.verdict { font-weight: 800; font-size: 25px; line-height: 1.12; margin: 8px 0 6px; }
+.verdict .n { font-family: 'Typed'; color: var(--blue); font-weight: 400; font-size: 30px; }
+.headline { font-weight: 800; font-size: 18px; line-height: 1.2; margin: 6px 0 10px; padding: 8px 10px; border: 2px solid var(--ink); background: rgba(255,255,255,.45); }
+.fate { font-family: 'Typed'; font-size: 16px; line-height: 1.3; margin: 8px 0 10px; }
+.stampbig { display: inline-block; border: 3px solid var(--green); color: var(--green); font-weight: 800; letter-spacing: .1em; padding: 3px 8px; transform: rotate(-3deg); font-size: 14px; text-transform: uppercase; }
+.lines p { font-family: 'Typed'; font-size: 14.5px; line-height: 1.35; margin: 8px 0; }
+.mini { display: grid; grid-template-columns: 1fr 64px 1fr 1fr; gap: 0 6px; align-items: end; margin: 10px 0 4px; }
+.mini .col .city { text-align: center; font-weight: 800; font-size: 11.5px; letter-spacing: .06em; line-height: 1.05; margin-bottom: 7px; }
+.mini .col .city small { display: block; font-size: 9px; color: var(--green); letter-spacing: .12em; }
+.mini .mf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 3px; border: 1.5px solid var(--green); border-top-width: 0; height: 34px; position: relative; background: var(--sheet); }
+.mini .col .mf:first-of-type { border-top-width: 1.5px; }
+.mini .mf i { display: block; border: 1px solid var(--green); background: #fff; height: 12px; }
+.mini .mf i.r { background: var(--red); border-color: var(--red); }
+.mini .mf i.s { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'%3E%3Cpath d='M2 11 C4 3 6 14 9 7 S13 13 15 6 S19 10 20 5' fill='none' stroke='%232238C4' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+.mini .mf.mine::after { content: ''; position: absolute; inset: -5px -4px; border: 2.4px solid var(--ink); border-radius: 50%; transform: rotate(-2deg); pointer-events: none; }
+.mini .ml { height: 34px; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 9.5px; line-height: 1.05; color: var(--green); font-weight: 800; }
+.mini .ml b { color: var(--ink); font-size: 10.5px; }
+.mini .ml.h { height: auto; font-size: 8.5px; letter-spacing: .08em; }
+.minicap { font-size: 12px; color: var(--green); margin: 2px 0 8px; }
+/* overlays */
+.sheet { position: fixed; inset: 0; background: rgba(35,48,43,.35); display: none; z-index: 10; overflow-y: auto; }
+.sheet.on { display: block; }
+.sheet .inner { max-width: 420px; margin: 0 auto; min-height: 100%; background: var(--white); padding: 12px 16px 30px; }
+.sheet h2 { font-weight: 800; font-size: 22px; margin: 8px 0; text-transform: uppercase; letter-spacing: .02em; }
+.sheet h3 { font-weight: 800; font-size: 15px; margin: 16px 0 4px; color: var(--green); text-transform: uppercase; letter-spacing: .06em; }
+.sheet p, .sheet li { font-size: 15px; line-height: 1.4; }
+.sheet .typed { font-size: 14.5px; }
+.sheet ul { padding-left: 18px; }
+.sheet a { color: var(--blue); }
+.noscroll { overflow: hidden; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <pattern id="bricks" width="40" height="20" patternUnits="userSpaceOnUse">
-      <rect width="40" height="20" fill="#a9a79e"/>
-      <path d="M0 0H40M0 10H40M0 20H40M10 0V10M30 10V20" stroke="#8c8a82" stroke-width="1.4" fill="none"/>
-    </pattern>
-  </defs>
-</svg>
-<template id="wallT"><svg class="wall" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect x="0" y="8" width="400" height="172" fill="url(#bricks)"/><rect x="0" y="0" width="400" height="11" rx="3" fill="#c4c2b9"/>
-  <path d="M206 0 L197 30 L211 65 L198 100 L212 135 L200 160 L206 180" stroke="#f3f0e8" stroke-width="5" fill="none" stroke-linejoin="round"/>
-  <path d="M206 0 L197 30 L211 65 L198 100 L212 135 L200 160 L206 180" stroke="#6d6a62" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="5 7"/>
-</svg></template>
+<div class="pad" id="pad">
 
-<!-- START -->
+<!-- ======================== START ======================== -->
 <section class="screen on" id="s-start">
-  <svg class="bigwall" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <rect x="0" y="12" width="400" height="408" fill="url(#bricks)"/><rect x="0" y="0" width="400" height="16" rx="4" fill="#c4c2b9"/>
-    <path d="M206 0 L196 50 L212 100 L198 150 L214 210 L200 270 L212 330 L198 380 L206 420" stroke="#f3f0e8" stroke-width="7" fill="none" stroke-linejoin="round"/>
-    <path d="M206 0 L196 50 L212 100 L198 150 L214 210 L200 270 L212 330 L198 380 L206 420" stroke="#6d6a62" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 9"/>
-    <text x="100" y="225" font-size="40" font-weight="800" fill="#f3f0e8" text-anchor="middle" opacity=".9">WEST</text>
-    <text x="300" y="225" font-size="40" font-weight="800" fill="#f3f0e8" text-anchor="middle" opacity=".9">EAST</text>
-  </svg>
-  <h1>The Wall in the Head</h1>
-  <p class="lede">For 45 years Germany was split in two. The East lived under a communist state that ran everything. In 1990 the Wall came down. What had those years done to what people want?</p>
-  <div class="aim" id="aim-start"></div>
-  <p class="muted">About five minutes. One bet, six arguments with a doubter, one forecast. Every number comes from a 2005 study of German survey data.</p>
-  <div class="row"><button class="primary" id="b-start">Start</button></div>
-  <div class="row" style="margin-top:10px"><button id="b-help1">How to play</button><button id="b-about1">About the paper</button></div>
+  <div class="formhead"><span>Order pad · door to door</span><span class="no">No. 0001997</span></div>
+  <div class="title">Ring Twice<br>in <span>Leipzig</span></div>
+  <p class="lead" id="startLead1">1997. The Berlin Wall fell seven years ago. For 45 years before that, the East German state ran everything: jobs, flats, pensions.</p>
+  <p class="lead" id="startLead2">You sell private pension plans, door to door, in the West and in the East.</p>
+  <div class="startpic" id="startPic"></div>
+  <div class="acts">Ring a doorbell. Watch who signs. Come back five years later.</div>
+  <div class="aimline" id="startAim">Sell private pension plans door to door. Get as many signatures as you can.</div>
+  <button class="btn go" data-k="1997" id="bStart">Start the round</button>
+  <div style="display:flex;justify-content:space-between"><button class="link" id="bHowStart">How to play</button><button class="link" id="bAboutStart">About</button></div>
+  <footer class="sig">Built from the paper.</footer>
 </section>
 
-<!-- BET -->
-<section class="screen" id="s-bet">
-  <div class="wallslot"></div>
-  <div class="hud"><h2>First, a bet</h2><button class="q" data-help>?</button></div>
-  <div class="qcard">In 1997 a big survey asks Germans: <b>if you lose your job, who should make sure you have money to live on?</b>
-    <div class="opt"><span><b style="color:var(--ink)">The state</b> — mostly or only</span><span><b style="color:var(--ink)">Private forces</b> — you, family, insurers, charities</span></div></div>
-  <p id="bet-ask">East Germans had lived 45 years under a state that ran everything, and many hated it. Compared with West Germans, will they answer <b>"the state"</b>…</p>
-  <div class="row" id="bet-btns"><button class="east" data-bet="more">More often</button><button class="east" data-bet="less">Less often</button></div>
-  <div id="bet-out" style="display:none" class="fade">
-    <div class="big" id="bet-head"></div>
-    <div class="jars">
-      <div class="jar"><svg viewBox="0 0 110 110" id="jar-w" width="100%"></svg><div class="n" style="color:var(--west)" id="jn-w">0</div><div class="l" style="color:var(--west)">West Germans</div></div>
-      <div class="jar"><svg viewBox="0 0 110 110" id="jar-e" width="100%"></svg><div class="n" style="color:var(--east)" id="jn-e">0</div><div class="l" style="color:var(--east)">East Germans</div></div>
-    </div>
-    <p class="muted" style="text-align:center">Each jar holds 100 people. Filled dots answered "the state".</p>
-    <p id="bet-line"></p>
-    <p>Not everyone is convinced the gap comes from communism. Next, a doubter will argue with you.</p>
-    <div class="row"><button class="primary" id="b-to-play">Meet the doubter</button></div>
-  </div>
-</section>
-
-<!-- PLAY -->
+<!-- ======================== PLAY ======================== -->
 <section class="screen" id="s-play">
-  <div class="wallslot"></div>
-  <div class="aimbar" id="aim-play"></div>
-  <div class="hud"><div class="pips" id="pips"></div><span class="muted" id="objn"></span><button class="q" data-help>?</button></div>
-  <div class="doubter">
-    <svg width="52" height="60" viewBox="0 0 52 60" aria-hidden="true"><circle cx="26" cy="18" r="13" fill="#e9dcc8" stroke="#26241f" stroke-width="2"/>
-      <path d="M17 13 L23 11 M29 10 L36 14" stroke="#26241f" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="18" r="1.8" fill="#26241f"/><circle cx="31" cy="18" r="1.8" fill="#26241f"/>
-      <path d="M21 25 Q26 23 31 25" stroke="#26241f" stroke-width="2" fill="none"/><path d="M6 60 Q8 36 26 34 Q44 36 46 60Z" fill="#6d6a62"/></svg>
-    <div class="bubble"><b>The doubter</b><span id="say"></span></div>
-  </div>
-  <div id="pick">
-    <p class="orient" id="orient">Tap the evidence that settles this objection. Each card is a comparison from the study; it turns over to show what the study found. Two tries per objection.</p>
-    <div class="cards" id="cards"></div>
-  </div>
-  <div id="res" style="display:none">
-    <div class="result flip" id="res-card"></div>
-    <div class="reply" id="reply"></div>
-    <div class="yard" id="yard"></div>
-    <div class="row"><button class="primary" id="b-next">Next</button></div>
-  </div>
+  <div class="formhead"><span class="aim" id="aimTop">Sell private pension plans door to door. Get as many signatures as you can.</span><button class="help" id="bHelp" aria-label="How to play">?</button></div>
+  <div class="now" id="now"><small id="where">1997 · bell 1 of 4</small><span id="todo">Tap a floor, then ring its bell.</span></div>
+  <div class="box"><span class="label" id="qLabel">The 1997 survey asked everyone</span><div class="q" id="question"></div></div>
+  <div class="legend" id="legend"></div>
+  <div class="street" id="street"></div>
+  <div class="result" id="result"></div>
+  <button class="btn go" data-k="bell" id="bRing" disabled>Ring</button>
+  <div class="tally"><span id="tallyLab">Signatures today</span><span class="sigs" id="sigs"></span><b id="tallyN">0</b></div>
 </section>
 
-<!-- FORECAST -->
-<section class="screen" id="s-fore">
-  <div class="wallslot"></div>
-  <div class="hud"><h2>Last: a forecast</h2><button class="q" data-help>?</button></div>
-  <p class="lede">The gap is closing: between 1997 and 2002 East Germans moved towards West Germans. <b>In which year will East and West want the same from the state?</b></p>
-  <p class="orient">Drag the flag to a year, then lock it in.</p>
-  <svg viewBox="0 0 340 90" width="100%" id="tl"></svg>
-  <input type="range" id="year" step="1">
-  <div class="row"><button class="primary" id="b-lock">Lock in <span id="yr"></span></button></div>
-  <div id="fore-out" style="display:none" class="fade">
-    <div class="big" id="fore-head"></div>
-    <p id="fore-line"></p>
-    <div class="row"><button class="primary" id="b-end">See the verdict</button></div>
-  </div>
+<!-- ======================== BETWEEN ======================== -->
+<section class="screen" id="s-between">
+  <div class="formhead"><span>Yellow copy · 2002</span><span class="no">No. 0002002</span></div>
+  <p class="typed" id="b97" style="font-size:16px"></p>
+  <div class="tear"></div>
+  <div class="big">2002. Five years later.</div>
+  <p class="lead" id="b02"></p>
+  <p class="lead">The same people live on the same floors, five years older. Ring a floor and you ask them again.</p>
+  <button class="btn go" data-k="2002" id="bGo02">Go back to Leipzig</button>
 </section>
 
-<!-- END -->
+<!-- ======================== END ======================== -->
 <section class="screen" id="s-end">
-  <div class="wallslot"></div>
-  <div class="verdict" id="verdict"></div>
-  <h2>Your six arguments</h2>
-  <table id="tally"></table>
-  <div class="row" style="margin-top:14px"><button class="primary" id="b-again">Play again</button><button id="b-about2">About the paper</button></div>
-  <p class="attr" id="attr2"></p>
+  <div class="formhead"><span>Pink copy · for head office</span><span class="no">No. 0000000</span></div>
+  <div class="verdict" id="vTop"></div>
+  <div class="headline" id="vHead"></div>
+  <div class="fate" id="vFate"></div>
+  <div class="mini" id="mini"></div>
+  <div class="minicap" id="miniCap"></div>
+  <div class="lines" id="vLines"></div>
+  <button class="btn go" data-k="new plan" id="bAnother">Sell another plan</button>
+  <button class="btn" data-k="again" id="bAgain">Ring the same plan again</button>
+  <div style="display:flex;justify-content:space-between"><button class="link" id="bHowEnd">How to play</button><button class="link" id="bAboutEnd">About</button></div>
+  <footer class="sig">Built from the paper.</footer>
 </section>
+</div>
 
-<!-- HELP -->
-<section class="screen" id="s-help">
-  <div class="wallslot"></div>
-  <h2>How to play</h2>
-  <div class="aim" id="aim-help"></div>
-  <p><b>The setting.</b> From 1945 to 1990 Germany was split. The split was decided by the armies that won the war, not by the Germans. The East became a communist state that ran jobs, prices, schools and the press. In 1990 the two halves were reunited under the West's system. A 2005 study compared what East and West Germans wanted from the state in 1997 and 2002.</p>
-  <p><b>The bet.</b> One survey question, one guess: do East Germans want the state to look after them more or less than West Germans do? Two jars of 100 people show the answer.</p>
-  <p><b>The doubter.</b> Six objections, one at a time. Each says the gap is not really caused by communism, or asks something you must answer. You hold seven evidence cards. Each is one comparison the study made. Tap the one that settles the objection. The card turns over and shows the study's numbers. If it doesn't settle the point, the doubter says why, that card is set aside for this objection, and you try another. Every card is back in play for the next objection: a card that was wrong here may be right there.</p>
-  <p><b>The yardstick.</b> You get two tries per objection. Settled at the first try is a gold dot, at the second a grey dot. Miss twice and the doubter keeps the point (a red dot); you are shown the card the study plays, so you still learn it. The verdict counts objections settled, and first tries, out of six. A "point" on a card means one person in every 100.</p>
-  <p><b>The forecast.</b> Drag a flag to the year you think the gap closes. The study's own forecast appears.</p>
-  <p><b>What it shows.</b> Why the study believes that living under communism, and not poverty, history or migration, made people want more from the state.</p>
-  <div class="row"><button class="primary" id="b-help-back">Back</button></div>
-</section>
+<!-- ======================== HOW TO PLAY ======================== -->
+<div class="sheet" id="o-how"><div class="inner">
+  <div class="formhead"><span>How to play</span><button class="help" id="bHowClose" aria-label="Close">×</button></div>
+  <p><b id="howAim">Sell private pension plans door to door. Get as many signatures as you can.</b></p>
+  <h3>The street</h3>
+  <p>Two buildings: one in Hanover, in the West, and one in Leipzig, in the East. Each floor is ten households born in the same years, shown between the buildings. The oldest live at the top.</p>
+  <h3>Ringing</h3>
+  <p>Tap a floor, then press <b>Ring</b>. Its ten windows answer one by one: a <span style="color:var(--blue)">blue signature</span> is a household that signs your plan; a <span style="color:var(--red)">red window</span> is a household that says it is the state's job. Each floor answers once a year.</p>
+  <p>Each floor answers the way people like them answered a big German survey that year: if 6 in 10 people born in those years chose "private" over "the state", 6 windows sign. Which windows sign is arbitrary; how many is the survey's.</p>
+  <h3>Two visits</h3>
+  <p>1997: four bells, in either city. 2002: three bells, in Leipzig only. The same people, five years older. The small grey numbers show what a floor said in 1997.</p>
+  <h3>The end</h3>
+  <p>Head office's pink copy shows your signatures, what a rep who had read the survey would have collected from the same street, and every floor's answer, with yours circled.</p>
+  <button class="btn go" data-k="back" id="bHowBack">Back to the round</button>
+</div></div>
 
-<!-- ABOUT -->
-<section class="screen about" id="s-about">
-  <div class="wallslot"></div>
-  <h2>About</h2>
-  <div id="about-body">/*__ABOUT__*/</div>
-  <p class="attr" id="attr1"></p>
-  <div class="row"><button class="primary" id="b-about-back">Back</button></div>
-</section>
+<!-- ======================== ABOUT ======================== -->
+<div class="sheet" id="o-about"><div class="inner">
+  <div class="formhead"><span>About this game</span><button class="help" id="bAboutClose" aria-label="Close">×</button></div>
+/*__ABOUT__*/
+  <button class="btn go" data-k="back" id="bAboutBack">Back</button>
+</div></div>
 
-<script>/*__MECHANISM__*/</script>
+<script>
+/*__MECHANISM__*/
+</script>
 <script>
 (function () {
-  const M = MECH, $ = id => document.getElementById(id);
-  const AIM = 'Your aim: prove to a doubter that living under communism changed what people want.';
-  const ATTR = 'Alberto Alesina and Nicola Fuchs-Schündeln, "Good Bye Lenin (or Not?): The Effect of Communism on People’s Preferences," NBER Working Paper 11700, 2005 (published in the American Economic Review 97(4), 2007, doi:10.1257/aer.97.4.1507). Game built from this paper; the paper is the authority where the two disagree.';
-  ['aim-start', 'aim-help'].forEach(id => $(id).textContent = AIM); $('aim-play').textContent = AIM.replace('Your aim: p', 'P');
-  $('attr1').textContent = ATTR; $('attr2').textContent = ATTR;
-  document.querySelectorAll('.wallslot').forEach(s => s.appendChild($('wallT').content.cloneNode(true)));
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const pad = $('pad');
+  const SCRIBBLE = '<svg viewBox="0 0 22 16" preserveAspectRatio="none"><path d="M2 11 C4 3 6 14 9 7 S13 13 15 6 S19 10 20 5"/></svg>';
+  let area = CONFIG.firstArea, seed = 1997, g = null, sel = null, busy = false, firstBellAt = null;
+  let returnTo = null;
 
-  let S, current = 's-start', helpFrom = 's-start';
-  function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); current = id; window.scrollTo(0, 0); }
-  function help() { helpFrom = current; show('s-help'); }
-  document.querySelectorAll('[data-help]').forEach(b => b.onclick = help);
-  $('b-help1').onclick = help;
-  $('b-help-back').onclick = () => show(helpFrom);
-  let aboutFrom = 's-start';
-  $('b-about1').onclick = () => { aboutFrom = 's-start'; show('s-about'); };
-  $('b-about2').onclick = () => { aboutFrom = 's-end'; show('s-about'); };
-  $('b-about-back').onclick = () => show(aboutFrom);
-
-  // ---- bet ----
-  function jar(svg, n, color) {
-    svg.innerHTML = ''; const ns = 'http://www.w3.org/2000/svg';
-    const r = document.createElementNS(ns, 'rect'); Object.assign(r, {}); r.setAttribute('x', 1); r.setAttribute('y', 1); r.setAttribute('width', 108); r.setAttribute('height', 108); r.setAttribute('rx', 10); r.setAttribute('fill', '#fffdf7'); r.setAttribute('stroke', color); r.setAttribute('stroke-width', 2); svg.appendChild(r);
-    const dots = [];
-    for (let i = 0; i < 100; i++) { const c = document.createElementNS(ns, 'circle'); const row = 9 - Math.floor(i / 10), col = i % 10; c.setAttribute('cx', 10 + col * 10); c.setAttribute('cy', 10 + row * 10); c.setAttribute('r', 4); c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#cfcabd'); c.setAttribute('stroke-width', 1.2); svg.appendChild(c); dots.push(c); }
-    return dots;
-  }
-  function startBet() {
-    $('bet-btns').style.display = 'flex'; $('bet-out').style.display = 'none'; $('bet-ask').style.display = 'block'; show('s-bet');
-  }
-  document.querySelectorAll('[data-bet]').forEach(b => b.onclick = () => {
-    const r = M.betResult(b.dataset.bet); S.bet = b.dataset.bet;
-    $('bet-btns').style.display = 'none'; $('bet-out').style.display = 'block';
-    $('bet-head').textContent = 'You said: ' + (S.bet === 'more' ? 'more often' : 'less often') + '. ' + r.head;
-    $('bet-line').textContent = r.line;
-    const dw = jar($('jar-w'), r.west, 'var(--west)'), de = jar($('jar-e'), r.east, 'var(--east)');
-    let k = 0; const t = setInterval(() => {
-      k++; if (k <= r.west) { dw[k - 1].setAttribute('fill', '#355c86'); dw[k - 1].setAttribute('stroke', '#355c86'); $('jn-w').textContent = k; }
-      if (k <= r.east) { de[k - 1].setAttribute('fill', '#b23a26'); de[k - 1].setAttribute('stroke', '#b23a26'); $('jn-e').textContent = k; }
-      if (k >= 100) clearInterval(t);
-    }, 18);
-  });
-  $('b-to-play').onclick = () => { renderObjection(); show('s-play'); };
-
-  // ---- charts ----
-  function chart(c) {
-    const W = 320, ns = 'http://www.w3.org/2000/svg'; let h = 0, body = '';
-    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    if (c.kind === 'bars') {
-      const max = Math.max(...c.rows.map(r => r.v)) * 1.15;
-      c.rows.forEach((r, i) => { const y = h; const w = Math.max(2, (W - 50) * r.v / max);
-        body += `<text x="0" y="${y + 13}" font-size="13" fill="#26241f">${esc(r.label)}${r.sub ? ` <tspan fill="#6d6a62" font-size="12">· ${esc(r.sub)}</tspan>` : ''}</text>`;
-        body += `<rect x="0" y="${y + 18}" width="${w}" height="16" rx="3" fill="#b23a26"/><text x="${w + 6}" y="${y + 31}" font-size="15" font-weight="700" fill="#b23a26">${r.v}</text>`;
-        h += 42; });
-    } else if (c.kind === 'pairs') {
-      const max = Math.max(...c.rows.map(r => Math.max(r.east, r.west))) * 1.12;
-      c.rows.forEach(r => { const y = h;
-        body += `<text x="0" y="${y + 13}" font-size="13" fill="#26241f">${esc(r.label)}</text>`;
-        [['east', '#b23a26', 18], ['west', '#355c86', 38]].forEach(([k, col, dy]) => { const w = Math.max(2, (W - 60) * r[k] / max);
-          body += `<rect x="0" y="${y + dy}" width="${w}" height="16" rx="3" fill="${col}"/><text x="${w + 6}" y="${y + dy + 13}" font-size="15" font-weight="700" fill="${col}">${r[k].toLocaleString('en')}</text>`; });
-        h += 62; });
-    } else if (c.kind === 'split') {
-      const a = c.rows[0].v; const wa = W * a / 100;
-      body += `<rect x="0" y="0" width="${wa}" height="30" fill="#b88a1b"/><rect x="${wa}" y="0" width="${W - wa}" height="30" fill="#9a9890"/>`;
-      body += `<text x="8" y="21" font-size="16" font-weight="700" fill="#fff">${a}%</text><text x="${W - 8}" y="21" font-size="16" font-weight="700" fill="#fff" text-anchor="end">${c.rows[1].v}%</text>`;
-      body += `<text x="0" y="50" font-size="13" fill="#26241f">■ ${esc(c.rows[0].label)}</text><text x="0" y="68" font-size="13" fill="#6d6a62">■ ${esc(c.rows[1].label)}</text>`;
-      h = 74;
-    }
-    return `<svg viewBox="0 0 ${W} ${h}" width="100%">${body}</svg>`;
-  }
-  const legend = c => c.kind === 'pairs' ? '<div class="legend"><span><i style="background:var(--east)"></i>East</span><span><i style="background:var(--west)"></i>West</span></div>' : '';
-
-  // ---- doubter ----
-  function renderPips() {
-    $('pips').innerHTML = M.OBJECTIONS.map((o, i) => {
-      const cls = S.settled[i] ? (S.tries[i] === 1 ? 'first' : 'later') : S.lost[i] ? 'lost' : (i === S.obj ? 'now' : '');
-      return `<div class="pip ${cls}">${S.settled[i] ? '✓' : S.lost[i] ? '✗' : ''}</div>`; }).join('');
-    $('objn').textContent = 'Objection ' + Math.min(S.obj + 1, 6) + ' of 6';
-  }
-  function renderObjection() {
-    const o = M.OBJECTIONS[S.obj];
-    $('say').textContent = o.say; $('pick').style.display = 'block'; $('res').style.display = 'none';
-    renderPips();
-    $('orient').textContent = S.tries[S.obj] ? 'Last try. Tap the card that settles this objection.' : 'Tap the evidence that settles this objection. Each card is a comparison from the study; it turns over to show what the study found. Two tries per objection.';
-    const tried = new Set(S.tried[S.obj]); // only cards tried on this objection are greyed; all are live again on the next
-    $('cards').innerHTML = M.CARDS.map(c => `<button class="cardb ${tried.has(c.id) ? 'used' : ''}" data-card="${c.id}" ${tried.has(c.id) ? 'disabled' : ''}>${tried.has(c.id) ? '<span class="tag">tried ✗</span>' : ''}<span class="t">${c.title}</span><span class="c">${c.compares}</span></button>`).join('');
-    document.querySelectorAll('[data-card]:not([disabled])').forEach(b => b.onclick = () => playCard(b.dataset.card));
-  }
-  function playCard(id) {
-    const c = M.CARDS.find(x => x.id === id), r = M.play(S, id);
-    $('pick').style.display = 'none'; $('res').style.display = 'block';
-    const rc = $('res-card'); rc.classList.remove('flip'); void rc.offsetWidth; rc.classList.add('flip');
-    const cardHtml = (c, f) => `<div class="t">${c.title}</div><div class="src">${c.compares} · ${c.source}</div><div class="unit">${c.chart.unit}</div>${legend(c.chart)}${chart(c.chart)}<p class="finding">${f}</p>`;
-    rc.innerHTML = cardHtml(c, r.finding);
-    if (r.lost) rc.innerHTML += `<div class="answer"><div class="src" style="margin-bottom:6px">The card the study plays here:</div>${cardHtml(r.answer, r.answer.finding)}</div>`;
-    $('reply').className = 'reply ' + (r.ok ? 'ok' : 'no'); $('reply').textContent = 'Doubter: ' + r.line + (r.lost ? ' — I\'ll keep this one.' : '');
-    $('yard').className = 'yard ' + (r.ok ? 'ok' : 'no');
-    $('yard').textContent = r.ok ? (r.firstTry ? '✓ Settled at the first try' : `✓ Settled on try ${r.tries}`) : r.lost ? '✗ Lost to the doubter' : `✗ Not settled. One more try.`;
-    const done = r.ok || r.lost;
-    $('b-next').textContent = done ? (S.obj === M.OBJECTIONS.length - 1 ? 'On to the forecast' : 'Next objection') : 'Back to the cards';
-    $('b-next').onclick = () => {
-      if (!done) { renderObjection(); window.scrollTo(0, 0); return; }
-      M.advance(S); if (S.obj >= M.OBJECTIONS.length) startForecast(); else { renderObjection(); window.scrollTo(0, 0); }
+  // ---------- text that depends on the plan ----------
+  function planTexts() {
+    const A = AREAS[area];
+    const plans = A.plans;
+    return {
+      aim: `Sell ${plans} door to door. Get as many signatures as you can.`,
+      lead2: `You sell ${plans}, door to door, in the West and in the East.`,
+      question: A.ask,
     };
-    renderPips();
+  }
+  function setPlanTexts() {
+    const T = planTexts();
+    $('startAim').textContent = T.aim; $('aimTop').textContent = T.aim; $('howAim').textContent = T.aim;
+    $('startLead2').textContent = T.lead2;
+    $('question').textContent = T.question;
   }
 
-  // ---- forecast ----
-  const C = M.CONFIG, X0 = 1990, X1 = C.forecastMax, xs = y => 10 + 320 * (y - X0) / (X1 - X0);
-  function drawTimeline(y, band) {
-    let s = `<line x1="10" y1="60" x2="330" y2="60" stroke="#26241f" stroke-width="2"/>`;
-    if (band) s += `<rect x="${xs(band.lo)}" y="44" width="${xs(band.hi) - xs(band.lo)}" height="32" fill="#b88a1b" opacity=".35"/><text x="${(xs(band.lo) + xs(band.hi)) / 2}" y="40" font-size="12" text-anchor="middle" fill="#7a5a10">the study's range</text>`;
-    for (let t = 1990; t <= X1; t += 10) s += `<line x1="${xs(t)}" y1="56" x2="${xs(t)}" y2="64" stroke="#26241f"/><text x="${xs(t)}" y="82" font-size="11" text-anchor="middle" fill="#6d6a62">${t}</text>`;
-    s += `<text x="${xs(1997)}" y="52" font-size="10" text-anchor="middle" fill="#6d6a62">survey</text><circle cx="${xs(1997)}" cy="60" r="3" fill="#26241f"/>`;
-    s += `<line x1="${xs(y)}" y1="60" x2="${xs(y)}" y2="14" stroke="#26241f" stroke-width="2"/><path d="M${xs(y)} 14 L${xs(y) + 22} 20 L${xs(y)} 27Z" fill="#b23a26"/><text x="${xs(y)}" y="10" font-size="12" text-anchor="${y > 2055 ? 'end' : 'start'}" font-weight="700">${y}</text>`;
-    $('tl').innerHTML = s;
+  // ---------- screens ----------
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+    pad.classList.toggle('y2002', id === 's-between' || (id === 's-play' && g && g.year === 1));
+    pad.classList.toggle('copy', id === 's-end');
+    window.scrollTo(0, 0);
   }
-  function startForecast() {
-    const yr = $('year'); yr.min = C.forecastMin; yr.max = C.forecastMax; yr.value = C.forecastStart;
-    yr.disabled = false; $('b-lock').disabled = false; $('b-lock').style.display = ''; $('fore-out').style.display = 'none';
-    const upd = () => { $('yr').textContent = yr.value; drawTimeline(+yr.value); }; yr.oninput = upd; upd();
-    show('s-fore');
+  function overlay(id, on) {
+    $(id).classList.toggle('on', on);
+    document.body.classList.toggle('noscroll', on);
+    if (on) $(id).scrollTop = 0;
   }
-  $('b-lock').onclick = () => {
-    const y = +$('year').value, r = M.forecastResult(y); S.forecast = y;
-    $('year').disabled = true; $('b-lock').style.display = 'none';
-    drawTimeline(y, r); $('fore-head').textContent = r.head; $('fore-line').textContent = r.line; $('fore-out').style.display = 'block';
-  };
-  $('b-end').onclick = () => {
-    const v = M.verdict(S);
-    $('verdict').innerHTML = `<div class="you">${v.you}</div><div class="paper">${v.paper}</div><div class="means">${v.means}</div>`;
-    $('tally').innerHTML = M.OBJECTIONS.map((o, i) => `<tr><td>${S.lost[i] ? '<b style="color:var(--east)">●</b>' : S.tries[i] === 1 ? '<b style="color:var(--gold)">●</b>' : '<b style="color:var(--concrete)">●</b>'}</td><td>${o.say.split('.')[0]}.</td><td>${M.CARDS.find(c => c.id === o.answer).title}${S.lost[i] ? ' <span class="muted">(lost)</span>' : S.tries[i] > 1 ? ` <span class="muted">(try ${S.tries[i]})</span>` : ''}</td></tr>`).join('')
-      + `<tr><td></td><td colspan="2">Your bet: ${S.bet === 'more' ? 'more' : 'less'} state. Your forecast: ${S.forecast}.</td></tr>`;
+
+  // ---------- the street ----------
+  function roof(side) {
+    // Hanover: a pitched roof. Leipzig: the flat roof of a prefab block with its stair tower.
+    return side === 0
+      ? '<svg class="roof" viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M1 26 L50 2 L99 26" fill="none" stroke="#3E7C64" stroke-width="2.4" vector-effect="non-scaling-stroke"/><path d="M70 12 v-8 h7 v11" fill="none" stroke="#3E7C64" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'
+      : '<svg class="roof" viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M1 26 V16 H38 V6 H54 V16 H99 V26" fill="none" stroke="#3E7C64" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>';
+  }
+  function buildStreet() {
+    const yr = g.year, open = sidesOpen(g);
+    const F = floors(area);
+    const countHTML = (side, k) => {
+      const rNow = g.rung[yr].find(r => r.side === side && r.k === k);
+      const r97 = g.rung[0].find(r => r.side === side && r.k === k);
+      if (yr === 0) return rNow ? String(rNow.count) : '';
+      if (side === 0) return r97 ? `<span class="old">${r97.count}</span>` : '';
+      if (rNow) return `${rNow.count}<small>'97 ${F[0][1][k]}</small>`;
+      if (r97) return `<small>'97 ${r97.count}</small>`;
+      return '';
+    };
+    const bldg = side => {
+      const off = !open.includes(side);
+      let h = `<div class="bldg" data-side="${side}"><div class="city">${SIDES[side].city.toUpperCase()}</div><div class="half">${SIDES[side].half.toUpperCase()}${off ? ' · 1997' : ''}</div>${roof(side)}<div class="floors">`;
+      for (let k = 4; k >= 0; k--) {
+        const r97 = g.rung[0].find(r => r.side === side && r.k === k);
+        const rNow = g.rung[yr].find(r => r.side === side && r.k === k);
+        const shown = rNow || (yr === 1 && side === 0 ? r97 : null);
+        const wins = shown ? windows(g.seed, area, shown.year, side, k) : null;
+        const canTap = !off && !rNow;
+        const cls = 'fl' + (canTap ? '' : ' off') + (off ? ' dim' : '');
+        h += `<div class="${cls}" data-side="${side}" data-k="${k}" role="button" aria-label="${SIDES[side].city}, born ${CONFIG.cohorts[k].born}">`;
+        for (let i = 0; i < 10; i++) {
+          const st = wins ? (wins[i] ? 's done' : 'r') : '';
+          h += `<span class="w ${st}">${wins && wins[i] ? SCRIBBLE : ''}</span>`;
+        }
+        h += `<span class="cnt">${countHTML(side, k)}</span></div>`;
+      }
+      h += '</div><div class="door"><span></span></div></div>';
+      return h;
+    };
+    let mid = '<div class="mid"><div class="head">BORN<br>(AGED)</div>';
+    for (let k = 4; k >= 0; k--) {
+      const c = CONFIG.cohorts[k];
+      mid += `<div class="lab" data-k="${k}"><b>${c.born}</b><em>${yr === 0 ? c.ages97 : c.ages02}</em></div>`;
+    }
+    mid += '</div>';
+    $('street').innerHTML = bldg(0) + mid + bldg(1) + '<div class="border"></div>';
+    $('street').querySelectorAll('.fl').forEach(el => el.addEventListener('click', () => pick(+el.dataset.side, +el.dataset.k)));
+    if (sel) { const el = floorEl(sel.side, sel.k); if (el) el.classList.add('sel'); }
+  }
+  function floorEl(side, k) { return $('street').querySelector(`.fl[data-side="${side}"][data-k="${k}"]`); }
+
+  // ---------- play ----------
+  function header() {
+    const yr = g.year, n = CONFIG.bells[yr], used = g.rung[yr].length;
+    $('where').textContent = yr === 0 ? `1997 · bell ${Math.min(used + 1, n)} of ${n} · Hanover or Leipzig` : `2002 · bell ${Math.min(used + 1, n)} of ${n} · Leipzig only`;
+    $('qLabel').textContent = yr === 0 ? 'The 1997 survey asked everyone' : 'The 2002 survey asked the same people again';
+    const T = g.rung[yr].reduce((s, r) => s + r.count, 0);
+    $('tallyN').textContent = T;
+    $('tallyLab').textContent = yr === 0 ? 'Signatures, 1997' : 'Signatures, 2002';
+    $('sigs').innerHTML = sigNames(T);
+  }
+  const NAMES = ['Müller', 'Schmidt', 'Krause', 'Lehmann', 'Becker', 'Hoffmann', 'Richter', 'Wolf', 'Neumann', 'Schulz', 'Braun', 'Hartmann', 'Lange', 'Werner', 'Fischer', 'Weber', 'Meyer', 'Koch', 'Klein', 'Schwarz', 'Köhler', 'Vogel', 'Jäger', 'Busch', 'Kühn', 'Sommer', 'Fuchs', 'Peters', 'Engel'];
+  function sigNames(n) { let s = []; for (let i = Math.max(0, n - 3); i < n; i++) s.push(NAMES[(i * 7 + (g ? g.year : 0) * 3) % NAMES.length]); return s.join(' · '); }
+
+  function legend() {
+    $('legend').innerHTML = g.year === 0
+      ? '<span><i class="s"></i>signs your plan</span><span><i class="r"></i>"that\'s the state\'s job"</span><span style="flex-basis:100%">Each floor: 10 households born in the years in the middle. They answer as people like them answered the survey. A good floor is mostly blue.</span>'
+      : '<span><i class="s"></i>signs</span><span><i class="r"></i>"the state\'s job"</span><span style="flex-basis:100%">Small grey <span class="ghost">\'97</span> numbers: that floor in 1997. Hanover is done.</span>';
+  }
+  function todo(text) { $('todo').textContent = text; }
+
+  function startGame(newArea) {
+    if (newArea !== undefined) area = newArea;
+    g = newGame(area, seed); sel = null; busy = false; firstBellAt = null;
+    setPlanTexts();
+    $('result').innerHTML = '';
+    show('s-play'); header(); legend(); buildStreet();
+    todo('Tap a floor, then ring its bell.');
+    ringBtn();
+  }
+  function pick(side, k) {
+    if (busy || !canRing(g, side, k)) return;
+    sel = { side, k };
+    $('street').querySelectorAll('.fl.sel').forEach(e => e.classList.remove('sel'));
+    floorEl(side, k).classList.add('sel');
+    todo(`${SIDES[side].city}, born ${CONFIG.cohorts[k].born}. Ring?`);
+    ringBtn();
+  }
+  function ringBtn() {
+    const b = $('bRing');
+    if (sel) { b.disabled = false; b.textContent = `Ring: ${SIDES[sel.side].city}, born ${CONFIG.cohorts[sel.k].born}`; }
+    else { b.disabled = true; b.textContent = 'Ring'; }
+  }
+  function doRing() {
+    if (busy || !sel) return;
+    const { side, k } = sel;
+    const r = ring(g, side, k);
+    if (!r) return;
+    busy = true; sel = null; ringBtn(); $('bRing').disabled = true;
+    const el = floorEl(side, k); el.classList.remove('sel'); el.classList.add('off');
+    todo(`Ringing… ${r.of} households answer.`);
+    $('result').innerHTML = '<div class="typed">Bzzz.</div>';
+    const ws = el.querySelectorAll('.w');
+    let i = 0;
+    const step = () => {
+      if (i < ws.length) {
+        const w = ws[i];
+        if (r.windows[i]) { w.classList.add('s'); w.innerHTML = SCRIBBLE; } else { w.classList.add('r'); }
+        i++; setTimeout(step, 330);
+      } else finish(r);
+    };
+    setTimeout(step, 350);
+  }
+  function finish(r) {
+    let ghost = '';
+    if (r.ghost) ghost = r.ghost.rungIn97 ? ` In 1997 this floor gave ${r.ghost.count97}.` : ` In 1997 this floor would have given ${r.ghost.count97}.`;
+    $('result').innerHTML = `<div class="typed">${r.head} ${r.tail}${ghost}</div><div class="say">${r.resident}</div>`;
+    buildStreet(); header();
+    busy = false;
+    if (r.next === 'year2002') {
+      todo('1997 is done. Tear off the sheet.');
+      const b = $('bRing'); b.disabled = false; b.textContent = 'Tear off the sheet: on to 2002'; b.dataset.mode = 'tear';
+    } else if (r.next === 'end') {
+      todo('2002 is done. Send the copy to head office.');
+      const b = $('bRing'); b.disabled = false; b.textContent = 'Send the copy to head office'; b.dataset.mode = 'end';
+    } else {
+      todo(`Next: tap a floor, then ring. ${bellsLeft(g)} bell${bellsLeft(g) === 1 ? '' : 's'} left.`);
+    }
+  }
+  $('bRing').addEventListener('click', () => {
+    const b = $('bRing');
+    if (b.dataset.mode === 'tear') { b.dataset.mode = ''; between(); return; }
+    if (b.dataset.mode === 'end') { b.dataset.mode = ''; end(); return; }
+    doRing();
+  });
+
+  function between() {
+    const t = g.rung[0].reduce((s, r) => s + r.count, 0);
+    const east = g.rung[0].filter(r => r.side === 1).length;
+    $('b97').innerHTML = `1997: ${t} signatures from ${g.rung[0].length} floors, ${east === 0 ? 'all in Hanover' : east === g.rung[0].length ? 'all in Leipzig' : `${g.rung[0].length - east} in Hanover, ${east} in Leipzig`}.`;
+    $('b02').textContent = `Head office has a new plan for the East. You go back to Leipzig with three bells.`;
+    show('s-between');
+  }
+  $('bGo02').addEventListener('click', () => {
+    advance(g);
+    show('s-play'); header(); legend(); buildStreet(); $('result').innerHTML = '';
+    todo('Tap a floor in Leipzig, then ring its bell.'); ringBtn();
+  });
+
+  // ---------- the verdict ----------
+  function miniBuilding(F, year, side, rung, title, sub) {
+    let h = `<div class="col"><div class="city">${title}<small>${sub}</small></div>`;
+    for (let k = 4; k >= 0; k--) {
+      const w = windows(g.seed, area, year, side, k);
+      const mine = rung.some(r => r.side === side && r.k === k);
+      h += `<div class="mf${mine ? ' mine' : ''}">` + w.map(x => `<i class="${x ? 's' : 'r'}"></i>`).join('') + '</div>';
+    }
+    return h + '</div>';
+  }
+  function end() {
+    const v = verdict(g), F = v.floors;
+    $('vTop').innerHTML = `You collected <span class="n">${v.total}</span> signatures. A rep who had read the survey would have collected about <span class="n">${v.best}</span>.`;
+    $('vHead').textContent = v.headline;
+    $('vFate').innerHTML = `<span class="stampbig">Head office</span><br>${v.fate}`;
+    let lab = '<div class="col"><div class="city" style="height:24px;margin-bottom:7px"></div>';
+    for (let k = 4; k >= 0; k--) { const c = CONFIG.cohorts[k]; lab += `<div class="ml"><b>${c.born}</b>${c.underGDR.replace(', all their lives', '').replace(', after a youth before it', '')}</div>`; }
+    lab += '</div>';
+    $('mini').innerHTML = miniBuilding(F, 0, 0, v.rung[0], 'HANOVER', '1997') + lab.replace('<div class="col">', '<div class="col">') + miniBuilding(F, 0, 1, v.rung[0], 'LEIPZIG', '1997') + miniBuilding(F, 1, 1, v.rung[1], 'LEIPZIG', '2002');
+    $('miniCap').innerHTML = 'Every floor as the survey answered. <b style="color:var(--ink)">Circled</b>: the floors you rang. In the middle: born, and years lived under the East German state (for Leipzig).';
+    $('vLines').innerHTML = v.lines.map(l => `<p>${l}</p>`).join('');
+    const next = CONFIG.areaOrder[(CONFIG.areaOrder.indexOf(area) + 1) % CONFIG.areaOrder.length];
+    $('bAnother').textContent = `Sell another plan: ${AREAS[next].plans}`;
+    $('bAnother').dataset.next = next;
     show('s-end');
-  };
+  }
+  $('bAnother').addEventListener('click', () => { seed++; startGame(+$('bAnother').dataset.next); });
+  $('bAgain').addEventListener('click', () => { seed++; startGame(area); });
 
-  function newGame() { S = M.newSession(); startBet(); }
-  $('b-start').onclick = newGame;
-  $('b-again').onclick = newGame;
+  // ---------- start screen picture ----------
+  function startPic() {
+    // Two small blank buildings and a bell: what the player's hands will do.
+    const b = side => `<div style="flex:1">${roof(side)}<div style="border:2px solid var(--green);border-top:none">` +
+      [0, 1, 2].map(() => '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:4px 5px;border-top:2px solid var(--green)">' + '<span style="border:1.5px solid var(--green);height:11px;background:#fff"></span>'.repeat(5) + '</div>').join('') +
+      `</div><div style="text-align:center;font-weight:800;font-size:12px;letter-spacing:.1em;margin-top:3px">${SIDES[side].city.toUpperCase()}</div></div>`;
+    $('startPic').innerHTML = `<div style="display:flex;gap:26px;align-items:end">${b(0)}${b(1)}</div>`;
+  }
+
+  // ---------- help and about ----------
+  $('bStart').addEventListener('click', () => startGame());
+  const openHow = () => overlay('o-how', true), closeHow = () => overlay('o-how', false);
+  const openAbout = () => overlay('o-about', true), closeAbout = () => overlay('o-about', false);
+  ['bHelp', 'bHowStart', 'bHowEnd'].forEach(id => $(id).addEventListener('click', openHow));
+  ['bHowClose', 'bHowBack'].forEach(id => $(id).addEventListener('click', closeHow));
+  ['bAboutStart', 'bAboutEnd'].forEach(id => $(id).addEventListener('click', openAbout));
+  ['bAboutClose', 'bAboutBack'].forEach(id => $(id).addEventListener('click', closeAbout));
+
+  setPlanTexts(); startPic();
+  window.__game = { get g() { return g; }, get area() { return area; } };
 })();
 </script>
 </body>

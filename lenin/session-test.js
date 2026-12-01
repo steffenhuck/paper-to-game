@@ -1,45 +1,65 @@
-// Browser session test (build step 6): drives the-wall-in-the-head.html at 380 px through a full session.
-// Run: node session-test.js [outdir]  (needs playwright)
+// Drives the built page through a full session in headless Chromium at phone width.
+// Usage: node session-test.js [scale] [prefix]   (scale 1 for the builder's look, 2 for the committed screenshots)
 const { chromium } = require('playwright');
-const D = (process.argv[2] || require('os').tmpdir()) + '/';
+const path = require('path');
+const scale = +(process.argv[2] || 2), prefix = process.argv[3] || 'screenshot';
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 380, height: 760 }, deviceScaleFactor: 2 });
-  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  await p.goto('file://' + __dirname + '/the-wall-in-the-head.html');
-  const t0 = Date.now();
-  const txt = id => p.$eval(id, e => e.innerText);
-  const on = id => p.$eval(id, e => e.classList.contains('on'));
-  await p.screenshot({ path: D + 'screenshot-start.png', fullPage: true });
-  await p.click('#b-start');
-  await p.click('[data-bet=less]'); await p.waitForTimeout(2100);
-  console.log('BET:', await txt('#bet-head'));
-  await p.screenshot({ path: D + 'screenshot-bet.png', fullPage: true });
-  await p.click('#b-to-play');
-  const plan = [['income'], ['panel', 'cohort'], ['before'], ['movers', 'ballot'], ['ballot'], ['beliefs']]; // objection 4 is lost on purpose
-  for (let i = 0; i < plan.length; i++) {
-    console.log(`\nOBJ ${i + 1}: ${await txt('#say')}`);
-    if (i === 1) { await p.click('#s-play button.q'); console.log('  help on:', await on('#s-help')); await p.click('#b-help-back'); console.log('  back to play:', await on('#s-play'), '| cards visible:', await p.$eval('#pick', e => e.style.display !== 'none')); }
-    for (const c of plan[i]) {
-      await p.click(`[data-card=${c}]`); await p.waitForTimeout(500);
-      console.log(`  ${c}: ${await txt('#yard')} — ${await txt('#reply')}`);
-      if (i === 1 && c === 'cohort') await p.screenshot({ path: D + 'screenshot-cohort.png', fullPage: true });
-      if (i === 3 && c === 'ballot') await p.screenshot({ path: D + 'screenshot-lost.png', fullPage: true });
-      
-      await p.click('#b-next');
-    }
-  }
-  console.log('\nforecast on:', await on('#s-fore'));
-  await p.$eval('#year', e => { e.value = 2050; e.dispatchEvent(new Event('input')); });
-  await p.click('#b-lock'); console.log('FORECAST:', await txt('#fore-head'));
-  await p.screenshot({ path: D + 'screenshot-forecast.png', fullPage: true });
-  await p.click('#b-end');
-  console.log('VERDICT:\n' + await txt('#verdict'));
-  await p.screenshot({ path: D + 'screenshot-end.png', fullPage: true });
-  console.log('scrollWidth', await p.evaluate(() => document.documentElement.scrollWidth), '; machine seconds', Math.round((Date.now() - t0) / 1000));
-  // retry
-  await p.click('#b-again'); console.log('retry: bet screen on', await on('#s-bet'), '| buttons visible', await p.$eval('#bet-btns', e => e.style.display !== 'none'));
-  await p.click('[data-bet=more]'); await p.waitForTimeout(300); await p.click('#b-to-play');
-  console.log('retry: objection 1 pips reset', await p.$eval('#pips', e => e.querySelectorAll('.first,.later').length === 0));
-  await p.click('#b-about1').catch(() => {}); // not on this screen; about is reached from start/end
-  console.log('errors', errs); await b.close();
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 380, height: 700 }, deviceScaleFactor: scale });
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('console', m => { if (m.type() === 'error' && !/goatcounter|gc\.zgo|ERR_/.test(m.text())) errors.push(m.text()); });
+  await page.route(/gc\.zgo\.at/, r => r.abort());
+  await page.goto('file://' + path.resolve(__dirname, 'ring-twice-in-leipzig.html'));
+  await page.waitForTimeout(400);
+  const shot = async name => { await page.screenshot({ path: `${prefix}-${name}.png` }); };
+  const log = [];
+  const scrollW = async where => { const w = await page.evaluate(() => document.documentElement.scrollWidth); log.push(`${where}: scrollWidth ${w}`); if (w > 380) errors.push(`horizontal scroll at ${where}: ${w}`); };
+  const ring = async (side, k) => {
+    await page.click(`.fl[data-side="${side}"][data-k="${k}"]`);
+    await page.waitForTimeout(150);
+    await page.click('#bRing');
+    await page.waitForTimeout(4200);
+    log.push(await page.textContent('#result'));
+  };
+
+  await shot('start'); await scrollW('start');
+  await page.click('#bStart'); await page.waitForTimeout(300);
+  await shot('play-1997-empty'); await scrollW('play');
+  // the first bell: the backlash prior
+  await page.click('.fl[data-side="1"][data-k="2"]'); await page.waitForTimeout(200);
+  await shot('play-1997-selected');
+  await page.click('#bRing'); await page.waitForTimeout(1400);
+  await shot('play-1997-ringing');
+  await page.waitForTimeout(3000);
+  log.push(await page.textContent('#result'));
+  await shot('play-1997-first');
+  // help opened mid-play and closed again
+  await page.click('#bHelp'); await page.waitForTimeout(200); await shot('help');
+  await page.click('#bHowBack'); await page.waitForTimeout(200);
+  const stillPlay = await page.isVisible('#s-play'); log.push('back from help on play screen: ' + stillPlay);
+  await ring(0, 2);
+  await ring(1, 4); await shot('play-1997-moment');
+  await ring(0, 4); await shot('play-1997-done');
+  await page.click('#bRing'); await page.waitForTimeout(500);
+  await shot('between'); await scrollW('between');
+  await page.click('#bGo02'); await page.waitForTimeout(400);
+  await shot('play-2002-empty');
+  await ring(1, 0); await shot('play-2002-first');
+  await ring(1, 1);
+  await ring(1, 2); await shot('play-2002-done');
+  await page.click('#bRing'); await page.waitForTimeout(500);
+  await shot('end'); await scrollW('end');
+  await page.evaluate(() => window.scrollTo(0, 99999)); await page.waitForTimeout(200); await shot('end-bottom');
+  log.push('verdict: ' + await page.textContent('#vTop'));
+  await page.click('#bAboutEnd'); await page.waitForTimeout(200); await shot('about');
+  await page.click('#bAboutBack'); await page.waitForTimeout(200);
+  // a retry with another plan
+  await page.click('#bAnother'); await page.waitForTimeout(400);
+  log.push('replay plan: ' + await page.textContent('#question'));
+  await ring(0, 0); await shot('replay-first');
+  console.log(log.join('\n'));
+  console.log(errors.length ? 'ERRORS:\n' + errors.join('\n') : 'no errors');
+  await browser.close();
+  process.exit(errors.length ? 1 : 0);
 })();
