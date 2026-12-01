@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Clockwork Couple</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:"Paytone";src:url(data:font/woff2;base64,/*__F_PAYTONE__*/) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Grand";src:url(data:font/woff2;base64,/*__F_G500__*/) format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"Grand";src:url(data:font/woff2;base64,/*__F_G700__*/) format("woff2");font-weight:700;font-display:block}
+:root{--tin:#F5EBD3;--ink:#1C2A4A;--her:#1E8C8C;--him:#F0672B;--brass:#D9A521;--paper:#FFFDF6;--tin2:#EADCB8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--tin);color:var(--ink);font-family:"Grand",system-ui,sans-serif;font-weight:500;font-size:15px;line-height:1.3}
+body{background-image:radial-gradient(rgba(28,42,74,.07) 1px,transparent 1.2px);background-size:7px 7px;min-height:100vh}
+.wrap{max-width:420px;margin:0 auto;padding:10px 12px 28px}
+.screen{display:none}.screen.on{display:block}
+h1,h2,h3,.dsp{font-family:"Paytone","Grand",sans-serif;font-weight:400;margin:0;letter-spacing:.3px}
+h1{font-size:38px;line-height:.98;text-transform:uppercase}
+h2{font-size:21px;line-height:1.08;text-transform:uppercase}
+h3{font-size:14px;text-transform:uppercase;letter-spacing:.8px}
+p{margin:8px 0}
+b{font-weight:700}
+.her{color:var(--her)}.him{color:var(--him)}
+/* tin plates */
+.plate{background:var(--tin2);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;position:relative;box-shadow:inset 0 0 0 3px var(--tin),inset 0 0 0 4px rgba(28,42,74,.35)}
+.paper{background:var(--paper);border:1.5px solid var(--ink);border-radius:3px;padding:9px 10px;position:relative}
+.paper:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 9px);opacity:.5}
+/* buttons: riveted tin */
+button{font-family:inherit;color:var(--ink);cursor:pointer}
+.btn{display:block;width:100%;min-height:48px;border:2px solid var(--ink);border-radius:24px;background:var(--paper);font-family:"Paytone",sans-serif;font-size:16px;text-transform:uppercase;letter-spacing:.6px;padding:8px 34px;position:relative;box-shadow:inset 0 0 0 3px var(--tin2),inset 0 0 0 4px rgba(28,42,74,.3)}
+.btn:before,.btn:after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--ink);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.45)}
+.btn:before{left:13px}.btn:after{right:13px}
+.btn.key{background:var(--brass);box-shadow:inset 0 0 0 3px #EBC65A,inset 0 0 0 4px rgba(28,42,74,.4)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45}
+.btn small{display:block;font-family:"Grand";font-weight:500;font-size:11px;text-transform:none;letter-spacing:0}
+.q{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-family:"Paytone";font-size:17px;line-height:1;padding:0;flex:none}
+.link{background:none;border:0;text-decoration:underline;font-size:14px;padding:8px 4px}
+footer.sig{text-align:center;font-size:12px;opacity:.7;margin-top:18px}
+/* start */
+.aim{font-family:"Paytone";font-size:18px;line-height:1.15;background:var(--ink);color:var(--tin);border-radius:10px;padding:10px 12px;margin:10px 0}
+.acts{margin:8px 0;padding:0;list-style:none}
+.acts li{padding:3px 0 3px 26px;position:relative}
+.acts li:before{content:"";position:absolute;left:4px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--brass);border:2px solid var(--ink)}
+/* bars: real = ink on paper; clockwork = painted tin */
+.ln{display:grid;grid-template-columns:34px 1fr 62px;align-items:center;gap:5px;margin:2px 0}
+.who{font-family:"Paytone";font-size:12px;letter-spacing:.5px}
+.bars{position:relative;height:22px}
+.track{position:absolute;left:0;right:0;height:9px;top:1px;border-bottom:1px dotted rgba(28,42,74,.35)}
+.real{position:absolute;left:0;top:0;height:8px;background:var(--paper) repeating-linear-gradient(135deg,var(--ink) 0 1.6px,transparent 1.6px 4.4px);border:1.2px solid var(--ink);border-radius:1px}
+.tinbar{position:absolute;left:0;top:10px;height:11px;display:flex;border-radius:2px;overflow:hidden}
+.tinbar i{display:block;height:11px;border-right:1.5px solid var(--tin)}
+.tinbar.her i{background:var(--her)}.tinbar.him i{background:var(--him)}
+.slot{position:absolute;left:0;right:0;top:10px;height:11px;border:1.2px dashed rgba(28,42,74,.4);border-radius:2px}
+.nums{font-size:11px;line-height:1.12;text-align:right;white-space:nowrap}
+.nums .r{opacity:.75}.nums .t{font-weight:700}
+.only-real .bars{height:12px}.only-real .real{height:9px}
+.legend{display:flex;gap:12px;font-size:11px;align-items:center;margin:4px 0 2px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.sw{display:inline-block;width:22px;height:9px}
+.sw.r{background:var(--paper) repeating-linear-gradient(135deg,var(--ink) 0 1.6px,transparent 1.6px 4.4px);border:1.2px solid var(--ink)}
+.sw.h{background:var(--her)}.sw.m{background:var(--him)}
+/* bench */
+.top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.top .pg{font-family:"Paytone";font-size:13px;letter-spacing:.8px}
+.keys{flex:1;display:flex;gap:2px;justify-content:flex-end;align-items:center}
+.keys svg{width:17px;height:17px}
+.keys .used{opacity:.22}
+.todo{font-family:"Paytone";font-size:17px;line-height:1.12;margin:2px 0 6px}
+.pgrow{background:var(--paper);border:1.5px solid var(--ink);border-radius:3px;padding:3px 7px 1px;margin-bottom:4px;position:relative}
+.pgrow .ln{margin:1px 0}
+.pgt{display:flex;align-items:baseline;gap:6px;font-size:11px}
+.pgt b{font-family:"Paytone";font-weight:400;font-size:12px;letter-spacing:.5px}
+.stamp{margin-left:auto;font-family:"Paytone";font-size:11px;letter-spacing:.8px;border:1.5px solid var(--ink);border-radius:3px;padding:0 5px;transform:rotate(-3deg)}
+.stamp.kept{background:var(--brass)}
+.stamp.off{background:var(--ink);color:var(--paper)}
+.tabs{display:flex;gap:4px;margin:6px 0 0}
+.tab{flex:1;min-height:36px;border:2px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;background:var(--tin);font-family:"Paytone";font-size:13px;letter-spacing:.6px;text-transform:uppercase;opacity:.6}
+.tab.on{background:var(--tin2);opacity:1}
+.works{border:2px solid var(--ink);border-radius:0 0 12px 12px;background:var(--tin2);padding:6px 8px 8px}
+.tabsay{font-size:12.5px;line-height:1.2;margin:0 0 4px}
+.ch{display:grid;grid-template-columns:78px 1fr;align-items:center;column-gap:4px;padding:2px 0;border-top:1px dotted rgba(28,42,74,.4)}
+.chn{display:flex;align-items:center;gap:5px;font-family:"Paytone";font-size:13px;letter-spacing:.4px}
+.chn svg{width:24px;height:24px;flex:none}
+.stops{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.stops .e{font-family:"Paytone";font-size:10px;letter-spacing:.4px;width:26px;text-align:center}
+.stop{width:38px;height:34px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;position:relative}
+.stop:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ink);opacity:.5}
+.stop i{display:block;border-radius:50%;border:2px solid var(--ink);background:var(--paper);position:relative}
+.stop.s2 i{width:26px;height:26px}.stop.s1 i{width:18px;height:18px}.stop.s0 i{width:12px;height:12px}
+.stop.on.l i{background:var(--her)}.stop.on.r i{background:var(--him)}.stop.on.c i{background:var(--ink)}
+.stop.on i{box-shadow:0 0 0 3px var(--brass)}
+.rd{grid-column:1/3;font-size:11.5px;line-height:1.15;min-height:14px;padding-left:2px}
+.tick{min-height:34px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);font-family:"Paytone";font-size:12px;letter-spacing:.4px;padding:2px 12px;width:100%}
+.tick.on{background:var(--brass)}
+.said{border:2px solid var(--ink);border-radius:12px;background:var(--tin2);padding:8px 10px;margin-top:6px}
+.said .run{font-family:"Paytone";font-size:15px;line-height:1.15;min-height:54px}
+.said p{margin:5px 0;font-size:13.5px;line-height:1.25}
+.said .hd{font-family:"Paytone";font-size:15px;line-height:1.12}
+.sums{margin:6px 0;padding:0;list-style:none;font-size:12px;line-height:1.2}
+.sums li{padding:3px 0;border-top:1px dotted rgba(28,42,74,.4)}
+.sums b{font-family:"Paytone";font-weight:400;letter-spacing:.4px}
+.rules{font-size:12px;line-height:1.25;margin-top:8px;padding:8px 10px;border:1.5px dashed var(--ink);border-radius:10px}
+.rules h3{font-size:12px;margin-bottom:3px}
+.rules p{margin:3px 0}
+/* record */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.cards .paper{padding:9px 7px 6px}
+.cards h3{font-size:12px}
+.cards .sub{font-size:11px;opacity:.8;margin-bottom:3px}
+.cards .ln{grid-template-columns:30px 1fr;gap:3px}
+.cards .n{font-family:"Paytone";font-size:13px;grid-column:2;margin-top:-2px}
+.big{font-family:"Paytone";font-size:18px;line-height:1.12;margin:8px 0}
+.chore-real{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:4px;padding:2px 0;border-top:1px dotted rgba(28,42,74,.4)}
+.chore-real .ln{grid-template-columns:30px 1fr 44px;margin:0}
+/* end */
+.house{width:100%;height:auto;display:block;margin:6px 0}
+.sec{margin-top:10px}
+.sec h3{margin-bottom:3px}
+.mini{font-size:12.5px}
+.mini td{padding:1px 6px 1px 0}
+/* overlays */
+.over{display:none;position:fixed;inset:0;background:var(--tin);overflow:auto;z-index:20;background-image:radial-gradient(rgba(28,42,74,.07) 1px,transparent 1.2px);background-size:7px 7px}
+.over.on{display:block}
+.over .wrap{padding-bottom:40px}
+.over h3{margin-top:12px}
+.over p,.over li{font-size:14px}
+.over ol,.over ul{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-cook" viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#FFFDF6" stroke="#1C2A4A" stroke-width="2"/><path d="M2 10h20M9 6c0-2 2-2 2-4M14 6c0-2 2-2 2-4" fill="none" stroke="#1C2A4A" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-clean" viewBox="0 0 24 24"><path d="M12 2v11" stroke="#1C2A4A" stroke-width="2.4" stroke-linecap="round"/><path d="M6 13h12l2 9H4z" fill="#FFFDF6" stroke="#1C2A4A" stroke-width="2" stroke-linejoin="round"/><path d="M9 16v6M12 16v6M15 16v6" stroke="#1C2A4A" stroke-width="1.4"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9h18l-2 12H5z" fill="#FFFDF6" stroke="#1C2A4A" stroke-width="2" stroke-linejoin="round"/><path d="M8 9c0-8 8-8 8 0" fill="none" stroke="#1C2A4A" stroke-width="2"/><path d="M9 13v5M12 13v5M15 13v5" stroke="#1C2A4A" stroke-width="1.4"/></symbol>
+<symbol id="i-fix" viewBox="0 0 24 24"><path d="M5 4h10l3 3v2H5z" fill="#FFFDF6" stroke="#1C2A4A" stroke-width="2" stroke-linejoin="round"/><path d="M10 9v13" stroke="#1C2A4A" stroke-width="3.2" stroke-linecap="round"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="7" cy="7.5" r="4.5" fill="#D9A521" stroke="#1C2A4A" stroke-width="2"/><circle cx="17" cy="7.5" r="4.5" fill="#D9A521" stroke="#1C2A4A" stroke-width="2"/><path d="M12 9v12M12 17h4M12 21h3" stroke="#1C2A4A" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="i-doll-her" viewBox="0 0 40 60"><circle cx="31" cy="30" r="5" fill="#D9A521" stroke="#1C2A4A" stroke-width="2"/><circle cx="36" cy="22" r="4" fill="#D9A521" stroke="#1C2A4A" stroke-width="2"/><path d="M27 30h4" stroke="#1C2A4A" stroke-width="2"/><path d="M12 22h12l7 30H5z" fill="#1E8C8C" stroke="#1C2A4A" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18" cy="12" r="9" fill="#FFFDF6" stroke="#1C2A4A" stroke-width="2.4"/><circle cx="15" cy="11" r="1.4" fill="#1C2A4A"/><circle cx="21" cy="11" r="1.4" fill="#1C2A4A"/><path d="M14 16q4 3 8 0" fill="none" stroke="#1C2A4A" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="52" width="30" height="6" rx="2" fill="#1C2A4A"/></symbol>
+<symbol id="i-doll-him" viewBox="0 0 40 60"><circle cx="33" cy="32" r="5" fill="#D9A521" stroke="#1C2A4A" stroke-width="2"/><circle cx="37" cy="24" r="4" fill="#D9A521" stroke="#1C2A4A" stroke-width="2"/><path d="M28 32h5" stroke="#1C2A4A" stroke-width="2"/><rect x="7" y="22" width="22" height="30" rx="3" fill="#F0672B" stroke="#1C2A4A" stroke-width="2.4"/><circle cx="18" cy="12" r="9" fill="#FFFDF6" stroke="#1C2A4A" stroke-width="2.4"/><circle cx="15" cy="11" r="1.4" fill="#1C2A4A"/><circle cx="21" cy="11" r="1.4" fill="#1C2A4A"/><path d="M14 16q4 3 8 0" fill="none" stroke="#1C2A4A" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="52" width="30" height="6" rx="2" fill="#1C2A4A"/></symbol>
+</defs>
+</svg>
+
+<div class="wrap">
+
+<!-- START -->
+<section class="screen on" id="start">
+  <h1>The Clockwork Couple</h1>
+  <svg class="house" viewBox="0 0 340 150" role="img" aria-label="A tin house with two rooms and two wind-up figures">
+    <path d="M10 62L170 8l160 54" fill="#F0672B" stroke="#1C2A4A" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="24" y="62" width="292" height="80" fill="#FFFDF6" stroke="#1C2A4A" stroke-width="3"/>
+    <path d="M216 62v80" stroke="#1C2A4A" stroke-width="3" stroke-dasharray="7 5"/>
+    <use href="#i-cook" x="36" y="72" width="30" height="30"/><use href="#i-clean" x="72" y="72" width="30" height="30"/><use href="#i-shop" x="108" y="72" width="30" height="30"/>
+    <use href="#i-fix" x="270" y="72" width="30" height="30"/>
+    <use href="#i-doll-her" x="150" y="78" width="42" height="63"/><use href="#i-doll-him" x="226" y="78" width="42" height="63"/>
+    <circle cx="30" cy="68" r="2.5" fill="#1C2A4A"/><circle cx="310" cy="68" r="2.5" fill="#1C2A4A"/><circle cx="30" cy="136" r="2.5" fill="#1C2A4A"/><circle cx="310" cy="136" r="2.5" fill="#1C2A4A"/>
+  </svg>
+  <ul class="acts">
+    <li>You read real diaries: who did how much housework, in thousands of German homes.</li>
+    <li>You set a wind-up couple: who has had more practice at each chore, whose job custom says it is.</li>
+    <li>You turn the key and watch their day unroll under the real one.</li>
+  </ul>
+  <div class="aim">Build a couple whose days match the real diaries, page after page, before your keys run out.</div>
+  <button class="btn key" id="go">Open the diaries</button>
+  <p style="text-align:center"><button class="link" data-open="help">How to play</button> <button class="link" data-open="about">About</button></p>
+  <footer class="sig">Built from the paper.</footer>
+</section>
+
+<!-- RECORD -->
+<section class="screen" id="record"></section>
+
+<!-- BENCH -->
+<section class="screen" id="bench">
+  <div class="top"><span class="pg" id="pgno"></span><span class="keys" id="keys"></span><button class="q" data-open="help" aria-label="How to play">?</button></div>
+  <div class="todo" id="todo"></div>
+  <div class="legend" id="legend"><span><i class="sw r"></i>real homes</span><span><i class="sw h"></i>your clockwork her</span><span><i class="sw m"></i>him</span></div>
+  <div id="diary"></div>
+  <div id="set">
+    <div class="tabs" id="tabs"></div>
+    <div class="works">
+      <p class="tabsay" id="tabsay"></p>
+      <div id="rows"></div>
+      <button class="btn key" id="wind" style="margin-top:8px">Turn the key<small id="windsub"></small></button>
+    </div>
+  </div>
+  <div class="said" id="said" style="display:none"></div>
+  <div class="rules">
+    <h3>How the clockwork decides</h3>
+    <p><b>1.</b> A chore goes to whoever gets a load of it done cheaper: hours a load × what their hour costs (their pay, plus custom if they would rather not). Same cost: they split it.</p>
+    <p><b>2.</b> The doer keeps at it for: how much the home cares ÷ what their hour costs. (Each extra hour matters less than the last; they stop when the next one is not worth it.)</p>
+    <p><b>Pay.</b> His hour earns 4 coins. Hers earns 2 on page 1, and 4 on pages 2 and 3.</p>
+    <p><b>Kept.</b> A page is kept when her hours and his are each within 20 minutes of the real page, and each chore is done mostly by whoever does it in real homes.</p>
+  </div>
+</section>
+
+<!-- END -->
+<section class="screen" id="end"></section>
+
+</div>
+
+<div class="over" id="help"><div class="wrap">
+  <h2>How to play</h2>
+  <p><b>Build a couple whose days match the real diaries, page after page, before your keys run out.</b></p>
+  <ol>
+    <li>A real diary page shows how many hours of housework she and he did on a weekday. Real hours are always drawn as dark hatching on white.</li>
+    <li>Your clockwork couple has four chores: cook, clean, shop and fix. Each chore has a switch with five stops, from HER to HIM.</li>
+    <li>On the PRACTICE tab a switch says who has had more practice at the chore. One stop: a load takes them 2 hours instead of 3. Two stops: 1 hour.</li>
+    <li>On the CUSTOM tab a switch says whose job custom says it is. The other one would rather not: their hour at it costs 1 coin more (one stop) or 4 coins more (two stops).</li>
+    <li>Turn the key. It uses one of your eight keys. The couple's day unrolls in colour under the real one: teal for her, orange for him.</li>
+    <li>The clockwork follows two rules. A chore goes to whoever gets a load done cheaper: hours a load × what their hour costs. Then the doer keeps at it for: how much the home cares ÷ what their hour costs.</li>
+    <li>A page is kept when her hours and his are each within 20 minutes of the real page, and each chore is done mostly by whoever does it in real homes. Keep a page and the next real page arrives. Your couple must go on keeping the old pages too.</li>
+    <li>On page 2 her pay rises to match his. On page 3 a baby arrives and a BABY tab appears: tick the chores a child makes the home care more about.</li>
+    <li>When all three pages are kept, or the keys are gone, you see the house you built.</li>
+  </ol>
+  <button class="btn" data-close="help">Back</button>
+</div></div>
+
+<div class="over" id="about"><div class="wrap">
+/*__ABOUT__*/
+  <button class="btn" data-close="about">Back</button>
+</div></div>
+
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function(){
+'use strict';
+var M = window.MECH, C = M.CONFIG;
+var FAST = /[?&]fast/.test(location.search);
+var NAMES = { cook: 'COOK', clean: 'CLEAN', shop: 'SHOP', fix: 'FIX' };
+var PAGE_T = { A: 'HE EARNS MOST', B: 'BOTH FULL-TIME', C: 'AFTER THE BABY', LAW: 'BY LAW' };
+var PAGE_S = { A: 'her pay 2, his 4', B: 'her pay 4, his 4', C: 'her pay 4, his 4, and a child' };
+var G, S, tab, phase, lastPages, shown, timer = null;
+function $(id) { return document.getElementById(id); }
+function fmt(min) { var m = Math.round(min); if (Math.abs(min - M.round5(min)) < 0.6) m = M.round5(min); return Math.floor(m / 60) + ' h ' + ('0' + (m % 60)).slice(-2); }
+function fmtR(min) { var m = M.round5(min); return Math.floor(m / 60) + ' h ' + ('0' + (m % 60)).slice(-2); }
+function num(x) { var w = Math.floor(x), f = x - w; return f > 0.4 && f < 0.6 ? (w ? w : '') + '½' : String(Math.round(x * 100) / 100); }
+function pct(min) { return Math.max(0, Math.min(100, min / (C.T * 60) * 100)); }
+function icon(k, s) { return '<svg width="' + (s || 24) + '" height="' + (s || 24) + '"><use href="#i-' + k + '"/></svg>'; }
+function show(id) { ['start', 'record', 'bench', 'end'].forEach(function (s) { $(s).classList.toggle('on', s === id); }); window.scrollTo(0, 0); }
+function wait(ms) { return new Promise(function (res) { timer = setTimeout(res, FAST ? 0 : ms); }); }
+
+// ---------- real bars ----------
+function realLn(who, min, wide) {
+  return '<div class="ln only-real"><span class="who ' + (who === 'her' ? 'her' : 'him') + '">' + (who === 'her' ? 'HER' : 'HIM') + '</span><div class="bars"><div class="real" style="width:' + pct(min) * (wide || 1) + '%"></div></div>' +
+    '<span class="nums"><span class="t">' + fmtR(min) + '</span></span></div>';
+}
+function card(title, sub, p) {
+  return '<div class="paper"><h3>' + title + '</h3><div class="sub">' + sub + '</div>' +
+    '<div class="ln only-real"><span class="who her">HER</span><div class="bars"><div class="real" style="width:' + pct(p.her) * 1.5 + '%"></div></div><span class="n">' + fmtR(p.her) + '</span></div>' +
+    '<div class="ln only-real"><span class="who him">HIM</span><div class="bars"><div class="real" style="width:' + pct(p.him) * 1.5 + '%"></div></div><span class="n">' + fmtR(p.him) + '</span></div></div>';
+}
+
+// ---------- record screens ----------
+function record(i) {
+  var w = C.real.west, e = C.real.east, h = '';
+  if (i === 0) {
+    h += '<h2>Real diaries · page 1</h2><p>Thousands of German couples wrote down their whole day. This is housework on a weekday, in homes where <b>he earns most of the money</b>.</p>';
+    h += '<div class="cards">' + card('West Germany', '1991/92', w.A) + card('East Germany', '1985/90', e.A) + '</div>';
+    h += '<p class="big">Two countries. Nearly the same page.</p>';
+    h += '<div class="paper"><h3>Who did which chore</h3><div class="sub" style="font-size:11px;opacity:.8">minutes a weekday, all couples, both countries</div>';
+    C.chores.forEach(function (k) { var r = C.realChores[k];
+      h += '<div class="chore-real"><div class="chn">' + icon(k) + (k === 'fix' ? 'FIX' : NAMES[k]) + '</div><div>' +
+        '<div class="ln only-real"><span class="who her">HER</span><div class="bars"><div class="real" style="width:' + r.her * 0.9 + '%"></div></div><span class="nums">' + r.her + ' min</span></div>' +
+        '<div class="ln only-real"><span class="who him">HIM</span><div class="bars"><div class="real" style="width:' + r.him * 0.9 + '%"></div></div><span class="nums">' + r.him + ' min</span></div></div></div>'; });
+    h += '<p style="font-size:12px;margin:4px 0 0">FIX is repairs, building and the garden: jobs that can wait. The other three come round every day.</p></div>';
+    h += '<p>Can you build a couple that lives like this?</p><button class="btn key" id="rec-go">Meet the clockwork couple</button>';
+  } else if (i === 1) {
+    h += '<h2>Real diaries · page 2</h2><p>Now the homes where <b>both work full-time</b>. In the West by choice. In the East by law: nearly every woman had a full-time job.</p>';
+    h += '<div class="cards">' + card('West Germany', '1991/92', w.B) + card('East Germany', '1985/90', e.B) + '</div>';
+    h += '<p class="big">She does about three hours less than on page 1. He does about twenty minutes more.</p>';
+    h += '<p>Your couple gets the same change: <b>her pay rises to match his</b>, 4 coins an hour. Nothing else changes. Your switches stay where you left them.</p>';
+    h += '<p>Will your couple still match? It has to keep page 1 as well.</p><button class="btn key" id="rec-go">Back to the bench</button>';
+  } else {
+    var b = M.realPage('B'), c = M.realPage('C');
+    h += '<h2>Real diaries · page 3</h2><p><b>The first child arrives.</b> German couples were asked every year, before and after. (Time with the child itself is not counted here. This is housework only.)</p>';
+    h += '<div class="paper"><h3>Before</h3>' + realLn('her', b.her, 1.5) + realLn('him', b.him, 1.5) + '<h3 style="margin-top:6px">After</h3>' + realLn('her', c.her, 1.5) + realLn('him', c.him, 1.5) + '</div>';
+    h += '<p class="big">Her daily chores: about an hour and a half more, every day, for years. His: no change.</p>';
+    h += '<p>Fixing did not change for either of them.</p>';
+    h += '<p>The bench has a new tab, <b>BABY</b>. Tick the chores a child makes the home care more about. Then see where the extra hours fall.</p><button class="btn key" id="rec-go">Back to the bench</button>';
+  }
+  $('record').innerHTML = h; show('record');
+  $('rec-go').onclick = function () { if (i === 0) { phase = 'demo'; } else { phase = 'set'; if (i === 2) tab = 'baby'; } lastPages = null; bench(); };
+}
+
+// ---------- bench ----------
+function keysHTML() { var h = ''; for (var i = 0; i < C.keys; i++) h += '<svg class="' + (i < G.keysLeft ? '' : 'used') + '"><use href="#i-key"/></svg>'; return h; }
+function tinBar(who, page, upto) {
+  if (!page) return '<div class="slot"></div>';
+  var h = '<div class="tinbar ' + who + '" style="width:' + pct(page.rows.slice(0, upto).reduce(function (a, r) { return a + r[who] * 60; }, 0)) + '%">';
+  page.rows.slice(0, upto).forEach(function (r) { if (r[who] > 0) h += '<i style="flex:' + r[who] + '"></i>'; });
+  return h + '</div>';
+}
+function pageRow(name, idx, page, upto, done) {
+  var real = M.realPage(name), n = C.chores.length;
+  if (upto === undefined) upto = n;
+  var st = '';
+  if (page && done) st = '<span class="stamp ' + (page.kept ? 'kept">KEPT' : 'off">NOT KEPT') + '</span>';
+  function ln(who) {
+    var t = page ? page.rows.slice(0, upto).reduce(function (a, r) { return a + r[who] * 60; }, 0) : null;
+    return '<div class="ln"><span class="who ' + who + '">' + (who === 'her' ? 'HER' : 'HIM') + '</span><div class="bars"><div class="real" style="width:' + pct(real[who]) + '%"></div>' + tinBar(who, page, upto) + '</div>' +
+      '<span class="nums"><span class="r">real ' + fmtR(real[who]) + '</span><br><span class="t" data-t="' + name + '-' + who + '">' + (t === null ? 'yours ?' : 'yours ' + fmt(t)) + '</span></span></div>';
+  }
+  return '<div class="pgrow" data-page="' + name + '"><div class="pgt"><b>' + (idx + 1) + ' · ' + PAGE_T[name] + '</b><span>' + PAGE_S[name] + '</span>' + st + '</div>' + ln('her') + ln('him') + '</div>';
+}
+function drawDiary(anim) {
+  var h = '';
+  M.PAGES.slice(0, G.page + 1).forEach(function (name, i) {
+    var pg = lastPages ? lastPages[i] : null, upto, done = true;
+    if (anim) { if (i < anim.page) upto = undefined; else if (i === anim.page) { upto = anim.upto; done = anim.upto >= C.chores.length; } else { pg = null; } }
+    h += pageRow(name, i, pg, upto, done && !!pg && (!anim || i < anim.page || anim.final));
+  });
+  $('diary').innerHTML = h;
+}
+function readout(k) {
+  if (tab === 'practice') { var l = M.loadHoursOf(S.practice[k]); return 'a load takes: <b class="her">her ' + l.her + ' h</b> · <b class="him">him ' + l.him + ' h</b>'; }
+  if (tab === 'custom') { var m = M.mindOf(S.custom[k]);
+    if (!m.her && !m.him) return 'nobody minds doing it';
+    return m.him ? 'custom says hers: <b class="him">his hour at it costs ' + m.him + ' coin' + (m.him > 1 ? 's' : '') + ' more</b>' : 'custom says his: <b class="her">her hour at it costs ' + m.her + ' coin' + (m.her > 1 ? 's' : '') + ' more</b>'; }
+  return 'the home cares: ' + C.care[k] + (S.baby[k] ? ' → <b>' + num(C.care[k] * C.babyFactor) + '</b> coins' : ' coins');
+}
+function drawRows() {
+  var tabs = [['practice', 'Practice'], ['custom', 'Custom']]; if (G.page >= 2) tabs.push(['baby', 'Baby']);
+  $('tabs').innerHTML = tabs.map(function (t) { return '<button class="tab' + (tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+  $('tabsay').innerHTML = tab === 'practice' ? 'Who has had more practice at it? Lean the switch their way: a load of the chore takes them 2 hours, or 1, instead of 3.'
+    : tab === 'custom' ? 'Whose job does custom say it is? Lean the switch their way: the other one would rather not, and their hour at it costs 1 coin more, or 4.'
+    : 'Which chores does a child make the home care more about? A ticked chore counts half as much again.';
+  var h = '';
+  C.chores.forEach(function (k) {
+    h += '<div class="ch" data-chore="' + k + '"><div class="chn">' + icon(k) + NAMES[k] + '</div>';
+    if (tab === 'baby') h += '<div><button class="tick' + (S.baby[k] ? ' on' : '') + '" data-baby="' + k + '">' + (S.baby[k] ? '✓ the baby adds to this' : 'the baby adds to this?') + '</button></div>';
+    else { h += '<div class="stops"><span class="e her">HER</span>';
+      [-2, -1, 0, 1, 2].forEach(function (v) { h += '<button class="stop s' + Math.abs(v) + (v < 0 ? ' l' : v > 0 ? ' r' : ' c') + (S[tab][k] === v ? ' on' : '') + '" data-k="' + k + '" data-v="' + v + '" aria-label="' + NAMES[k] + ' ' + v + '"><i></i></button>'; });
+      h += '<span class="e him">HIM</span></div>'; }
+    h += '<div class="rd" data-rd="' + k + '">' + readout(k) + '</div></div>';
+  });
+  $('rows').innerHTML = h;
+  $('windsub').textContent = 'uses 1 of your ' + G.keysLeft + ' key' + (G.keysLeft === 1 ? '' : 's');
+}
+function bench() {
+  show('bench');
+  $('pgno').textContent = 'PAGE ' + (G.page + 1) + ' OF 3';
+  $('keys').innerHTML = keysHTML();
+  $('legend').style.display = G.page === 2 ? 'none' : 'flex';
+  drawDiary();
+  if (phase === 'demo') {
+    $('set').style.display = 'none'; $('said').style.display = 'block';
+    $('todo').textContent = 'Turn the key and watch the couple’s day.';
+    $('said').innerHTML = '<div style="display:flex;gap:6px;align-items:flex-end"><svg width="40" height="60" viewBox="0 0 40 60" style="flex:none"><use href="#i-doll-her"/></svg><svg width="40" height="60" viewBox="0 0 40 60" style="flex:none"><use href="#i-doll-him"/></svg>' +
+      '<p style="margin:0">This couple is clockwork. So far only one thing differs between them: <b>pay</b>. His hour at a job earns 4 coins, hers 2. Each has 10 hours a day for job and housework.</p></div>' +
+      '<p>The home cares about four chores. The clockwork gives each chore to whoever gets a load of it done cheaper.</p>' +
+      '<button class="btn key" id="demo">Turn the key<small>this first one is free</small></button>';
+    $('demo').onclick = function () { runWind(true); };
+  } else if (phase === 'set') {
+    $('set').style.display = 'block'; $('said').style.display = 'none';
+    $('todo').textContent = G.page === 0 ? 'Set the switches so their day matches real page 1. Then turn the key.'
+      : G.page === 1 ? 'Her pay now equals his. Keep page 1 and match page 2.' : 'A baby. Use the BABY tab. Keep all 3 pages.';
+    drawRows();
+  }
+}
+function sumLine(r, page) {
+  var hf = page.payHer, hm = page.payHim;
+  var cf = r.loadHer + ' h × ' + (r.mindHer ? '(' + hf + '+' + r.mindHer + ')' : hf) + ' = ' + num(r.costHer);
+  var cm = r.loadHim + ' h × ' + (r.mindHim ? '(' + hm + '+' + r.mindHim + ')' : hm) + ' = ' + num(r.costHim);
+  var who = r.doer === 'her' ? '<b class="her">hers</b>' : r.doer === 'him' ? '<b class="him">his</b>' : '<b>same cost: split</b>';
+  var hrs;
+  if (r.doer === 'her') hrs = num(r.care) + ' ÷ ' + num(r.hourHer) + ' → ' + fmt(r.her * 60);
+  else if (r.doer === 'him') hrs = num(r.care) + ' ÷ ' + num(r.hourHim) + ' → ' + fmt(r.him * 60);
+  else hrs = 'half the loads each → her ' + fmt(r.her * 60) + ', him ' + fmt(r.him * 60);
+  return '<li><b>' + NAMES[r.chore] + '</b> · a load costs her ' + cf + ' coins, him ' + cm + ' → ' + who + '. Hours: ' + hrs + '.</li>';
+}
+function runLine(r, page) {
+  var a = 'her load costs ' + num(r.costHer) + ' coins, his ' + num(r.costHim);
+  if (r.doer === 'her') return NAMES[r.chore] + ': ' + a + '. Hers: ' + fmt(r.her * 60) + '.';
+  if (r.doer === 'him') return NAMES[r.chore] + ': ' + a + '. His: ' + fmt(r.him * 60) + '.';
+  return NAMES[r.chore] + ': ' + a + '. Same cost. They split it.';
+}
+function list(a) { a = a.map(function (k) { return NAMES[k] || k; }); return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function why(page, name) {
+  var real = page.real, bits = [];
+  if (!page.herOk) bits.push('her ' + fmt(page.herMin) + ' against a real ' + fmtR(real.her));
+  if (!page.himOk) bits.push('him ' + fmt(page.himMin) + ' against a real ' + fmtR(real.him));
+  var groups = {};
+  page.wrongChores.forEach(function (k) { var r = page.rows.filter(function (x) { return x.chore === k; })[0], key = r.doer + '>' + C.realMostly[k]; (groups[key] = groups[key] || []).push(k); });
+  Object.keys(groups).forEach(function (key) { var g = groups[key], d = key.split('>')[0], m = key.split('>')[1], many = g.length > 1;
+    bits.push(list(g) + (many ? ' are ' : ' is ') + (d === 'split' ? 'split' : d === 'her' ? 'hers' : 'his') + ', and in real homes ' + (many ? 'they are' : 'it is') + ' mostly ' + (m === 'her' ? 'hers' : 'his')); });
+  return bits.join('; ') + '.';
+}
+function insight(pages, demo) {
+  var cur = pages[pages.length - 1], name = cur.regime, out = [];
+  var split = cur.rows.filter(function (r) { return r.doer === 'split'; }).map(function (r) { return r.chore; });
+  var fx = cur.rows[3], leant = fx.loadHim < fx.loadHer || fx.mindHer > 0;
+  if (name === 'A' && fx.doer === 'her' && leant) out.push('You leaned FIX his way, but her load is still the cheaper one: ' + num(fx.costHer) + ' coins against his ' + num(fx.costHim) + '. Her hour costs half of his, so a small lean is not enough.');
+  else if (name === 'A' && cur.himMin < 1) out.push('Her hour is the cheap one, 2 coins against his 4. So every chore fell to her, and he did none.');
+  if (split.length) out.push('Same cost for both on ' + list(split) + '. Nothing decides who does ' + (split.length > 1 ? 'them' : 'it') + ', so the clockwork splits ' + (split.length > 1 ? 'them' : 'it') + ' down the middle.');
+  if (name === 'B') { var a = pages[0];
+    if (cur.himMin - a.himMin > C.tolerance) out.push('When her pay rose he went from ' + fmt(a.himMin) + ' to ' + fmt(cur.himMin) + '. Real men: ' + fmtR(M.realPage('A').him) + ' to ' + fmtR(M.realPage('B').him) + '.');
+    if (cur.kept && a.kept) out.push('Look at his two ribbons: ' + fmt(a.himMin) + ' on page 1, ' + fmt(cur.himMin) + ' on page 2. She dropped ' + fmt(a.herMin - cur.herMin) + ' and he did not move. He does only his own chore, and nothing about that chore changed.'); }
+  if (name === 'C') { var b = pages[1], dh = cur.herMin - b.herMin, dm = cur.himMin - b.himMin;
+    if (!cur.kept && dh < 1 && dm < 1) out.push('Nothing is ticked on the BABY tab yet, so this day is the same as page 2.');
+    else if (dm > C.tolerance) out.push('The baby gave him ' + fmt(dm) + ' more a day. Real fathers: no change.');
+    else if (!cur.kept && dh < C.realBaby.her - C.tolerance) out.push('The baby added ' + fmt(dh) + ' to her day. Real mothers: about 1 h 30.');
+    if (cur.kept) out.push('All of the baby’s hours landed on her: ' + fmt(b.herMin) + ' became ' + fmt(cur.herMin) + '. Her job shrank from ' + fmt(b.herJobMin) + ' to ' + fmt(cur.herJobMin) + ' a day. His day did not change at all.'); }
+  return out;
+}
+function runWind(demo) {
+  var res, pages;
+  if (demo) { pages = [M.firstRun()]; res = { pages: pages, allKept: false, turned: false, over: false }; }
+  else { res = M.windUp(G, S); pages = res.pages; }
+  lastPages = pages; phase = 'anim';
+  $('keys').innerHTML = keysHTML();
+  $('set').style.display = 'none'; $('said').style.display = 'block';
+  $('todo').textContent = 'Watch their day unroll, chore by chore.';
+  $('said').innerHTML = '<div class="run" id="run"></div>';
+  window.scrollTo(0, 0);
+  var n = C.chores.length, newest = pages.length - 1;
+  (async function () {
+    for (var p = 0; p < pages.length; p++) {
+      var slow = demo ? 1700 : p === newest ? 800 : 160;
+      for (var u = 1; u <= n; u++) {
+        drawDiary({ page: p, upto: u });
+        $('run').textContent = 'Page ' + (p + 1) + '. ' + runLine(pages[p].rows[u - 1], pages[p]);
+        await wait(slow);
+      }
+    }
+    drawDiary({ page: pages.length, final: true });
+    result(res, demo);
+  })();
+}
+function result(res, demo) {
+  phase = 'result';
+  var pages = res.pages, cur = pages[pages.length - 1], h = '';
+  $('todo').textContent = 'Read what happened.';
+  pages.forEach(function (p, i) {
+    h += '<p class="hd">Page ' + (i + 1) + ': ' + (p.kept ? 'kept.' : 'not kept.') + '</p>';
+    if (!p.kept) h += '<p>Your couple: ' + why(p) + '</p>';
+    else h += '<p>Her ' + fmt(p.herMin) + ', him ' + fmt(p.himMin) + '. Real: ' + fmtR(p.real.her) + ' and ' + fmtR(p.real.him) + '.</p>';
+  });
+  insight(pages, demo).forEach(function (t) { h += '<p><b>' + t + '</b></p>'; });
+  h += '<h3 style="margin-top:8px">The sums, page ' + pages.length + '</h3><ul class="sums">' + cur.rows.map(function (r) { return sumLine(r, cur); }).join('') + '</ul>';
+  if (demo) h += '<button class="btn key" id="next">Now set the couple</button>';
+  else if (res.over) h += (res.allKept ? '' : '<p class="hd">That was your last key.</p>') + '<button class="btn key" id="next">See the house you built</button>';
+  else if (res.turned) h += '<button class="btn key" id="next">Next real page</button>';
+  else h += '<button class="btn" id="next">Change the couple<small>' + G.keysLeft + ' key' + (G.keysLeft === 1 ? '' : 's') + ' left</small></button>';
+  $('said').innerHTML = h;
+  $('next').onclick = function () {
+    if (demo) { phase = 'set'; lastPages = null; bench(); }
+    else if (res.over) end();
+    else if (res.turned) { M.turnPage(G); record(G.page); }
+    else { phase = 'set'; bench(); }
+  };
+}
+
+// ---------- end ----------
+function housePlan(rep) {
+  var rows = rep.pages.B.rows, her = [], him = [], mid = [];
+  rows.forEach(function (r) { (r.doer === 'her' ? her : r.doer === 'him' ? him : mid).push(r.chore); });
+  var wall = mid.length === 0 && her.length && him.length;
+  var h = '<svg class="house" viewBox="0 0 340 170" role="img" aria-label="The house you built">';
+  h += '<path d="M10 52L170 6l160 46" fill="#D9A521" stroke="#1C2A4A" stroke-width="3" stroke-linejoin="round"/>';
+  h += '<rect x="24" y="52" width="292" height="110" fill="#FFFDF6" stroke="#1C2A4A" stroke-width="3"/>';
+  var xw = 190;
+  if (wall) h += '<rect x="' + (xw - 5) + '" y="52" width="10" height="110" fill="#1C2A4A"/>';
+  else h += '<path d="M' + xw + ' 52v110" stroke="#1C2A4A" stroke-width="2" stroke-dasharray="4 7"/>';
+  h += '<text x="34" y="70" font-family="Paytone" font-size="12" fill="#1E8C8C">HER ROOM</text><text x="306" y="70" text-anchor="end" font-family="Paytone" font-size="12" fill="#F0672B">HIS ROOM</text>';
+  function put(list, x0, dx) { var s = ''; list.forEach(function (k, i) { s += '<use href="#i-' + k + '" x="' + (x0 + i * dx) + '" y="78" width="30" height="30"/><text x="' + (x0 + 15 + i * dx) + '" y="120" text-anchor="middle" font-family="Paytone" font-size="9" fill="#1C2A4A">' + NAMES[k] + '</text>'; }); return s; }
+  h += put(her, 34, 36);
+  h += put(him, 306 - 30 - (him.length - 1) * 36, 36);
+  if (mid.length) h += put(mid, xw - (mid.length * 36) / 2 + 3, 36).replace(/y="78"/g, 'y="124"').replace(/y="120"/g, 'y="160"');
+  h += '<use href="#i-doll-her" x="' + (her.length ? 34 + her.length * 36 : 40) + '" y="' + (mid.length ? 70 : 100) + '" width="36" height="54"/>';
+  h += '<use href="#i-doll-him" x="' + (him.length ? 306 - 30 - him.length * 36 - 10 : 264) + '" y="' + (mid.length ? 70 : 100) + '" width="36" height="54"/>';
+  h += '</svg>';
+  return { svg: h, her: her, him: him, mid: mid, wall: wall };
+}
+function end() {
+  var rep = M.report(S), P = rep.pages, plan = housePlan(rep), h = '', all = rep.kept === 3;
+  var head, sub;
+  if (all) { head = 'Your couple keeps all three pages.'; sub = 'It took a wall through the house: the daily chores closed to him, the fixing closed to her.'; }
+  else if (!P.A.kept) { head = P.A.himMin < 1 ? 'In your couple she does everything.' : 'Your couple never matched the first page.'; sub = 'Real men do about an hour and twenty minutes a day, most of it fixing and the garden.'; }
+  else if (!P.B.kept) { head = rep.heMoves > C.tolerance ? 'When her pay rose, your man did more. Real men hardly move.' : 'Your couple lost the page where both work full-time.'; sub = 'In real homes she does three hours less and he does about twenty minutes more.'; }
+  else { head = rep.babyHim > C.tolerance ? 'Your baby gave him chores too. Real babies give them to her.' : 'Your baby’s chores did not fall where real ones do.'; sub = 'In real homes the first child adds about an hour and a half a day to her housework and nothing to his.'; }
+  h += '<h2 id="verdict">' + head + '</h2><p>' + sub + '</p>';
+  h += plan.svg;
+  var wallOf = rep.usesPractice && rep.usesCustom ? 'practice and custom' : rep.usesPractice ? 'practice' : rep.usesCustom ? 'custom' : 'nothing';
+  h += '<p class="mini"><b>The house you built</b>, on the day both work full-time. ' +
+    (plan.her.length ? 'Hers alone: ' + list(plan.her).toLowerCase() + '. ' : '') + (plan.him.length ? 'His alone: ' + list(plan.him).toLowerCase() + '. ' : '') +
+    (plan.mid.length ? 'On the doorstep, split between them: ' + list(plan.mid).toLowerCase() + '. ' : '') +
+    (plan.wall ? 'The wall is made of ' + wallOf + '.' : 'There is no wall: at least one chore is open to both.') + '</p>';
+  h += '<table class="mini"><tr><td></td><td class="her"><b>HER</b></td><td class="him"><b>HIM</b></td><td>real her</td><td>real him</td></tr>';
+  M.PAGES.forEach(function (n, i) { h += '<tr><td>' + (i + 1) + ' · ' + PAGE_T[n].toLowerCase() + '</td><td>' + fmt(P[n].herMin) + '</td><td>' + fmt(P[n].himMin) + '</td><td>' + fmtR(P[n].real.her) + '</td><td>' + fmtR(P[n].real.him) + '</td></tr>'; });
+  h += '</table>';
+  h += '<div class="sec paper"><h3>What the paper found</h3>' +
+    '<p>Housework comes in two kinds. The daily kind, cooking, cleaning and shopping, is big and hard to put off, and it is mostly hers. The now-and-then kind, fixing and building, is small, and it is mostly his.</p>' +
+    '<p>When she works full-time she does about three hours less. He does about twenty minutes more. East and West Germany kept the same pages. In 27 diary surveys from Germany and 17 other countries, for every hour less that she does, he does under five minutes more.</p>' +
+    '<p>The first child adds about an hour and a half a day to her side, and nothing to his. Mothers’ earnings fall by more than half. Fathers’ do not move.</p>' +
+    '<p>It starts early. Teenage girls already do about 60% more daily chores than boys.</p></div>';
+  h += '<div class="sec"><h3>You and the paper</h3><p>From page 1 to page 2 your man’s housework changed by <b>' + fmt(Math.abs(rep.heMoves)) + '</b>' + (rep.heMoves < -0.5 ? ' (down)' : '') + ', while she dropped ' + fmt(Math.max(0, rep.sheMoves)) + '. In the diaries: about twenty minutes, while she dropped about three hours. In the paper’s model, once each has a kind of chore to themselves: none at all. ' +
+    (all ? 'Yours did what the model does, and for the same reason: his hours answer only to his own chore.' : 'A couple with a wall keeps the pages: cook, clean and shop leaning to her, by practice or by custom, even one stop; fix leaning to him, two stops.') + '</p></div>';
+  if (rep.usesPractice || rep.usesCustom) {
+    h += '<div class="sec"><h3>The same house, built the other way</h3><p>Move every PRACTICE switch you set to CUSTOM, and every CUSTOM switch to PRACTICE. ' +
+      (rep.twin.same ? 'That couple’s three days come out the same as yours, to the minute.' : 'That couple’s days come out differently: ' + M.PAGES.map(function (n, i) { return 'page ' + (i + 1) + ' her ' + fmt(rep.twin.pages[n].herMin) + ', him ' + fmt(rep.twin.pages[n].himMin); }).join('; ') + '.') +
+      ' A wall of practice and a wall of custom can keep the same diary. The diaries cannot tell which one real homes have. The paper says so, and does not choose.</p></div>';
+  }
+  if (!rep.lawOutside) h += '<div class="sec"><h3>Your couple in East Germany</h3><p>Give her half his pay again, and add the East’s rule that everyone works at least 7 hours. Your couple: her <b>' + fmt(P.LAW.herMin) + '</b>, him <b>' + fmt(P.LAW.himMin) + '</b>. Real East German homes where both worked full-time: ' + fmtR(C.real.east.B.her) + ' and ' + fmtR(C.real.east.B.him) + '.' + (all ? ' The law did to her day what equal pay did, and nothing to his.' : '') + '</p></div>';
+  h += '<div class="sec"><h3>What this does not say</h3><p>Whether the wall is fair, or good for either of them. The model shows how the hours fall once the chores are split. Where the split comes from, and whether it holds anyone back, the paper leaves open.</p></div>';
+  h += '<p class="mini">You used ' + G.winds + ' of ' + C.keys + ' keys.</p>';
+  h += '<button class="btn key" id="again" style="margin-top:10px">Build another couple</button>';
+  h += '<p style="text-align:center"><button class="link" data-open="about">About this game and the paper</button></p><footer class="sig">Built from the paper.</footer>';
+  $('end').innerHTML = h; show('end');
+  $('again').onclick = start;
+}
+
+// ---------- wiring ----------
+function start() { G = M.newGame(); S = M.blank(); tab = 'practice'; phase = 'start'; lastPages = null; show('start'); }
+document.addEventListener('click', function (ev) {
+  var t = ev.target.closest('button'); if (!t) return;
+  if (t.dataset.open) { $(t.dataset.open).classList.add('on'); return; }
+  if (t.dataset.close) { $(t.dataset.close).classList.remove('on'); return; }
+  if (phase !== 'set') return;
+  if (t.dataset.tab) { tab = t.dataset.tab; drawRows(); return; }
+  if (t.dataset.k) { S[tab][t.dataset.k] = +t.dataset.v; lastPages = null; drawDiary(); drawRows(); return; }
+  if (t.dataset.baby) { S.baby[t.dataset.baby] = !S.baby[t.dataset.baby]; lastPages = null; drawDiary(); drawRows(); return; }
+  if (t.id === 'wind') { runWind(false); }
+});
+$('go').onclick = function () { record(0); };
+start();
+window.__game = { state: function () { return { G: G, S: S, phase: phase, tab: tab }; } };
+})();
+</script>
+</body>
+</html>
