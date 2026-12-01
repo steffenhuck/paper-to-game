@@ -1,260 +1,274 @@
-// The Wall in the Head — mechanism. Single source of truth: every number the game shows and every
-// rule that decides an outcome lives here. Runs unchanged in Node (fidelity.js) and in the page.
-// Source: Alesina & Fuchs-Schündeln (2005), "Good Bye Lenin (or Not?)", NBER WP 11700.
-// Areas, in the paper's column order: unemployed, sick, family, old, care.
+// Ring Twice in Leipzig — mechanism. The single source of truth: every number the game shows and every
+// rule that decides an outcome lives in this file. It runs unchanged in Node (calibration.js, loop.js)
+// and in the page, where build.py inlines it verbatim.
+//
+// Source: Alesina & Fuchs-Schündeln (2007), "Good-Bye Lenin (or Not?): The Effect of Communism on
+// People's Preferences", American Economic Review 97(4):1507–1528, doi:10.1257/aer.97.4.1507.
+// Mechanism kind: RECONSTRUCTED. Each floor's share is rebuilt from reported probit coefficients and
+// raw shares; no microdata were available.
+//
+// Areas, in the paper's column order: 0 unemployed, 1 sick, 2 family, 3 old, 4 care.
+// Cohorts, youngest first: 0 born after 1975, 1 1961–75, 2 1946–60, 3 1931–45, 4 before 1931.
+// Sides: 0 West (Hanover), 1 East (Leipzig). Years: 0 = 1997, 1 = 2002.
 
 const CONFIG = {
-  // ---- Raw shares saying "only/mostly the state" (Table A2) ----------------------------------
-  westShare97: [0.6324, 0.3450, 0.3278, 0.3846, 0.4077],   // Table A2, West, 1997
-  eastShare97: [0.7885, 0.5276, 0.4906, 0.5609, 0.5644],   // Table A2, East, 1997
-  westShare02: [0.6533, 0.4001, 0.3210, 0.3670, 0.4427],   // Table A2, West, 2002
-  eastShare02: [0.7664, 0.5181, 0.4565, 0.4851, 0.5304],   // Table A2, East, 2002
-  socialCond: { west: 0.6044, east: 0.7241 },               // Table A2: "social conditions define possibilities", 1999
-  luck: { west: 0.4023, east: 0.3140 },                     // Table A2: "life achievements determined by luck"
+  // ---- The paper's numbers ---------------------------------------------------------------------
+  // Raw shares answering "only" or "mostly the state" (the dependent variable = 1).
+  westState97: [0.6324, 0.3450, 0.3278, 0.3846, 0.4077],  // Table A2 (web appendix; printed in NBER WP 11700), West 1997
+  eastState97: [0.7885, 0.5276, 0.4906, 0.5609, 0.5644],  // Table A2, East 1997
+  westState02: [0.6533, 0.4001, 0.3210, 0.3670, 0.4427],  // Table A2, West 2002
+  eastState02: [0.7664, 0.5181, 0.4565, 0.4851, 0.5304],  // Table A2, East 2002
 
-  // ---- Probit coefficients ------------------------------------------------------------------
-  t1East: [0.432, 0.434, 0.420, 0.426, 0.371],              // Table 1, east
-  t1Year02: [0.064, 0.165, -0.012, -0.033, 0.103],          // Table 1, year02
-  t1EastX02: [-0.123, -0.161, -0.060, -0.143, -0.176],      // Table 1, east*year02
-  t5EastX02: [-0.124, -0.109, -0.022, -0.067, -0.130],      // Table 5 (same individuals both years), east*year02
-  t8East: [0.293, 0.330, 0.367, 0.313, 0.235],              // Table 8 (with state income, unemployment, transfers), east
-  t9East: [0.076, 0.204, 0.221, 0.202, 0.130],              // Table 9, east (East Germans now living in the West)
-  t9EastInEast: [0.383, 0.246, 0.212, 0.239, 0.258],        // Table 9, east living in East (added on top)
-  t3Age: [-0.000, -0.002, -0.003, -0.003, -0.005],          // Table 3, age (West)
-  t3EastXAge: [0.009, 0.011, 0.010, 0.015, 0.008],          // Table 3, east*age
-  t4East: [0.318, 0.246, 0.147, 0.081, 0.205],              // Table 4, east (born after 1975, the omitted cohort)
-  t4Cohort: [                                               // Table 4, cohort main effects (West), rows = cohorts below
-    [0, 0, 0, 0, 0],
-    [0.014, 0.018, -0.204, -0.215, -0.027],
-    [-0.092, -0.061, -0.431, -0.391, -0.086],
-    [-0.064, -0.105, -0.488, -0.517, -0.092],
-    [-0.008, -0.104, -0.420, -0.467, -0.006]],
-  t4CohortXEast: [                                          // Table 4, cohort*east
-    [0, 0, 0, 0, 0],
-    [-0.106, -0.007, 0.120, 0.128, 0.012],
-    [0.169, 0.180, 0.286, 0.314, 0.152],
-    [0.356, 0.392, 0.501, 0.643, 0.365],
-    [0.303, 0.458, 0.454, 0.754, 0.391]],
-  fig1: [                                                   // read off Fig. 1 (East minus West, share), rows = cohorts
-    [0.110, 0.095, 0.055, 0.030, 0.080],
-    [0.065, 0.095, 0.180, 0.170, 0.100],
-    [0.195, 0.190, 0.325, 0.310, 0.180],
-    [0.245, 0.295, 0.430, 0.475, 0.265],
-    [0.210, 0.320, 0.385, 0.495, 0.240]],
-  cohorts: [                                                // Section 3.1 cohort groups; years under communism: ours, counting 1945–1990 as the paper does
-    { label: 'after 1975', years: 'under 15 years, as a child' },
-    { label: '1961–75', years: '15–29 years' },
-    { label: '1946–60', years: '30–44 years' },
-    { label: '1931–45', years: 'all 45 years' },
-    { label: 'before 1931', years: 'all 45, after a youth before it' }],
+  t2Age:      [-0.000, -0.002, -0.003, -0.003, -0.005],   // Table 2, "Age" (the West's age slope, probit per year)
+  t2EastAge:  [ 0.009,  0.011,  0.010,  0.015,  0.008],   // Table 2, "East * age" (robustness only)
+  t2East:     [ 0.029, -0.034, -0.032, -0.226,  0.002],   // Table 2, "East" (robustness only)
 
-  // ---- History and votes --------------------------------------------------------------------
-  income1928to36: { east: [1203, 877, 1169], west: [1203, 913, 1200], years: [1928, 1932, 1936] }, // footnote 6, Mark
-  pds1998: { east: [20.3, 23.6, 20.0, 20.7, 21.2], west: [1.0, 0.7, 2.4, 2.3, 1.5, 1.0, 1.2, 1.0, 1.0, 1.5] }, // Table A6
-  pds2002: { east: [17.2, 16.3, 16.2, 14.4, 17.0], west: [0.9, 0.7, 2.2, 2.1, 1.3, 1.0, 1.2, 1.0, 1.4, 1.3] }, // Table A6
-  eastIncomeRatio: 0.8,       // Section 2.2: East income per capita ~80% of West
-  unemploymentRatio: 2,       // Section 2.2: unemployment roughly twice as large
-  surveyGapYears: 5,          // 1997 to 2002
-  firstSurveyAfterUnification: 7, // 1990 to 1997
-  unificationYear: 1990,
+  t3East:     [ 0.318,  0.246,  0.147,  0.081,  0.205],   // Table 3, "East" (the youngest cohort, born after 1975)
+  t3Year02:   [ 0.066,  0.162, -0.045, -0.066,  0.105],   // Table 3, "Year02"
+  t3EastX02:  [-0.111, -0.137, -0.033, -0.107, -0.156],   // Table 3, "East * year02"
+  t3CohortXEast: [                                        // Table 3, "Born ... * east", rows = cohorts youngest first
+    [ 0,      0,      0,      0,      0    ],             //   born after 1975 (omitted group)
+    [-0.106, -0.007,  0.120,  0.128,  0.012],             //   born 1961–1975
+    [ 0.169,  0.180,  0.286,  0.314,  0.152],             //   born 1946–1960
+    [ 0.356,  0.392,  0.501,  0.643,  0.365],             //   born 1931–1945
+    [ 0.303,  0.458,  0.454,  0.754,  0.391]],            //   born before 1931
 
-  // ---- Gameplay -----------------------------------------------------------------------------
-  betQuestion: 0,             // our choice: the opening jar uses the unemployment question, the most concrete
-  forecastMin: 1995,          // our choice: slider range for the closing forecast
-  forecastMax: 2070,
-  forecastStart: 2045,        // our choice: the flag starts away from the paper's band
-  maxTries: 2,                // our choice: a second chance, then the doubter wins the objection
+  // Calibration targets only (not used to build the floors).
+  t1East:     [ 0.432,  0.434,  0.420,  0.426,  0.371],   // Table 1, "East"
+  t1EastX02:  [-0.123, -0.161, -0.060, -0.143, -0.176],   // Table 1, "East * year02"
+  t4EastX02:  [-0.124, -0.109, -0.022, -0.067, -0.130],   // Table 4 (same individuals both years), "East * year02"
+  fig1: [                                                 // read off Figure 1: East minus West, points, rows = cohorts youngest first
+    [11, 9.5,  5.5,  3,   8  ],
+    [ 6.5, 9.5, 18,  17,  10 ],
+    [19.5, 19, 32.5, 31,  18 ],
+    [24.5, 29.5, 43, 47.5, 26.5],
+    [21,  32, 38.5, 49.5, 24 ]],
+  textEastEffectPts: [14.5, 17],      // Section III text: East raises the probability by 14.5–17 points
+  textChangePts: [-6.9, -2.3],        // Section III text: the East's probability falls 2.3–6.9 points, 1997–2002
+  textYearsFrom1997: [11, 35],        // Section III text: full uniformity in 11 to 35 years (linear)
+
+  // ---- Our reconstruction choices ----------------------------------------------------------------
+  cohorts: [                          // the paper's five birth cohorts (Section III A); ages are ours, for the labels
+    { born: 'after 1975', age97: 19, ages97: 'under 22', ages02: 'under 27', underGDR: 'their childhood only' },
+    { born: '1961–75',    age97: 29, ages97: '22–36',    ages02: '27–41',    underGDR: '15 to 29 years' },
+    { born: '1946–60',    age97: 44, ages97: '37–51',    ages02: '42–56',    underGDR: '30 to 44 years, all their lives' },
+    { born: '1931–45',    age97: 59, ages97: '52–66',    ages02: '57–71',    underGDR: 'all 45 years' },
+    { born: 'before 1931', age97: 74, ages97: 'over 66', ages02: 'over 71',  underGDR: 'all 45 years, after a youth before it' }],
+  cohortWeights: [0.06, 0.29, 0.26, 0.23, 0.16],  // our choice: approximate adult population shares 1997, to anchor levels to the raw shares
+  anchorEast: true,                    // our choice: shift the East's probit index uniformly so its average matches the raw East share
+
+  // ---- Gameplay ------------------------------------------------------------------------------------
+  householdsPerFloor: 10,              // our choice: ten windows a floor, legible at 380 px
+  bells: [4, 3],                       // our choice: 4 bells in 1997 (both cities), 3 in 2002 (Leipzig only)
+  sides2002: [1],                      // our choice: the second visit is to Leipzig only
+  firstArea: 3,                        // our choice: old age first (largest gap, clearest age pattern: Table 2, Fig. 1)
+  areaOrder: [3, 4, 1, 2, 0],          // our choice: the order the replays offer the other plans
+  nearBest: 2,                         // our choice: within this many signatures of the best counts as "read the survey"
 };
 
-// ---- Statistics --------------------------------------------------------------------------------
+// ---- Areas: the paper's five questions, as products -------------------------------------------------
+const AREAS = [
+  { key: 'unemp',  ask: 'If you lose your job, who should pay: the state, or you (private cover)?',
+    plan: 'private unemployment cover', plans: 'private unemployment cover', risk: 'losing your job', short: 'unemployment' },
+  { key: 'sick',   ask: 'When you are ill, who should pay: the state, or you (private cover)?',
+    plan: 'private sickness cover', plans: 'private sickness cover', risk: 'being ill', short: 'sickness' },
+  { key: 'family', ask: 'Who should give families security: the state, or families themselves (private plans)?',
+    plan: 'a family savings plan', plans: 'family savings plans', risk: 'raising a family', short: 'families' },
+  { key: 'old',    ask: 'Who should pay for your old age: the state, or you (a private pension)?',
+    plan: 'a private pension plan', plans: 'private pension plans', risk: 'old age', short: 'old age' },
+  { key: 'care',   ask: 'If you ever need care, who should pay: the state, or you (private cover)?',
+    plan: 'private care cover', plans: 'private care cover', risk: 'needing care', short: 'care' },
+];
+const SIDES = [{ city: 'Hanover', half: 'West' }, { city: 'Leipzig', half: 'East' }];
+const YEARS = [1997, 2002];
+
+// ---- Statistics -------------------------------------------------------------------------------------
 function erf(x) { // Abramowitz–Stegun 7.1.26, |error| < 1.5e-7
   const t = 1 / (1 + 0.3275911 * Math.abs(x));
   const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
   return x >= 0 ? y : -y;
 }
 function Phi(x) { return 0.5 * (1 + erf(x / Math.SQRT2)); }
-function PhiInv(p) { let lo = -8, hi = 8; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (Phi(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
-const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+function solveShift(f, target) { let lo = -4, hi = 4; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (f(m) < target) lo = m; else hi = m; } return (lo + hi) / 2; }
+function wavg(xs, w) { return xs.reduce((s, x, i) => s + x * w[i], 0) / w.reduce((s, x) => s + x, 0); }
 
-// Convert a probit coefficient into a difference in share, evaluated at a base share (our approximation).
-function pointsAt(coef, base) { const z = PhiInv(base); return Phi(z + coef) - Phi(z); }
-// Cross-partial for the east*year02 interaction (Ai & Norton 2003, as the paper's footnote 15).
-function interactionAt(e, y, ey, base) { const z = PhiInv(base); return Phi(z + e + y + ey) - Phi(z + y) - Phi(z + e) + Phi(z); }
-
-// ---- Derived numbers (all the game displays) -------------------------------------------------
-function derive(baseKey) {
-  const C = CONFIG, base = C[baseKey || 'westShare97'], A = [0, 1, 2, 3, 4];
-  const rawGap97 = A.map(q => C.eastShare97[q] - C.westShare97[q]);
-  const rawGap02 = A.map(q => C.eastShare02[q] - C.westShare02[q]);
-  const eastPts = A.map(q => pointsAt(C.t1East[q], base[q]));
-  const change02 = A.map(q => interactionAt(C.t1East[q], C.t1Year02[q], C.t1EastX02[q], base[q]));
-  const yearsToClose = A.map(q => eastPts[q] / -change02[q] * C.surveyGapYears);
-  const closeYear = yearsToClose.map(y => C.unificationYear + C.firstSurveyAfterUnification + y);
-  const panelRatio = A.map(q => C.t5EastX02[q] / C.t1EastX02[q]);
-  const regionalPts = A.map(q => pointsAt(C.t8East[q], base[q]));
-  const moverPts = A.map(q => pointsAt(C.t9East[q], base[q]));
-  const stayerPts = A.map(q => pointsAt(C.t9East[q] + C.t9EastInEast[q], base[q]));
-  const cohortFig = C.fig1.map(r => mean(r));
-  const cohortCalc = C.t4CohortXEast.map((r, c) => mean(A.map(q => {
-    const z = PhiInv(base[q]) + C.t4Cohort[c][q];
-    return Phi(z + C.t4East[q] + r[q]) - Phi(z);
-  })));
-  const ageWest = mean(C.t3Age), ageEast = mean(A.map(q => C.t3Age[q] + C.t3EastXAge[q]));
-  return {
-    rawGap97, rawGap02, eastPts, change02, yearsToClose, closeYear, panelRatio, regionalPts, moverPts, stayerPts,
-    cohortFig, cohortCalc, ageWest, ageEast,
-    mindShare: mean(panelRatio),                       // share of the narrowing still present among the same individuals = minds changing
-    closeLo: Math.min(...closeYear), closeHi: Math.max(...closeYear),
-    pds98: { east: mean(C.pds1998.east), west: mean(C.pds1998.west) },
-    pds02: { east: mean(C.pds2002.east), west: mean(C.pds2002.west) },
-  };
+// ---- The reconstruction --------------------------------------------------------------------------
+// opts lets calibration.js try alternative assumptions: { westSlope: false, gaps: 'fig1' | 'table2' | 'table3',
+// weights: [...], anchorEast: bool }. The game always calls it without opts.
+function reconstruct(a, opts) {
+  const C = CONFIG, o = opts || {};
+  const w = o.weights || C.cohortWeights;
+  const slope = o.westSlope === false ? 0 : C.t2Age[a];
+  const ages = C.cohorts.map(c => c.age97);
+  const meanAge = wavg(ages, w);
+  // West 1997: one probit index per cohort, z0 + slope * (age - mean age), z0 set so the average is the raw share.
+  const z0 = solveShift(z => wavg(ages.map(g => Phi(z + slope * (g - meanAge))), w), C.westState97[a]);
+  const wz97 = ages.map(g => z0 + slope * (g - meanAge));
+  const wz02 = ages.map(g => z0 + slope * (g + 5 - meanAge) + C.t3Year02[a]);
+  let state;
+  if (o.gaps === 'fig1') { // alternative: add Figure 1's bars directly, in points
+    const w97 = wz97.map(Phi), w02 = wz02.map(Phi);
+    const shift02 = C.t3EastX02[a];
+    const e97 = w97.map((p, k) => Math.min(0.99, p + C.fig1[k][a] / 100));
+    const e02 = e97.map((p, k) => Phi(invPhi(p) + C.t3Year02[a] + shift02 + slope * 5));
+    state = [[w97, e97], [w02, e02]];
+  } else {
+    const eastShift = k => o.gaps === 'table2'
+      ? C.t2East[a] + C.t2EastAge[a] * ages[k]
+      : C.t3East[a] + C.t3CohortXEast[k][a];
+    const ez97raw = wz97.map((z, k) => z + eastShift(k));
+    const anchor = (o.anchorEast === undefined ? C.anchorEast : o.anchorEast)
+      ? solveShift(s => wavg(ez97raw.map(z => Phi(z + s)), w), C.eastState97[a]) : 0;
+    const ez97 = ez97raw.map(z => z + anchor);
+    const ez02 = wz02.map((z, k) => z + eastShift(k) + anchor + C.t3EastX02[a]);
+    state = [[wz97.map(Phi), ez97.map(Phi)], [wz02.map(Phi), ez02.map(Phi)]];
+  }
+  // private = 1 - state: the share who would sign. Indexed [year][side][cohort].
+  const priv = state.map(y => y.map(s => s.map(p => 1 - p)));
+  return { state, priv, anchorUsed: true };
 }
-const D = derive();
-const pts = x => Math.round(100 * x);
+function invPhi(p) { return solveShift(Phi, p); }
 
-// ---- The bet ----------------------------------------------------------------------------------
-function betResult(choice) { // choice: 'more' | 'less'
-  const q = CONFIG.betQuestion, w = pts(CONFIG.westShare97[q]), e = pts(CONFIG.eastShare97[q]);
-  const right = choice === 'more';
-  return { west: w, east: e, right,
-    head: right ? 'More. You called it.' : 'More, not less.',
-    line: right
-      ? `${e} in every 100 East Germans said "the state", against ${w} in every 100 West Germans.`
-      : `${e} in every 100 East Germans said "the state", against ${w} in every 100 West Germans. "They'll be sick of the state" is a natural guess, and it is the first idea the paper rejects.` };
+// Floors: whole households out of ten. Index [year][side][cohort].
+function floors(a, opts) {
+  const n = CONFIG.householdsPerFloor, r = reconstruct(a, opts);
+  return r.priv.map(y => y.map(s => s.map(p => Math.round(n * p))));
 }
 
-// ---- The evidence cards -----------------------------------------------------------------------
-// chart: { kind: 'pairs' | 'bars' | 'split', rows } — numbers only; the page draws them.
-const CARDS = [
-  { id: 'income', title: 'Same pay, same job', compares: 'East vs West Germans with the same income, schooling, job and family.',
-    shows: 'the gap stays when you compare people with the same income and job',
-    source: 'Tables A2, 1 and 8',
-    chart: { kind: 'bars', unit: 'points more East Germans say "the state"', rows: [
-      { label: 'Everyone', v: pts(mean(D.rawGap97)) },
-      { label: 'Same pay, job, family', v: pts(mean(D.eastPts)) },
-      { label: '…and counting aid to the East', v: pts(mean(D.regionalPts)) }] },
-    finding: `Comparing like with like barely moves the gap. Counting the money the eastern states receive explains up to a third of it; most of it remains.` },
-  { id: 'cohort', title: 'Old and young', compares: 'The East–West gap in each generation, by year of birth.',
-    shows: 'the gap is small in the young and large in the old',
-    source: 'Fig. 1 (read off), Tables 3 and 4',
-    chart: { kind: 'bars', unit: 'points more East Germans say "the state", by year of birth', rows:
-      CONFIG.cohorts.map((c, i) => ({ label: 'born ' + c.label, sub: c.years, v: pts(D.cohortFig[i]) })) },
-    finding: `The longer someone lived under communism, the bigger the gap. And age pulls the two sides opposite ways: older West Germans want less state, older East Germans more.` },
-  { id: 'before', title: 'Before the split', compares: 'The later East and West regions before 1945.',
-    shows: 'before 1945 the two halves had the same incomes, and the West voted, if anything, more for state intervention',
-    source: 'Table A1, footnote 6, Section 2.1.2',
-    chart: { kind: 'pairs', unit: 'income per head, Mark', rows: CONFIG.income1928to36.years.map((y, i) =>
-      ({ label: String(y), east: CONFIG.income1928to36.east[i], west: CONFIG.income1928to36.west[i] })) },
-    finding: 'Before the split the two halves were equally rich. In the 1898 elections the West, if anything, leaned more towards state intervention. Places that were Prussian show no extra love of the state.' },
-  { id: 'panel', title: 'Same people, five years on', compares: 'The same East Germans asked in 1997 and again in 2002.',
-    shows: 'the same individuals became less keen on the state between 1997 and 2002',
-    source: 'Tables 1 and 5, Section 3.2',
-    chart: { kind: 'split', unit: 'why the gap narrowed, 1997 to 2002', rows: [
-      { label: 'the same people changed their minds', v: pts(D.mindShare) },
-      { label: 'older people replaced by younger', v: 100 - pts(D.mindShare) }] },
-    finding: 'East Germans are converging on the West, and mostly because the same people are changing their minds. Preferences that move are not a fixed trait that migration sorted.' },
-  { id: 'ballot', title: 'The ballot box', compares: 'Votes for the ex-communist party (PDS) in the 1998 federal election.',
-    shows: 'people in the East voted for the ex-communist party far more',
-    source: 'Table A6, Section 5',
-    chart: { kind: 'pairs', unit: '% of votes for the PDS', rows: [
-      { label: '1998', east: Math.round(D.pds98.east), west: Math.round(D.pds98.west * 10) / 10 },
-      { label: '2002', east: Math.round(D.pds02.east), west: Math.round(D.pds02.west * 10) / 10 }] },
-    finding: 'Votes cost effort and the survey answers cost nothing, yet they tell the same story, including the drift towards the centre by 2002.' },
-  { id: 'beliefs', title: 'Luck or society?', compares: 'What East and West Germans think decides how a life turns out.',
-    shows: 'East Germans believe more that society, not luck or effort, decides your fate',
-    source: 'Tables A2, 11 and 13, Section 4',
-    chart: { kind: 'pairs', unit: '% who agree', rows: [
-      { label: '"Society decides my chances"', east: pts(CONFIG.socialCond.east), west: pts(CONFIG.socialCond.west) },
-      { label: '"Life is down to luck"', east: pts(CONFIG.luck.east), west: pts(CONFIG.luck.west) }] },
-    finding: 'If society decides who ends up poor, society should fix it. A tenet of the regime\'s ideology, it is held more by the old who lived longest under it. The paper also suggests people simply got used to an all-providing state.' },
-  { id: 'movers', title: 'Those who moved West', compares: 'East Germans who now live in the West vs those who stayed.',
-    shows: 'East Germans who moved West are much less keen on the state than those who stayed',
-    source: 'Table 9, Section 3.4',
-    chart: { kind: 'bars', unit: 'points more than West Germans say "the state"', rows: [
-      { label: 'Stayed in the East', v: pts(mean(D.stayerPts)) },
-      { label: 'Moved to the West', v: pts(mean(D.moverPts)) }] },
-    finding: 'Movers are closer to West Germans. The paper cannot say whether living in the West changed them or whether they were different to begin with.' },
-];
+// ---- Seeded randomness (cosmetic only: which windows sign; never how many) -------------------------
+function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+function shuffled(n, rand) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-// ---- The doubter's objections, in the order played -------------------------------------------
-// answer: the card the paper itself uses against this alternative (section in source).
-const OBJECTIONS = [
-  { id: 'poverty', say: `Of course they want help. They're poorer: the East earns about ${pts(1 - CONFIG.eastIncomeRatio)}% less and has twice the unemployment.`,
-    crux: 'whether it is just money', answer: 'income', source: 'Sections 3, 3.3',
-    yield: 'Fair. Some of it is money. Most of it isn\'t.' },
-  { id: 'shock', say: 'Then it\'s the shock of 1990. Factories closed overnight, and everyone in the East clung to the state.',
-    crux: 'whether it was 45 years of communism, or just the upheaval after it', answer: 'cohort', source: 'Sections 3.1, 3.5',
-    yield: 'Hm. The shock of 1990 hit every generation, but the gap grows with the years each one lived under communism.' },
-  { id: 'always', say: 'Easterners were always like this. Different region, different history, long before communism.',
-    crux: 'what the two halves were like before 1945', answer: 'before', source: 'Section 2.1.2, Table A1',
-    yield: 'All right. Before the war you couldn\'t tell them apart.' },
-  { id: 'selection', say: 'Three million fled West before the Wall went up in 1961. The ones who liked markets left; the ones who liked the state stayed.',
-    crux: 'whether the gap is just who left and who stayed', answer: 'panel', source: 'Sections 2.1.3, 3.2',
-    yield: 'If it were only who left, the gap would sit still. Instead the very same people are shifting. Point taken.' },
-  { id: 'talk', say: 'People tell a survey taker anything. Talk is cheap.',
-    crux: 'whether people act on these answers', answer: 'ballot', source: 'Section 5, Table A6',
-    yield: 'Votes, then. That\'s more than talk.' },
-  { id: 'why', say: 'Fine, the regime did it. But how can a government change what people want?',
-    crux: 'what changed inside people\'s heads', answer: 'beliefs', source: 'Section 4',
-    yield: 'So it changed what they believe about how lives turn out. That I can follow.' },
-];
+// Which of the ten windows sign. The same households in 2002: whoever signed in 1997 keeps their window,
+// and changes of mind are added (or taken away) from the rest, so a floor's two years agree household by household.
+function windows(seed, a, year, side, k) {
+  const F = floors(a), n = CONFIG.householdsPerFloor;
+  const order = shuffled(n, rng(seed * 7919 + a * 1009 + side * 101 + k * 13 + 1));
+  const take = c => { const w = Array(n).fill(false); for (let i = 0; i < c; i++) w[order[i]] = true; return w; };
+  return take(F[year][side][k]); // order fixed per floor: the first c households in a fixed order sign
+}
 
-// Specific rebuttals for tempting wrong cards; otherwise a generic one is built from the card and objection.
-const REBUTTALS = {
-  'selection:movers': 'That helps me! The ones who left are less keen on the state, exactly what you\'d see if they were different all along. The paper itself says it can\'t tell.',
-  'always:cohort': 'Suggestive. But an old regional culture could also be strongest in the old. Show me what the regions were like before 1945.',
-  'shock:panel': 'That shows minds are moving now. It doesn\'t say what put the difference there in the first place.',
-  'shock:income': 'You showed me that already. It rules out income, not the upheaval of 1990.',
-  'poverty:movers': 'Movers also moved to the richer West. That mixes money and place together; it isn\'t a clean test.',
-  'why:panel': 'That shows minds can change. My question is what is in them.',
+// ---- Residents' lines (ours; written to the paper's mechanisms: habit, and the belief that social ----
+// ---- conditions, not luck or effort, decide a life, Section IV) --------------------------------------
+const LINES = {
+  'East-state-old':   ['"Forty years I worked. {Risk} was the state\'s job, and it still should be."',
+                       '"We never needed a salesman for that. The state saw to it."'],
+  'East-state-mid':   ['"Who ends up in trouble? Not the ones who chose it. How things are run decides it. So the state should pay."',
+                       '"I grew up with the state doing this. Why would I pay a company?"'],
+  'East-state-young': ['"My parents say that\'s the state\'s job. I suppose I do too."'],
+  'East-split-old':   ['"Half of us here say the state. The other half have stopped waiting for it."'],
+  'East-split-mid':   ['"Maybe. Leave me the leaflet. My husband says the state."',
+                       '"Things are different now, I know. I\'m not sure yet."'],
+  'East-split-young': ['"Sure, why not. My grandmother would have a fit."',
+                       '"My parents say the state. I\'ll look after myself."'],
+  'East-private-old': ['"I\'ve seen what the state promises. I\'ll sign."'],
+  'East-private-mid': ['"Fine. Where do I sign?"'],
+  'East-private-young': ['"Sure, I\'ll look after myself."'],
+  'West-state-old':   ['"That\'s what I paid my contributions for all those years."'],
+  'West-state-mid':   ['"That\'s the state\'s job, surely."'],
+  'West-state-young': ['"Isn\'t that what the state is for?"'],
+  'West-split-old':   ['"Some of us here have our own plans already. Some don\'t want one."'],
+  'West-split-mid':   ['"The state should do more of it, really. But all right."'],
+  'West-split-young': ['"The state should do more of it, really. But all right."'],
+  'West-private-old': ['"I\'ve always put something aside myself. The state can\'t do everything."'],
+  'West-private-mid': ['"Makes sense. The state won\'t be enough."'],
+  'West-private-young': ['"Fine, where do I sign?"'],
 };
-
-const cardById = id => CARDS.find(c => c.id === id);
-
-function judge(objIndex, cardId) {
-  const o = OBJECTIONS[objIndex], c = cardById(cardId);
-  if (!o || !c) throw new Error('bad play');
-  if (o.answer === cardId) return { ok: true, line: o.yield, finding: c.finding };
-  const key = o.id + ':' + cardId;
-  return { ok: false, line: REBUTTALS[key] || `True: ${c.shows}. But that doesn't settle my point, which is ${o.crux}.`, finding: c.finding };
+function lean(count) { const n = CONFIG.householdsPerFloor; return count >= 0.6 * n ? 'private' : count >= 0.45 * n ? 'split' : 'state'; }
+function ageGroup(k) { return k <= 1 ? 'young' : k === 2 ? 'mid' : 'old'; }
+function residentLine(a, side, k, count, salt) {
+  const pool = LINES[`${SIDES[side].half}-${lean(count)}-${ageGroup(k)}`];
+  const risk = AREAS[a].risk; const Risk = risk[0].toUpperCase() + risk.slice(1);
+  return pool[(salt || 0) % pool.length].replace('{Risk}', Risk).replace('{risk}', risk);
 }
 
-// ---- Session state ------------------------------------------------------------------------------
-function newSession() { return { bet: null, obj: 0, tries: OBJECTIONS.map(() => 0), settled: OBJECTIONS.map(() => false), lost: OBJECTIONS.map(() => false), tried: OBJECTIONS.map(() => []), forecast: null }; }
-
-// One play of a card. After maxTries misses the objection is lost: the doubter keeps the point and the
-// player is shown the card the paper uses, so the lesson is not lost with it.
-function play(s, cardId) {
-  const i = s.obj;
-  if (i >= OBJECTIONS.length || s.settled[i] || s.lost[i]) throw new Error('no open objection');
-  const r = judge(i, cardId);
-  s.tries[i] += 1; s.tried[i].push(cardId);
-  if (r.ok) s.settled[i] = true;
-  const lost = !r.ok && s.tries[i] >= CONFIG.maxTries;
-  if (lost) s.lost[i] = true;
-  return Object.assign({ tries: s.tries[i], triesLeft: CONFIG.maxTries - s.tries[i], firstTry: r.ok && s.tries[i] === 1, lost,
-    answer: lost ? cardById(OBJECTIONS[i].answer) : null }, r);
+// ---- The game ---------------------------------------------------------------------------------------
+function newGame(a, seed) {
+  const area = a === undefined ? CONFIG.firstArea : a;
+  return { area, seed: seed || 1997, year: 0, rung: [[], []], selected: null, log: [], phase: 'play' };
 }
-function advance(s) { if (s.settled[s.obj] || s.lost[s.obj]) s.obj += 1; return s.obj; }
-function firstTries(s) { return s.tries.filter((t, i) => s.settled[i] && t === 1).length; }
-function lostCount(s) { return s.lost.filter(Boolean).length; }
-
-function forecastResult(year) {
-  const lo = Math.round(D.closeLo), hi = Math.round(D.closeHi);
-  const inside = year >= lo && year <= hi;
-  return { year, lo, hi, inside, mind: pts(D.mindShare),
-    head: inside ? `${year}: inside the paper's range.` : year < lo ? `${year}: sooner than the paper expects.` : `${year}: later than the paper expects.`,
-    line: `If the 1997–2002 pace held, the gap would close between about ${lo} and ${hi}, depending on the question: one to two generations. That is the paper's straight-line forecast from 2005, and it says so. About ${pts(D.mindShare)}% of the narrowing came from people changing their minds, the rest from older East Germans being replaced by younger ones.` };
+function sidesOpen(g) { return g.year === 0 ? [0, 1] : CONFIG.sides2002; }
+function canRing(g, side, k) {
+  return g.phase === 'play' && sidesOpen(g).includes(side) && !g.rung[g.year].some(r => r.side === side && r.k === k);
 }
+function bellsLeft(g) { return CONFIG.bells[g.year] - g.rung[g.year].length; }
 
-function verdict(s) {
-  const n = s.settled.filter(Boolean).length, k = firstTries(s), l = lostCount(s);
-  return {
-    you: `You settled ${n} of ${OBJECTIONS.length} objections, ${k} of them at the first try.` + (l ? ` The doubter won ${l}.` : ''),
-    paper: `In the paper's survey, East Germans were about ${pts(mean(D.eastPts))} points more likely than comparable West Germans to want the state in charge. The gap was biggest in those who lived longest under communism, and money, history and migration do not explain it away.`,
-    means: 'A political system can reshape what its citizens want, and the change takes a generation or two to wear off.',
+// Ring a floor. Returns what the page shows; advances the year or ends the game when the bells run out.
+function ring(g, side, k) {
+  if (!canRing(g, side, k)) return null;
+  const F = floors(g.area), n = CONFIG.householdsPerFloor, c = F[g.year][side][k];
+  const w = windows(g.seed, g.area, g.year, side, k);
+  const rec = { year: g.year, side, k, count: c };
+  g.rung[g.year].push(rec); g.log.push(rec);
+  const coh = CONFIG.cohorts[k];
+  const ages = g.year === 0 ? coh.ages97 : coh.ages02;
+  const res = {
+    year: YEARS[g.year], side, k, count: c, of: n, windows: w,
+    head: `${SIDES[side].city}, born ${coh.born} (aged ${ages}): ${c} of ${n} signed.`,
+    tail: n - c === 0 ? 'Nobody said the state.' : `${n - c} said: that's the state's job.`,
+    resident: residentLine(g.area, side, k, c, g.log.length),
+    ghost: g.year === 1 ? { count97: F[0][side][k], rungIn97: g.rung[0].some(r => r.side === side && r.k === k) } : null,
   };
+  let next = null;
+  if (bellsLeft(g) === 0) {
+    if (g.year === 0) { g.phase = 'between'; next = 'year2002'; } else { g.phase = 'end'; next = 'end'; }
+  }
+  res.next = next;
+  res.dayTotal = g.rung[rec.year].reduce((s, r) => s + r.count, 0);
+  return res;
 }
 
-const MECH = { CONFIG, Phi, PhiInv, pointsAt, interactionAt, derive, D, CARDS, OBJECTIONS, REBUTTALS, judge, newSession, play, advance, firstTries, lostCount, betResult, forecastResult, verdict };
-if (typeof module !== 'undefined') module.exports = MECH;
+// Tear off the 1997 sheet: the second visit begins.
+function advance(g) { if (g.phase === 'between') { g.year = 1; g.phase = 'play'; } return g; }
+
+// The best possible from the same record: the four best floors of 1997, the three best of Leipzig 2002.
+function best(a) {
+  const F = floors(a);
+  const top = (vals, m) => vals.slice().sort((x, y) => y - x).slice(0, m).reduce((s, v) => s + v, 0);
+  const y97 = []; [0, 1].forEach(s => F[0][s].forEach(v => y97.push(v)));
+  const y02 = []; CONFIG.sides2002.forEach(s => F[1][s].forEach(v => y02.push(v)));
+  return { y97: top(y97, CONFIG.bells[0]), y02: top(y02, CONFIG.bells[1]), total: top(y97, CONFIG.bells[0]) + top(y02, CONFIG.bells[1]) };
+}
+function total(g) { return g.log.reduce((s, r) => s + r.count, 0); }
+
+// ---- The verdict ------------------------------------------------------------------------------------
+function verdict(g) {
+  const a = g.area, F = floors(a), R = reconstruct(a), B = best(a), T = total(g), A = AREAS[a];
+  const w = CONFIG.cohortWeights;
+  const gap97 = Math.round(100 * (wavg(R.state[0][1], w) - wavg(R.state[0][0], w)));
+  const gap02 = Math.round(100 * (wavg(R.state[1][1], w) - wavg(R.state[1][0], w)));
+  const r97 = g.rung[0], r02 = g.rung[1];
+  const first = r97[0];
+  const east97 = r97.filter(r => r.side === 1).length;
+  const oldIn02 = r02.filter(r => r.k >= 3).length;
+  const youngIn02 = r02.filter(r => r.k <= 1).length;
+  const near = T >= B.total - CONFIG.nearBest;
+
+  // The fate: from where the bells went. Ours.
+  let fate;
+  if (near && east97 >= 1) fate = 'Head office makes you area manager, East and West. You rang as if you had read the survey.';
+  else if (near) fate = 'Head office makes you area manager. You never tested Leipzig in 1997, and it never cost you.';
+  else if (east97 >= 3 && oldIn02 >= 2) fate = 'Head office moves you to the Hanover round. In Leipzig you kept climbing to the top floors, and the top floors kept saying the state.';
+  else if (east97 >= 3) fate = 'Head office moves you to Hanover for a while. Leipzig was a harder round than you thought.';
+  else if (oldIn02 >= 2) fate = 'Head office keeps you on in Hanover and sends a younger rep to Leipzig\'s lower floors.';
+  else if (youngIn02 >= 2) fate = 'Head office gives you Leipzig, lower floors first. That is where the new customers were.';
+  else fate = 'Head office keeps you on. Next year, they say, start with the map.';
+
+  const firstLine = (first.side === 1
+    ? 'Your first bell was in Leipzig. You expected East Germans, rid of a state that ran everything, to want to look after themselves. Many people expect that.'
+    : 'Your first bell was in Hanover: you played safe with the West, or you suspected the East would want the state.')
+    + (east97 === 0 ? ' You never rang in Leipzig in 1997, so you met it only in 2002.' : '');
+  const oldE = F[0][1][4], oldW = F[0][0][4], youngE = F[0][1][0], youngW = F[0][0][0];
+  const survey = `In the survey, East Germans wanted the state to pay for ${A.risk} more than West Germans did: about ${gap97} more in every 100. ` +
+    `The difference grew floor by floor: on the top floor ${oldE} of 10 would sign in Leipzig and ${oldW} in Hanover; on the ground floor, ${youngE} and ${youngW}.`;
+  const means = `Leipzig's top floors had lived all 45 years under the East German state; its ground floor, only a childhood. The paper reads the climb as the mark of those years: the longer people had lived under that state, the more they wanted the state. ` +
+    `By 2002 the gap had shrunk to about ${gap02} in 100, mostly because the same people changed their minds. At that pace, the paper reckons, one to two generations.`;
+  const headline = `The survey's answer: East Germans wanted the state to pay for ${A.risk} more than West Germans did, and the older they were, the more.`;
+  return { total: T, best: B.total, best97: B.y97, best02: B.y02, near, fate, headline, lines: [firstLine, survey, means], gap97, gap02, floors: F, rung: g.rung, area: a };
+}
+
+// ---- Exports (Node) ------------------------------------------------------------------------------------
+if (typeof module !== 'undefined') module.exports = {
+  CONFIG, AREAS, SIDES, YEARS, Phi, reconstruct, floors, windows, residentLine, lean,
+  newGame, canRing, ring, advance, bellsLeft, sidesOpen, best, total, verdict, wavg,
+};
