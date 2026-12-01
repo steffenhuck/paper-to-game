@@ -542,8 +542,8 @@ function drawBars(o) {
 }
 
 // ---------------------------------------------------------------- picture: the lamps
-function lampFig(x, y, st) {
-  var col = st === 'lit' ? RED : st === 'mind' ? GREEN : '#55554f', s = '<g transform="translate(' + x + ',' + y + ')">';
+function lampFig(x, y, st, k) {
+  var col = st === 'lit' ? RED : st === 'mind' ? GREEN : '#55554f', s = '<g transform="translate(' + x + ',' + y + ') scale(' + (k || 1) + ')">';
   s += '<rect x="0" y="0" width="21" height="36" rx="5" fill="' + ASPH + '" stroke="' + (st === 'gen' ? '#77766f' : ASPH) + '" stroke-width="1"/>';
   if (st === 'mind') {
     s += '<g stroke="' + col + '" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M6 8h10"/><path d="M11.5 16l-1 9"/><path d="M10.5 25l-5 8"/><path d="M10.5 25l6 7"/><path d="M5 22l12 -5"/></g><rect x="8" y="3.5" width="6" height="4" fill="' + col + '"/><circle cx="11.5" cy="12" r="3.3" fill="' + col + '"/>';
@@ -553,10 +553,11 @@ function lampFig(x, y, st) {
   }
   return s + '</g>';
 }
-function lampXY(i) { return [WX1 + 4 + (i % 6) * 23.6, 96 + Math.floor(i / 6) * 42]; }
+var LPR = 9, LK = 1.6;
+function lampXY(i) { return [6 + (i % LPR) * 37.8, 98 + Math.floor(i / LPR) * 64]; }
 // o: { year, lamps:[status], bracket:n, tl:{flag, film, band} }
 function drawLamps(o) {
-  var s = sides(290, o.year, 'open', o.tl ? 4 : 5), i; $('pic').setAttribute('viewBox', '0 0 348 290');
+  var s = sides(290, o.year, 'open', 1), i; $('pic').setAttribute('viewBox', '0 0 348 290');
   var w = Math.round(100 * mean(CONFIG.westState97));
   // the two crowds, one row
   s += '<rect x="' + (WX0 - len(w)) + '" y="50" width="' + len(w) + '" height="20" fill="' + RED + '" stroke="' + ASPH + '"/>' +
@@ -565,17 +566,14 @@ function drawLamps(o) {
   s += '<rect x="' + (WX1 + len(w)) + '" y="50" width="' + len(lit) + '" height="20" fill="#FFE500" stroke="' + ASPH + '"/>';
   s += '<text x="' + (WX0 - 4) + '" y="84" text-anchor="end" font-family="Jost" font-size="10.5" fill="' + ASPH + '">' + w + ' in 100 say the state</text>' +
        '<text x="' + (WX1 + 4) + '" y="84" font-family="Jost" font-size="10.5" fill="#5A3A22">the same ' + w + ', plus <tspan font-weight="600">' + lit + ' extra</tspan></text>';
-  // survey bracket
+  // the East's extra, large, where the Wall stood
+  s += '<rect x="0" y="90" width="348" height="' + (o.tl ? 156 : 200) + '" fill="url(#wp)" stroke="' + ASPH + '" stroke-width="1.5"/>';
   if (o.bracket) {
-    var a = lampXY(0), b = lampXY(5), c2 = lampXY(o.bracket - 1), d = lampXY(6);
-    s += '<path d="M' + (a[0] - 3) + ' ' + (a[1] - 3) + 'H' + (b[0] + 24) + 'V' + (a[1] + 39.5) + 'H' + (c2[0] + 24) + 'V' + (d[1] + 39) + 'H' + (a[0] - 3) + 'Z" fill="#fff" fill-opacity=".8" stroke="' + ASPH + '" stroke-width="2" stroke-dasharray="5 3"/>';
+    var a = lampXY(0), b = lampXY(LPR - 1), c2 = lampXY(o.bracket - 1), w1 = 21 * LK + 3, h1 = 36 * LK;
+    s += '<path d="M' + (a[0] - 3) + ' ' + (a[1] - 3) + 'H' + (b[0] + w1) + 'V' + (a[1] + h1 + 3) + 'H' + (c2[0] + w1) + 'V' + (c2[1] + h1 + 3) + 'H' + (a[0] - 3) + 'Z" fill="#fff" fill-opacity=".8" stroke="' + ASPH + '" stroke-width="2" stroke-dasharray="5 3"/>';
+    s += '<text x="342" y="238" text-anchor="end" font-family="Jost" font-size="11.5" font-weight="600" fill="#5A3A22">dashed box: the survey in 2002, ' + o.bracket + ' still lit</text>';
   }
-  for (i = 0; i < o.lamps.length; i++) { var p = lampXY(i); s += lampFig(p[0], p[1], o.lamps[i]); }
-  // West half: what the lamps mean
-  s += '<g font-family="Jost" font-size="11" fill="' + ASPH + '">' + lampFig(8, 100, 'lit') + '<text x="36" y="114">one more in 100</text><text x="36" y="127">who says <tspan font-weight="600">the state</tspan></text>' +
-    lampFig(8, 142, 'mind') + '<text x="36" y="156">changed</text><text x="36" y="169">their mind</text>' +
-    lampFig(8, 184, 'gen') + '<text x="36" y="198">an old one died,</text><text x="36" y="211">a young one came</text></g>';
-  if (o.bracket) s += '<path d="M112 236h30" stroke="' + ASPH + '" stroke-width="2" stroke-dasharray="5 3"/><text x="8" y="240" font-family="Jost" font-size="11" font-weight="600" fill="' + ASPH + '">survey 2002: ' + o.bracket + ' lit</text>';
+  for (i = 0; i < o.lamps.length; i++) { var p = lampXY(i); s += lampFig(p[0], p[1], o.lamps[i], LK); }
   // calendar
   if (o.tl) {
     var X = function (yr) { return 14 + (yr - 2000) / 62 * 320; };
@@ -614,6 +612,8 @@ function takeLog() {
   return '<div class="log">' + S.h.fits.map(function (t, i) { return '<div>Take ' + (i + 1) + ': age, ' + STOPTEXT[t.rule.age] + ' · the state, ' + STOPTEXT[t.rule.state] + ' → <b>' + t.nFit + ' of 10 fit</b></div>'; }).join('') + '</div>';
 }
 var LEG = '<i>Red bar:</i> of 100 born that year, how many say <b>the state</b> should look after the jobless, the sick and the old. Hatched: a real survey, 1997. Solid red: your film.';
+function mini(st) { return '<svg viewBox="0 0 21 36" width="14" height="24" style="vertical-align:-7px">' + lampFig(0, 0, st) + '</svg> '; }
+var LAMPLEG = mini('lit') + '<i>red:</i> one more East German in 100 who says <b>the state</b>. ' + mini('mind') + 'green: changed their mind. ' + mini('gen') + 'grey: an old one died, a young one came of age.';
 function render() {
   var r = S.reel, p = S.phase;
   if (r <= 2) {
@@ -649,7 +649,7 @@ function render() {
     }
   } else if (r === 3) {
     drawLamps({ year: p === 'set' ? 1997 : 2002, lamps: S.lamps, bracket: RECORD_LAMPS[1] });
-    $('legend').innerHTML = '<i>Each lamp:</i> in 1997, of every 100, one more East German than West German who says <b>the state</b>. The dashed box: how many the survey still found in 2002.';
+    $('legend').innerHTML = LAMPLEG;
     var leftF = C.takesFade - S.h.fades.length;
     if (p === 'set') {
       setTodo('Set how fast minds change. Then roll five years.');
@@ -668,7 +668,7 @@ function render() {
   } else if (r === 4) {
     var res = S.h.flag;
     drawLamps({ year: res ? res.filmYear : 2002, lamps: S.lamps, tl: { flag: S.flagTouched ? S.flag : null, film: res ? res.filmYear : null, band: res ? res.band : null } });
-    $('legend').innerHTML = '<i>The calendar:</i> the film will run on from 2002 at the pace that fitted: a twentieth a year, and the generations. The flag is yours.';
+    $('legend').innerHTML = LAMPLEG;
     if (p === 'set') {
       setTodo('Plant the flag on the year the last lamp goes out.');
       $('says').innerHTML = '<b>11 lamps left in 2002.</b> If minds keep the same pace (a straight line: the paper\'s own assumption), when is the East\'s extra gone?';
@@ -770,7 +770,7 @@ function rollFade(i, shown) {
     var nOut = Math.floor(k * total + 1e-9), cur = [], j;
     for (j = 0; j < res.lit97; j++) cur.push(j >= res.lit97 - nOut ? fin[j] : 'lit');
     drawLamps({ year: 1997 + Math.round(k * 5), lamps: cur, bracket: RECORD_LAMPS[1] });
-    $('says').innerHTML = 'Five years pass. Hollow: an old East German died, a young one came of age. Green: a mind changed.';
+    $('says').innerHTML = 'Five years pass. Grey: an old East German died, a young one came of age. Green: a mind changed.';
   }, function () {
     S.lamps = fin; S.lastFade = res; S.phase = 'after';
     if (shown) S.shownFade = true; else S.h.fades.push(res);
