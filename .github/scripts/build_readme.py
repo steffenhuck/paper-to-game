@@ -6,7 +6,14 @@ game, exactly as it should appear in the README (| **Title** | Paper … | links
 Builds write that file instead of editing the README, so two builds running at
 the same time never touch the same file and their pull requests never conflict.
 
-This script, run on every push to main, replaces the table rows:
+This script, run on every push to main and after every auto-merge, replaces the
+table rows:
+- a row's folder is read from its play link (…github.io/paper-to-game/<folder>/…),
+  or failing that from any relative link to <folder>/… in the row, so a row
+  whose memo link points elsewhere (e.g. <folder>/previous/memo.md) still matches;
+- a folder appears at most once: later rows for a folder already in the table
+  are dropped;
+- a row whose folder no longer exists in the repository is dropped;
 - a row for a folder that has `row.md` comes from that file (so a rebuild that
   rewrites `row.md` updates the table);
 - a row already in the table whose folder has no `row.md` is kept as it is
@@ -26,11 +33,13 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 README = ROOT / "README.md"
 HEADER = "| Game | Paper | Play |"
-MEMO_LINK = re.compile(r"\]\(([^/()\s]+)/memo\.md\)")
+PLAY_LINK = re.compile(r"\.github\.io/paper-to-game/([^/()\s?#]+)/")
+FOLDER_LINK = re.compile(r"\]\(([^/()\s:?#]+)/")
 
 
 def slug_of(row: str):
-    m = MEMO_LINK.search(row)
+    """The game folder a table row belongs to, or None if no link names one."""
+    m = PLAY_LINK.search(row) or FOLDER_LINK.search(row)
     return m.group(1) if m else None
 
 
@@ -64,17 +73,26 @@ def main() -> int:
         for row in rows:
             slug = slug_of(row)
             if slug and slug not in row_files and (ROOT / slug).is_dir():
-                (ROOT / slug / "row.md").write_text(row + "\n", encoding="utf-8")
+                row_files[slug] = ROOT / slug / "row.md"
+                row_files[slug].write_text(row + "\n", encoding="utf-8")
                 print("wrote", slug + "/row.md")
         return 0
 
     seen = set()
     new_rows = []
+    dropped = []
     for row in rows:
         slug = slug_of(row)
+        if slug is not None:
+            if slug in seen:
+                dropped.append(slug + " (duplicate)")
+                continue
+            if not (ROOT / slug).is_dir():
+                dropped.append(slug + " (folder gone)")
+                continue
+            seen.add(slug)
         if slug in row_files:
             new_rows.append(row_files[slug].read_text(encoding="utf-8").strip())
-            seen.add(slug)
         else:
             new_rows.append(row)
     extra = sorted((s for s in row_files if s not in seen),
@@ -89,7 +107,10 @@ def main() -> int:
         return 1 if changed else 0
     if changed:
         README.write_text("\n".join(new_lines), encoding="utf-8")
-        print("README.md rebuilt:", len(new_rows), "rows,", len(extra), "new")
+        print("README.md rebuilt:", len(new_rows), "rows,", len(extra), "new,",
+              len(dropped), "dropped")
+        for d in sorted(set(dropped)):
+            print("  dropped", d, "x%d" % dropped.count(d) if dropped.count(d) > 1 else "")
     else:
         print("README.md unchanged")
     return 0

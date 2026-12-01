@@ -1,5 +1,8 @@
 # Merges pull requests that Claude Code opens from its own branches, so a build
 # lands on main (and on GitHub Pages) without anyone tapping "merge".
+# A merge made with GITHUB_TOKEN does not fire other workflows' push triggers, so
+# after merging it starts the README rebuild (readme.yml) explicitly: a
+# workflow_dispatch is the one event GITHUB_TOKEN can still trigger.
 name: auto-merge claude branches
 on:
   pull_request:
@@ -7,6 +10,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 jobs:
   merge:
     if: startsWith(github.head_ref, 'claude/')
@@ -16,3 +20,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh pr merge "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --merge --delete-branch
+      - name: Rebuild the README games table
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run readme.yml --repo "${{ github.repository }}" --ref main
