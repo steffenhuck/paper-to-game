@@ -1,7 +1,0 @@
-# Ring Twice in Leipzig — note for the author
-
-1. Look first at the 1997 street after a bell on Leipzig's top floor (`screenshot-play-1997-moment.png`): three of ten sign, beside Hanover floors that all sign six. Is a gap of three households on the top floor, and one or none on the ground floor, enough for a stranger to see the dose? It is the paper's size, not widened.
-2. Every number is in the `CONFIG` block at the top of `mechanism.js`, each line tagged with its table, figure or design reason; the residents' lines and the fates sit below it. Edit, then `python3 build.py`: it runs `calibration.js` first, refuses to build on a failure, and checks that the page embeds the mechanism byte for byte.
-3. We were least sure about the cohort levels. Rebuilt from Tables 2, 3 and A2 they match the raw shares and Table 1's overall effect, but the older cohorts' East–West gaps come out at about half to two thirds of the bars printed in Figure 1 (old age: 28 and 32 points against 47.5 and 49.5). We could not make the figure and the raw shares agree; if the figure was computed in a way we did not reproduce, the floors could be redder at the top. The raw shares themselves (web appendix Table A2) were taken from the working paper's printed table, not from the AER appendix.
-
-This game has had the builder's review only: screenshots and a scripted browser session at 380 px. It has not been played by real strangers, and the four-minute length is an estimate.
