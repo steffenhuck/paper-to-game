@@ -256,4 +256,12 @@ There is no score; the table asks whether some way of playing goes wrong for a r
 
 7. After a first look by the author: the lamp figures were enlarged (from 21 to 34 px wide) and now stand in two rows of nine across the full width, where the Wall stood; their key moved into the line under the picture.
 
+8. Revision by hand after the author played it and found it busy (1 December, in a chat thread; `template.html` only, the mechanism and its numbers untouched):
+   - The confetti and wallpaper stay on the start screen only. The play and end screens have a plain white West and a plain cream East, with the Wall between; inside the picture the two sides are plain too.
+   - Fewer marks on the bars: the five dashed boxes and question marks over the covered East are gone (the game's line says the East's survey is covered); the graffiti beside each row is gone.
+   - The picture and its key are one white card. A disabled button is solid grey and can be read.
+   - Reel 3 is asked in lamps, not fractions: "In these five years, how many of the 17 change their minds?" with the stops "none", "4 of the 17", "7 of the 17" (what the three fade options do in the mechanism: 0, 4 and 7 lamps by changed minds, plus 2 by generations). The lamps are introduced as the little man from East Germany's pedestrian lights. The lamp picture is shorter, so the commit button stays on screen at 380 × 700 (bottom at 695 px).
+   - End picture: "the paper" label no longer sits under the wedge.
+   - Screenshots retaken; `session-test.js` rerun: no errors.
+
 Known weaknesses: the West confetti and East wallpaper are evocations in CSS, not period artwork; a player who sets "5 more" blind and then fits at the first take of reel 2 never sees the age rule fail.
