@@ -1,10 +1,13 @@
 # Rebuilds the games table in README.md from each folder's row.md after every
 # push to main, so builds never edit the README themselves and parallel builds
 # cannot conflict on it. See .github/scripts/build_readme.py.
+# automerge.yml starts it by workflow_dispatch after each merge, because a merge
+# made with GITHUB_TOKEN does not fire the push trigger.
 name: rebuild README games table
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
@@ -16,6 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # the tip of main when this run starts, not when it was queued, so a
+          # run that waited for another rebuild starts from that rebuild's commit
+          ref: main
           fetch-depth: 0
       - name: Rebuild the table
         run: python3 .github/scripts/build_readme.py
