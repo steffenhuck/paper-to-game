@@ -1,6 +1,6 @@
 # The Last Lull — design memo
 
-> **Read sections 21 to 24 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
+> **Read sections 21 to 25 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
 
 ## 0. Given
 
@@ -231,3 +231,20 @@ Reading it. Some ways go wrong, each for a reason the paper names: never strikin
 `calibration.js`: 84 checks.
 
 **Later that night:** the author saw "risk 3%" on both waiting and cracking down at a size of 4. Both were right (3.24% and 3.04%): at small sizes nearly all the hazard is the residual chi. The choices now show risk with two decimals.
+
+## 25. Midnight, 2 to 3 December 2026: the line, the base, and no staged ending
+
+Talked through with the author, sentence by sentence, with the paper open.
+
+**No announced last decision.** "The opposition cannot grow back to 18 any more" hung on a number of mine that nothing on the screen explained. The author chose to drop the staged moment altogether: the player should find the last quiet, not be led into it. The menu is now the same on every turn: *wait half a year*; *crack down until it is at 5*; *crack down for half a year*; *crack down until it is doomed*; *let erosion take its course*. The last two run to the end, say so, and carry their full sum and risk from the first turn; their prices fall as the base erodes, which is the paper's frontier found by the player. "Until 10" is gone (the best play never used it). No yellow frame, no "last decision".
+
+**The paper's own three lines, in plain words.** (1) The viability threshold: a line across the bottom of the picture, labelled *below this line the opposition is doomed*, flagged on the first briefing card as what the player is after. (2) The floor: the dotted yellow line, "how low the police can get it", with no name on screen. (3) The base: the grey line above the opposition, "its halls, its unions, its money", which the opposition grows back towards and which "your decrees erode, slowly, every quarter, whatever else you do". The roof metaphor is gone: nothing grows from a roof. The slow channel is flagged once, at the outset, and then left alone.
+
+**One bubble.** When the opposition falls below the line, by crackdown or by erosion, a jagged comic bubble says so: *The opposition has fallen below the line. It is doomed!* In the erosion ending the white mass is drawn dropping below the line when the base runs out, so the one rule holds on screen in both endings. The author ruled out a second bubble at the frontier: it would guide the player too much.
+
+**The verdict** loses the last-decision table and the section on the decision never reached (the author found the table hard to read). It is now: score, luck, the picture, what the best play does, what the quiet was.
+
+**The best play, recomputed for the constant menu** (`optimum.js`): unchanged with ordinary police (24.005) and clumsy police (23.373); with sharp police a little better (24.647), because the last crackdown may now start earlier: *wait 18 months, then crack down until it is doomed*, the paper's sudden ending.
+
+**Known:** with five choices of two or three lines each, a card runs to about 830 px; on a small phone the two choices that run to the end sit below the fold.
+

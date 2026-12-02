@@ -55,15 +55,14 @@ var CONFIG = {
     //   value is the paper's objective at the takeover in the paper's units, path the play that achieves it, risk its
     //   chance of being toppled before the end.
     best: {
-      mid:   { risk: 0.58, value: 24.005, path: ['wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','wait','press:0.05','wait','wait','wait','wait','wait','wait','wait','wait','finish'] },
-      sharp: { risk: 0.45, value: 24.583, path: ['wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','wait','press:0.05','wait','finish'] },
-      dull:  { risk: 0.65, value: 23.373, path: ['wait','wait','out','wait','wait','out','wait','wait','wait','out','letbe'] }
+      mid:   { risk: 0.578, value: 24.005, path: ['wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','wait','press:0.05','wait','wait','wait','wait','wait','wait','wait','wait','finish'] },
+      sharp: { risk: 0.437, value: 24.647, path: ['wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','wait','finish'] },
+      dull:  { risk: 0.647, value: 23.373, path: ['wait','wait','out','wait','wait','out','wait','wait','wait','out','letbe'] }
     },
     waitQuarters: 2,             // one turn of waiting is half a year
-    growTo: [0.12, 0.18, 0.25],  // the middle size is the yardstick for the last decision: it begins when the opposition can no
-                                 //   longer grow back to it (the paper's ordinary launches come at 0.20 falling to 0.18)
-    pressTo: [0.10, 0.05],       // "crack down until": the sizes at which the player may send the police home; a crackdown
-                                 //   of half a year, whatever the size, is always on offer as well
+    growTo: [0.12, 0.18, 0.25],  // not a rule of the game any more: sizes calibration.js uses to describe the last quiet
+    pressTo: [0.05],             // "crack down until it is at 5"; a crackdown of half a year, one until the opposition is
+                                 //   finished, and letting erosion take its course are on offer on every turn as well
     finalMargin: 0.013,          // "wait, then crack down": the last crackdown starts when the base is this far above the frontier K*
                                  //   (the paper's benchmark launches at 0.118 against K* = 0.105)
     quartersPerSecond: 3.5,      // how fast a move plays out on screen
