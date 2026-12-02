@@ -5,3 +5,5 @@
 3. Least sure about: (a) the stop rule, "the roof falls below your own crack-down line" (a patient player who cracks down at 30 reaches the last decision as early as year 9); (b) whether "let it be to the end" should be irreversible (I made it so, so the choice has weight); (c) the verdict now says the score hardly moves and the trade is survival against cost; (d) the paper's regime is still a fitted band rule, not your trigger functions; (e) type sizes: body 16, notes 14 to 14.5, buttons 20, the play screen fits 390 × 664 without scrolling and scrolls on smaller phones with the buttons fixed.
 
 This game has had the builder's review only: screenshots and scripted browser sessions (`shots.js`, `session-log.txt`). It has not been played by strangers.
+
+Later the same day the look changed at your request: concrete grey and sulphur yellow, no blackletter, no disc on the banners (memo, section 20).

@@ -11,7 +11,6 @@ about = open('about.html', encoding='utf-8').read()
 def font(f): return base64.b64encode(open('fonts/' + f, 'rb').read()).decode()
 t = open('template.html', encoding='utf-8').read()
 subs = {
-    '/*__F_FRAK__*/': font('grenze-gotisch-800.woff2'),
     '/*__F_O500__*/': font('oswald-500.woff2'),
     '/*__F_O700__*/': font('oswald-700.woff2'),
     '/*__F_C400__*/': font('courier-prime-400.woff2'),

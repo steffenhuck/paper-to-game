@@ -155,3 +155,12 @@ Reading it. Some ways go wrong, each for a reason the paper names: never strikin
 - **Readable for a smart teenager.** Larger type (body 16, notes 14 to 14.5, buttons 20, canvas labels 11 to 13), a play column that fits 390 × 664 without scrolling (sticky controls), plain words: *parallel countries* for the hundred histories, *cost so far*, *clumsy, ordinary, sharp police* for the three surveillance strengths (explained in the first line), *call out* and *crack down* instead of *strike*.
 
 **Not yet done.** Played only by scripted sessions (390 × 664, 430 × 740, and 375 × 560 where the page scrolls with the controls fixed). Not played by strangers. The paper's regime is still the fitted band rule of section 15.
+
+## 20. Revision of 2 December 2026 (later): the look
+
+**The author's question:** is the look too Nazi? Yes. Hanging red banners with a white disc and a black emblem, a blackletter title and black, white and red together read as 1933, and so made the historical claim the paper refuses to make. This overrides the Given of section 0 and the look of section 13, at the author's choice.
+
+**Now:** a cold, nameless state. Ground `#0F1113`, cold white `#E9EBE8` (the opposition, text), concrete `#8C9196` and `#34383C` (the base, the slab, frames, banners), **sulphur yellow `#E6D21A` for the apparatus and nothing else**. The banners are plain concrete with the eye cut straight into them, no disc. Blackletter is gone (font removed from the build); titles are Oswald 700 capitals. The white mass has a dark edge and the floor a dark underlay, so both stand clear of the yellow bands.
+
+**Small fixes from a review pass:** no "YEAR 21" tick on a 20-year history; the verdict panels count years as the play screen does (year 1 to 20); a stale "zooming" note is replaced when the player takes command back.
+
