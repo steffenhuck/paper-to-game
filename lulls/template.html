@@ -368,7 +368,7 @@ function card(){
   var out = halfYear(M.moveOut); out.key = 'out'; opts.push(out);
   G.opts = opts; G.levels = opts.filter(function(o){ return o.key==='press'; }).map(function(o){ return o.level; }); G.aim = { t:w.pv.tEnd, x:w.pv.x1 };
   var h = '<p class="ask"><b>The opposition stands at '+n100(S.x)+'.</b> '
-    + (G.first.turn ? 'The police are at home. Do you wait, or do you crack down? Each choice shows its sum. You collect 15 a quarter whatever you do. The police cost 4 to call out, plus 5 for every quarter they are out: written 4+6, say. What is left is the net. The risk is the chance of being toppled at some point during that move.' : 'Do you wait, or do you crack down?')+'</p>';
+    + (G.first.turn ? 'The police are at home. Do you wait, or do you crack down? You collect 15 every quarter, whatever you do. The police cost 4 each time you call them out, and 5 more for every quarter they stay out. Each choice below shows this as a sum. For example, <b>police 4+10</b> means 4 for calling them out and 10 for the half year they are out. What is left of the money you collect is the <b>net</b>. The <b>risk</b> is the chance of being toppled at some point during that move.' : 'Do you wait, or do you crack down?')+'</p>';
   opts.forEach(function(o, i){
     if (o.key==='wait') h += waitHtml(o, i);
     else if (o.key==='out') h += outHtml(o, i);
