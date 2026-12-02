@@ -57,6 +57,7 @@ footer.sig a{color:var(--stone);text-decoration:none}
 #card{margin-top:6px}
 #card .ask{font-size:15px;line-height:1.26;margin:0 0 6px;border-left:3px solid var(--stone);padding-left:9px}
 #card.last .ask{border-left-color:var(--sulphur)}
+#card .grp{font-family:"Osw";font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);margin:8px 0 4px}
 #card .brief p{font-size:15px;line-height:1.3;margin:0 0 8px}
 .opt{display:block;width:100%;text-align:left;border:1px solid var(--stone);background:var(--dark);color:var(--bone);padding:5px 10px 5px;margin:0 0 5px;border-radius:0}
 .opt b{display:block;font-family:"Osw";font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;line-height:1.15}
@@ -135,8 +136,8 @@ footer.sig a{color:var(--stone);text-decoration:none}
     <li><b>The police.</b> Yellow is a crackdown: a yellow band marks every half year the police were out. A crackdown presses the opposition down fast, but only so far: small groups are hard to find, and they grow back. The dotted yellow line shows how low the police can press it at the moment.</li>
     <li><b>The base and the decrees.</b> The grey line above the opposition is its base: its halls, its unions, its money. The opposition grows back towards its base. Your decrees erode the base, slowly, every half year, whatever else you do. As the base erodes, the opposition has less to grow back to, and the police can press it lower.</li>
     <li><b>The treasury.</b> Power pays you 30 every half year, whatever you do. Calling out the police costs 4, and keeping them out costs 10 for every half year. Every choice shows the sum, for example <i>collect 30 − police 4+10 = net +16</i>: you collect 30, the police cost 4 to call out and 10 for the half year they are out, and 16 is left. If the police are already out, another half year costs only the 10. Your treasury earns interest, a little over 8% every half year, so money collected early is worth more in the end. After the winter of year 20 the treasury is counted. Once the opposition is doomed the throne is safe for good, which is worth 375 on top. If you are toppled, you keep your treasury and it earns its interest abroad until the end of year 20.</li>
-    <li><b>Every turn is the same choice: crack down, or wait.</b> Waiting costs nothing, but the opposition grows and so does the risk. A crackdown presses it down and costs money. Police who are out stay out until you send them home.</li>
-    <li><b>Two choices run to the end.</b> <i>Crack down until it is doomed</i> keeps the police out until the opposition falls below the line. <i>Let erosion take its course</i> never calls them out again and leaves the rest to your decrees. Both are on every card with their full price and risk, and neither can be taken back. Watch how their prices change as the years go by.</li>
+    <li><b>Every turn is the same choice: crack down, or wait.</b> Waiting costs nothing, but the opposition grows and so does the risk. A crackdown presses it down and costs money. Police who are out stay out until you send them home. A yellow strip marks the choices that send the police out or keep them out.</li>
+    <li><b>Two choices run to the end.</b> <i>Crack down to doom</i> keeps the police out until the opposition falls below the line. <i>Let erosion take its course</i> never calls them out again and leaves the rest to your decrees. Both are on every card with their full price and risk, and neither can be taken back. Watch how their prices change as the years go by.</li>
     <li><b>The score.</b> Your treasury at the end of year 20, set against what the best possible play of this game ends with on average. That average is 100. Even the best play is often toppled before the end, so a regime that lasts scores well above 100, and one that falls early scores well below: there is luck in every score, and the verdict says how much.</li>
   </ul>
   <button class="slab" data-close>Back</button>
@@ -154,7 +155,7 @@ footer.sig a{color:var(--stone);text-decoration:none}
   <p>Everything the paper assumes: its formulas, its benchmark numbers, and an opposition that does not act for itself. On top of that, these things are ours.</p>
   <ul>
     <li><b>You take over in year 7.</b> The paper's regime starts at its birth. The game lets the paper's computed regime rule first, to the end of its fifth crackdown and on to the next whole half year, and hands it to you there. The record you inherit is the paper's own history.</li>
-    <li><b>Half years.</b> The paper's regime may call out its police and send them home at any moment. The game moves in turns of half a year, and every turn asks the same thing: crack down, or wait. Police who are out stay out, and the call-out is paid only when a crackdown begins, as in the paper. Two further choices run to the end of the game: crack down until the opposition is doomed, or let erosion take its course. Nothing announces the last quiet: the player finds it.</li>
+    <li><b>Half years.</b> The paper's regime may call out its police and send them home at any moment. The game moves in turns of half a year, and every turn asks the same thing: crack down, or wait. Police who are out stay out, and the call-out is paid only when a crackdown begins, as in the paper. Two further choices run to the end of the game: let erosion take its course, or crack down to doom, that is, until the opposition is doomed. Nothing announces the last quiet: the player finds it.</li>
     <li><b>The dice.</b> The paper works with the chance of being toppled. The game rolls for it, once every half year, with exactly the chance the model gives for that half year; a regime that is toppled falls at the moment within the half year that the model's hazard picks.</li>
     <li><b>Whole coins.</b> The sums on the buttons are rounded to whole coins part by part, and the treasury is kept in those same figures, so that what you read always adds up. The interest line absorbs the rounding, so the treasury itself follows the model exactly.</li>
     <li><b>The picture shows the base and the floor only as far as today.</b> The paper's regime knows how they will run; the game leaves the future blank. The line below which the opposition is doomed is the paper's viability threshold; the dotted yellow line is its floor, as low as a crackdown can press the opposition.</li>
@@ -702,17 +703,19 @@ function goes(pv, shrink){ var a = n100(S.x), b = n100(pv.x1); return b > a ? 'g
 function optHtml(i, cls, title, l1, l2, l0){ return '<button class="opt'+(cls ? ' '+cls : '')+'" data-i="'+i+'"><b>'+title+'</b>'+(l0 ? '<small>'+l0+'</small>' : '')+'<small>'+l1+'</small><small class="sum">'+l2+'</small></button>'; }
 function card(){
   G.phase = 'turn'; G.turns++;
-  var out = S.on, opts = ['wait','out','finish','letbe'].map(function(k){ var mv = M.menuMove(S, k); return { key:k, mv:mv, pv:M.preview(S, mv) }; });
+  var out = S.on, opts = ['wait','out','letbe','finish'].map(function(k){ var mv = M.menuMove(S, k); return { key:k, mv:mv, pv:M.preview(S, mv) }; });
   G.opts = opts; G.levels = null; G.aim = { t:opts[0].pv.tEnd, x:opts[0].pv.x1 };
   var h = '<p class="ask"><b>'+when(S.t).charAt(0).toUpperCase()+when(S.t).slice(1)+'. The opposition stands at '+n100(S.x)+'.</b> '
     + (out ? 'The police are out.' : 'The police are at home.')+' '
-    + (G.first.turn ? 'What do you do for the next half year: wait, or crack down? Each choice shows its sum. You collect 30 every half year, whatever you do. A crackdown costs 4 to call the police out and 10 for the half year they are out, written <b>police 4+10</b>. What is left of the money you collect is the <b>net</b>. The <b>risk</b> is the chance of being toppled in that half year. The last two choices run to the end of the game, and their sums and risks are counted to the end: after them you decide nothing more.' : 'What do you do for the next half year?')+'</p>';
+    + (G.first.turn ? 'What do you do for the next half year: wait, or crack down? Each choice shows its sum. You collect 30 every half year, whatever you do. A crackdown costs 4 to call the police out and 10 for the half year they are out, written <b>police 4+10</b>. What is left of the money you collect is the <b>net</b>. The <b>risk</b> is the chance of being toppled in that half year. The yellow strip marks the choices that send the police out. The two choices under <b>To the end</b> run to the end of the game, and their sums and risks are counted to the end: after them you decide nothing more.' : 'What do you do for the next half year?')+'</p>';
   opts.forEach(function(o, i){
-    var pv = o.pv, end = 'runs to the end · no taking it back';
+    var pv = o.pv;
+    if (i===0) h += '<div class="grp">For this half year</div>';
+    if (i===2) h += '<div class="grp">To the end, no taking it back</div>';
     if (o.key==='wait') h += optHtml(i, '', out ? 'Send the police home and wait' : 'Wait half a year', line([goes(pv), 'risk '+pct2(pv.risk)]), moneyLine(money(pv)));
     else if (o.key==='out') h += optHtml(i, 'crack', out ? 'Keep them out another half year' : 'Crack down for half a year', line([goes(pv, true), 'risk '+pct2(pv.risk)]), moneyLine(money(pv)));
-    else if (o.key==='finish') h += optHtml(i, 'crack', out ? 'Keep them out until it is doomed' : 'Crack down until it is doomed', line([(pv.over && pv.cause==='stock' ? 'police out until '+when(pv.tEnd) : 'police out to the end of year '+Y_END), 'risk '+pct2(pv.risk)]), moneyLineToEnd(pv), end);
-    else h += optHtml(i, '', out ? 'Send them home, let erosion take its course' : 'Let erosion take its course', line(['no police ever again', 'risk '+pct2(pv.risk)]), moneyLineToEnd(pv), end);
+    else if (o.key==='letbe') h += optHtml(i, '', out ? 'Send them home, let erosion take its course' : 'Let erosion take its course', line(['no police ever again', 'risk '+pct2(pv.risk)]), moneyLineToEnd(pv));
+    else h += optHtml(i, 'crack', out ? 'Keep them out to doom' : 'Crack down to doom', line([(pv.over && pv.cause==='stock' ? 'police out until '+when(pv.tEnd) : 'police out to the end of year '+Y_END), 'risk '+pct2(pv.risk)]), moneyLineToEnd(pv));
   });
   G.first.turn = false; setCard(h); render();
 }
@@ -795,7 +798,7 @@ function bestWords(path){
   for (i=0;i<path.length;i++) { p = path[i];
     if (p==='wait') { if (c) flush(); n++; continue; }
     if (p==='out') { if (n) flush(); c++; continue; }
-    flush(); out.push(p==='finish' ? 'crack down until it is doomed' : 'let erosion take its course'); }
+    flush(); out.push(p==='finish' ? 'crack down to doom' : 'let erosion take its course'); }
   flush(); return out.join(', then ');
 }
 var endPic = null;

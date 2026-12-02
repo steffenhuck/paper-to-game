@@ -260,3 +260,4 @@ Talked through with the author, sentence by sentence, with the paper open.
 
 `calibration.js`: 86 checks.
 
+**After the author played it (00:36):** the yellow strip on two of the four choices looked like a broken rhythm (no, strip, strip, no). It means *the police are out*, which the game never said. The four choices are now two labelled pairs, the quiet choice first and the police choice second in each: *For this half year* (wait; crack down) and *To the end, no taking it back* (let erosion take its course; crack down to doom). "Crack down until it is doomed" became **"Crack down to doom"**, the author's wording: the "it" had nothing to refer to on the button.
