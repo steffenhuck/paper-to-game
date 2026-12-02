@@ -1,6 +1,6 @@
 # The Last Lull — design memo
 
-> **Read section 21 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
+> **Read sections 21 and 22 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
 
 ## 0. Given
 
@@ -187,4 +187,16 @@ Reading it. Some ways go wrong, each for a reason the paper names: never strikin
 **Played in numbers.** 13 more checks in `calibration.js` (65 in all). Forty games with honest dice and random choices: about 26 toppled, about 22 reached the last decision, no page errors. With clumsy police the last crackdown is not worth its price and with sharp police it is cheap, as in the paper's Figure 1, and the verdict says so.
 
 **Not yet done.** No stranger has played it. The fitted plan is still not the author's own policy. A first-time crackdown card runs a little over one screen at 390 x 664.
+
+## 22. Later on 2 December 2026: one decision, wait or crack down
+
+**The author's objection** to section 21's rounds: they alternated two kinds of target, "until it stands at 18" and "down to 5". His reading of his own paper: "the decision should be about crackdown or not", and if a crackdown, then "until" could be a choice. He is right: the paper's regime has one control, the apparatus on or off at every moment, and "until it stands at 18" was that control in disguise.
+
+**Now every turn is one card.** *Wait half a year* (what you collect, where the opposition will stand, the risk), or *crack down until it is at 10, 5 or 3* (how long, what it costs, the risk); only depths below the present size are offered. Three half-years of waiting take the opposition from the takeover to about 10, 18 and 24, so the risk on the wait button climbs turn by turn. The picture marks the depths on offer and the point half a year of waiting leads to.
+
+**The last decision is a timing problem.** It begins, as before, when the opposition can no longer grow back to 18. The card then offers: *wait half a year* and decide again; *crack down until they are finished*; *let it be to the end*. With each wait the last crackdown gets cheaper, because the floor is sinking (103 at once, 48 three years on, in calibration), and the dice keep rolling. This is the launch date the paper's regime chooses; section 21 had it as one fixed road. The verdict's table shows letting it be, cracking down at once, the paper's timing, and the player's own.
+
+**Cost.** More taps: about fourteen before the last quiet and up to eight in it, each quick; forty random games averaged ten. One tap per wave is obvious (waiting when the opposition has just been pressed down).
+
+`calibration.js`: 67 checks.
 

@@ -102,6 +102,10 @@ out.push(''); out.push('== The game: takeover in year 7, moves, treasury (ours; 
   const wav = M.expect(T, st => M.planMode(st, 'mid')).ev, nev = M.expect(T, () => false).ev, alw = M.expect(T, () => true).ev;
   is('under the game\'s rules waves still beat never and always', wav > nev && wav > alw, 'plan ' + wav.toFixed(0) + ', never ' + nev.toFixed(0) + ', always ' + alw.toFixed(0));
   is('a move\'s preview is what the move then does', (() => { const pv = M.preview(T, M.moveGrow(0.18)), R = M.cloneState(T); while (R.x < 0.18) M.step(R, false); return Math.abs(R.t - pv.tEnd) < 1e-9 && Math.abs((1 - Math.exp(-(R.H - T.H))) - pv.risk) < 1e-12; })());
+  { const R = M.cloneState(T), sizes = []; for (let i = 0; i < 3; i++) { const mv = M.moveWait(R.t + G.waitQuarters); while (!mv.done(R)) M.step(R, false); sizes.push(R.x); }
+    is('three half-years of waiting from the takeover take the opposition to about 10, 18 and 24', Math.abs(sizes[0] - 0.10) < 0.01 && Math.abs(sizes[1] - 0.18) < 0.01 && Math.abs(sizes[2] - 0.24) < 0.01, sizes.map(x => x.toFixed(3)).join(', ')); }
+  { const c0 = M.preview(S, M.moveFinish(1)).cost, R = M.cloneState(S); const mv = M.moveWait(R.t + 12); while (!mv.done(R)) M.step(R, false); const c1 = M.preview(R, M.moveFinish(1)).cost;
+    is('in the last quiet a last crackdown gets cheaper with waiting', c1 < c0 - 20, 'at once ' + c0.toFixed(0) + ', after three years ' + c1.toFixed(0)); }
   is('dice: a certain hazard topples, none does not', M.topples(50, 0.999) && !M.topples(0, 0));
   for (const e of ['dull', 'sharp']) { const Te = M.takeover(e), Ee = M.expect(Te, st => M.planMode(st, e)); out.push('  ' + e + ': takeover in period ' + Te.t0.toFixed(1) + ', the plan from there: risk ' + Math.round(100 * Ee.risk) + ', cost ' + Ee.cost.toFixed(0) + ', average ' + Ee.ev.toFixed(0)); }
 }

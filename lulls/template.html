@@ -61,10 +61,11 @@ footer.sig a{color:var(--stone);text-decoration:none}
 .opt{display:block;width:100%;text-align:left;border:1px solid var(--stone);background:var(--dark);color:var(--bone);padding:7px 10px 6px;margin:0 0 6px;border-radius:0}
 .opt b{display:block;font-family:"Osw";font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;line-height:1.15}
 .opt small{display:block;font-size:13.5px;line-height:1.24;margin-top:2px;letter-spacing:-.01em}
-.opt.sulphur{background:var(--sulphur);color:var(--soot);border-color:var(--sulphur)}
+.opt.crack{border-left:7px solid var(--sulphur)}
 .opt:active{filter:brightness(1.2)}
 .opt:disabled{background:none;color:var(--stone);border-color:var(--dark);filter:none;cursor:default}
 .opt.picked:disabled{background:var(--bone);color:var(--soot);border-color:var(--bone)}
+.opt.crack.picked:disabled{border-left-color:var(--sulphur)}
 [hidden]{display:none!important}
 /* end */
 .end h1{font-size:34px;line-height:1.08;margin:10px 0 8px}
@@ -130,12 +131,12 @@ footer.sig a{color:var(--stone);text-decoration:none}
     <li><b>The white mass</b> is the organised opposition. The number on it is its size.</li>
     <li><b>The dice.</b> Every quarter of a year the dice are rolled once. If they fall against you, the opposition topples you and the game is over. The taller the opposition stands, the bigger that risk. Every choice tells you its risk before you tap it.</li>
     <li><b>The treasury.</b> Power pays you 15 every quarter. Calling out the police and courts costs 4 each time, and 5 for every quarter they stay out. Sending them home is free. If you still rule at the end of year 20 the throne is safe, and you get 150 on top.</li>
-    <li><b>Each round has two decisions.</b> First: how tall do you let the opposition grow before you call out the police? Waiting is free, but it is risky. Second: how far do you press the opposition down before you send the police home? Pressing further takes longer and costs more.</li>
+    <li><b>Every turn is the same choice: wait, or crack down.</b> Waiting half a year is free and pays, but the opposition grows and so does the risk. If you crack down, you also choose how far: until the opposition is at 10, at 5 or at 3. Pressing further takes longer and costs more. Then the police go home, and you choose again.</li>
     <li><b>Yellow</b> is a crackdown. A yellow band marks every quarter the police were out.</li>
     <li><b>The grey roof</b> is the base: the halls, papers, unions and money the opposition grows back from. It is also the most the opposition can ever stand. Decrees close a piece of it every year, whatever you do, so the roof only ever comes down.</li>
     <li><b>The dotted yellow line</b> is the floor: as low as the police can press the opposition. Small groups are hard to find, and they grow back from the base. The floor sinks as the roof sinks.</li>
     <li><b>The grey slab</b> at the bottom is the end of the opposition. Once it is pressed down to the slab, or the roof has come down to the slab, it falls apart for good and nobody can topple you any more.</li>
-    <li><b>The last decision.</b> One day the roof is so low that the opposition cannot grow back as it used to. Then you choose one last time, and the game plays out to the end.</li>
+    <li><b>The last decision.</b> One day the roof is so low that the opposition cannot grow back as it used to. From then on you can wait, crack down until the opposition is finished, or let it be to the end. The last crackdown gets cheaper the longer you wait, but the dice keep rolling.</li>
   </ul>
   <button class="slab" data-close>Back</button>
 </section>
@@ -269,6 +270,12 @@ function paint(cx, W, H, R, o){
     o.levels.forEach(function(v){ var yl = fy(v); cx.beginPath(); cx.moveTo(x0, yl); cx.lineTo(x0 + (left?-30:30), yl); cx.stroke(); cx.textAlign = left ? 'right' : 'left'; cx.fillText(n100(v), x0 + (left?-34:34), yl+4); });
     cx.restore();
   }
+  // where half a year of waiting would lead
+  if (o.aim) {
+    var ax = X(o.aim.t), ay = fy(o.aim.x);
+    cx.save(); cx.setLineDash([2,3]); cx.strokeStyle = BONE; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(X(tNow), fy(R.x)); cx.lineTo(ax, ay); cx.stroke();
+    cx.setLineDash([]); cx.fillStyle = SOOT; cx.beginPath(); cx.arc(ax, ay, 4, 0, 6.3); cx.fill(); cx.stroke(); cx.restore();
+  }
   // where the player was toppled
   if (o.toppledAt) {
     var xt = X(o.toppledAt); cx.fillStyle = BONE; cx.fillRect(xt-1, 0, 2, slabY);
@@ -301,7 +308,7 @@ if (window.ResizeObserver) new ResizeObserver(function(){ if ($('play').classLis
 
 function begin(e){
   eyes = e; S = M.takeover(e); rng = makeRng(); acc = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; }
-  G = { phase:'brief', levels:null, mv:null, seg:null, toppled:null, ghost:null, last:null, rounds:0, first:{A:true,B:true}, stamp:null, endT:null };
+  G = { phase:'brief', levels:null, mv:null, seg:null, toppled:null, ghost:null, last:null, rounds:0, first:{turn:true,last:true}, lastPhase:false, turns:0, aim:null, stamp:null, endT:null };
   $('pips').innerHTML = ''; $('dice').hidden = true; $('card').className = ''; cv.className = '';
   show('play'); size(); brief1();
 }
@@ -309,7 +316,7 @@ function treasuryNow(){ return M.treasury(S) + (G.paid || 0); }
 function render(){
   if (!S) return;
   $('yr').textContent = yearOf(S.t); $('qq').textContent = 'Q'+qOf(S.t); $('tre').textContent = coins(treasuryNow());
-  paint(ctx, W, H, S, { t0:S.t0, levels:G.levels, toppledAt:G.toppled ? G.toppled.t : null, stamp:G.stamp, recordLabel: G.phase==='brief' ? 'THE RECORD' : 'BEFORE YOU', present: G.phase!=='brief' });
+  paint(ctx, W, H, S, { t0:S.t0, levels:G.levels, aim:(G.phase==='turn' ? G.aim : null), toppledAt:G.toppled ? G.toppled.t : null, stamp:G.stamp, recordLabel: G.phase==='brief' ? 'THE RECORD' : 'BEFORE YOU', present: G.phase!=='brief' });
 }
 function setCard(html, cls){ var c = $('card'); c.className = cls || ''; c.innerHTML = html; }
 function say(t){ $('said').innerHTML = t; }
@@ -334,63 +341,73 @@ function brief2(){
   window.scrollTo(0,0);
 }
 
-// ----- a round: how tall, then how far down -----
-function optionLine(parts){ return parts.join(' · '); }
-function cardA(){
-  var pvs = GC.growTo.map(function(l){ return M.preview(S, M.moveGrow(l)); });
-  if (!pvs[1].reached) { cardLast(); return; }
-  G.phase = 'A'; G.rounds++; G.levels = GC.growTo.filter(function(l, i){ return pvs[i].reached; });
-  G.opts = GC.growTo.map(function(l, i){ return { mv:M.moveGrow(l), pv:pvs[i] }; });
-  var h = '<p class="ask">'+(G.first.A ? '<b>The police are at home.</b> Waiting is free and you collect 15 a quarter. But the dice are rolled every quarter, and the taller the opposition, the bigger the risk of being toppled. ' : '<b>The police are at home.</b> ')+'How tall do you let the opposition grow before you call them out?</p>';
-  G.opts.forEach(function(o, i){
-    var l = n100(GC.growTo[i]);
-    if (o.pv.reached) h += '<button class="opt" data-i="'+i+'"><b>Until it stands at '+l+'</b><small>'+optionLine(['quiet for '+dur(o.pv.dt), 'collect '+coins(o.pv.income), 'risk '+pct(o.pv.risk)])+'</small></button>';
-    else h += '<button class="opt" disabled><b>Until it stands at '+l+'</b><small>not possible any more: the roof is too low for the opposition to grow that tall</small></button>';
-  });
-  G.first.A = false; setCard(h); render();
+// ----- one card every time: wait half a year, or crack down until -----
+function line(parts){ return parts.join(' · '); }
+function pressText(pv){
+  if (pv.reached) return line(['takes '+dur(pv.dt), 'costs '+coins(pv.cost), 'risk '+pct(pv.risk)]);
+  if (pv.over) return line(['the police stay out for '+dur(pv.dt)+', until the opposition is finished in year '+yearOf(pv.tEnd), 'costs '+coins(pv.cost), 'risk '+pct(pv.risk)]);
+  return line(['the police cannot press it that low before the end of year '+Y_END, 'costs '+coins(pv.cost), 'risk '+pct(pv.risk)]);
 }
-function cardB(){
-  G.phase = 'B'; G.levels = GC.pressTo.slice();
-  G.opts = GC.pressTo.map(function(l){ var mv = M.movePress(l); return { mv:mv, pv:M.preview(S, mv) }; });
-  var h = '<p class="ask">'+(G.first.B ? '<b>You call out the police.</b> That costs 4, and 5 more for every quarter they stay out. A big opposition shrinks fast, a small one hardly at all: the dotted yellow line is as low as the police can press it. ' : '<b>You call out the police.</b> ')+'How far do you press the opposition down before you send them home?</p>';
-  G.opts.forEach(function(o, i){
-    var l = n100(GC.pressTo[i]), pv = o.pv, where = pv.reached ? 'Down to '+l : 'Down to '+l;
-    var parts = pv.reached ? ['takes '+dur(pv.dt), 'costs '+coins(pv.cost), 'risk '+pct(pv.risk)]
-      : (pv.over ? ['the police stay out for '+dur(pv.dt)+', until the opposition is finished in year '+yearOf(pv.tEnd), 'costs '+coins(pv.cost), 'risk '+pct(pv.risk)]
-                 : ['the police cannot press it that low before the end of year '+Y_END, 'costs '+coins(pv.cost), 'risk '+pct(pv.risk)]);
-    h += '<button class="opt'+(i===0?'':'')+'" data-i="'+i+'"><b>'+where+'</b><small>'+optionLine(parts)+'</small></button>';
-  });
-  G.first.B = false; setCard(h); render();
+function waitOption(){
+  var mv = M.moveWait(Math.min(END, S.t + GC.waitQuarters)), pv = M.preview(S, mv);
+  return { key:'wait', mv:mv, pv:pv };
 }
-// ----- the last decision -----
-function cardLast(){
-  G.phase = 'last'; G.levels = null;
+function waitLabel(pv){ return pv.dt > GC.waitQuarters - 0.01 ? 'Wait half a year' : 'Wait to the end of year '+Y_END; }
+function goesTo(pv){ var a = n100(S.x), b = n100(pv.x1); return b > a ? 'the opposition grows to about '+b : (b < a ? 'the opposition sinks to about '+b : 'the opposition stays at about '+b); }
+function card(){
+  if (!G.lastPhase && !S.on && !M.preview(S, M.moveGrow(GC.growTo[1])).reached) enterLast();
+  if (G.lastPhase) { cardLast(); return; }
+  G.phase = 'turn'; G.turns++;
+  var w = waitOption(), opts = [w];
+  GC.pressTo.forEach(function(l){ if (S.x > l + 0.005) { var mv = M.movePress(l); opts.push({ key:'press', level:l, mv:mv, pv:M.preview(S, mv) }); } });
+  G.opts = opts; G.levels = opts.filter(function(o){ return o.key==='press'; }).map(function(o){ return o.level; }); G.aim = { t:w.pv.tEnd, x:w.pv.x1 };
+  var h = '<p class="ask"><b>The opposition stands at '+n100(S.x)+'.</b> '
+    + (G.first.turn ? 'The police are at home. Do you wait, or do you call them out? Calling them out costs 4, and 5 more for every quarter they stay out. A big opposition shrinks fast, a small one hardly at all: the dotted yellow line is as low as the police can press it.' : 'Do you wait, or do you call out the police?')+'</p>';
+  opts.forEach(function(o, i){
+    if (o.key==='wait') h += '<button class="opt" data-i="'+i+'"><b>'+waitLabel(o.pv)+'</b><small>'+line(['collect '+coins(o.pv.income), goesTo(o.pv), 'risk '+pct(o.pv.risk)])+'</small></button>';
+    else h += '<button class="opt crack" data-i="'+i+'"><b>Crack down until it is at '+n100(o.level)+'</b><small>'+pressText(o.pv)+'</small></button>';
+  });
+  G.first.turn = false; setCard(h); render();
+}
+// ----- the last decision: the roof is too low for another wave -----
+function enterLast(){
+  G.lastPhase = true;
   var lb = M.preview(S, M.moveLetBe()), launchK = Math.min(S.K, M.frontier(S.s) + GC.finalMargin), waitQ = (S.K - launchK)/C.theta;
-  var roads = [{ key:'letbe', mv:M.moveLetBe(), name:'Let it be' }, { key:'now', mv:M.moveFinish(1), name:'Crack down now' }];
-  if (waitQ >= 1 && isFinite(launchK)) roads.push({ key:'later', mv:M.moveFinish(launchK), name:'Wait, then crack down' });
-  roads.forEach(function(r){ r.pv = M.preview(S, r.mv); r.ex = M.expect(S, r.mv.on); });
-  G.last = { t:S.t, x:S.x, K:S.K, treasury:M.treasury(S), peak:lb.peak, tPeak:lb.tPeak, roads:roads, chosen:null };
-  G.opts = roads;
-  var rising = lb.peak > S.x + 0.005;
-  var h = '<p class="ask"><b>The last decision.</b> Something has changed. The roof has come down so far that the opposition cannot grow back to '+n100(GC.growTo[1])+' any more. '
-    + (rising ? 'Left alone, it will rise to about '+Math.floor(100*lb.peak)+' by year '+yearOf(lb.tPeak)+' and then sink by itself, as the roof sinks.' : 'Left alone, it will only sink from here, as the roof sinks.')+' What do you do?</p>';
-  roads.forEach(function(r, i){
-    var pv = r.pv, txt;
-    if (r.key==='letbe') txt = 'Never call out the police again. The decrees finish the opposition at the end of year '+Y_END+'. Costs nothing. Risk of being toppled: '+pct(pv.risk)+'.';
-    else if (r.key==='now') txt = 'Police out from now until the opposition is finished'+(pv.over && pv.cause==='stock' ? ', in year '+yearOf(pv.tEnd) : ', which takes to the end of year '+Y_END)+'. Costs '+coins(pv.cost)+'. Risk of being toppled: '+pct(pv.risk)+'.';
-    else txt = 'Wait until year '+yearOf(pv.tOn)+', when the floor has nearly reached the slab. Then police out until the opposition is finished, in year '+yearOf(pv.tEnd)+'. Costs '+coins(pv.cost)+'. Risk of being toppled: '+pct(pv.risk)+'.';
-    h += '<button class="opt" data-i="'+i+'"><b>'+r.name+'</b><small>'+txt+'</small></button>';
+  var roads = [{ key:'letbe', mv:M.moveLetBe(), name:'Let it be' }, { key:'now', mv:M.moveFinish(1), name:'Crack down at once' }];
+  if (waitQ >= 1 && isFinite(launchK)) roads.push({ key:'later', mv:M.moveFinish(launchK), name:'' });
+  roads.forEach(function(r){ r.pv = M.preview(S, r.mv); r.ex = M.expect(S, r.mv.on); if (r.key==='later') r.name = 'Wait until year '+yearOf(r.pv.tOn)+', then crack down'; });
+  G.last = { t:S.t, S0:M.cloneState(S), treasury:M.treasury(S), peak:lb.peak, tPeak:lb.tPeak, rising: lb.peak > S.x + 0.005, roads:roads, choice:null, tChoice:null };
+}
+function cardLast(){
+  G.phase = 'turn'; G.turns++; G.levels = null;
+  var L = G.last, opts = [], w = null;
+  if (S.t < END - 0.05) { w = waitOption(); opts.push(w); }
+  var fin = { key:'finish', mv:M.moveFinish(1) }; fin.pv = M.preview(S, fin.mv); opts.push(fin);
+  var lb = { key:'letbe', mv:M.moveLetBe() }; lb.pv = M.preview(S, lb.mv); opts.push(lb);
+  G.opts = opts; G.aim = w ? { t:w.pv.tEnd, x:w.pv.x1 } : null;
+  var h = '<p class="ask">';
+  if (G.first.last) say('');
+  if (G.first.last) h += '<b>The last decision.</b> Something has changed. The roof has come down so far that the opposition cannot grow back to '+n100(GC.growTo[1])+' any more. '
+    + (L.rising ? 'Left alone, it will rise to about '+Math.floor(100*L.peak)+' by year '+yearOf(L.tPeak)+' and then sink by itself, as the roof sinks.' : 'Left alone, it will only sink from here, as the roof sinks.')
+    + ' A last crackdown gets cheaper the longer you wait, because the floor is sinking too. But while you wait, the dice keep rolling.';
+  else h += '<b>The last decision is still open.</b> The opposition stands at '+n100(S.x)+'. Wait again, crack down, or let it be?';
+  h += '</p>';
+  opts.forEach(function(o, i){
+    var pv = o.pv;
+    if (o.key==='wait') h += '<button class="opt" data-i="'+i+'"><b>'+waitLabel(pv)+'</b><small>'+line(['collect '+coins(pv.income), goesTo(pv), 'risk '+pct(pv.risk), 'then decide again'])+'</small></button>';
+    else if (o.key==='finish') h += '<button class="opt crack" data-i="'+i+'"><b>Crack down until they are finished</b><small>'+(pv.over && pv.cause==='stock' ? line(['police out until year '+yearOf(pv.tEnd), 'costs '+coins(pv.cost), 'risk '+pct(pv.risk)]) : line(['the police would be out to the end of year '+Y_END, 'costs '+coins(pv.cost), 'risk '+pct(pv.risk)]))+'</small></button>';
+    else h += '<button class="opt" data-i="'+i+'"><b>Let it be to the end</b><small>'+line(['never call out the police again', 'costs nothing', 'risk '+pct(pv.risk), 'no taking it back'])+'</small></button>';
   });
-  say(''); $('dice').hidden = true; setCard(h, 'last'); cv.className = 'last'; render();
+  G.first.last = false; $('dice').hidden = $('pips').children.length === 0; setCard(h, 'last'); cv.className = 'last'; render();
 }
 
 // ----- a move plays out, one roll of the dice every quarter -----
 function go(mv, pv, el){
-  G.phase = 'anim'; G.mv = mv; G.levels = null; G.qps = (mv.kind==='letbe' || mv.kind==='finish') ? GC.quartersPerSecondLast : GC.quartersPerSecond;
+  G.phase = 'anim'; G.mv = mv; G.levels = null; G.aim = null; G.qps = (mv.kind==='letbe' || mv.kind==='finish') ? GC.quartersPerSecondLast : GC.quartersPerSecond;
   G.seg = { kind:mv.kind, t0:S.t, x0:S.x, H0:S.H, bill0:S.bill, rolls:0, rollH:S.H, rollT:S.t, pv:pv };
   $('pips').innerHTML = ''; $('dice').hidden = false;
   var bs = $('card').querySelectorAll('.opt'), bi; for (bi=0;bi<bs.length;bi++) bs[bi].disabled = true; if (el) el.classList.add('picked');
-  say(mv.kind==='grow' ? 'The police stay at home. The dice are rolling.' : mv.kind==='press' ? 'The police are out. The dice are rolling.' : 'The years run on. The dice are rolling.');
+  say(mv.kind==='wait' ? 'The police stay at home. The dice are rolling.' : mv.kind==='press' ? 'The police are out. The dice are rolling.' : 'The years run on. The dice are rolling.');
   acc = 0; last = performance.now(); if (!raf) raf = requestAnimationFrame(frame);
 }
 function roll(){
@@ -416,7 +433,7 @@ function frame(ts){
 function segWords(){
   var sg = G.seg, d = S.t - sg.t0, a = n100(sg.x0), b = n100(S.x), cost = C.coin*(S.bill - sg.bill0), inc = C.coin*C.v*d;
   var dice = (sg.rolls===1 ? 'One roll' : num(sg.rolls).charAt(0).toUpperCase()+num(sg.rolls).slice(1)+' rolls')+' of the dice, and you are still in power.';
-  if (sg.kind==='grow') return 'Quiet for '+dur(d)+'. The opposition grew from '+a+' to '+b+'. You collected '+coins(inc)+'. '+dice;
+  if (sg.kind==='wait') return 'Quiet for '+dur(d)+'. The opposition '+(b > a ? 'grew from '+a+' to '+b : (b < a ? 'sank from '+a+' to '+b : 'stayed at '+b))+'. You collected '+coins(inc)+'. '+dice;
   if (sg.kind==='press') return 'Crackdown for '+dur(d)+'. The opposition went from '+a+' down to '+b+'. You collected '+coins(inc)+' and paid the police '+coins(cost)+'. '+dice;
   return '';
 }
@@ -424,8 +441,8 @@ function endMove(){
   var sg = G.seg;
   if (S.over || S.t >= END - 1e-9) { finale(); return; }
   say(segWords());
-  if (sg.kind==='grow') cardB();
-  else { M.step(S, false); cardA(); }          // the police go home: the crackdown is closed in the record
+  if (sg.kind==='press') M.step(S, false);     // the police go home: the crackdown is closed in the record
+  card();
 }
 function toppled(){
   G.ghost = M.expect(S, function(R){ return M.planMode(R, eyes); }).state;      // what would have come, had the dice not fallen
@@ -445,11 +462,12 @@ function finale(){
 }
 $('card').addEventListener('click', function(e){
   var a = e.target.closest('[data-act]'), o = e.target.closest('.opt[data-i]');
-  if (a) { var k = a.getAttribute('data-act'); if (k==='brief2') brief2(); else if (k==='start') { say('The regime is yours. The first decision:'); cardA(); } else if (k==='verdict') verdict(); return; }
+  if (a) { var k = a.getAttribute('data-act'); if (k==='brief2') brief2(); else if (k==='start') { say('The regime is yours.'); card(); } else if (k==='verdict') verdict(); return; }
   if (o && G.opts) {
     var c = G.opts[+o.getAttribute('data-i')]; if (!c) return;
-    if (G.phase==='last') G.last.chosen = c.key;
-    if (G.phase==='A' || G.phase==='B' || G.phase==='last') go(c.mv, c.pv, o);
+    if (G.phase!=='turn') return;
+    if (G.lastPhase && (c.key==='finish' || c.key==='letbe')) { G.last.choice = c.key; G.last.tChoice = S.t; }
+    go(c.mv, c.pv, o);
   }
 });
 $('bStart').addEventListener('click', function(){ begin('mid'); });
@@ -497,15 +515,20 @@ function verdict(){
     if (k.ending==='surprise') rest = 'a long quiet of '+dur(k.lastLull)+' with nobody arrested, in which the opposition rises less far than before and then begins to sink. Then one last crackdown, '+dur(k.grind)+' long, finishes it in year '+yearOf(k.collapse)+'.';
     else if (k.ending==='silent') rest = 'no last crackdown at all: '+dur(k.lastLull)+' with nobody arrested, until the opposition falls apart by itself at the end of year '+Y_END+'.';
     else rest = 'one crackdown that starts like the others and does not stop, '+dur(k.grind)+' long, until the opposition is finished in year '+yearOf(k.collapse)+'.';
-    h += '<p>The pale part is what you never saw: the years after your fall, had you stayed in power and ruled on as the paper\'s regime does. '+(G.last ? 'After your last decision' : 'First more waves like the ones you played. Then')+' '+rest+'</p>';
+    h += '<p>The pale part is what you never saw: the years after your fall, had you stayed in power and ruled on as the paper\'s regime does. '+(G.last ? 'From the last decision on:' : 'First more waves of crackdowns. Then')+' '+rest+'</p>';
   }
   // the last decision
   if (G.last) {
-    var L = G.last, evs = L.roads.map(function(r){ return L.treasury + r.ex.ev; }), close = (Math.max.apply(null, evs) - Math.min.apply(null, evs)) / Math.max.apply(null, evs) < 0.08;
-    h += '<h3>The last decision</h3><p>In year '+yearOf(L.t)+' the roof was too low for another wave, and you had '+num(L.roads.length)+' roads. This is what each was worth at that moment.</p>';
+    var L = G.last, rows = L.roads.map(function(r){ return { key:r.key, name:r.name, ex:r.ex, you:false }; });
+    var waited = L.tChoice !== null && L.tChoice - L.t > 0.01;
+    if (L.choice==='letbe' || (!L.choice && !fell)) rows[0].you = true;                       // waiting and then letting it be is letting it be
+    else if (L.choice==='finish' && !waited) rows[1].you = true;
+    else if (L.choice==='finish') { var tc = L.tChoice; rows.push({ key:'you', name:'Waited until year '+yearOf(tc)+', then cracked down', ex:M.expect(L.S0, function(R){ return R.on || R.t >= tc - 1e-9; }), you:true }); }
+    var evs = rows.map(function(r){ return L.treasury + r.ex.ev; }), ref = evs.slice(0, L.roads.length), close = (Math.max.apply(null, ref) - Math.min.apply(null, ref)) / Math.max.apply(null, ref) < 0.08;
+    h += '<h3>The last decision</h3><p>In year '+yearOf(L.t)+' the roof was too low for another wave. From then on the only question was whether to crack down one last time, and when. This is what each road was worth at that moment.'+(!L.choice && fell ? ' You were still waiting when you were toppled.' : '')+'</p>';
     h += '<table class="tbl"><tr><th></th><th>risk</th><th>police cost</th><th>treasury on average</th></tr>';
-    L.roads.forEach(function(r, i){ h += '<tr'+(r.key===L.chosen?' class="you"':'')+'><td>'+r.name+(r.key===L.chosen?' (you)':'')+'</td><td>'+Math.round(100*r.ex.risk)+'%</td><td>'+coins(r.ex.cost)+'</td><td>'+coins(evs[i])+'</td></tr>'; });
-    h += '</table><p class="dim" style="font-size:14px"><b>Risk:</b> the chance of being toppled from there to the end. <b>Treasury on average:</b> what the road pays in the end, averaged over good luck and bad.</p>';
+    rows.forEach(function(r, i){ h += '<tr'+(r.you?' class="you"':'')+'><td>'+r.name+(r.you?' (you)':'')+'</td><td>'+Math.round(100*r.ex.risk)+'%</td><td>'+coins(r.ex.cost)+'</td><td>'+coins(evs[i])+'</td></tr>'; });
+    h += '</table><p class="dim" style="font-size:14px"><b>Risk:</b> the chance of being toppled from there to the end. <b>Treasury on average:</b> what the road pays in the end, averaged over good luck and bad.'+(L.roads.length > 2 ? ' The third road is about when the paper\'s regime cracks down.' : '')+'</p>';
     h += close ? '<p>Look at the last column: the roads pay almost the same. One buys safety with money. Another saves the money and risks the throne. That is the paper\'s point about the last quiet. A regime that does nothing here is not being mild. It is letting its decrees do the work.</p>'
                : '<p>With '+POLICE[eyes].name+' the roads are not worth the same: '+(eyes==='sharp' ? 'sharp police can finish a weakened opposition quickly, so cracking down is cheap.' : 'clumsy police would have to stay out for years, so the last crackdown is not worth its price.')+' The paper finds the same: how the story ends depends on how well the police can find people.</p>';
   } else {

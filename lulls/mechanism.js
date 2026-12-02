@@ -51,11 +51,13 @@ var CONFIG = {
     bonus: 15,                   // paid once for still ruling at the end (150 on screen). The paper values a secure throne at v/rho and
                                  //   counts later periods for less; the game counts every quarter alike, and this sum is chosen so that
                                  //   the last decision is as close a call in the game as it is in the paper (calibration.js checks it)
-    growTo: [0.12, 0.18, 0.25],  // the sizes at which the player may call out the police
-    pressTo: [0.10, 0.05, 0.03], // the sizes at which the player may send them home
+    waitQuarters: 2,             // one turn of waiting is half a year
+    growTo: [0.12, 0.18, 0.25],  // the middle size is the yardstick for the last decision: it begins when the opposition can no
+                                 //   longer grow back to it (the paper's ordinary launches come at 0.20 falling to 0.18)
+    pressTo: [0.10, 0.05, 0.03], // "crack down until": the sizes at which the player may send the police home
     finalMargin: 0.013,          // "wait, then crack down": the last crackdown starts when the base is this far above the frontier K*
                                  //   (the paper's benchmark launches at 0.118 against K* = 0.105)
-    quartersPerSecond: 5,        // how fast a move plays out on screen
+    quartersPerSecond: 3.5,      // how fast a move plays out on screen
     quartersPerSecondLast: 9     // the same after the last decision
   }
 };
@@ -222,6 +224,7 @@ function takeover(key) {
 // A move is a rule for the apparatus and a condition that ends it.
 function moveGrow(level) { return { kind: 'grow', level: level, on: function () { return false; }, done: function (S) { return S.x >= level; } }; }
 function movePress(level) { return { kind: 'press', level: level, on: function () { return true; }, done: function (S) { return S.x <= level; } }; }
+function moveWait(tEnd) { return { kind: 'wait', tEnd: tEnd, on: function () { return false; }, done: function (S) { return S.t >= tEnd - 1e-9; } }; }
 function moveLetBe() { return { kind: 'letbe', on: function () { return false; }, done: function () { return false; } }; }
 function moveFinish(launchK) { return { kind: 'finish', launchK: launchK, on: function (S) { return S.on || S.K <= launchK; }, done: function () { return false; } }; }
 // What a move would do if the regime is not toppled on the way: the same steps the game then takes.
@@ -261,7 +264,7 @@ var API = { CONFIG: CONFIG, regrow: regrow, removal: removal, hazard: hazard, fr
   newState: newState, step: step, advance: advance, ordersMode: ordersMode, planMode: planMode, run: run,
   runPlan: runPlan, runNever: runNever, runAlways: runAlways, survival: survival, ceiling: ceiling, share: share,
   classify: classify, hundred: hundred, screenNumbers: screenNumbers, Hat: Hat,
-  cloneState: cloneState, takeover: takeover, moveGrow: moveGrow, movePress: movePress, moveLetBe: moveLetBe, moveFinish: moveFinish,
+  cloneState: cloneState, takeover: takeover, moveGrow: moveGrow, moveWait: moveWait, movePress: movePress, moveLetBe: moveLetBe, moveFinish: moveFinish,
   preview: preview, treasury: treasury, endPay: endPay, expect: expect, topples: topples };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.MECH = API;
 })(typeof window !== 'undefined' ? window : this);
