@@ -1,6 +1,6 @@
 # The Last Lull — design memo
 
-> **Read sections 21 and 22 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
+> **Read sections 21 to 23 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
 
 ## 0. Given
 
@@ -199,4 +199,18 @@ Reading it. Some ways go wrong, each for a reason the paper names: never strikin
 **Cost.** More taps: about fourteen before the last quiet and up to eight in it, each quick; forty random games averaged ten. One tap per wave is obvious (waiting when the opposition has just been pressed down).
 
 `calibration.js`: 67 checks.
+
+## 23. Evening of 2 December 2026: the author's seven points
+
+1. **White on a wall.** "The white mass is the opposition" was hard to read against the brick roof, and the roof, drawn to year 20, foreshadowed the path. Now the roof is a band of concrete over the opposition and is drawn, like the floor, **only as far as today**; the future of the picture is blank. (The paper's regime knows theta; About says the game hides it.)
+2. **Buttons:** Begin, Go on, Take over.
+3. **One sum on every choice:** *collect 17 − police 4+6 = net +7*: what power pays over the stretch, the call-out plus the time out, what is left. The parts are rounded once (`moveMoney`) and the treasury is booked in those same whole coins, so the screen always adds up; a move is off the model's exact figure by at most a coin or so. Choices that run to the end are summed to the end of year 20. Calibration checks that a crackdown costs 4 + 5 a quarter and that the sum adds up.
+4. **How costs arise** is said on the deal card, on the first turn and in Help: 4 per call-out, 5 per quarter out, so a deeper crackdown costs more only because it lasts longer; 15 a quarter is collected whatever you do.
+5. **A crackdown is always possible.** The depth menu had run out after a deep crackdown, which looked like a result of the paper imposed on the player. Depths are now 10 and 5, and *Crack down for half a year* is always on offer, also in the last quiet. On a small opposition it shows the stall at its price.
+6. **Risk** is compound: the chance that at least one of the move's quarterly rolls falls against the player. Said on the deal card, the first turn and in Help; checked in calibration.
+7. **Remnants of the hundred countries** in the verdict ("43 times in 100") are gone: chances are percentages.
+
+**Open, raised by the author the same evening:** the last column of the verdict's table (*treasury on average*) and, behind it, whether the game's score should be the paper's own objective function. Not built; under discussion.
+
+`calibration.js`: 69 checks.
 

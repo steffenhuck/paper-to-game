@@ -106,6 +106,10 @@ out.push(''); out.push('== The game: takeover in year 7, moves, treasury (ours; 
     is('three half-years of waiting from the takeover take the opposition to about 10, 18 and 24', Math.abs(sizes[0] - 0.10) < 0.01 && Math.abs(sizes[1] - 0.18) < 0.01 && Math.abs(sizes[2] - 0.24) < 0.01, sizes.map(x => x.toFixed(3)).join(', ')); }
   { const c0 = M.preview(S, M.moveFinish(1)).cost, R = M.cloneState(S); const mv = M.moveWait(R.t + 12); while (!mv.done(R)) M.step(R, false); const c1 = M.preview(R, M.moveFinish(1)).cost;
     is('in the last quiet a last crackdown gets cheaper with waiting', c1 < c0 - 20, 'at once ' + c0.toFixed(0) + ', after three years ' + c1.toFixed(0)); }
+  { const pv = M.preview(M.cloneState((() => { const R = M.cloneState(T); const mv = M.moveWait(R.t + 4); while (!mv.done(R)) M.step(R, false); return R; })()), M.movePress(0.05)), m = M.moveMoney(C, pv.dt, pv.cost, pv.calls);
+    is('a crackdown costs 4 to call out and 5 a quarter out, and the screen\'s sum adds up', pv.calls === 1 && Math.abs(pv.cost - (4 + 5 * pv.dt)) < 0.01 && m.call === 4 && m.net === m.collect - m.call - m.run, 'for ' + pv.dt.toFixed(2) + ' quarters: collect ' + m.collect + ', police ' + m.call + '+' + m.run + ', net ' + m.net); }
+  { const R = M.cloneState(T), pv = M.preview(R, M.moveWait(R.t + 2)); let q = 1, h0 = R.H; for (let i = 0; i < 2; i++) { const mv = M.moveWait(R.t + 1); while (!mv.done(R)) M.step(R, false); q *= Math.exp(-(R.H - h0)); h0 = R.H; }
+    is('the risk on a button is its quarterly rolls taken together', Math.abs((1 - q) - pv.risk) < 1e-9, 'half a year: ' + (100 * pv.risk).toFixed(2) + ' percent'); }
   is('dice: a certain hazard topples, none does not', M.topples(50, 0.999) && !M.topples(0, 0));
   for (const e of ['dull', 'sharp']) { const Te = M.takeover(e), Ee = M.expect(Te, st => M.planMode(st, e)); out.push('  ' + e + ': takeover in period ' + Te.t0.toFixed(1) + ', the plan from there: risk ' + Math.round(100 * Ee.risk) + ', cost ' + Ee.cost.toFixed(0) + ', average ' + Ee.ev.toFixed(0)); }
 }

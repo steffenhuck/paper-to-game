@@ -54,7 +54,8 @@ var CONFIG = {
     waitQuarters: 2,             // one turn of waiting is half a year
     growTo: [0.12, 0.18, 0.25],  // the middle size is the yardstick for the last decision: it begins when the opposition can no
                                  //   longer grow back to it (the paper's ordinary launches come at 0.20 falling to 0.18)
-    pressTo: [0.10, 0.05, 0.03], // "crack down until": the sizes at which the player may send the police home
+    pressTo: [0.10, 0.05],       // "crack down until": the sizes at which the player may send the police home; a crackdown
+                                 //   of half a year, whatever the size, is always on offer as well
     finalMargin: 0.013,          // "wait, then crack down": the last crackdown starts when the base is this far above the frontier K*
                                  //   (the paper's benchmark launches at 0.118 against K* = 0.105)
     quartersPerSecond: 3.5,      // how fast a move plays out on screen
@@ -225,6 +226,7 @@ function takeover(key) {
 function moveGrow(level) { return { kind: 'grow', level: level, on: function () { return false; }, done: function (S) { return S.x >= level; } }; }
 function movePress(level) { return { kind: 'press', level: level, on: function () { return true; }, done: function (S) { return S.x <= level; } }; }
 function moveWait(tEnd) { return { kind: 'wait', tEnd: tEnd, on: function () { return false; }, done: function (S) { return S.t >= tEnd - 1e-9; } }; }
+function moveOut(tEnd) { return { kind: 'press', tEnd: tEnd, on: function () { return true; }, done: function (S) { return S.t >= tEnd - 1e-9; } }; }
 function moveLetBe() { return { kind: 'letbe', on: function () { return false; }, done: function () { return false; } }; }
 function moveFinish(launchK) { return { kind: 'finish', launchK: launchK, on: function (S) { return S.on || S.K <= launchK; }, done: function () { return false; } }; }
 // What a move would do if the regime is not toppled on the way: the same steps the game then takes.
@@ -239,7 +241,7 @@ function preview(S0, mv) {
     prev = S.x;
   }
   return { reached: reached, dt: S.t - S0.t, tEnd: S.t, risk: 1 - Math.exp(-(S.H - S0.H)), cost: P.coin * (S.bill - S0.bill),
-    income: P.coin * P.v * (S.t - S0.t), x1: S.x, over: S.over, cause: S.cause, peak: peak, tPeak: tPeak, tOn: tOn };
+    income: P.coin * P.v * (S.t - S0.t), calls: S.launches - S0.launches, x1: S.x, over: S.over, cause: S.cause, peak: peak, tPeak: tPeak, tOn: tOn };
 }
 // The treasury: power pays v every quarter, the apparatus costs what the paper says, nothing is discounted.
 function treasury(S) { var P = S.P; return P.coin * (P.v * (S.t - S.t0) - (S.bill - S.bill0)); }
@@ -257,6 +259,13 @@ function expect(S0, rule) {
   w = Math.exp(-(S.H - S0.H));
   return { ev: v + w * endPay(S), risk: 1 - w, cost: P.coin * (S.bill - S0.bill), tEnd: S.t, cause: S.cause, state: S };
 }
+// The money of one move, in whole coins, as the screen shows it and as the treasury books it: what power paid over the
+// stretch, the call-outs, the running cost of the time out, and what is left. Rounding each part once keeps the sums on
+// screen exact; against the model's own figures a move is off by less than one and a half coins.
+function moveMoney(P, dt, costCoin, calls) {
+  var collect = Math.round(P.coin * P.v * dt), call = Math.round(P.coin * P.kappa) * calls, run = Math.max(0, Math.round(costCoin) - call);
+  return { collect: collect, call: call, run: run, net: collect - call - run };
+}
 // One roll of the dice for a stretch of time in which the hazard added up to h: toppled if u falls under the chance.
 function topples(h, u) { return u < 1 - Math.exp(-h); }
 
@@ -264,7 +273,7 @@ var API = { CONFIG: CONFIG, regrow: regrow, removal: removal, hazard: hazard, fr
   newState: newState, step: step, advance: advance, ordersMode: ordersMode, planMode: planMode, run: run,
   runPlan: runPlan, runNever: runNever, runAlways: runAlways, survival: survival, ceiling: ceiling, share: share,
   classify: classify, hundred: hundred, screenNumbers: screenNumbers, Hat: Hat,
-  cloneState: cloneState, takeover: takeover, moveGrow: moveGrow, moveWait: moveWait, movePress: movePress, moveLetBe: moveLetBe, moveFinish: moveFinish,
+  cloneState: cloneState, takeover: takeover, moveGrow: moveGrow, moveWait: moveWait, moveOut: moveOut, movePress: movePress, moveMoney: moveMoney, moveLetBe: moveLetBe, moveFinish: moveFinish,
   preview: preview, treasury: treasury, endPay: endPay, expect: expect, topples: topples };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.MECH = API;
 })(typeof window !== 'undefined' ? window : this);
