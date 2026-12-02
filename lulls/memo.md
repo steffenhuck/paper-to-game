@@ -1,6 +1,6 @@
 # The Last Lull — design memo
 
-> **Read sections 21 to 23 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
+> **Read sections 21 to 24 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
 
 ## 0. Given
 
@@ -210,7 +210,23 @@ Reading it. Some ways go wrong, each for a reason the paper names: never strikin
 6. **Risk** is compound: the chance that at least one of the move's quarterly rolls falls against the player. Said on the deal card, the first turn and in Help; checked in calibration.
 7. **Remnants of the hundred countries** in the verdict ("43 times in 100") are gone: chances are percentages.
 
-**Open, raised by the author the same evening:** the last column of the verdict's table (*treasury on average*) and, behind it, whether the game's score should be the paper's own objective function. Not built; under discussion.
+**Raised by the author the same evening:** the last column of the verdict's table (*treasury on average*) and, behind it, whether the game's score should be the paper's own objective function. Built: section 24.
 
 `calibration.js`: 69 checks.
+
+## 24. Night of 2 December 2026: the score is the paper's objective
+
+**The author's question:** with a treasury and a fine time structure, can the score be the paper's objective function for the regime? Agreed with him: one score, the realised result set against the best expected result from the outset; it may exceed 100 and contains luck, which the verdict must flag with a counterfactual.
+
+**The treasury is the objective, run forwards.** It earns interest at the paper's rho (4% a quarter on screen); a throne made safe is worth v/rho (375); a toppled regime keeps its treasury, at interest, to the end of year 20. The average final treasury of any way of ruling is then the paper's value at the takeover times exp(rho x (80 - takeover)). Calibration checks this identity numerically for the best play (2117.8 against 2118.0). The undiscounted treasury and the bonus of 150 of section 21 are gone. Prices on the buttons stay plain (15, 4, 5); the interest is reported after each move, and the treasury on screen is the exact model treasury rounded.
+
+**The yardstick: the best play of the game's own menu,** by backward induction over (time, size) on a grid (`optimum.js`, step 0.25, 200 sizes; converged against coarser grids; the best path replayed exactly). At the takeover it is worth 24.005 (ordinary police), 24.583 (sharp), 23.373 (clumsy) in the paper's units; on screen 2,118, 2,320 and 1,974. Two findings worth having: the menu's best play is the paper's regime turn for turn (wait a year, crack down until 5, three or four times; then, with ordinary police, four years of quiet and a last crackdown; with sharp police a short quiet and a last crackdown; with clumsy police nothing at all), and the fitted continuous plan is worth the same to within half a percent (24.027, 24.694, 23.405). `CONFIG.game.best` holds value, path and risk; calibration replays them.
+
+**The score** = 100 x final treasury / the best play's average final treasury. A regime that lasts scores about 135 to 150; one toppled in year 9 about 40.
+
+**The verdict** now opens with *Score N* and the final treasury, names the yardstick, and then says how much was luck: for a survivor, what the score would have been had the dice fallen at the start of the last move; for a toppled player, what it would have been had the dice let them through and the paper's regime ruled on unharmed. The gambled/careful headlines are gone; the comparison of risk run with the paper's regime stays as one sentence. The last-decision table's last column is the score each road ends with on average. By the paper's objective, letting it be and the well-timed last crackdown are worth the same (269 and 271 from the benchmark state) and cracking down at once is worth less (242); the text under the table now says that. A new short section tells what the best play does.
+
+**Also:** base collapse now falls on the step that reaches eps (a 1e-9 margin in `step`), so a regime that lets it be to the end receives the safe haven at period 80 exactly.
+
+`calibration.js`: 84 checks.
 

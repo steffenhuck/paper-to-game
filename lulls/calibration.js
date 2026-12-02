@@ -95,12 +95,12 @@ out.push(''); out.push('== The game: takeover in year 7, moves, treasury (ours; 
   const lb = M.preview(S, M.moveLetBe()); is('at the last decision the opposition peaks under 18 and sinks', lb.peak < 0.18 && lb.peak > 0.12, 'peak ' + lb.peak.toFixed(3) + ' in period ' + lb.tPeak.toFixed(1));
   const launchK = Math.min(S.K, M.frontier(S.s) + G.finalMargin);
   const roads = [['let it be', M.moveLetBe()], ['crack down now', M.moveFinish(1)], ['wait, then crack down', M.moveFinish(launchK)]].map(([n, mv]) => [n, M.expect(S, mv.on)]);
-  roads.forEach(([n, e]) => out.push('  ' + (n + ' '.repeat(24)).slice(0, 24) + ' average still to come ' + e.ev.toFixed(0) + '  risk ' + Math.round(100 * e.risk) + '  cost ' + e.cost.toFixed(0) + '  ends ' + e.tEnd.toFixed(1)));
-  const evs = roads.map(r => r[1].ev); is('the three roads of the last decision pay within 6 percent of each other', (Math.max(...evs) - Math.min(...evs)) / Math.max(...evs) < 0.06);
+  roads.forEach(([n, e]) => out.push('  ' + (n + ' '.repeat(24)).slice(0, 24) + ' value from there ' + e.pv.toFixed(0) + '  risk ' + Math.round(100 * e.risk) + '  cost ' + e.cost.toFixed(0) + '  ends ' + e.tEnd.toFixed(1)));
+  const evs = roads.map(r => r[1].pv); is('by the paper\'s objective letting it be and the well-timed last crackdown are worth the same within 2 percent; cracking down at once is worth less', Math.abs(evs[0] - evs[2]) / evs[2] < 0.02 && evs[1] < Math.min(evs[0], evs[2]));
   is('letting it be costs nothing and runs the most risk; cracking down now costs most and runs least', roads[0][1].cost === 0 && roads[0][1].risk > roads[2][1].risk && roads[2][1].risk > roads[1][1].risk && roads[1][1].cost > roads[2][1].cost);
   const band = (h, l) => st => (st.on ? st.x > l : (M.preview(st, M.moveGrow(0.18)).reached || st._w) && st.x >= h);
-  const wav = M.expect(T, st => M.planMode(st, 'mid')).ev, nev = M.expect(T, () => false).ev, alw = M.expect(T, () => true).ev;
-  is('under the game\'s rules waves still beat never and always', wav > nev && wav > alw, 'plan ' + wav.toFixed(0) + ', never ' + nev.toFixed(0) + ', always ' + alw.toFixed(0));
+  const wav = M.expect(T, st => M.planMode(st, 'mid')).pv, nev = M.expect(T, () => false).pv, alw = M.expect(T, () => true).pv;
+  is('from the takeover waves beat never and always', wav > nev && wav > alw, 'plan ' + wav.toFixed(0) + ', never ' + nev.toFixed(0) + ', always ' + alw.toFixed(0));
   is('a move\'s preview is what the move then does', (() => { const pv = M.preview(T, M.moveGrow(0.18)), R = M.cloneState(T); while (R.x < 0.18) M.step(R, false); return Math.abs(R.t - pv.tEnd) < 1e-9 && Math.abs((1 - Math.exp(-(R.H - T.H))) - pv.risk) < 1e-12; })());
   { const R = M.cloneState(T), sizes = []; for (let i = 0; i < 3; i++) { const mv = M.moveWait(R.t + G.waitQuarters); while (!mv.done(R)) M.step(R, false); sizes.push(R.x); }
     is('three half-years of waiting from the takeover take the opposition to about 10, 18 and 24', Math.abs(sizes[0] - 0.10) < 0.01 && Math.abs(sizes[1] - 0.18) < 0.01 && Math.abs(sizes[2] - 0.24) < 0.01, sizes.map(x => x.toFixed(3)).join(', ')); }
@@ -111,8 +111,24 @@ out.push(''); out.push('== The game: takeover in year 7, moves, treasury (ours; 
   { const R = M.cloneState(T), pv = M.preview(R, M.moveWait(R.t + 2)); let q = 1, h0 = R.H; for (let i = 0; i < 2; i++) { const mv = M.moveWait(R.t + 1); while (!mv.done(R)) M.step(R, false); q *= Math.exp(-(R.H - h0)); h0 = R.H; }
     is('the risk on a button is its quarterly rolls taken together', Math.abs((1 - q) - pv.risk) < 1e-9, 'half a year: ' + (100 * pv.risk).toFixed(2) + ' percent'); }
   is('dice: a certain hazard topples, none does not', M.topples(50, 0.999) && !M.topples(0, 0));
-  for (const e of ['dull', 'sharp']) { const Te = M.takeover(e), Ee = M.expect(Te, st => M.planMode(st, e)); out.push('  ' + e + ': takeover in period ' + Te.t0.toFixed(1) + ', the plan from there: risk ' + Math.round(100 * Ee.risk) + ', cost ' + Ee.cost.toFixed(0) + ', average ' + Ee.ev.toFixed(0)); }
+  for (const e of ['dull', 'sharp']) { const Te = M.takeover(e), Ee = M.expect(Te, st => M.planMode(st, e)); out.push('  ' + e + ': takeover in period ' + Te.t0.toFixed(1) + ', the plan from there: risk ' + Math.round(100 * Ee.risk) + ', cost ' + Ee.cost.toFixed(0) + ', value ' + Ee.pv.toFixed(0)); }
 }
+
+
+out.push(''); out.push('== The score: the paper\'s objective, and the best play of the game\'s menu (optimum.js) ==');
+for (const key of ['mid', 'sharp', 'dull']) { const T = M.takeover(key), best = C.game.best[key]; let S = M.cloneState(T), W = 0, alive = 1, EW = 0;
+  // replay the best play; alongside, run the treasury with interest and average its final worth over when the regime may fall
+  for (const name of best.path) { const mv = M.menuMove(S, name); let g = 0;
+    while (!S.over && S.t < C.game.endT - 1e-9 && !mv.done(S) && g++ < 1e6) { const on = mv.on(S), l0 = S.launches, H0 = S.H; M.step(S, on); const W1 = M.accrue(C, W, on, S.launches > l0), p = 1 - Math.exp(-(S.H - H0));
+      EW += alive * p * M.endWealth(C, (W + W1) / 2, S.t, false); alive *= 1 - p; W = W1; }
+    if (!S.over && S.on && mv.kind === 'press') { M.step(S, false); W = M.accrue(C, W, false, false); } }
+  EW += alive * M.endWealth(C, W, S.t, true);
+  const v = (S.V - T.V) * Math.exp(C.rho * T.t + T.H), plan = M.expect(T, st => M.planMode(st, key)).pv / C.coin;
+  chk(key + ': the best play replayed is worth what optimum.js found', v, best.value, 0.01);
+  chk(key + ': the best play\'s chance of being toppled before the end', 1 - alive, best.risk, 0.01);
+  chk(key + ': the average final treasury is the paper\'s objective with interest to the end', EW, M.bestWealth(key), M.bestWealth(key) * 0.004);
+  is(key + ': the paper\'s fitted plan, free to switch at any moment, is within one percent of the menu\'s best', Math.abs(plan - best.value) / best.value < 0.01, 'plan ' + plan.toFixed(3) + ', best ' + best.value.toFixed(3) + '; the yardstick on screen: ' + Math.round(M.bestWealth(key)));
+  is(key + ': the best play ends as the paper says (' + C.eyes[key].paper + ')', (key === 'dull') === (best.path[best.path.length - 1] === 'letbe')); }
 
 out.push(''); out.push(pass + ' checks passed, ' + fail + ' failed');
 console.log(out.join('\n')); process.exit(fail ? 1 : 0);

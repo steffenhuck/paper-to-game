@@ -48,9 +48,17 @@ var CONFIG = {
   game: {
     takeoverAfterWave: 5,        // the player takes over at the paper's regime's fifth stand-down (benchmark: period 25.6, shown as year 7)
     endT: 80,                    // the game ends when the decrees have taken the last of the base: period 80, shown as the end of year 20
-    bonus: 15,                   // paid once for still ruling at the end (150 on screen). The paper values a secure throne at v/rho and
-                                 //   counts later periods for less; the game counts every quarter alike, and this sum is chosen so that
-                                 //   the last decision is as close a call in the game as it is in the paper (calibration.js checks it)
+    // The score is the paper's objective, made visible: the treasury earns interest at rho, a throne made safe is worth
+    // v/rho (375 on screen), and a toppled regime keeps its treasury, which earns interest to the end of year 20. The
+    // average final treasury of any way of ruling is then the paper's value function times exp(rho * (endT - takeover)).
+    // best: the best possible play of the game's own menu from the takeover, found by backward induction (optimum.js);
+    //   value is the paper's objective at the takeover in the paper's units, path the play that achieves it, risk its
+    //   chance of being toppled before the end.
+    best: {
+      mid:   { risk: 0.58, value: 24.005, path: ['wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','wait','press:0.05','wait','wait','wait','wait','wait','wait','wait','wait','finish'] },
+      sharp: { risk: 0.45, value: 24.583, path: ['wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','wait','press:0.05','wait','finish'] },
+      dull:  { risk: 0.65, value: 23.373, path: ['wait','wait','out','wait','wait','out','wait','wait','wait','out','letbe'] }
+    },
     waitQuarters: 2,             // one turn of waiting is half a year
     growTo: [0.12, 0.18, 0.25],  // the middle size is the yardstick for the last decision: it begins when the opposition can no
                                  //   longer grow back to it (the paper's ordinary launches come at 0.20 falling to 0.18)
@@ -120,8 +128,8 @@ function step(S, on) {
   if (on) { S.billD += L * P.c * dt; S.bill += P.c * dt; S.onTime += dt; }
   S.H += lam * dt;
   S.x = Math.max(1e-9, S.x + dt * k2); S.K -= dt * P.theta; S.t += dt;   // eq. (2): the base erodes in every mode
-  if (S.x <= P.eps || S.K <= P.eps) {      // organisational collapse, absorbing (Sec. 3, "Opposition")
-    S.over = true; S.cause = (S.x <= P.eps) ? 'stock' : 'base';
+  if (S.x <= P.eps || S.K <= P.eps + 1e-9) {   // organisational collapse, absorbing (Sec. 3, "Opposition"); the margin makes the
+    S.over = true; S.cause = (S.x <= P.eps) ? 'stock' : 'base';   // base collapse fall on the step that reaches eps, not one step later
     S.V += Math.exp(-P.rho * S.t - S.H) * P.v / P.rho;      // the safe haven v/rho
     if (S.on) { var s2 = S.spells[S.spells.length - 1]; s2.t1 = S.t; s2.x1 = S.x; s2.final = true; }
     S.hist.push({ t: S.t, x: S.x, K: S.K, on: S.on, H: S.H });
@@ -208,7 +216,7 @@ function screenNumbers(S) {
     floor: Math.round(100 * floorAt(S.K, S.s, P)) };
 }
 
-// ---------- the game: a takeover, moves, honest dice, a treasury ----------
+// ---------- the game: a takeover, moves, honest dice, a treasury that is the paper's objective ----------
 function cloneState(R) {
   var c = {}, k; for (k in R) c[k] = R[k];
   c.hist = R.hist.slice(); c.spells = R.spells.map(function (sp) { var o = {}, q; for (q in sp) o[q] = sp[q]; return o; });
@@ -243,21 +251,29 @@ function preview(S0, mv) {
   return { reached: reached, dt: S.t - S0.t, tEnd: S.t, risk: 1 - Math.exp(-(S.H - S0.H)), cost: P.coin * (S.bill - S0.bill),
     income: P.coin * P.v * (S.t - S0.t), calls: S.launches - S0.launches, x1: S.x, over: S.over, cause: S.cause, peak: peak, tPeak: tPeak, tOn: tOn };
 }
-// The treasury: power pays v every quarter, the apparatus costs what the paper says, nothing is discounted.
-function treasury(S) { var P = S.P; return P.coin * (P.v * (S.t - S.t0) - (S.bill - S.bill0)); }
-// What is added at the end for a regime that was not toppled: the pay of the safe quarters left, and the bonus.
-function endPay(S) { var P = S.P; return P.coin * (P.v * Math.max(0, P.game.endT - S.t) + P.game.bonus); }
-// The average treasury still to come, and the risk and cost on the way, if `rule` is followed from here to the end.
+// The paper's objective for following `rule` from here to the end, valued at this moment for a regime still standing
+// (in coins), with the risk and the cost on the way.
 function expect(S0, rule) {
-  var S = cloneState(S0), P = S.P, end = P.game.endT, v = 0, g = 0, w;
-  while (!S.over && S.t < end - 1e-9 && g++ < 1e6) {
-    var on = rule(S); w = Math.exp(-(S.H - S0.H));
-    if (on && !S.on) v -= w * P.kappa * P.coin;
-    v += w * (P.v - (on ? P.c : 0)) * P.dt * P.coin;
-    step(S, on);
-  }
-  w = Math.exp(-(S.H - S0.H));
-  return { ev: v + w * endPay(S), risk: 1 - w, cost: P.coin * (S.bill - S0.bill), tEnd: S.t, cause: S.cause, state: S };
+  var S = cloneState(S0), P = S.P, end = P.game.endT, g = 0;
+  while (!S.over && S.t < end - 1e-9 && g++ < 1e6) step(S, rule(S));
+  return { pv: P.coin * (S.V - S0.V) * Math.exp(P.rho * S0.t + S0.H), risk: 1 - Math.exp(-(S.H - S0.H)), cost: P.coin * (S.bill - S0.bill), tEnd: S.t, cause: S.cause, state: S };
+}
+// The treasury over one small step: interest at rho on what is there, the take, the apparatus, a call-out at the start.
+function accrue(P, W, on, launched) { return (W - (launched ? P.coin * P.kappa : 0)) * Math.exp(P.rho * P.dt) + P.coin * (P.v - (on ? P.c : 0)) * P.dt; }
+// What a treasury of W at time t is worth at the end of the game. toppled: it only earns interest. safe (the opposition
+// is gone): the take comes in every quarter with interest, and the throne is worth v/rho on top.
+function endWealth(P, W, t, safe) {
+  var f = Math.exp(P.rho * Math.max(0, P.game.endT - t));
+  return W * f + (safe ? P.coin * P.v / P.rho * f : 0);       // v (f - 1) / rho of income with interest, plus v / rho
+}
+// The best possible play's average final treasury, in coins: the yardstick of the score (100).
+function bestWealth(key, P) { P = P || CONFIG; var T = takeover(key); return P.coin * P.game.best[key].value * Math.exp(P.rho * (P.game.endT - T.t0)); }
+// A named choice of the menu as a move, from this state.
+function menuMove(S, name) {
+  var P = S.P, tw = Math.min(P.game.endT, S.t + P.game.waitQuarters);
+  if (name === 'wait') return moveWait(tw); if (name === 'out') return moveOut(tw);
+  if (name === 'finish') return moveFinish(1); if (name === 'letbe') return moveLetBe();
+  return movePress(+name.split(':')[1]);
 }
 // The money of one move, in whole coins, as the screen shows it and as the treasury books it: what power paid over the
 // stretch, the call-outs, the running cost of the time out, and what is left. Rounding each part once keeps the sums on
@@ -274,6 +290,6 @@ var API = { CONFIG: CONFIG, regrow: regrow, removal: removal, hazard: hazard, fr
   runPlan: runPlan, runNever: runNever, runAlways: runAlways, survival: survival, ceiling: ceiling, share: share,
   classify: classify, hundred: hundred, screenNumbers: screenNumbers, Hat: Hat,
   cloneState: cloneState, takeover: takeover, moveGrow: moveGrow, moveWait: moveWait, moveOut: moveOut, movePress: movePress, moveMoney: moveMoney, moveLetBe: moveLetBe, moveFinish: moveFinish,
-  preview: preview, treasury: treasury, endPay: endPay, expect: expect, topples: topples };
+  preview: preview, expect: expect, accrue: accrue, endWealth: endWealth, bestWealth: bestWealth, menuMove: menuMove, topples: topples };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.MECH = API;
 })(typeof window !== 'undefined' ? window : this);
