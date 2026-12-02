@@ -1,0 +1,143 @@
+# The Last Lull — design memo
+
+## 0. Given
+
+Mine (Steffen's signature, counter script). Substance title, no author named. One idea given: **grim "fascist" aesthetics**. It binds the look (section 13) and overrides precedent in one place: the register family is Worldly, which *Double the Square with Plato* also used; the ground is dark, as that game's was. Everything else about the chassis differs. No real regime's insignia appear; the state on screen is invented.
+
+## 1. Paper
+
+Steffen Huck, *Why Crackdowns Come in Waves — A Model of Authoritarian Repression*, draft of 17 October 2026 (WZB & UCL). Working paper; no DOI yet and no public link known to the builder. Available: the PDF, 32 pages, text, four figures, two tables, both appendices. No code or data attached, though the paper says code accompanies it; every number in the game is from the typeset text and tables, none read off a figure.
+
+## 2. What the paper hands over
+
+**A model**, primary: two state variables (the opposition's strength *x*, its base *K*), one binary control (the apparatus off or mobilised), eqs. (1) to (3), a hazard of being ousted, a fixed and a flow cost, and a full benchmark calibration (Appendix B). Secondary: **computed results** for that model (three histories in Figure 1, three maps, Tables 1 and 2), which are the targets the port is checked against.
+
+## 3. The discovery, and its kind
+
+**A mechanism made intelligible**, with one counterintuitive turn. The mechanism: starting a crackdown costs a fixed sum and no crackdown can finish a strong opposition (small remnants are too hard to find), so repression is bought in batches and the quiet between is the cheap way to keep the opposition short, not mercy. Underneath, decrees wear down the base the opposition regrows from, at a pace no crackdown changes. The turn: the last quiet looks like a thaw and is the end. The opposition recovers less far than before and then sinks without an arrest; the regime either strikes once more, late and long, or never needs to.
+
+## 4. The core narrative
+
+Somebody has taken power and wants to keep it. Some people could throw them out, and the more of those people there are, the likelier it gets. The ruler can send out the police, but sending them out costs money every time, and the police can never catch the last few, who grow back. So the ruler waits until there are many, strikes, stops, and waits again. All the while the ruler is also quietly closing the places where those people meet and learn and get their money. One day the people stop growing back, and it goes very quiet. That quiet is not peace.
+
+## 5. Who lives in the paper
+
+- **The regime.** Controls one thing: apparatus on or off, at every moment. Anticipates the opposition's regrowth, the stall of its own crackdown, and the clock.
+- **The opposition.** Passive in the model (stock dynamics); controls nothing.
+- **The apparatus.** An instrument with a technology: finds big oppositions, not small ones.
+- **The clock** (consolidation). Runs at a fixed pace; nobody steers it.
+- **The observer** (Klemperer in the diary; "a resistance that measures danger by prosecutions"). Sees the arrest record and not the base; must tell a lull from a thaw.
+
+## 6. Precedent
+
+| Game | Position | Format | Feedback device | Shape of play | Verdict | Chassis |
+|---|---|---|---|---|---|---|
+| The Clockwork Couple | Controller (builds the explanation) | Discovery | Before/after bars against the record | A record that grows a page at a time | Headline, then the house as a plan | Retro: tin toy; cream, navy, teal, tangerine, brass; Paytone One, Grandstander; riveted tin plates |
+| The Slow Wall | Controller (levers on a film) | Discovery | Fill (bars), lamps | Four reels, a new instrument each | One sentence in two halves, then a calendar | Retro: 1989 either side of the Wall; white and cream, magenta, mustard, concrete; Barlow Condensed, Jost; wall slabs |
+| Double the Square with Plato | Experimenter (Socrates) | Strategic | The floor, a statue on a plinth | One lesson, then the next morning | The boy's voice, then a ladder of four rungs | Worldly: Greek tessellated floor; black, marble, ochre, cinnabar; Cinzel, Gentium; tablets |
+
+This game: **Agent** (the regime; none of the three). **Format: challenge in real time** (none of the three; no game in the table is played against a clock the player's own hands advance). **Device: the trajectory**, drawn by the player's hold, plus one of its own, *the hundred* (below). **Shape: one unbroken history**, no rounds. **Verdict: the player's own panel laid over the paper's**, with a hundred histories marked along it. **Chassis:** below; Worldly repeats by the Given.
+
+## 7. The aim and the verdict
+
+**Before the aim, the acts:** *Hold a button and the years pass. Call out the apparatus. Send it home.*
+
+**The aim** (own line on the start screen, top of the play screen, first line of How to play): *Outlast the opposition, and pay as little as you can for it.*
+
+**Yardstick in the aim's units**, always on screen: *still ruling, N of 100 histories* (outlast) and *the bill* (pay).
+
+**The verdict**, as the end screen carries it: a headline in words that names the ending the player wrote and what its quiet was (*The long quiet was not a thaw* / *One crackdown never stopped* / *The last blow never came* / *You never struck once*). Then the player's whole history as one panel, and under it the paper's computed history for the same apparatus, on one time axis. Then the hundred histories as marks along that axis: where the regime was toppled, how many came through, against the paper's count. Then one number against the best known: how much of what undisputed power is worth the player's rule kept, beside the paper's plan and the two extremes. Then what the paper says the quiet was. Last line: in most histories the regime falls first.
+
+## 8. Three concepts
+
+**A. The regime, by hand (Agent; challenge; the pick).** Two buttons, WAIT and CRACK DOWN; the years pass only while one is held. Thinking before pressing: is it tall enough to be worth a call-out; has the crackdown stalled; later, strike into the calm or let it be. After: the trace the hold drew, the histories lost, the money paid. Moment: holding a crackdown and watching it stop short of the line; then, decades on, standing orders that have gone silent on their own. Fun: agency, mastery, discovery. Second play: another apparatus (the paper's three), which gives another ending.
+
+**B. The diarist (Subject; discovery).** The player lives under the regime and sees only the arrest record. Each quiet, they decide: stay or leave, and are shown what followed. After three lulls they are handed a second instrument, the list of what has been closed, and the last quiet reads differently. Thinking: is this quiet like the last one. Moment: the quiet with no arrests in which the list has no more lines. Fun: anticipation, discovery. Second play: little; the trick is known.
+
+**C. The gardener (Controller; real time; the reckless one).** The paper's own explanation for an eight-year-old, played without a word: a lawn, a mower in a shed, a shed door that is heavy to open, grass that the mower cannot cut below a finger's width, and a season that slowly ends. Only at the end is the lawn named. Thinking: when to open the shed. Moment: the name. Fun: mastery, a jolt. Second play: none.
+
+## 9. The first five minutes
+
+**A, the pick.** *Start.* A red banner each side, a strip of red bars under the title: one regime's crackdowns, short blows, quiet years, then a very long quiet. "Why the quiet?" I press TAKE POWER. *First seconds.* A dark chamber. A white mass at the left, a number on it: 10. A stone roof far above, a stone slab below marked FINISHED. Two buttons. Nothing moves. I hold CRACK DOWN because it is red. The bill jumps by 4, a red banner drops over the years as they pass, the white mass falls fast: 9, 7, 6. Then it creeps. I keep holding; the bill ticks up; a dotted red line appears just above the slab and the game says they have stopped shrinking. I frown: I am paying for nothing. I let go. *Next.* I hold WAIT. No cost. The mass climbs, slowly, then faster; the count of histories in which I still rule ticks down, faster the taller it gets. At what height do I strike? Each strike is 4 before it has done anything. I try 15, then let it go to 20. *Minute two.* After two crackdowns a third button: my staff will repeat what I last did. I press it; the years run; a sawtooth draws itself; a decree flashes on the roof every few years and the roof is lower than it was. *Minute three.* The saw stops. The mass climbs toward my strike line and does not reach it; it bends over under the roof and starts down. Nobody has been arrested for ten years. The dotted floor is almost on the slab. I take back command. Do I strike now? I hold CRACK DOWN and this time I do not let go; it is slow; then the mass touches the slab. *Verdict.* My panel over the paper's. A hundred marks. "The long quiet was not a thaw."
+
+Debt at the first action: none; whichever button is held teaches the other half. Thinking, first: what does this do. Middle: tall enough, deep enough. Last: into the calm or not, and when; the answers differ.
+
+**B, the runner-up.** *Start.* A diary page, an arrest count per month. I read; arrests stop; a question: stay or leave? I do not know what I am supposed to weigh; I tap stay. More arrests. The second and third time I am matching a pattern. Then the list of closures arrives and the fourth quiet is different. The discovery lands, but for three decisions I had nothing to reason from, and "I guessed whether it was over" is the sentence I would say.
+
+## 10. The pick, and why
+
+**A.** The player's hand is the paper's one control, binary because the paper's is; the costs on the buttons are the paper's *v* : *c* : *κ*; the wrong branches are the ones the paper names (permanent mobilisation, no mobilisation, chattering). The hybrid of decision and hands is in it: the hands learn the trade in two or three waves, then the player's own rule runs, and the rule falling silent in the last lull is Appendix B's counterfactual ("an unchanged containment rule would have remained quiet through the whole lull") happening to the player. The paper wants this position: it has one decision-maker. **Author test:** Huck knows the plan and still has to find the band by hand, can try to beat 59, and sees his Section 4.7 as marks on a line. **Originality:** no game in the table is played by holding time down, and none hands the player's own habit back as a rule.
+
+**Runner-up: B.** Switch if strangers do not feel the stall; B's diary could then open the game for one screen.
+
+**The reckless one, C**, would have given a wordless screen and the paper's kindest sentence turned on the player. Given up because the Given asks for the grim look, and because a lawn hides the base, which is the paper's second state and its ending.
+
+## 11. The shape
+
+**One unbroken history of at most eighty years, the clock in the player's hand.** What asked for it: the paper's object is a single path, Figure 1, and its argument is about what one stretch of that path looks like from inside. No rounds; the things to find arrive in order on the one path: the stall (first crackdown), the price of a call-out (first two waves), the roof coming down (the middle), the quiet that is not a thaw (the end). Standing orders compress the repetition: nine waves by hand would be seven too many.
+
+Screens: start; play; verdict; How to play and About as overlays. Presets: the paper's three apparatuses (Figure 1: *s* = 3.70, 4.76, 5.00). First play is the benchmark; the other two are offered from the verdict. Score: one, on the verdict only, the paper's Figure 4 quantity.
+
+## 12. Controls, mechanism, feedback, moment
+
+**Controls:** WAIT (hold), CRACK DOWN (hold), STANDING ORDERS (tap; appears after two finished crackdowns; any hold takes command back). **Mechanism:** eqs. (1) to (3) and the objective of Section 3, integrated in small steps. **Feedback:** the trace; red banners over crackdown years; the roof (the base) and its decrees; the dotted floor; two counters. After each hold the game says in a line what the years did, with the sum. **The hundred:** the player's orders run in a hundred histories; the counter is how many still have the regime in power. It is the survival probability drawn as a count, and it turns the paper's hazard into something that can be lost. **Moment:** the stall, and the silent orders.
+
+## 13. The look
+
+**Register: Worldly, a totalitarian state's monument and decree poster** (by the Given). Stripped stone, axial symmetry, hanging banners, blackletter over typewritten orders. **Palette:** soot `#0D0C0B` (ground); bone `#E9E1CF` (the opposition, and text); blood `#B4141C` (the apparatus); stone `#8A8478` and dark stone `#3A3733` (the base, the slab, the frames). **Type:** Grenze Gotisch 800 for the title and verdict headlines; Oswald 500/700 capitals for labels, buttons and numerals; Courier Prime for every sentence. Embedded. **Buttons:** square-cornered stone slabs with an inset rule, no shadow, no radius; CRACK DOWN is the one red slab. **Emblem:** an invented one, a lozenge eye in a white disc on red, for surveillance, the paper's key parameter. **The one visual rule: red is the apparatus and nothing else.** Bone is the opposition; stone is the base and the clock. **The play screen at 380 px:** the year; one line of what to do; the chamber, 356 × 300, in which a white mass (the opposition, about a third of the height) stands between a stone roof (the base) and a stone slab (FINISHED), 32 years wide, the present at three quarters; a result line; two counters; two slabs. The mass answers "how strong are they now, and what did my hold do"; the roof, "what are they growing back from"; the dotted line, "how low can I press them"; the banners, "when did I strike".
+
+## 14. What is cut
+
+The maps (Figures 2 to 4) and their axes: the stakes of office, the fixed-cost sweep, impatience. The comparative statics appear only as the three apparatuses. The proofs. The Klemperer frame and the historical reading of 1933 to 1939, which the paper itself handles "with extreme caution"; the About page mentions the diary and makes no historical claim.
+
+## 15. Divergences
+
+- **Clock.** A model period is shown as a year (the paper reads it so, Section 4.7). Years pass only under the player's hold; standing orders run faster.
+- **The hundred.** The paper's survival probability is shown as a count of a hundred histories, by deterministic rounding; no dice are thrown during play.
+- **Discounting is not on the play screen.** The two counters are plain: histories still ruling, coins paid. The paper's objective, which discounts at ρ, is computed underneath and appears once, on the verdict, named as the paper's sum.
+- **Money.** Shown in tenths of a model unit: take 15 a year, apparatus 5 a year, call-out 4.
+- **Axis.** The chamber's height is logarithmic in *x* (the paper's own figure stretches its axis) so that the gap between the floor and the collapse line, 0.004 at birth, can be seen.
+- **The plan.** The paper prints its plan's dates and levels, not its trigger functions. The "paper's regime" on the verdict is a band rule fitted by search and checked against the printed numbers (section 17).
+- **Standing orders** repeat the player's last two levels. They are ours; they are also the "unchanged containment rule" of Appendix B.
+
+## 16. Mechanism kind and claim boundaries
+
+**Ported.** `mechanism.js` runs the paper's model: logistic regrowth from the base (1), linear erosion of the base (2), saturating removal with quadratic detection (3), hazard χ + 0.3*x*², collapse at ε on either margin, the objective of Section 3.
+
+- **Demonstrates:** how this model behaves. A crackdown stalls at a floor above the collapse line while the base is strong (Proposition 3); buying repression in batches beats both never and always (Section 4.1); a fixed band rule falls silent once the base has eroded (Appendix B); the three endings at the three surveillance strengths (Figure 1).
+- **Assumes:** the paper's functional forms and benchmark parameters; a passive opposition; our integration step; our band-rule fit of the computed plan.
+- **The paper establishes:** Propositions 1 to 4 under their stated conditions; everything else numerically, for an "optimised hybrid policy, not a certified global optimum". It claims no history as an instance of the model.
+
+**Where each discovery comes from.** The stall: eq. (3) against eq. (1), the paper's. The price of a call-out: κ, the paper's. Waves beating the extremes: the paper's objective; checked at three apparatuses and at detection exponents 1.5 and 3 with surveillance rescaled as Appendix B does. The silent orders: the paper's dynamics; the rule being the player's own last two levels is ours. The verdict's ending names: the paper's classification, including its labelling convention (final lull over twice the ordinary average). The count of a hundred: ours, a drawing of the paper's survival factor. The game says "in this model" wherever it reports a result.
+
+Traps: none of correlation or averages; the model is run, not estimated. The risk is the opposite one, a model read as history, and the About page says what the paper says: no history is claimed.
+
+## 17. Calibration plan and result
+
+`calibration.js` runs `mechanism.js` unchanged. **52 checks, all pass** (`calibration-result.txt`). Against the paper: the frontier *K*\* at five surveillance strengths (eq. 4; 0.0393, 0.0527, 0.0763, 0.1047, 0.1836; tolerance 0.001), *s*_c = 5.30 and *s*_init = 5.19; for the benchmark history nine waves, 59 percent of the ceiling (got 59.3), survival 0.27 (0.269), 0.40 at the last stand-down (0.39), 0.30 at the launch (0.30), launch at capacity 0.118 and stock 0.129 (0.129), a final crackdown of 6.6 periods (6.6), collapse at 70.2 (70.3), a last lull of 14.2 (13.2, the loosest fit), ordinary lulls of 4.33 (4.42) and crackdowns of 1.5 (1.47), risk shares 70/22/8 (72/20/8), bill share 23 (23), a cycle costing 0.09 to 0.11 in log survival (0.10); for panels (a) and (c) eight waves each, collapse at 56.1 (56.2) and 80.0, survival 0.37 (0.36) and 0.21 (0.20), and the paper's classification of each.
+
+**Played in numbers** (plain eyes; "keeps" is the share of the ceiling):
+
+| Way of ruling | Keeps | Still ruling of 100 | Bill | Crackdowns | Ending |
+|---|---|---|---|---|---|
+| The paper's plan | 59 | 27 | 139 | 10 | surprise, year 70 |
+| Never crack down | 44 | 5 | 0 | 0 | year 80 |
+| Never stand down | 48 | 36 | 343 | 1 | year 68 |
+| Jumpy: strike at 12, stop at 9 | 47 | 24 | 269 | 53 | silent |
+| Stop early: strike at 19, stop at 12 | 53 | 18 | 128 | 24 | silent |
+| Tidy: strike at 12, stop at 5 | 57 | 26 | 156 | 18 | silent |
+| Patient: strike at 30, stop at 5 | 57 | 14 | 45 | 4 | silent |
+| Strike at 19, stop at 5, no final blow | 59 | 21 | 91 | 9 | silent |
+| Waves, final blow when the base is at 20 | 59 | 30 | 188 | 9 | sudden, year 68 |
+| Waves, final blow when the base is at 12 | 59 | 27 | 137 | 10 | surprise, year 70 |
+
+Reading it. Some ways go wrong, each for a reason the paper names: never striking bears the hazard of an opposition at capacity; never standing down pays *c* for decades to pin a remnant where removal works worst; the jumpy ruler pays κ fifty-three times. The simple rule that wins is the paper's: let it grow, cut it deep, send them home. No option is dead: both buttons are used by every good path. The ending moves "keeps" by less than half a point and "still ruling" by nine histories; that is the paper's own caveat (the endgame carries about seven percent of the plan's value, Section 4.7), and the verdict says it rather than hiding it. The best path wins by no loophole: horizon and continuation are the paper's.
+
+## 18. Build log
+
+1. **Mechanism.** `mechanism.js` written first, headless; the band-rule fit of the paper's plan found by a grid search over the family in `CONFIG.plan` (trigger level and slope, stand-down level, final launch) maximising the paper's objective, per apparatus. The search's best rule for the benchmark reproduced the paper's history without being told it: nine waves, launch at capacity 0.118, collapse at 70.3, 59.3 percent.
+2. **Calibration.** 52 checks pass. One first failed and was the check's fault: at detection exponent 1.5 with unchanged surveillance, permanent mobilisation wins, which is what Appendix B says (elimination feasible from the outset); the check now rescales surveillance as the paper does.
+3. **Loop.** Played headless in a browser on the built file (`shots.js`, `session-log.txt`), reading after every hold what the game said. Found: standing orders were offered only after the third wait began, because a crackdown let go of was not yet counted as finished; fixed.
+4. **Skin.** First title face (UnifrakturCook) made "Lull" read as "Cull"; replaced by Grenze Gotisch 800. Play screen overflowed 700 px by about 70 once the third button appeared; chamber cut from 290 to 252 px, notes shortened to four lines, captions trimmed. Standing-order labels collided with the ruler and the size box; the box now sits left of the present while orders run and the ruler steps aside.
+5. **Session.** Three complete sessions at 380 × 700 in headless Chromium: plain eyes by hand, by standing orders, command taken back in the calm, a last crackdown (surprise ending; 27 of 100; keeps 58 against the plan's 59); help opened and closed mid-play; sharp eyes (sudden ending, year 56); dull eyes with orders never taken back (silent ending, year 80). No page errors, no horizontal scroll, document height 700 on every play state. A full session by hand is estimated at four to six minutes; not measured on a person.
+6. **Self-review from the screenshots.** Aim readable from the start screen alone: yes. Discovery readable from the top of the end screen alone: the headline and the first paragraph carry it. Does it look like any game in the table: no other is black, red and bone, or has a picture the player draws by holding time down.

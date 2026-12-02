@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Last Lull</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:"Frak";src:url(data:font/woff2;base64,/*__F_FRAK__*/) format("woff2");font-weight:800;font-display:block}
+@font-face{font-family:"Osw";src:url(data:font/woff2;base64,/*__F_O500__*/) format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"Osw";src:url(data:font/woff2;base64,/*__F_O700__*/) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"Cour";src:url(data:font/woff2;base64,/*__F_C400__*/) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Cour";src:url(data:font/woff2;base64,/*__F_C700__*/) format("woff2");font-weight:700;font-display:block}
+:root{--soot:#0D0C0B;--bone:#E9E1CF;--blood:#B4141C;--stone:#8A8478;--dark:#3A3733}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--soot);color:var(--bone);font-family:"Cour","Courier New",monospace;font-size:14px;line-height:1.3}
+.wrap{max-width:380px;margin:0 auto;padding:8px 12px 24px}
+.screen{display:none}.screen.on{display:block}
+.cap{font-family:"Osw","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.frak{font-family:"Frak",serif;font-weight:800;letter-spacing:.01em}
+p{margin:8px 0}b{font-weight:700}
+.red{color:var(--blood)}.dim{color:var(--stone)}
+button{font-family:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:none}
+/* slabs */
+.slab{display:block;width:100%;border:0;border-radius:0;background:var(--bone);color:var(--soot);padding:12px 8px;font-family:"Osw",sans-serif;font-weight:700;font-size:18px;letter-spacing:.2em;text-transform:uppercase;outline:1px solid var(--soot);outline-offset:-5px;touch-action:manipulation}
+.slab small{display:block;font-family:"Cour",monospace;font-weight:400;font-size:11px;letter-spacing:0;text-transform:none;line-height:1.2;margin-top:3px}
+.slab.stone{background:var(--dark);color:var(--bone);outline-color:var(--stone)}
+.slab.blood{background:var(--blood);color:var(--bone);outline-color:var(--soot)}
+.slab:active,.slab.held{filter:brightness(1.25);outline-offset:-8px}
+.link{background:none;border:0;color:var(--stone);text-decoration:underline;font-size:13px;padding:10px 6px;touch-action:manipulation}
+.q{width:34px;height:34px;border:1px solid var(--stone);background:var(--soot);color:var(--bone);font-family:"Osw";font-weight:700;font-size:17px;flex:none;touch-action:manipulation}
+footer.sig{text-align:center;font-size:12px;font-style:italic;margin-top:20px}
+footer.sig a{color:var(--stone);text-decoration:none}
+hr{border:0;border-top:1px solid var(--dark);margin:14px 0}
+/* start */
+.gate{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:2px}
+.banner{width:62px;height:214px;background:var(--blood);clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);display:flex;justify-content:center;padding-top:44px;flex:none}
+.banner svg{width:46px;height:46px}
+.gate h1{flex:1;text-align:center;font-size:66px;line-height:.9;margin:22px 0 0}
+.rec{margin:14px 0 4px}
+.rec svg{display:block;width:100%;height:auto}
+.plate{border:1px solid var(--stone);outline:1px solid var(--dark);outline-offset:3px;padding:10px 12px;margin:14px 3px}
+.aim{font-family:"Osw";font-weight:700;font-size:19px;line-height:1.2;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.acts{text-align:center;font-size:13px}
+/* play */
+.top{display:flex;align-items:center;gap:10px}
+.year{font-family:"Osw";font-weight:700;line-height:1;flex:none;min-width:74px}
+.year small{display:block;font-size:10px;letter-spacing:.3em;color:var(--stone)}
+.year span{font-size:30px}
+.top .aimline{flex:1;font-family:"Osw";font-weight:500;font-size:12.5px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+#todo{font-family:"Osw";font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--bone);color:var(--soot);padding:3px 8px;margin:4px 0 0;min-height:23px}
+#cv{display:block;width:100%;height:252px;border-left:1px solid var(--dark);border-right:1px solid var(--dark)}
+#said{font-size:12px;line-height:1.22;min-height:44px;margin:4px 0 0;font-weight:700}
+#note{font-size:12px;line-height:1.22;min-height:59px;margin:3px 0 0;color:var(--bone);border-left:3px solid var(--stone);padding-left:8px}
+.ctr{display:flex;justify-content:space-between;align-items:flex-end;margin-top:5px}
+.ctr .lbl{font-family:"Osw";font-weight:700;font-size:10px;letter-spacing:.2em;color:var(--stone);text-transform:uppercase}
+.ctr .num{font-family:"Osw";font-weight:700;font-size:22px;line-height:1}
+.ctr .num small{font-family:"Cour";font-weight:400;font-size:11px}
+.ctr .r{text-align:right}
+#strip{display:flex;gap:1px;height:9px;margin:3px 0 6px}
+#strip i{flex:1;background:var(--bone);align-self:flex-end;height:100%}
+#strip i.f{background:var(--dark);height:3px}
+.btns{display:flex;gap:8px}
+.btns .slab{flex:1;padding:7px 4px 6px;min-height:62px;font-size:17px;letter-spacing:.14em}
+.btns .slab small{font-size:10.5px;margin-top:1px}
+#bOrders{margin-top:6px;padding:6px 6px 5px;font-size:13px}
+#bOrders small{font-size:10.5px;margin-top:0}
+#bVerdict{margin-top:8px}
+[hidden]{display:none!important}
+/* end */
+.end h1{font-size:44px;line-height:.98;margin:10px 0 8px}
+.end h3{font-family:"Osw";font-weight:700;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone);margin:18px 0 4px}
+.end svg{display:block;width:100%;height:auto}
+.big{font-family:"Osw";font-weight:700;font-size:64px;line-height:.9}
+.bars div{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px}
+.bars span.b{height:18px;background:var(--stone);flex:none}
+.bars .you span.b{background:var(--bone)}
+.bars .you{font-weight:700}
+.bars em{font-style:normal;font-family:"Osw";font-weight:700;font-size:16px;min-width:22px}
+.eyes .slab{margin:8px 0;font-size:15px}
+/* overlays */
+.doc h2{font-family:"Frak";font-size:36px;margin:6px 0 8px;font-weight:800}
+.doc h3{font-family:"Osw";font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);margin:16px 0 2px}
+.doc a{color:var(--bone)}
+.doc li{margin:5px 0}.doc ul,.doc ol{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="start" class="screen on">
+  <div class="gate">
+    <div class="banner"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E9E1CF"/><path d="M3 20 20 8 37 20 20 32Z" fill="#0D0C0B"/><circle cx="20" cy="20" r="6.5" fill="#E9E1CF"/><circle cx="20" cy="20" r="2.8" fill="#0D0C0B"/></svg></div>
+    <h1 class="frak">The<br>Last<br>Lull</h1>
+    <div class="banner"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E9E1CF"/><path d="M3 20 20 8 37 20 20 32Z" fill="#0D0C0B"/><circle cx="20" cy="20" r="6.5" fill="#E9E1CF"/><circle cx="20" cy="20" r="2.8" fill="#0D0C0B"/></svg></div>
+  </div>
+  <div class="rec">
+    <div class="cap dim" style="font-size:10px">One regime's crackdowns, year 0 to year 80</div>
+    <div id="recstrip"></div>
+    <p style="margin:6px 0 0">Each red bar is a crackdown: arrests, raids, bans. Between them, quiet. Then a very long quiet. <b>Why does a regime that can strike ever stop?</b></p>
+  </div>
+  <div class="plate">
+    <p class="acts" style="margin-top:0">You are the regime. Hold a button and the years pass. Call out your police and courts. Send them home.</p>
+    <p class="aim" style="margin-bottom:0">Outlast the opposition, and pay as little as you can for it.</p>
+  </div>
+  <button class="slab" id="bStart">Take power</button>
+  <p style="text-align:center;margin:6px 0 0"><button class="link" data-open="help">How to play</button><button class="link" data-open="about">About this game and the paper</button></p>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<section id="play" class="screen">
+  <div class="top">
+    <div class="year"><small>YEAR</small><span id="yr">0</span></div>
+    <div class="aimline">Outlast the opposition, and pay as little as you can for it.</div>
+    <button class="q" data-open="help" aria-label="How to play">?</button>
+  </div>
+  <div id="todo"></div>
+  <canvas id="cv"></canvas>
+  <div id="said"></div>
+  <div id="note"></div>
+  <div class="ctr">
+    <div><div class="lbl">Still ruling</div><div class="num"><span id="nStand">100</span><small> of 100 histories</small></div></div>
+    <div class="r"><div class="lbl">The bill</div><div class="num red"><span id="nBill">0</span><small style="color:var(--stone)"> · your take: 15 a year</small></div></div>
+  </div>
+  <div id="strip"></div>
+  <div class="btns" id="btns">
+    <button class="slab stone" id="bWait">Wait<small>hold: years pass, police and courts at home, free</small></button>
+    <button class="slab blood" id="bCrack">Crack down<small>hold: arrests, raids, bans. 4 to call out, then 5 a year</small></button>
+  </div>
+  <button class="slab" id="bOrders" hidden></button>
+  <button class="slab" id="bVerdict" hidden>Read the verdict</button>
+</section>
+
+<section id="end" class="screen end"></section>
+
+<section id="help" class="screen doc">
+  <h2>How to play</h2>
+  <p><b>Outlast the opposition, and pay as little as you can for it.</b></p>
+  <ul>
+    <li><b>The white mass</b> is the organised opposition. The number on it is its size.</li>
+    <li><b>Nothing moves until you hold a button.</b> Hold WAIT and the years pass with your police and courts at home. Hold CRACK DOWN and the years pass with them out: arrests, raids, bans. Let go and the clock stops.</li>
+    <li><b>Red</b> is a crackdown. A red banner hangs over every year you spent cracking down.</li>
+    <li><b>The bill.</b> Each year in power brings you 15. Calling out the police and courts costs 4 each time. Keeping them out costs 5 a year. Sending them home is free.</li>
+    <li><b>Still ruling.</b> Your orders are carried out in 100 histories at once. In each one, every year, the opposition may topple you. The taller it stands, the likelier. The count shows in how many histories you still rule.</li>
+    <li><b>The stone roof</b> is the base: the courts, papers, unions and money the opposition grows back from. Your decrees close a piece of it every few years, whether you crack down or not. The opposition cannot stay taller than the roof.</li>
+    <li><b>The stone slab</b> marked FINISHED is the end. An opposition pressed down to it falls apart for good.</li>
+    <li><b>The dotted red line</b> is the floor: as low as a crackdown can press the opposition. Small groups are hard to find, and they grow back from the base. A weaker base means a lower floor.</li>
+    <li><b>Standing orders.</b> After two crackdowns your staff can repeat your last one for you: strike when the opposition is as tall as when you last struck, stand down where you last stood down. The years then run fast. Hold any button to take back command.</li>
+  </ul>
+  <p>The game ends when the opposition is finished, or in year 80. Then comes the verdict.</p>
+  <button class="slab" data-close>Back</button>
+</section>
+
+<section id="about" class="screen doc">
+/*__ABOUT__*/
+  <button class="slab" data-close>Back</button>
+</section>
+
+</div>
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function(){
+'use strict';
+var M = window.MECH, C = M.CONFIG;
+var SOOT='#0D0C0B', BONE='#E9E1CF', BLOOD='#B4141C', STONE='#8A8478', DARK='#3A3733';
+var FAST = (function(){ var m = /fast=([\d.]+)/.exec(location.hash); return m ? +m[1] : 1; })();  // test rigs only; outcomes do not depend on the clock
+function $(id){ return document.getElementById(id); }
+function show(id){ var s=document.querySelectorAll('.screen'),i; for(i=0;i<s.length;i++) s[i].classList.remove('on'); $(id).classList.add('on'); window.scrollTo(0,0); }
+var DECREES = ['Associations must register.','Foreign money for clubs is banned.','Two judges retire early.','A newspaper changes owner.',
+ 'The union\'s accounts are audited.','A dean is replaced.','Meeting halls need a permit.','A broadcaster loses its licence.',
+ 'The bar association is merged.','A foundation is dissolved.','Party funds are frozen.','The high court gains six seats.',
+ 'A publisher is bought.','Student councils are suspended.','Charities must name their donors.','The printers\' guild is closed.',
+ 'Lawyers need a new licence.','A church paper is stopped.','The last free radio is sold.','The teachers\' union is merged.',
+ 'Private donations are capped.','The archive is sealed.','The last hall is closed.','The register of associations is empty.'];
+
+// ---------- overlays ----------
+var back = 'start';
+document.addEventListener('click', function(e){
+  var o = e.target.closest && e.target.closest('[data-open]');
+  if (o) { stopClock(); var cur = document.querySelector('.screen.on'); if (cur.id!=='help' && cur.id!=='about') back = cur.id; show(o.getAttribute('data-open')); return; }
+  var c = e.target.closest && e.target.closest('[data-close]');
+  if (c) { show(back); if (back==='play') draw(); }
+});
+
+// ---------- the record on the start screen: the paper's computed regime, plain eyes ----------
+function bandsSVG(S, h){
+  var s = '<svg viewBox="0 0 356 '+h+'"><rect width="356" height="'+h+'" fill="'+SOOT+'" stroke="'+DARK+'"/>', i, sp;
+  for (i=0;i<S.spells.length;i++){ sp=S.spells[i]; s+='<rect x="'+(sp.t0*4.45).toFixed(1)+'" y="0" width="'+Math.max(2,((sp.t1||S.t)-sp.t0)*4.45).toFixed(1)+'" height="'+h+'" fill="'+BLOOD+'"/>'; }
+  return s+'</svg>';
+}
+$('recstrip').innerHTML = bandsSVG(M.runPlan('mid'), 40);
+
+// ---------- play ----------
+var S, eyes='mid', mode=null, raf=0, last=0, acc=0, seg=null, orders=null, ordersOn=false;
+var flags, decreeN, decreeText, floorCache;
+var cv=$('cv'), ctx=cv.getContext('2d'), W=356, H=252, SPAN=32, PEN=24, YB=0.0125, YT=1.0;
+function fy(x){ return H - H*Math.log(Math.max(x,YB)/YB)/Math.log(YT/YB); }
+function n100(x){ return Math.round(100*x); }
+function yearsWords(d){
+  if (d < 0.75) return 'less than a year';
+  var h = Math.round(d*2)/2, w = Math.floor(h), half = h-w>0;
+  if (w===1 && !half) return '1 year';
+  return w + (half ? ' and a half' : '') + ' years';
+}
+function begin(e){
+  eyes = e; S = M.newState(eyes); mode=null; acc=0; seg=null; orders=null; ordersOn=false;
+  flags = {}; decreeN = 0; decreeText = ''; floorCache = [];
+  $('bOrders').hidden = true; $('bVerdict').hidden = true; $('btns').hidden = false;
+  $('said').textContent = 'You have just taken power, with ' + C.eyes[eyes].name + '. The opposition stands at ' + n100(S.x) + '.';
+  $('note').innerHTML = 'The <b>white mass</b> is the opposition. Each year it may topple you: the taller it stands, the likelier. The <b>stone roof</b> is its base, the <b>stone slab</b> its end.';
+  $('todo').textContent = 'Nothing moves until you hold a button';
+  var st=''; for (var i=0;i<100;i++) st+='<i></i>'; $('strip').innerHTML = st; shown.stand = 100;
+  show('play'); size(); counters(); draw();
+}
+function size(){ var r = cv.getBoundingClientRect(), d = window.devicePixelRatio||1; W = Math.round(r.width)||356; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0); }
+window.addEventListener('resize', function(){ if ($('play').classList.contains('on')) { size(); draw(); } });
+
+var shown = { stand: 100 };
+function counters(){
+  var n = M.screenNumbers(S);
+  $('yr').textContent = n.year; $('nBill').textContent = n.bill;
+  if (n.standing !== shown.stand) { $('nStand').textContent = n.standing; var k = $('strip').children, i; for (i=0;i<100;i++) k[i].className = i < n.standing ? '' : 'f'; shown.stand = n.standing; }
+  else $('nStand').textContent = n.standing;
+}
+function startSeg(on){ seg = { on:on, t0:S.t, x0:S.x, H0:S.H, bill0:S.bill, l0:S.launches }; }
+function endSeg(){
+  if (!seg || S.t - seg.t0 < 1e-6) { seg=null; return; }
+  var d = S.t - seg.t0, lost = n100(Math.exp(-seg.H0)) - n100(Math.exp(-S.H));
+  var a = n100(seg.x0), b = n100(S.x), txt;
+  var lostW = lost===0 ? 'No history lost.' : (lost===1 ? '1 history lost.' : lost+' histories lost.');
+  if (!seg.on) txt = 'Quiet for '+yearsWords(d)+'. Opposition '+a+' → '+b+'. '+lostW+' Nothing paid.';
+  else {
+    var call = (S.launches - seg.l0) * Math.round(C.coin*C.kappa), tot = Math.round(C.coin*(S.bill - seg.bill0)), out = Math.max(0, tot - call);
+    txt = 'Crackdown for '+yearsWords(d)+'. Opposition '+a+' → '+b+'. '+lostW+' Paid '+(call? call+' to call out + ':'')+out+' for the time out'+(call? ' = '+tot : '')+'.';
+  }
+  $('said').textContent = txt; seg = null;
+}
+function note(key, html){ if (flags[key]) return; flags[key]=1; $('note').innerHTML = html; }
+function afterStep(){
+  var P=C, n = Math.floor((P.K0 - S.K)/0.02 + 1e-9);
+  if (n > decreeN && n <= DECREES.length) { decreeN = n; decreeText = 'DECREE '+n+'. '+DECREES[n-1];
+    note('decree', '<b>Decree 1.</b> Your decrees close the opposition\'s halls, papers and funds, a piece every few years, crackdown or not. The stone roof is what is left of that base.'); }
+  if (S.on) {
+    var sp = S.spells[S.spells.length-1];
+    if (S.x < 0.06 || S.t - sp.t0 > 1.2) flags.floor = 1;
+    if (S.x < 0.06 && (M.regrow(S.x,S.K,P) - M.removal(S.x,S.s,P)) > -0.008)
+      note('stall', 'They have almost stopped shrinking. Small groups are hard to find, and they grow back from the base. The <b class="red">dotted red line</b> is that floor. A weaker base means a lower floor.');
+  } else if (S.x > 0.93*S.K && S.t > 5) note('roof', 'The opposition has reached the roof. It cannot stay taller than what is left of its base.');
+  offer(false);
+}
+// Standing orders are offered once two crackdowns are finished. A crackdown the player has let go of counts as finished.
+function offer(stopped){
+  if (S.over || ordersOn) return;
+  var done = 0, i, lastSp = null;
+  for (i=0;i<S.spells.length;i++) { var open = S.spells[i].t1===null; if (!open || stopped) { done++; lastSp = S.spells[i]; } }
+  if (done >= C.ordersAfterWaves) { var lo = lastSp.t1===null ? S.x : lastSp.x1; orders = { high:lastSp.x0, low:Math.min(lo, lastSp.x0-0.005) }; flags.offer = 1; }
+}
+function ordersLabel(){
+  var b=$('bOrders'); if (!flags.offer || S.over) { b.hidden = true; return; }
+  b.hidden = false;
+  if (ordersOn) { b.className='slab stone'; b.innerHTML='Take back command<small>the clock stops until you hold a button</small>'; }
+  else { b.className='slab'; b.innerHTML='Standing orders<small>staff repeats your last crackdown: strike at '+n100(orders.high)+', stand down at '+n100(orders.low)+'</small>'; }
+}
+function todo(){
+  var t;
+  if (S.over) t = 'The opposition is finished';
+  else if (ordersOn) { var qy = Math.floor(S.t - lastDownT()), q = S.on ? 'cracking down' : (qy < 1 ? 'quiet' : 'quiet for '+qy+(qy===1?' year':' years'));
+    t = 'Standing orders: strike at '+n100(orders.high)+' · '+q; }
+  else if (S.t===0) t = 'Nothing moves until you hold a button';
+  else t = 'Hold a button. Let go to stop the clock.';
+  if ($('todo').textContent !== t) $('todo').textContent = t;
+}
+function lastDownT(){ var i; for (i=S.spells.length-1;i>=0;i--) if (S.spells[i].t1!==null) return S.spells[i].t1; return 0; }
+function frame(ts){
+  raf = 0; if (!mode || S.over) return;
+  var dtR = Math.min(0.06, (ts-last)/1000); last = ts;
+  acc += dtR * (mode==='orders' ? C.yearsPerSecondOrders : C.yearsPerSecondHand) * FAST;
+  while (acc >= C.dt && !S.over) {
+    var on = mode==='orders' ? M.ordersMode(S, orders) : mode==='crack';
+    if (seg && seg.on !== on) endSeg();
+    if (!seg) startSeg(on);
+    M.step(S, on); acc -= C.dt; afterStep();
+  }
+  counters(); ordersLabel(); todo(); draw();
+  if (S.over) finish(); else raf = requestAnimationFrame(frame);
+}
+function startClock(m){
+  if (S.over) return;
+  if (m!=='orders' && ordersOn) { ordersOn=false; }
+  if (mode && mode!==m) endSeg();
+  mode = m; $('bWait').classList.toggle('held', m==='wait'); $('bCrack').classList.toggle('held', m==='crack');
+  if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+}
+function stopClock(){
+  if (!S) return;
+  if (mode) { endSeg(); }
+  mode = null; ordersOn = false; if (raf) { cancelAnimationFrame(raf); raf=0; }
+  offer(true);
+  $('bWait').classList.remove('held'); $('bCrack').classList.remove('held');
+  if ($('play').classList.contains('on')) { ordersLabel(); todo(); draw(); }
+}
+function hold(btn, m){
+  btn.addEventListener('pointerdown', function(e){ e.preventDefault(); try{ btn.setPointerCapture(e.pointerId); }catch(x){} startClock(m); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){ btn.addEventListener(ev, function(){ if (mode===m) stopClock(); }); });
+  btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+}
+hold($('bWait'),'wait'); hold($('bCrack'),'crack');
+var keyMode = { ArrowLeft:'wait', ArrowRight:'crack' };
+document.addEventListener('keydown', function(e){ if (keyMode[e.key] && $('play').classList.contains('on') && !e.repeat) startClock(keyMode[e.key]); });
+document.addEventListener('keyup', function(e){ if (keyMode[e.key] && mode===keyMode[e.key]) stopClock(); });
+$('bOrders').addEventListener('click', function(){
+  if (ordersOn) { stopClock(); return; }
+  ordersOn = true; startClock('orders'); ordersLabel(); todo();
+});
+function finish(){
+  endSeg(); mode=null; ordersOn=false;
+  $('bWait').classList.remove('held'); $('bCrack').classList.remove('held');
+  $('btns').hidden = true; $('bOrders').hidden = true; $('bVerdict').hidden = false;
+  flags.end = 0;
+  note('end', S.cause==='stock'
+    ? 'Year '+Math.floor(S.t)+'. The crackdown pressed the opposition down to the slab. Below that size it cannot hold together, and it is gone for good.'
+    : 'Year '+Math.floor(S.t)+'. Nobody struck. The decrees took the last of the base, and the opposition fell apart with nothing left to stand on.');
+  todo(); counters(); draw();
+}
+$('bStart').addEventListener('click', function(){ begin('mid'); });
+$('bVerdict').addEventListener('click', verdict);
+
+// ---------- the chamber ----------
+function floorOf(i){ if (floorCache[i]===undefined) floorCache[i] = M.floorAt(S.hist[i].K, S.s); return floorCache[i]; }
+function draw(){
+  if (!S) return;
+  var P=C, tL = Math.max(0, S.t - PEN), px = W/SPAN, slabY = fy(P.eps), i, h = S.hist, X = function(t){ return 12 + (t - tL)*px; };
+  ctx.clearRect(0,0,W,H); ctx.fillStyle = SOOT; ctx.fillRect(0,0,W,H);
+  // crackdown years: red banners
+  ctx.fillStyle = BLOOD;
+  for (i=0;i<S.spells.length;i++){ var sp=S.spells[i], a=X(sp.t0), b=X(sp.t1===null?S.t:sp.t1); if (b<0) continue; ctx.fillRect(Math.max(0,a),0,Math.max(1.5,b-Math.max(0,a)),slabY); }
+  // the opposition
+  var i0 = Math.max(0, Math.floor(tL/P.sample)-1);
+  ctx.beginPath(); ctx.moveTo(X(Math.max(tL,h[i0].t)), slabY);
+  for (i=i0;i<h.length;i++) ctx.lineTo(X(h[i].t), fy(h[i].x));
+  ctx.lineTo(X(S.t), fy(S.x)); ctx.lineTo(X(S.t), slabY); ctx.closePath(); ctx.fillStyle = BONE; ctx.fill();
+  // the floor
+  if (flags.floor) {
+    ctx.save(); ctx.setLineDash([2,3]); ctx.lineWidth = 2.5; ctx.strokeStyle = BLOOD; ctx.beginPath();
+    for (i=i0;i<h.length;i+=3) { var yy = fy(floorOf(i)); if (i===i0) ctx.moveTo(X(h[i].t), yy); else ctx.lineTo(X(h[i].t), yy); }
+    var t2; for (t2=S.t; t2<=tL+SPAN; t2+=1) ctx.lineTo(X(t2), fy(M.floorAt(Math.max(P.eps*0.6, P.K0-P.theta*t2), S.s)));
+    ctx.stroke(); ctx.restore();
+    ctx.font = '700 10px Osw'; ctx.fillStyle = BLOOD; ctx.textAlign='right'; ctx.fillText('FLOOR', W-22, fy(M.floorAt(S.K,S.s)) - 5);
+  }
+  // the roof: the base, eroding at the same pace whatever happens
+  ctx.save(); ctx.beginPath(); ctx.moveTo(0,0);
+  for (i=0;i<=SPAN;i++){ var tt=tL+i; ctx.lineTo(i*px, fy(Math.max(P.eps, P.K0 - P.theta*tt))); }
+  ctx.lineTo(W,0); ctx.closePath(); ctx.fillStyle = STONE; ctx.fill(); ctx.clip();
+  ctx.strokeStyle = DARK; ctx.lineWidth = 1; ctx.beginPath();
+  var row, col, off = -((tL*px) % 46);
+  for (row=0; row*15 < H; row++){ ctx.moveTo(0,row*15+.5); ctx.lineTo(W,row*15+.5); for (col=-1; col*46 < W+46; col++){ var xx = off + col*46 + (row%2?23:0); ctx.moveTo(xx,row*15); ctx.lineTo(xx,row*15+15); } }
+  ctx.stroke(); ctx.restore();
+  ctx.strokeStyle = SOOT; ctx.lineWidth = 3; ctx.beginPath();
+  for (i=0;i<=SPAN;i++){ var y2 = fy(Math.max(P.eps, P.K0 - P.theta*(tL+i))); if (i===0) ctx.moveTo(0,y2); else ctx.lineTo(i*px,y2); } ctx.stroke();
+  ctx.fillStyle = SOOT; ctx.textAlign='left'; ctx.font='700 10px Osw';
+  ctx.fillText('THE BASE: WHAT THEY GROW BACK FROM', 7, 14);
+  if (decreeText) { ctx.font='700 11px Cour'; ctx.fillText(decreeText, 7, 29); }
+  // the slab
+  ctx.fillStyle = STONE; ctx.fillRect(0, slabY, W, H-slabY); ctx.fillStyle = DARK; ctx.fillRect(0, slabY, W, 2);
+  ctx.fillStyle = SOOT; ctx.font='700 13px Osw'; ctx.textAlign='center'; ctx.fillText('F I N I S H E D', W/2, slabY+15);
+  ctx.font='500 9px Osw'; var ty; for (ty=Math.ceil(tL/10)*10; ty<=tL+SPAN; ty+=10) { ctx.fillRect(X(ty), slabY+2, 1, 6); ctx.textAlign = 'left'; ctx.fillText('YEAR '+ty, X(ty)+3, H-4); }
+  // size ruler, right edge
+  ctx.font='500 9px Osw'; ctx.textAlign='right';
+  if (!ordersOn) [5,10,20,50].forEach(function(v){ var y3=fy(v/100); if (y3 < fy(Math.max(P.eps,P.K0-P.theta*(tL+SPAN)))+10) return; ctx.fillStyle=STONE; ctx.fillRect(W-6,y3,6,1); ctx.fillText(v, W-8, y3+3); });
+  // standing orders
+  if (orders && ordersOn) {
+    ctx.save(); ctx.setLineDash([7,5]); ctx.strokeStyle = BONE; ctx.lineWidth = 1; ctx.font='700 9px Osw'; ctx.fillStyle = BONE; ctx.textAlign='left';
+    [[orders.high,'STRIKE AT '],[orders.low,'STAND DOWN AT ']].forEach(function(o){ var y4=fy(o[0]); ctx.beginPath(); ctx.moveTo(X(S.t),y4); ctx.lineTo(W,y4); ctx.stroke(); ctx.textAlign='right'; ctx.fillText(o[1]+n100(o[0]), W-3, y4-4); });
+    ctx.restore();
+  }
+  // the present
+  var xp = X(S.t), yp = fy(S.x);
+  ctx.fillStyle = S.on ? BLOOD : BONE; ctx.fillRect(xp-1, 0, 2, slabY);
+  ctx.fillStyle = BONE; ctx.fillRect(xp-9, yp, 10, slabY-yp);
+  var bx = ordersOn ? xp-33 : xp+3;
+  ctx.fillStyle = SOOT; ctx.fillRect(bx, yp-13, 30, 24); ctx.strokeStyle = BONE; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(bx+.5, yp-12.5, 29, 23);
+  ctx.fillStyle = BONE; ctx.font='700 18px Osw'; ctx.textAlign='center'; ctx.fillText(n100(S.x), bx+15, yp+6);
+  if (S.t===0) { ctx.font='700 10px Osw'; ctx.textAlign='left'; ctx.fillText('THE OPPOSITION', xp+40, yp+3); }
+  if (S.over) {
+    ctx.save(); ctx.translate(W/2, 120); ctx.rotate(-0.07); ctx.fillStyle = SOOT; ctx.fillRect(-128,-27,256,54); ctx.strokeStyle = BONE; ctx.lineWidth = 3; ctx.strokeRect(-128,-27,256,54);
+    ctx.fillStyle = BONE; ctx.font='700 22px Osw'; ctx.textAlign='center'; ctx.fillText('FINISHED · YEAR '+Math.floor(S.t), 0, 8); ctx.restore();
+  }
+}
+
+// ---------- the verdict ----------
+function panel(R, k, marks){
+  var w=356, h=104, eh = marks ? 34 : 0, s='<svg viewBox="0 0 '+w+' '+(h+14+eh)+'">', px=w/80, i, Y=function(x){ return h - h*Math.log(Math.max(x,YB)/YB)/Math.log(YT/YB); };
+  s+='<rect width="'+w+'" height="'+h+'" fill="'+SOOT+'"/>';
+  for (i=0;i<R.spells.length;i++){ var sp=R.spells[i]; s+='<rect x="'+(sp.t0*px).toFixed(1)+'" width="'+Math.max(1.5,((sp.t1===null?R.t:sp.t1)-sp.t0)*px).toFixed(1)+'" height="'+Y(C.eps).toFixed(1)+'" fill="'+BLOOD+'"/>'; }
+  var d='M0 '+Y(C.eps).toFixed(1); for (i=0;i<R.hist.length;i+=2) d+='L'+(R.hist[i].t*px).toFixed(1)+' '+Y(R.hist[i].x).toFixed(1);
+  d+='L'+(R.t*px).toFixed(1)+' '+Y(R.x).toFixed(1)+'L'+(R.t*px).toFixed(1)+' '+Y(C.eps).toFixed(1)+'Z'; s+='<path d="'+d+'" fill="'+BONE+'"/>';
+  var r='M0 0'; for (i=0;i<=80;i+=2) r+='L'+(i*px).toFixed(1)+' '+Y(Math.max(C.eps,C.K0-C.theta*i)).toFixed(1); r+='L'+w+' 0Z'; s+='<path d="'+r+'" fill="'+STONE+'" stroke="'+SOOT+'" stroke-width="1.5"/>';
+  s+='<rect y="'+Y(C.eps).toFixed(1)+'" width="'+w+'" height="'+(h-Y(C.eps)).toFixed(1)+'" fill="'+STONE+'"/>';
+  s+='<rect x="'+(R.t*px-1).toFixed(1)+'" width="2" height="'+h+'" fill="'+BONE+'"/>';
+  for (i=0;i<=80;i+=20) s+='<text x="'+Math.min(w-14,Math.max(1,i*px-(i?6:0)))+'" y="'+(h+11)+'" font-family="Osw" font-weight="500" font-size="9" fill="'+STONE+'">'+i+'</text>';
+  if (marks) { var bins={}, j; for (j=0;j<marks.length;j++) if (marks[j]!==null) { var b=Math.floor(marks[j]/2); bins[b]=(bins[b]||0)+1; s+='<rect x="'+(b*2*px+1.5).toFixed(1)+'" y="'+(h+16+(bins[b]-1)*5.5).toFixed(1)+'" width="'+(2*px-3).toFixed(1)+'" height="4" fill="'+BONE+'"/>'; } }
+  return s+'</svg>';
+}
+function num(n){ return ['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n] || String(n); }
+function times(n){ return n===1 ? 'once' : n===2 ? 'twice' : num(n)+' times'; }
+function verdict(){
+  var k = M.classify(S), P = M.runPlan(eyes), kp = M.classify(P), hund = M.hundred(S);
+  var stand = n100(M.survival(S)), pstand = n100(M.survival(P)), keep = n100(M.share(S)), pkeep = n100(M.share(P));
+  var never = n100(M.share(M.runNever(eyes))), always = n100(M.share(M.runAlways(eyes)));
+  var T = Math.floor(k.collapse), n = k.ordinary, G = Math.max(1, Math.round(k.grind)), L = Math.round(k.lastLull);
+  var head, did;
+  if (k.ending==='surprise') { head = 'The long quiet was not a thaw.';
+    did = 'You struck '+times(n)+' and stood down each time. Then nobody was arrested for '+L+' years. The opposition rose, bent under the roof and began to sink. Then one last crackdown, '+G+' years long, pressed it to the slab in year '+T+'. The paper calls this <b>the surprise ending</b>.'; }
+  else if (k.ending==='sudden') { head = n===0 ? 'You called them out and never sent them home.' : 'One crackdown simply never stopped.';
+    did = n===0 ? 'One crackdown, '+G+' years long, held the opposition against its floor until the floor sank to the slab in year '+T+'. No quiet at all, and a bill for every year of it.'
+      : 'You struck '+times(n)+' and stood down each time. The next crackdown began like the others and lasted '+G+' years, until the opposition was finished in year '+T+'. The paper calls this <b>the sudden ending</b>.'; }
+  else if (k.ending==='silent') { head = 'The last blow never came. It was not needed.';
+    did = 'You struck '+times(n)+'. After year '+Math.floor(k.lastDown)+' nobody was arrested for '+L+' years, and in year '+T+' the opposition fell apart on its own: the decrees had left it nothing to stand on. The paper calls this <b>the silent ending</b>.'; }
+  else { head = 'You never struck once.';
+    did = 'The decrees finished the opposition in year '+T+' without a single arrest. But for eighty years it stood as tall as its base allowed.'; }
+  var pap = { mid:'nine crackdowns, each about a year and a half, with about four quiet years between; then about fourteen years of nothing; then one last crackdown of about six years',
+    sharp:'eight short crackdowns with about four quiet years between; then a ninth that starts like the others and never stops',
+    dull:'eight crackdowns with about four quiet years between; then no blow at all, and the opposition dies with its base in year 80' }[eyes];
+  var fellW = hund.filter(function(t){ return t!==null && t<=k.lastDown; }).length, fell = 100 - hund.filter(function(t){ return t===null; }).length;
+  var billY = Math.round(C.coin*S.bill/(C.coin*C.v)), pbillY = Math.round(P.bill/C.v);
+  var mx = Math.max(keep,pkeep,never,always), bw = function(v){ return Math.round(210*v/mx); };
+  var h = '<h1 class="frak">'+head+'</h1><p>'+did+'</p>';
+  h += '<h3>Your rule, year 0 to '+T+'</h3>'+panel(S,k,hund);
+  h += '<p>Each small white mark under the years is one of your hundred histories ending with you toppled. <b>You were toppled in '+fell+' of 100</b>'+(fell? ', '+fellW+' of them before your last stand-down' : '')+'. In <b>'+stand+'</b> you outlasted the opposition.</p>';
+  h += '<h3>The paper\'s regime, same '+C.eyes[eyes].name+'</h3>'+panel(P,kp,null);
+  h += '<p>The paper works out the rule that serves the regime best in this model: '+pap+'. It outlasts the opposition in <b>'+pstand+'</b> histories of 100 and pays about '+num(pbillY)+' years\' take. You paid about '+num(billY)+'.</p>';
+  h += '<h3>The paper\'s sum</h3><p>The paper weighs lost histories against the bill the way the regime would. Out of every 100 that power would be worth with no opposition at all, your rule kept</p>';
+  h += '<div class="big">'+keep+'</div><div class="bars">';
+  [['never crack down',never,0],['never stand down',always,0],['you',keep,1],['the paper\'s regime',pkeep,0]].forEach(function(r){ h += '<div'+(r[2]?' class="you"':'')+'><span class="b" style="width:'+bw(r[1])+'px"></span><em>'+r[1]+'</em>'+r[0]+'</div>'; });
+  h += '</div><p class="dim">How the story ends moves this number by less than a point: by then most of the danger is already behind the regime, or the regime is gone.</p>';
+  h += '<h3>What the quiet was</h3>';
+  h += '<p><b>Not mercy.</b> Calling out police and courts costs before they have done anything, so in this model a regime buys repression in batches and waits in between.</p>';
+  h += '<p><b>Not weakness either.</b> While the base was strong, no crackdown could finish the opposition. It was finished from underneath, by decree.</p>';
+  h += '<p><b>And the last quiet was not a thaw.</b> In the quiet between crackdowns the opposition really recovered. In the last one it rose less far than before and then sank, with nobody arrested. From the arrests alone the two look the same.</p>';
+  h += '<p>One more thing the paper says: in most histories the regime does not live to see any of this. They can be toppled.</p>';
+  h += '<h3>Other eyes</h3><p>The paper changes one thing, how well the police can find people, and gets three different endings. Rule again and see.</p><div class="eyes">';
+  ['dull','mid','sharp'].forEach(function(e){ if (e!==eyes) h += '<button class="slab stone" data-eyes="'+e+'">Rule again with '+C.eyes[e].name+'</button>'; });
+  h += '<button class="slab stone" data-eyes="'+eyes+'">Rule again with '+C.eyes[eyes].name+'</button></div>';
+  h += '<p style="text-align:center"><button class="link" data-open="about">About this game and the paper</button></p><footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>';
+  $('end').innerHTML = h; show('end');
+}
+$('end').addEventListener('click', function(e){ var b = e.target.closest('[data-eyes]'); if (b) begin(b.getAttribute('data-eyes')); });
+if (document.fonts && document.fonts.load) Promise.all(['500 9px Osw','700 18px Osw','700 11px Cour'].map(function(f){ return document.fonts.load(f); })).then(function(){ if (S) draw(); });
+window.__game = { state:function(){ return S; }, begin:begin };
+})();
+</script>
+</body>
+</html>
