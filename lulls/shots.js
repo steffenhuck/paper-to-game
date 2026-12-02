@@ -1,64 +1,51 @@
-// Drives the built game in a headless browser at phone size and writes screenshots and session-log.txt.
-// Scenarios: (A) three waves by hand, zoom forward, hand-back at the last decision, crack down late;
-// (B) the same, then "let it be"; (C) six waves by hand and the one-tap card; (D) sharp and dull police through the zoom.
-// Usage: node shots.js [width] [height]
+// Drives the built game in a headless browser at phone size: fixed dice (#seed=...), one tap per decision.
+// Writes screenshots and session-log.txt. Usage: node shots.js [width] [height]
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const VW = +process.argv[2] || 390, VH = +process.argv[3] || 664;
 (async () => {
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ['--no-sandbox'] } : {});
-  const log = []; const errs = [];
-  async function fresh(fast) {
-    const pg = await b.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: 2 });
+  const log = [], errs = [];
+  async function open(seed, fast) { const pg = await b.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: 2 });
     pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error' && !/gc\.zgo|goatcounter|ERR_/.test(m.text())) errs.push(m.text()); });
-    await pg.route('**/gc.zgo.at/**', r => r.abort());
-    await pg.goto('file://' + path.resolve('the-last-lull.html') + '#fast=' + (fast || 3)); await pg.waitForTimeout(400);
-    return pg;
-  }
-  const st = async (pg, tag) => { const s = await pg.evaluate(() => { const S = window.__game.state(), F = window.__game.flags(); const r = id => document.getElementById(id); const bb = r('bWait').getBoundingClientRect(); return { t: +S.t.toFixed(1), x: +S.x.toFixed(3), K: +S.K.toFixed(3), over: S.over, launches: S.launches, F, todo: r('todo').textContent, said: r('said').textContent, note: r('note').textContent, orders: r('bOrders').hidden ? '' : r('bOrders').innerText.replace(/\n/g, ' | '), letbe: r('bLetBe').hidden ? '' : r('bLetBe').innerText.replace(/\n/g, ' | '), six: r('six').hidden ? '' : r('six').innerText.replace(/\n/g, ' | '), yr: r('yr').textContent + ' ' + r('qq').textContent, sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight, vh: innerHeight, btnBottom: Math.round(bb.bottom), cvH: Math.round(r('cv').getBoundingClientRect().height) }; }); log.push(tag + ' ' + JSON.stringify(s)); return s; };
-  const holdUntil = async (pg, id, cond, max) => { const el = await pg.$(id); const bb = await el.boundingBox(); await pg.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await pg.mouse.down(); const t0 = Date.now(); while (Date.now() - t0 < (max || 30000)) { const S = await pg.evaluate(() => { const S = window.__game.state(), F = window.__game.flags(); return { x: S.x, t: S.t, over: S.over, K: S.K, last: F.lastAct, six: F.sixOpen }; }); if (cond(S)) break; await pg.waitForTimeout(20); } await pg.mouse.up(); await pg.waitForTimeout(100); };
-  const wave = async (pg, hi, lo) => { await holdUntil(pg, '#bWait', S => S.x >= hi || S.last); await holdUntil(pg, '#bCrack', S => S.x <= lo || S.over || S.last); };
-  const shot = async (pg, n, full) => { await pg.screenshot({ path: 'screenshot-' + n + '.png', fullPage: !!full }); };
-  const verdictText = async pg => pg.evaluate(() => document.getElementById('end').innerText.replace(/\n+/g, ' | '));
+    await pg.route('**/gc.zgo.at/**', r => r.abort()); await pg.goto('file://' + path.resolve('the-last-lull.html') + '#seed=' + seed + '&fast=' + (fast || 4)); await pg.waitForTimeout(350); return pg; }
+  const st = async (pg, tag) => { const s = await pg.evaluate(() => { const S = window.__game.state(), G = window.__game.g(); const r = id => document.getElementById(id);
+    return { phase: G.phase, t: +S.t.toFixed(1), x: +S.x.toFixed(3), K: +S.K.toFixed(3), yr: r('yr').textContent + ' ' + r('qq').textContent, tre: r('tre').textContent, said: r('said').innerText, card: r('card').innerText.replace(/\n+/g, ' | '), sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight, cvH: Math.round(r('cv').getBoundingClientRect().height) }; }); log.push(tag + ' ' + JSON.stringify(s)); return s; };
+  const shot = (pg, n, full) => pg.screenshot({ path: 'screenshot-' + n + '.png', fullPage: !!full });
+  const settle = pg => pg.waitForFunction(() => window.__game.g().phase !== 'anim', null, { timeout: 60000 }).then(() => pg.waitForTimeout(120));
+  const pick = async (pg, i) => { await pg.click('#card .opt[data-i="' + i + '"]'); await settle(pg); };
+  const phase = pg => pg.evaluate(() => window.__game.g().phase);
+  const verdictText = pg => pg.evaluate(() => document.getElementById('end').innerText.replace(/\n+/g, ' | '));
 
-  // ---- A: three by hand, zoom, last decision, crack down when the roof is at 12 ----
-  let pg = await fresh(3);
-  await shot(pg, 'start'); await pg.click('#bStart'); await pg.waitForTimeout(250); await shot(pg, 'play-fresh'); await st(pg, 'A fresh');
-  await holdUntil(pg, '#bCrack', S => S.t > 3.2); await shot(pg, 'play-stall'); await st(pg, 'A stall');
-  await holdUntil(pg, '#bWait', S => S.x >= 0.15); await holdUntil(pg, '#bCrack', S => S.x <= 0.05); await st(pg, 'A wave 2');
+  // A: safe dice, the middle choices, then "wait, then crack down"
+  let pg = await open('safe'); await shot(pg, 'start'); await pg.click('#bStart'); await pg.waitForTimeout(250); await shot(pg, 'brief-record', true); await st(pg, 'A brief 1');
+  await pg.click('[data-act=brief2]'); await pg.waitForTimeout(150); await shot(pg, 'brief-deal', true); await st(pg, 'A brief 2');
+  await pg.click('[data-act=start]'); await pg.waitForTimeout(200); await shot(pg, 'round-grow'); await st(pg, 'A first card');
+  await pg.click('#card .opt[data-i="1"]'); await pg.waitForTimeout(250); await shot(pg, 'move-playing'); await settle(pg); await shot(pg, 'round-press'); await st(pg, 'A press card');
+  await pick(pg, 1); await st(pg, 'A round 2');
   await pg.click('#play [data-open=help]'); await pg.waitForTimeout(150); await shot(pg, 'help', true); await pg.click('#help [data-close]'); await pg.waitForTimeout(150);
-  await holdUntil(pg, '#bWait', S => S.x >= 0.19); await holdUntil(pg, '#bCrack', S => S.x <= 0.047); await shot(pg, 'play-zoom-offer'); await st(pg, 'A wave 3, zoom offered');
-  await pg.click('#bOrders'); await pg.waitForFunction(() => window.__game.state().t > 30); await shot(pg, 'play-zoom-running'); await st(pg, 'A zooming at 30');
-  await pg.waitForFunction(() => window.__game.flags().lastAct, null, { timeout: 60000 }); await pg.waitForTimeout(200); await shot(pg, 'play-last-decision'); await st(pg, 'A last decision');
-  await holdUntil(pg, '#bWait', S => S.K <= 0.118); await st(pg, 'A waited to roof 12');
-  await holdUntil(pg, '#bCrack', S => S.over, 60000); await pg.waitForTimeout(200); await shot(pg, 'play-finished'); await st(pg, 'A finished');
-  await pg.click('#bVerdict'); await pg.waitForTimeout(300); await shot(pg, 'end-full', true); log.push('A verdict: ' + await verdictText(pg));
+  for (let n = 0; n < 12 && (await phase(pg)) !== 'last'; n++) await pick(pg, 1);
+  await shot(pg, 'last-decision', true); await st(pg, 'A last decision');
+  const nRoads = await pg.evaluate(() => document.querySelectorAll('#card .opt').length); await pick(pg, nRoads - 1); await shot(pg, 'finale'); await st(pg, 'A finale');
+  await pg.click('[data-act=verdict]'); await pg.waitForTimeout(300); await shot(pg, 'end-full', true); log.push('A verdict: ' + await verdictText(pg));
   await pg.click('#end [data-open=about]'); await pg.waitForTimeout(150); await shot(pg, 'about', true); await pg.close();
-
-  // ---- B: the same, but let it be ----
-  pg = await fresh(3); await pg.click('#bStart');
-  await wave(pg, 0.15, 0.05); await wave(pg, 0.19, 0.05); await wave(pg, 0.19, 0.047);
-  await pg.click('#bOrders'); await pg.waitForFunction(() => window.__game.flags().lastAct, null, { timeout: 60000 }); await st(pg, 'B last decision');
-  await pg.click('#bLetBe'); await pg.waitForTimeout(300); await shot(pg, 'play-let-be'); await st(pg, 'B letting it be');
-  await pg.waitForFunction(() => window.__game.state().over, null, { timeout: 60000 }); await pg.waitForTimeout(200); await st(pg, 'B finished'); await shot(pg, 'play-let-be-finished');
-  await pg.click('#bVerdict'); await pg.waitForTimeout(300); await shot(pg, 'end-let-be-full', true); log.push('B verdict: ' + await verdictText(pg)); await pg.close();
-
-  // ---- C: six waves by hand, the one-tap card, then play on by hand ----
-  pg = await fresh(3); await pg.click('#bStart');
-  for (let i = 0; i < 6; i++) await wave(pg, i < 1 ? 0.15 : 0.19, 0.05);
-  await pg.waitForTimeout(200); await shot(pg, 'play-six-card'); await st(pg, 'C six waves, card');
-  await pg.click('#bSixNo'); await pg.waitForTimeout(150); await st(pg, 'C declined the card');
-  await wave(pg, 0.19, 0.05); await st(pg, 'C a seventh wave: card must not come back');
-  await holdUntil(pg, '#bWait', S => S.last, 60000); await st(pg, 'C hand play reached the last decision'); await shot(pg, 'play-last-decision-by-hand'); await pg.close();
-
-  // ---- D: sharp and dull police through the zoom, let it be at once ----
-  for (const e of ['sharp', 'dull']) {
-    pg = await fresh(3); await pg.evaluate(e => window.__game.begin(e), e);
-    await wave(pg, 0.15, 0.05); await wave(pg, 0.19, 0.045); await wave(pg, 0.19, 0.045);
-    await pg.click('#bOrders'); await pg.waitForFunction(() => window.__game.flags().lastAct || window.__game.state().over, null, { timeout: 60000 }); await st(pg, 'D ' + e + ' last decision');
-    if (!(await pg.evaluate(() => window.__game.state().over))) { await pg.click('#bLetBe'); await pg.waitForFunction(() => window.__game.state().over, null, { timeout: 60000 }); }
-    await pg.click('#bVerdict'); await pg.waitForTimeout(300); await shot(pg, 'end-' + e + '-full', true); log.push('D ' + e + ' verdict: ' + (await verdictText(pg)).slice(0, 1400)); await pg.close();
-  }
+  // B: toppled on the seventh roll
+  pg = await open('doom7'); await pg.click('#bStart'); await pg.click('[data-act=brief2]'); await pg.click('[data-act=start]');
+  for (let n = 0; n < 12 && (await phase(pg)) !== 'toppled'; n++) await pick(pg, 2);
+  await shot(pg, 'toppled'); await st(pg, 'B toppled'); await pg.click('[data-act=verdict]'); await pg.waitForTimeout(300); await shot(pg, 'end-toppled-full', true); log.push('B verdict: ' + await verdictText(pg)); await pg.close();
+  // C: safe dice, patient and thorough, then let it be; then the other police
+  pg = await open('safe'); await pg.click('#bStart'); await pg.click('[data-act=brief2]'); await pg.click('[data-act=start]');
+  for (let n = 0; n < 12 && (await phase(pg)) !== 'last'; n++) { const all = await pg.$$('#card .opt:not([disabled])'); await all[all.length - 1].click(); await settle(pg); } await st(pg, 'C last decision'); await pick(pg, 0); await st(pg, 'C finale');
+  await pg.click('[data-act=verdict]'); await pg.waitForTimeout(300); await shot(pg, 'end-let-be-full', true); log.push('C verdict: ' + await verdictText(pg));
+  for (const e of ['dull', 'sharp']) { await pg.click('[data-eyes=' + e + ']'); await pg.click('[data-act=brief2]'); await pg.click('[data-act=start]'); await st(pg, 'D ' + e + ' first card');
+    for (let n = 0; n < 14 && (await phase(pg)) !== 'last'; n++) await pick(pg, 1); await st(pg, 'D ' + e + ' last decision'); await pick(pg, 1); await pg.click('[data-act=verdict]'); await pg.waitForTimeout(300);
+    await shot(pg, 'end-' + e + '-full', true); log.push('D ' + e + ' verdict: ' + (await verdictText(pg)).slice(0, 1500)); }
+  await pg.close();
+  // E: honest dice, 40 games with random choices: no errors, and a tally
+  let fell = 0, reached = 0; pg = await open('1', 400);
+  for (let i = 0; i < 40; i++) { await pg.evaluate(i => { location.hash = '#seed=' + (i + 1) + '&fast=400'; }, i); await pg.reload(); await pg.waitForTimeout(120); await pg.click('#bStart'); await pg.click('[data-act=brief2]'); await pg.click('[data-act=start]');
+    for (let n = 0; n < 40; n++) { const ph = await phase(pg); if (ph === 'toppled' || ph === 'done') break; if (ph === 'last') reached++; const k = await pg.evaluate(() => document.querySelectorAll('#card .opt:not([disabled])').length); const all = await pg.$$('#card .opt:not([disabled])'); await all[Math.floor(Math.random() * k)].click(); await settle(pg); }
+    if ((await phase(pg)) === 'toppled') fell++; await pg.click('[data-act=verdict]'); await pg.waitForTimeout(60); }
+  log.push('E 40 random games with honest dice: toppled ' + fell + ', reached the last decision ' + reached); await pg.close();
   log.push('page errors: ' + (errs.length ? errs.join(' ; ') : 'none'));
-  fs.writeFileSync('session-log.txt', log.join('\n') + '\n'); await b.close();
-  console.log(log.map(l => l.slice(0, 700)).join('\n'));
+  fs.writeFileSync('session-log.txt', log.join('\n') + '\n'); await b.close(); console.log(log.map(l => l.slice(0, 1100)).join('\n'));
 })().catch(e => { console.error(e); process.exit(1); });

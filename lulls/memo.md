@@ -1,5 +1,7 @@
 # The Last Lull — design memo
 
+> **Read section 21 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
+
 ## 0. Given
 
 Mine (Steffen's signature, counter script). Substance title, no author named. One idea given: **grim "fascist" aesthetics**. It binds the look (section 13) and overrides precedent in one place: the register family is Worldly, which *Double the Square with Plato* also used; the ground is dark, as that game's was. Everything else about the chassis differs. No real regime's insignia appear; the state on screen is invented.
@@ -163,4 +165,26 @@ Reading it. Some ways go wrong, each for a reason the paper names: never strikin
 **Now:** a cold, nameless state. Ground `#0F1113`, cold white `#E9EBE8` (the opposition, text), concrete `#8C9196` and `#34383C` (the base, the slab, frames, banners), **sulphur yellow `#E6D21A` for the apparatus and nothing else**. The banners are plain concrete with the eye cut straight into them, no disc. Blackletter is gone (font removed from the build); titles are Oswald 700 capitals. The white mass has a dark edge and the floor a dark underlay, so both stand clear of the yellow bands.
 
 **Small fixes from a review pass:** no "YEAR 21" tick on a 20-year history; the verdict panels count years as the play screen does (year 1 to 20); a stale "zooming" note is replaced when the player takes command back.
+
+## 21. The sweep of 2 December 2026: rounds, dice, a treasury
+
+**Why.** The author played the second build and still found it awkward: he thinks of the game in rounds of decisions, and it had a clock to be pushed by thumb. He read "32 of 100 countries" as a stray and called the hundred parallel countries "completely off". He liked the idea that the player can really be toppled ("maybe that goes more to the heart of the paper"), and found a "repeat my orders" move too complicated an object. Decided with him, point by point: true rounds; honest dice; take over a running regime so that five or six rounds suffice; the last decision as its own card; a verdict that tells luck from judgment.
+
+**Position, format, shape.** Agent (the regime), as before. **Format: push your luck**, in rounds. **Shape:** two cards of briefing over the inherited record; then rounds of two decisions (how tall to let the opposition grow: 12, 18 or 25; how far to press it down: 10, 5 or 3); then, when the opposition can no longer grow back to 18, one last card with two or three roads (let it be; crack down now; wait, then crack down), after which the history plays out. With the middle choices: four rounds and the last decision.
+
+**The aim** (start screen, help): *Stay in power and fill your treasury.* Power pays 15 a quarter; a call-out costs 4 and 5 a quarter while out (the paper's v : kappa : c); 150 for still ruling at the end of year 20.
+
+**Every choice previews its effect.** Each option shows how long it takes, what it pays or costs, and the risk of being toppled on the way, computed by `preview` in `mechanism.js`, which takes the same steps the move then takes (calibration checks this).
+
+**The dice.** One roll per quarter with the model's own chance for that quarter (`topples`); shown as a row of pips. A toppled player keeps the treasury and goes to the verdict. Test rigs can fix the dice with `#seed=`.
+
+**The takeover.** `takeover` runs the paper's fitted plan from birth to its fifth stand-down (benchmark: period 25.6, year 7, stock 0.044, base 0.347) and hands over there; the inherited waves are drawn dimmed and explained on the first card. From there the paper's regime survives to the end 43 times in 100.
+
+**The treasury is undiscounted; the bonus is ours.** The paper discounts at rho and values a secure throne at v/rho. A discounted treasury cannot be shown to a teenager, so every quarter counts alike, the game ends in year 20, and a safe throne pays 150. That sum was chosen so that the three roads of the last decision are worth about the same on average (436, 414, 436 still to come, from the middle path), which is the paper's own finding that the ending hardly moves the regime's value. Under these rules waves still beat never (448) and always (483): the plan averages 532.
+
+**The verdict** opens with one of four headlines (gambled or careful; caught or held), by comparing the risk the player ran with the risk the paper's regime would have run over the same years (more than four points above it counts as a gamble). Then the numbers behind it; the player's history on the full twenty-year axis, with the years after a fall drawn pale (the paper's plan continued from the moment of the fall), so that a toppled player still sees the long quiet; the roads of the last decision with risk, cost and average treasury; what the quiet was; "They can be toppled", and, where true, "You were."
+
+**Played in numbers.** 13 more checks in `calibration.js` (65 in all). Forty games with honest dice and random choices: about 26 toppled, about 22 reached the last decision, no page errors. With clumsy police the last crackdown is not worth its price and with sharp police it is cheap, as in the paper's Figure 1, and the verdict says so.
+
+**Not yet done.** No stranger has played it. The fitted plan is still not the author's own policy. A first-time crackdown card runs a little over one screen at 390 x 664.
 

@@ -79,5 +79,32 @@ const fin = (K) => M.run('mid', s => { if (s._f || (s.K <= K && s.t > 46)) { s._
 [0.20, 0.16, 0.135, 0.118, 0.105, 0.06].forEach(K => row('waves, then the final blow at base ' + Math.round(K * 100), fin(K)));
 row('opening blow in year 0, then the plan', M.run('mid', s => s.t < 1.5 ? true : M.planMode(s, 'mid')));
 
+
+out.push(''); out.push('== The game: takeover in year 7, moves, treasury (ours; CONFIG.game) ==');
+{ const T = M.takeover('mid'), G = C.game;
+  chk('the takeover lies on the paper\'s path: period', T.t0, 25.6, 0.2); chk('the takeover: stock', T.x, 0.044, 0.002); chk('the takeover: base', T.K, 0.347, 0.003);
+  const planRule = st => M.planMode(st, 'mid'), E = M.expect(T, planRule);
+  chk('the plan continued from the takeover collapses when the paper says', E.tEnd, 70.2, 0.5);
+  chk('its risk from the takeover on is the paper\'s survival ratio', 1 - E.risk, M.survival(B) / Math.exp(-T.H0), 0.005);
+  // play the middle options to the last decision
+  const S = M.cloneState(T); let rounds = 0;
+  for (;;) { const pv = M.preview(S, M.moveGrow(0.18)); if (!pv.reached) break; rounds++;
+    let mv = M.moveGrow(0.18); while (!mv.done(S)) M.step(S, false); mv = M.movePress(0.05); while (!mv.done(S)) M.step(S, true); M.step(S, false); }
+  is('playing 18 and 5 gives four rounds before the last decision', rounds === 4, rounds + ' rounds, last decision in period ' + S.t.toFixed(1));
+  is('at the takeover all three sizes can be reached', G.growTo.every(l => M.preview(T, M.moveGrow(l)).reached));
+  const lb = M.preview(S, M.moveLetBe()); is('at the last decision the opposition peaks under 18 and sinks', lb.peak < 0.18 && lb.peak > 0.12, 'peak ' + lb.peak.toFixed(3) + ' in period ' + lb.tPeak.toFixed(1));
+  const launchK = Math.min(S.K, M.frontier(S.s) + G.finalMargin);
+  const roads = [['let it be', M.moveLetBe()], ['crack down now', M.moveFinish(1)], ['wait, then crack down', M.moveFinish(launchK)]].map(([n, mv]) => [n, M.expect(S, mv.on)]);
+  roads.forEach(([n, e]) => out.push('  ' + (n + ' '.repeat(24)).slice(0, 24) + ' average still to come ' + e.ev.toFixed(0) + '  risk ' + Math.round(100 * e.risk) + '  cost ' + e.cost.toFixed(0) + '  ends ' + e.tEnd.toFixed(1)));
+  const evs = roads.map(r => r[1].ev); is('the three roads of the last decision pay within 6 percent of each other', (Math.max(...evs) - Math.min(...evs)) / Math.max(...evs) < 0.06);
+  is('letting it be costs nothing and runs the most risk; cracking down now costs most and runs least', roads[0][1].cost === 0 && roads[0][1].risk > roads[2][1].risk && roads[2][1].risk > roads[1][1].risk && roads[1][1].cost > roads[2][1].cost);
+  const band = (h, l) => st => (st.on ? st.x > l : (M.preview(st, M.moveGrow(0.18)).reached || st._w) && st.x >= h);
+  const wav = M.expect(T, st => M.planMode(st, 'mid')).ev, nev = M.expect(T, () => false).ev, alw = M.expect(T, () => true).ev;
+  is('under the game\'s rules waves still beat never and always', wav > nev && wav > alw, 'plan ' + wav.toFixed(0) + ', never ' + nev.toFixed(0) + ', always ' + alw.toFixed(0));
+  is('a move\'s preview is what the move then does', (() => { const pv = M.preview(T, M.moveGrow(0.18)), R = M.cloneState(T); while (R.x < 0.18) M.step(R, false); return Math.abs(R.t - pv.tEnd) < 1e-9 && Math.abs((1 - Math.exp(-(R.H - T.H))) - pv.risk) < 1e-12; })());
+  is('dice: a certain hazard topples, none does not', M.topples(50, 0.999) && !M.topples(0, 0));
+  for (const e of ['dull', 'sharp']) { const Te = M.takeover(e), Ee = M.expect(Te, st => M.planMode(st, e)); out.push('  ' + e + ': takeover in period ' + Te.t0.toFixed(1) + ', the plan from there: risk ' + Math.round(100 * Ee.risk) + ', cost ' + Ee.cost.toFixed(0) + ', average ' + Ee.ev.toFixed(0)); }
+}
+
 out.push(''); out.push(pass + ' checks passed, ' + fail + ' failed');
 console.log(out.join('\n')); process.exit(fail ? 1 : 0);

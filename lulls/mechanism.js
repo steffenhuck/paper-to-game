@@ -44,11 +44,20 @@ var CONFIG = {
   coin: 10,        // our choice: the screen counts in tenths of a model unit, so the take is 15 a quarter,
                    //   the apparatus 5 a quarter while out, and a call-out 4. Ratios are the paper's v : c : kappa.
   surpriseFactor: 2,  // the paper's labelling convention: a final lull over twice the ordinary average (Sec. 4.3)
-  quartersPerSecondHand: 1.0,   // our choice: clock speed while the player holds a button (one model period = one quarter on screen)
-  quartersPerSecondLast: 0.8,   // our choice: the same clock in the last quiet, a little slower
-  quartersPerSecondZoom: 7,     // our choice: clock speed while the staff zooms forward, and while the player lets it be
-  zoomAfterWaves: 3,            // our choice: zoom forward is offered once the player has finished three crackdowns
-  handWavesMax: 6               // our choice: after six crackdowns by hand the game offers the zoom in a card of its own
+  // ---- the game (ours): the player takes over a running regime and rules it in rounds ----
+  game: {
+    takeoverAfterWave: 5,        // the player takes over at the paper's regime's fifth stand-down (benchmark: period 25.6, shown as year 7)
+    endT: 80,                    // the game ends when the decrees have taken the last of the base: period 80, shown as the end of year 20
+    bonus: 15,                   // paid once for still ruling at the end (150 on screen). The paper values a secure throne at v/rho and
+                                 //   counts later periods for less; the game counts every quarter alike, and this sum is chosen so that
+                                 //   the last decision is as close a call in the game as it is in the paper (calibration.js checks it)
+    growTo: [0.12, 0.18, 0.25],  // the sizes at which the player may call out the police
+    pressTo: [0.10, 0.05, 0.03], // the sizes at which the player may send them home
+    finalMargin: 0.013,          // "wait, then crack down": the last crackdown starts when the base is this far above the frontier K*
+                                 //   (the paper's benchmark launches at 0.118 against K* = 0.105)
+    quartersPerSecond: 5,        // how fast a move plays out on screen
+    quartersPerSecondLast: 9     // the same after the last decision
+  }
 };
 
 // ---------- the model ----------
@@ -196,9 +205,63 @@ function screenNumbers(S) {
     floor: Math.round(100 * floorAt(S.K, S.s, P)) };
 }
 
+// ---------- the game: a takeover, moves, honest dice, a treasury ----------
+function cloneState(R) {
+  var c = {}, k; for (k in R) c[k] = R[k];
+  c.hist = R.hist.slice(); c.spells = R.spells.map(function (sp) { var o = {}, q; for (q in sp) o[q] = sp[q]; return o; });
+  return c;
+}
+// The regime the player inherits: the paper's plan, run from birth to its k-th stand-down. Everything before is the record.
+function takeover(key) {
+  var S = newState(key), k = S.P.game.takeoverAfterWave, g = 0;
+  while (!S.over && g++ < 1e6) { var on = planMode(S, key); if (!on && S.on && S.spells.length === k) { step(S, false); break; } step(S, on); }
+  delete S._final; delete S._holdToEnd;
+  S.key = key; S.t0 = S.t; S.H0 = S.H; S.bill0 = S.bill; S.n0 = S.spells.length;
+  return S;
+}
+// A move is a rule for the apparatus and a condition that ends it.
+function moveGrow(level) { return { kind: 'grow', level: level, on: function () { return false; }, done: function (S) { return S.x >= level; } }; }
+function movePress(level) { return { kind: 'press', level: level, on: function () { return true; }, done: function (S) { return S.x <= level; } }; }
+function moveLetBe() { return { kind: 'letbe', on: function () { return false; }, done: function () { return false; } }; }
+function moveFinish(launchK) { return { kind: 'finish', launchK: launchK, on: function (S) { return S.on || S.K <= launchK; }, done: function () { return false; } }; }
+// What a move would do if the regime is not toppled on the way: the same steps the game then takes.
+function preview(S0, mv) {
+  var S = cloneState(S0), P = S.P, end = P.game.endT, peak = S.x, tPeak = S.t, reached = false, prev = S.x, tOn = null, g = 0;
+  while (!S.over && S.t < end - 1e-9 && g++ < 1e6) {
+    step(S, mv.on(S));
+    if (S.on && tOn === null) tOn = S.t;
+    if (S.x > peak) { peak = S.x; tPeak = S.t; }
+    if (mv.done(S)) { reached = true; break; }
+    if (mv.kind === 'grow' && S.x < prev - 1e-12) break;      // it has peaked under the roof and will not come back
+    prev = S.x;
+  }
+  return { reached: reached, dt: S.t - S0.t, tEnd: S.t, risk: 1 - Math.exp(-(S.H - S0.H)), cost: P.coin * (S.bill - S0.bill),
+    income: P.coin * P.v * (S.t - S0.t), x1: S.x, over: S.over, cause: S.cause, peak: peak, tPeak: tPeak, tOn: tOn };
+}
+// The treasury: power pays v every quarter, the apparatus costs what the paper says, nothing is discounted.
+function treasury(S) { var P = S.P; return P.coin * (P.v * (S.t - S.t0) - (S.bill - S.bill0)); }
+// What is added at the end for a regime that was not toppled: the pay of the safe quarters left, and the bonus.
+function endPay(S) { var P = S.P; return P.coin * (P.v * Math.max(0, P.game.endT - S.t) + P.game.bonus); }
+// The average treasury still to come, and the risk and cost on the way, if `rule` is followed from here to the end.
+function expect(S0, rule) {
+  var S = cloneState(S0), P = S.P, end = P.game.endT, v = 0, g = 0, w;
+  while (!S.over && S.t < end - 1e-9 && g++ < 1e6) {
+    var on = rule(S); w = Math.exp(-(S.H - S0.H));
+    if (on && !S.on) v -= w * P.kappa * P.coin;
+    v += w * (P.v - (on ? P.c : 0)) * P.dt * P.coin;
+    step(S, on);
+  }
+  w = Math.exp(-(S.H - S0.H));
+  return { ev: v + w * endPay(S), risk: 1 - w, cost: P.coin * (S.bill - S0.bill), tEnd: S.t, cause: S.cause, state: S };
+}
+// One roll of the dice for a stretch of time in which the hazard added up to h: toppled if u falls under the chance.
+function topples(h, u) { return u < 1 - Math.exp(-h); }
+
 var API = { CONFIG: CONFIG, regrow: regrow, removal: removal, hazard: hazard, frontier: frontier, floorAt: floorAt,
   newState: newState, step: step, advance: advance, ordersMode: ordersMode, planMode: planMode, run: run,
   runPlan: runPlan, runNever: runNever, runAlways: runAlways, survival: survival, ceiling: ceiling, share: share,
-  classify: classify, hundred: hundred, screenNumbers: screenNumbers, Hat: Hat };
+  classify: classify, hundred: hundred, screenNumbers: screenNumbers, Hat: Hat,
+  cloneState: cloneState, takeover: takeover, moveGrow: moveGrow, movePress: movePress, moveLetBe: moveLetBe, moveFinish: moveFinish,
+  preview: preview, treasury: treasury, endPay: endPay, expect: expect, topples: topples };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.MECH = API;
 })(typeof window !== 'undefined' ? window : this);
