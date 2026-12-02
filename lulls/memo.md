@@ -74,13 +74,13 @@ Debt at the first action: none; whichever button is held teaches the other half.
 
 ## 11. The shape
 
-**One unbroken history of at most eighty years, the clock in the player's hand.** What asked for it: the paper's object is a single path, Figure 1, and its argument is about what one stretch of that path looks like from inside. No rounds; the things to find arrive in order on the one path: the stall (first crackdown), the price of a call-out (first two waves), the roof coming down (the middle), the quiet that is not a thaw (the end). Standing orders compress the repetition: nine waves by hand would be seven too many.
+**One unbroken history of at most twenty years (eighty quarters), the clock in the player's hand.** What asked for it: the paper's object is a single path, Figure 1, and its argument is about what one stretch of that path looks like from inside. No rounds; the things to find arrive in order on the one path: the stall (first crackdown), the price of a call-out (first two waves), the roof coming down (the middle), the quiet that is not a thaw (the end). Standing orders compress the repetition: nine waves by hand would be seven too many.
 
 Screens: start; play; verdict; How to play and About as overlays. Presets: the paper's three apparatuses (Figure 1: *s* = 3.70, 4.76, 5.00). First play is the benchmark; the other two are offered from the verdict. Score: one, on the verdict only, the paper's Figure 4 quantity.
 
 ## 12. Controls, mechanism, feedback, moment
 
-**Controls:** WAIT (hold), CRACK DOWN (hold), STANDING ORDERS (tap; appears after two finished crackdowns; any hold takes command back). **Mechanism:** eqs. (1) to (3) and the objective of Section 3, integrated in small steps. **Feedback:** the trace; red banners over crackdown years; the roof (the base) and its decrees; the dotted floor; two counters. After each hold the game says in a line what the years did, with the sum. **The hundred:** the player's orders run in a hundred histories; the counter is how many still have the regime in power. It is the survival probability drawn as a count, and it turns the paper's hazard into something that can be lost. **Moment:** the stall, and the silent orders.
+**Controls:** WAIT (hold), CRACK DOWN (hold), ZOOM FORWARD (tap; appears after three finished crackdowns; any hold takes command back; after six crackdowns by hand the game offers it in a card of its own, one tap), LET IT BE TO THE END (tap; appears only at the last decision; cannot be taken back). **Mechanism:** eqs. (1) to (3) and the objective of Section 3, integrated in small steps. **Feedback:** the trace; red banners over crackdown years; the roof (the base) and its decrees; the dotted floor; two counters. After each hold the game says in a line what the years did, with the sum. **The hundred:** the player's orders run in a hundred histories; the counter is how many still have the regime in power. It is the survival probability drawn as a count, and it turns the paper's hazard into something that can be lost. **Moment:** the stall, and the silent orders.
 
 ## 13. The look
 
@@ -92,13 +92,14 @@ The maps (Figures 2 to 4) and their axes: the stakes of office, the fixed-cost s
 
 ## 15. Divergences
 
-- **Clock.** A model period is shown as a year (the paper reads it so, Section 4.7). Years pass only under the player's hold; standing orders run faster.
+- **Clock.** (Changed 2 December 2026.) A model period is shown as a quarter, so the history is 20 years, not 80. The paper reads a period as a year (Section 4.7); the model has no unit, so no mechanic changes, and About says so. Quarters pass only under the player's hold; zoom forward runs faster.
 - **The hundred.** The paper's survival probability is shown as a count of a hundred histories, by deterministic rounding; no dice are thrown during play.
 - **Discounting is not on the play screen.** The two counters are plain: histories still ruling, coins paid. The paper's objective, which discounts at ρ, is computed underneath and appears once, on the verdict, named as the paper's sum.
 - **Money.** Shown in tenths of a model unit: take 15 a year, apparatus 5 a year, call-out 4.
 - **Axis.** The chamber's height is logarithmic in *x* (the paper's own figure stretches its axis) so that the gap between the floor and the collapse line, 0.004 at birth, can be seen.
 - **The plan.** The paper prints its plan's dates and levels, not its trigger functions. The "paper's regime" on the verdict is a band rule fitted by search and checked against the printed numbers (section 17).
-- **Standing orders** repeat the player's last two levels. They are ours; they are also the "unchanged containment rule" of Appendix B.
+- **Zoom forward** (formerly standing orders) repeats the player's last two levels, called out at and sent home at. It is ours; it is also the "unchanged containment rule" of Appendix B. It stops at one fixed, visible event: the roof (the base) falls below the player's own crack-down line, after which the opposition can never reach that line again.
+- **The last decision** is ours: when the roof falls below the line the clock stops, the zoom is gone, and the player chooses between *let it be to the end* (a committed run, nothing paid) and cracking down by hand, now or later. The verdict runs both roads from the snapshot taken at that moment, by the unchanged mechanism.
 
 ## 16. Mechanism kind and claim boundaries
 
@@ -141,3 +142,16 @@ Reading it. Some ways go wrong, each for a reason the paper names: never strikin
 4. **Skin.** First title face (UnifrakturCook) made "Lull" read as "Cull"; replaced by Grenze Gotisch 800. Play screen overflowed 700 px by about 70 once the third button appeared; chamber cut from 290 to 252 px, notes shortened to four lines, captions trimmed. Standing-order labels collided with the ruler and the size box; the box now sits left of the present while orders run and the ruler steps aside.
 5. **Session.** Three complete sessions at 380 × 700 in headless Chromium: plain eyes by hand, by standing orders, command taken back in the calm, a last crackdown (surprise ending; 27 of 100; keeps 58 against the plan's 59); help opened and closed mid-play; sharp eyes (sudden ending, year 56); dull eyes with orders never taken back (silent ending, year 80). No page errors, no horizontal scroll, document height 700 on every play state. A full session by hand is estimated at four to six minutes; not measured on a person.
 6. **Self-review from the screenshots.** Aim readable from the start screen alone: yes. Discovery readable from the top of the end screen alone: the headline and the first paragraph carry it. Does it look like any game in the table: no other is black, red and bone, or has a picture the player draws by holding time down.
+
+## 19. Revision of 2 December 2026, after the author's first playtest
+
+**What the author found.** He decided the first four or five waves by hand, and then everything ran by standing orders for eighty years; that felt wrong. The standing orders were open-ended, so the discovery of the paper (the quiet that is not a thaw) happened while he was not deciding anything.
+
+**What changed.**
+- **The last decision is the climax.** Zoom forward stops itself at one visible event (the roof falls below the player's own line), the clock stops, and the player chooses: let it be (a committed run) or crack down, now or later. The play screen is staged for it (red frame and bar, the player's line drawn across the chamber, one note for the two roads).
+- **Quarters.** One model period is one quarter on screen: 20 years, nine waves in the first 13, the last quiet about three and a half years. Mechanics, calibration (52 checks) and the paper's numbers are untouched; durations in the text are months and years, money is per quarter. About says the paper reads a period as a year.
+- **Few hand decisions.** Zoom forward is offered after three waves (it says what it repeats and where it stops); after six waves by hand the game says what the zoom will do and asks for one tap, with a quiet "play on by hand". The staff never takes over silently.
+- **The verdict leads with the trade.** The table plays both roads from the last-decision snapshot next to the player's own and the paper's: crack down at once buys 6 to 9 more countries in power at a clearly larger bill, and the score stays within a point or two. The paper's regime appears as a row and a panel.
+- **Readable for a smart teenager.** Larger type (body 16, notes 14 to 14.5, buttons 20, canvas labels 11 to 13), a play column that fits 390 × 664 without scrolling (sticky controls), plain words: *parallel countries* for the hundred histories, *cost so far*, *clumsy, ordinary, sharp police* for the three surveillance strengths (explained in the first line), *call out* and *crack down* instead of *strike*.
+
+**Not yet done.** Played only by scripted sessions (390 × 664, 430 × 740, and 375 × 560 where the page scrolls with the controls fixed). Not played by strangers. The paper's regime is still the fitted band rule of section 15.

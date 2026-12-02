@@ -41,12 +41,14 @@ var CONFIG = {
   // ---- numerics and presentation (ours) ----
   dt: 0.005,       // our choice: Euler-midpoint step, in model periods
   sample: 0.1,     // our choice: the history keeps one point every tenth of a period
-  coin: 10,        // our choice: the screen counts in tenths of a model unit, so the take is 15 a year,
-                   //   the apparatus 5 a year while out, and a call-out 4. Ratios are the paper's v : c : kappa.
+  coin: 10,        // our choice: the screen counts in tenths of a model unit, so the take is 15 a quarter,
+                   //   the apparatus 5 a quarter while out, and a call-out 4. Ratios are the paper's v : c : kappa.
   surpriseFactor: 2,  // the paper's labelling convention: a final lull over twice the ordinary average (Sec. 4.3)
-  yearsPerSecondHand: 0.9,    // our choice: clock speed while the player holds a button
-  yearsPerSecondOrders: 3.2,  // our choice: clock speed while standing orders run
-  ordersAfterWaves: 2         // our choice: standing orders are offered once the player has finished two crackdowns
+  quartersPerSecondHand: 1.0,   // our choice: clock speed while the player holds a button (one model period = one quarter on screen)
+  quartersPerSecondLast: 0.8,   // our choice: the same clock in the last quiet, a little slower
+  quartersPerSecondZoom: 7,     // our choice: clock speed while the staff zooms forward, and while the player lets it be
+  zoomAfterWaves: 3,            // our choice: zoom forward is offered once the player has finished three crackdowns
+  handWavesMax: 6               // our choice: after six crackdowns by hand the game offers the zoom in a card of its own
 };
 
 // ---------- the model ----------
