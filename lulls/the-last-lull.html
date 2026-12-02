@@ -507,6 +507,7 @@ function dur(d){                                       // d in quarters
   var h = Math.round(d/4*2)/2, w = Math.floor(h), half = h-w>0;
   return w + (half ? ' and a half' : '') + ' years';
 }
+function pct2(r){ return (100*r).toFixed(2)+'%'; }      // on the choices: two decimals, so that near-equal risks can be told apart
 function pct(r){ var p = Math.round(100*r); return p < 1 ? 'under 1%' : p + '%'; }
 function num(n){ return ['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n] || String(n); }
 function times(n){ return n===1 ? 'once' : n===2 ? 'twice' : num(n)+' times'; }
@@ -683,8 +684,8 @@ function moneyLineToEnd(pv){ var m = money(pv), rest = Math.round(C.coin*C.v*Mat
 function goes(pv, shrink){ var a = n100(S.x), b = n100(pv.x1); return b > a ? 'grows to about '+b : (b < a ? (shrink ? 'shrinks' : 'sinks')+' to about '+b : 'stays at about '+b); }
 function halfYear(mk){ var mv = mk(Math.min(END, S.t + GC.waitQuarters)), pv = M.preview(S, mv); return { mv:mv, pv:pv, whole: pv.dt > GC.waitQuarters - 0.01 }; }
 function optHtml(i, cls, title, l1, l2){ return '<button class="opt'+(cls ? ' '+cls : '')+'" data-i="'+i+'"><b>'+title+'</b><small>'+l1+'</small><small>'+l2+'</small></button>'; }
-function waitHtml(o, i){ return optHtml(i, '', o.whole ? 'Wait half a year' : 'Wait to the end of year '+Y_END, line([dur(o.pv.dt), goes(o.pv), 'risk '+pct(o.pv.risk)]), moneyLine(money(o.pv))); }
-function outHtml(o, i){ return optHtml(i, 'crack', o.whole ? 'Crack down for half a year' : 'Crack down to the end of year '+Y_END, line([dur(o.pv.dt), goes(o.pv, true), 'risk '+pct(o.pv.risk)]), moneyLine(money(o.pv))); }
+function waitHtml(o, i){ return optHtml(i, '', o.whole ? 'Wait half a year' : 'Wait to the end of year '+Y_END, line([dur(o.pv.dt), goes(o.pv), 'risk '+pct2(o.pv.risk)]), moneyLine(money(o.pv))); }
+function outHtml(o, i){ return optHtml(i, 'crack', o.whole ? 'Crack down for half a year' : 'Crack down to the end of year '+Y_END, line([dur(o.pv.dt), goes(o.pv, true), 'risk '+pct2(o.pv.risk)]), moneyLine(money(o.pv))); }
 function card(){
   if (!G.lastPhase && !S.on && !M.preview(S, M.moveGrow(GC.growTo[1])).reached) enterLast();
   if (G.lastPhase) { cardLast(); return; }
@@ -698,7 +699,7 @@ function card(){
   opts.forEach(function(o, i){
     if (o.key==='wait') h += waitHtml(o, i);
     else if (o.key==='out') h += outHtml(o, i);
-    else { var pv = o.pv, l1 = pv.reached ? line([dur(pv.dt), 'risk '+pct(pv.risk)]) : (pv.over ? line([dur(pv.dt)+': by then the opposition is finished', 'risk '+pct(pv.risk)]) : line(['not reached before the end of year '+Y_END, 'risk '+pct(pv.risk)]));
+    else { var pv = o.pv, l1 = pv.reached ? line([dur(pv.dt), 'risk '+pct2(pv.risk)]) : (pv.over ? line([dur(pv.dt)+': by then the opposition is finished', 'risk '+pct2(pv.risk)]) : line(['not reached before the end of year '+Y_END, 'risk '+pct2(pv.risk)]));
       h += optHtml(i, 'crack', 'Crack down until it is at '+n100(o.level), l1, moneyLine(money(pv))); }
   });
   G.first.turn = false; setCard(h); render();
@@ -731,8 +732,8 @@ function cardLast(){
     var pv = o.pv;
     if (o.key==='wait') h += waitHtml(o, i);
     else if (o.key==='out') h += outHtml(o, i);
-    else if (o.key==='finish') h += optHtml(i, 'crack', 'Crack down until they are finished', (pv.over && pv.cause==='stock' ? line(['police out until year '+yearOf(pv.tEnd), 'risk '+pct(pv.risk)]) : line(['police out to the end of year '+Y_END, 'risk '+pct(pv.risk)])), moneyLineToEnd(pv));
-    else h += optHtml(i, '', 'Let it be to the end', line(['no police ever again', 'risk '+pct(pv.risk), 'no taking it back']), moneyLineToEnd(pv));
+    else if (o.key==='finish') h += optHtml(i, 'crack', 'Crack down until they are finished', (pv.over && pv.cause==='stock' ? line(['police out until year '+yearOf(pv.tEnd), 'risk '+pct2(pv.risk)]) : line(['police out to the end of year '+Y_END, 'risk '+pct2(pv.risk)])), moneyLineToEnd(pv));
+    else h += optHtml(i, '', 'Let it be to the end', line(['no police ever again', 'risk '+pct2(pv.risk), 'no taking it back']), moneyLineToEnd(pv));
   });
   G.first.last = false; $('dice').hidden = $('pips').children.length === 0; setCard(h, 'last'); cv.className = 'last'; render();
 }

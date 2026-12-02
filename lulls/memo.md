@@ -230,3 +230,4 @@ Reading it. Some ways go wrong, each for a reason the paper names: never strikin
 
 `calibration.js`: 84 checks.
 
+**Later that night:** the author saw "risk 3%" on both waiting and cracking down at a size of 4. Both were right (3.24% and 3.04%): at small sizes nearly all the hazard is the residual chi. The choices now show risk with two decimals.
