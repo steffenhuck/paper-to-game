@@ -12,19 +12,19 @@ const VW = +process.argv[2] || 390, VH = +process.argv[3] || 664;
     return { phase: G.phase, turns: G.turns, t: +S.t.toFixed(1), x: +S.x.toFixed(3), K: +S.K.toFixed(3), yr: r('yr').textContent + ' ' + r('qq').textContent, tre: r('tre').textContent, said: r('said').innerText, card: r('card').innerText.replace(/\n+/g, ' | '), sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight }; }); log.push(tag + ' ' + JSON.stringify(s)); return s; };
   const shot = (pg, n, full) => pg.screenshot({ path: 'screenshot-' + n + '.png', fullPage: !!full });
   const settle = pg => pg.waitForFunction(() => window.__game.g().phase !== 'anim', null, { timeout: 60000 }).then(() => pg.waitForTimeout(100));
-  const info = pg => pg.evaluate(() => { const S = window.__game.state(), G = window.__game.g(); return { phase: G.phase, x: S.x, K: S.K, t: S.t, opts: (G.opts || []).map(o => o.key + (o.level ? ':' + o.level : '')) }; });
+  const info = pg => pg.evaluate(() => { const S = window.__game.state(), G = window.__game.g(); return { phase: G.phase, on: S.on, x: S.x, K: S.K, t: S.t, opts: (G.opts || []).map(o => o.key + (o.level ? ':' + o.level : '')) }; });
   const tap = async (pg, want) => { const i = (await info(pg)).opts.indexOf(want); if (i < 0) throw new Error('no option ' + want + ' among ' + (await info(pg)).opts); await pg.click('#card .opt[data-i="' + i + '"]'); await settle(pg); };
   const start = async pg => { await pg.click('[data-act=brief2]'); await pg.click('[data-act=start]'); await pg.waitForTimeout(120); };
   // a way of ruling: a function from what is on the card to the name of a choice
-  const rule = async (pg, choose, stop) => { for (let n = 0; n < 80; n++) { const I = await info(pg); if (I.phase !== 'turn' || (stop && stop(I))) break; let c = choose(I); if (!I.opts.includes(c)) c = c.startsWith('press') ? 'out' : 'wait'; await tap(pg, c); } };
-  const waves = (hi, end) => I => I.K > 0.2 ? (I.x >= hi ? 'press:0.05' : 'wait') : end(I);
+  const rule = async (pg, choose, stop) => { for (let n = 0; n < 80; n++) { const I = await info(pg); if (I.phase !== 'turn' || (stop && stop(I))) break; await tap(pg, choose(I)); } };
+  const waves = (hi, end) => I => I.K > 0.2 ? (I.x >= hi && !I.on ? 'out' : 'wait') : end(I);
   const verdictText = pg => pg.evaluate(() => document.getElementById('end').innerText.replace(/\n+/g, ' | '));
 
   // A: safe dice. Wait to about 18, crack down until 5; when the base is low, wait until it is at 12, then crack down until it is doomed.
   let pg = await open('safe'); await shot(pg, 'start'); await pg.click('#bStart'); await pg.waitForTimeout(250); await shot(pg, 'brief-record', true); await st(pg, 'A brief 1');
   await pg.click('[data-act=brief2]'); await pg.waitForTimeout(150); await shot(pg, 'brief-deal', true); await pg.click('[data-act=start]'); await pg.waitForTimeout(200); await shot(pg, 'turn-first', true); await st(pg, 'A first card');
   await tap(pg, 'wait'); await st(pg, 'A after one wait'); await tap(pg, 'wait'); await shot(pg, 'turn-tall', true); await st(pg, 'A at about 18');
-  await tap(pg, 'press:0.05'); await shot(pg, 'turn-after-crackdown', true); await st(pg, 'A after the crackdown'); await tap(pg, 'out'); await st(pg, 'A a crackdown on a small opposition');
+  await tap(pg, 'out'); await shot(pg, 'turn-police-out', true); await st(pg, 'A after the crackdown, police out'); await tap(pg, 'out'); await st(pg, 'A police kept out on a small opposition');
   await pg.click('#play [data-open=help]'); await pg.waitForTimeout(150); await shot(pg, 'help', true); await pg.click('#help [data-close]'); await pg.waitForTimeout(150);
   const A = waves(0.17, I => I.K <= 0.12 ? 'finish' : 'wait');
   await rule(pg, A, I => I.K <= 0.16); await shot(pg, 'turn-late', true); await st(pg, 'A in the last quiet');

@@ -1,6 +1,6 @@
 # The Last Lull — design memo
 
-> **Read sections 21 to 25 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
+> **Read sections 21 to 26 first.** The game was rebuilt on 2 December 2026 as a game of rounds with honest dice. Sections 6 to 13 describe the first build (hold a button, standing orders, a hundred histories) and are kept as the record; sections 1 to 5, 14 and 16 still hold.
 
 ## 0. Given
 
@@ -247,4 +247,16 @@ Talked through with the author, sentence by sentence, with the paper open.
 **The best play, recomputed for the constant menu** (`optimum.js`): unchanged with ordinary police (24.005) and clumsy police (23.373); with sharp police a little better (24.647), because the last crackdown may now start earlier: *wait 18 months, then crack down until it is doomed*, the paper's sudden ending.
 
 **Known:** with five choices of two or three lines each, a card runs to about 830 px; on a small phone the two choices that run to the end sit below the fold.
+
+## 26. Small hours of 3 December 2026: one time currency
+
+**The author's points.** "Crack down until it is at 5" was an endogenous target dressed up as a simple choice, and 5 meant nothing to a player. And the menu had two clocks: waiting took half a year, a crackdown a quarter or so. His rule: one time currency, and the two basic choices aligned to it, crack down or wait; the two choices that run to the end are endogenous in their consequences. He asked for half years throughout, "maybe summer and winter", and for the police cost to be stated per half year.
+
+**Now.** A turn is half a year: a summer, then a winter. The takeover is moved to the next whole half year after the paper's regime's fifth stand-down (ordinary police: period 26, the winter of year 7, 27 turns; sharp: 28 turns; clumsy: 26). Every card has the same four choices: *wait half a year*; *crack down for half a year*; *crack down until it is doomed*; *let erosion take its course*. Police who are out stay out: the next card then reads *send the police home and wait* / *keep them out another half year* (no call-out) / *keep them out until it is doomed* / *send them home, let erosion take its course*. So the depth of a crackdown is chosen by repeating, and the call-out is paid each time a crackdown begins, as in the paper. Money is stated per half year (30; 4 to call out; 10 a half year out; interest a little over 8% a half year). The clock shows the year and the season.
+
+**The dice** are rolled once per half year. To stay exact, the roll is turned into a mark on the half year's hazard (`fallMark`), and a regime that is toppled falls at the moment the hazard reaches it; that is the model's own chance, checked in calibration.
+
+**What it costs by the paper's objective.** With ordinary police the best play of this menu is worth 23.880 at its takeover, against 23.956 for the fitted continuous plan from the same state: 0.3% less. A half-year crackdown overshoots a little (19 down to 4, where the paper's regime stops at 4.4 after four and a half months). The best play: wait a year, crack down for half a year; wait a year and a half, crack down for half a year, twice; wait four years; crack down until it is doomed. `optimum.js` now carries the state "police out" as well as "police at home".
+
+`calibration.js`: 86 checks.
 

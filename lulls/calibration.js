@@ -82,7 +82,7 @@ row('opening blow in year 0, then the plan', M.run('mid', s => s.t < 1.5 ? true 
 
 out.push(''); out.push('== The game: takeover in year 7, moves, treasury (ours; CONFIG.game) ==');
 { const T = M.takeover('mid'), G = C.game;
-  chk('the takeover lies on the paper\'s path: period', T.t0, 25.6, 0.2); chk('the takeover: stock', T.x, 0.044, 0.002); chk('the takeover: base', T.K, 0.347, 0.003);
+  chk('the takeover is a whole half year on the paper\'s path: period', T.t0, 26, 1e-6); chk('the takeover: stock', T.x, 0.053, 0.002); chk('the takeover: base', T.K, 0.344, 0.001);
   const planRule = st => M.planMode(st, 'mid'), E = M.expect(T, planRule);
   chk('the plan continued from the takeover collapses when the paper says', E.tEnd, 70.2, 0.5);
   chk('its risk from the takeover on is the paper\'s survival ratio', 1 - E.risk, M.survival(B) / Math.exp(-T.H0), 0.005);
@@ -103,7 +103,7 @@ out.push(''); out.push('== The game: takeover in year 7, moves, treasury (ours; 
   is('from the takeover waves beat never and always', wav > nev && wav > alw, 'plan ' + wav.toFixed(0) + ', never ' + nev.toFixed(0) + ', always ' + alw.toFixed(0));
   is('a move\'s preview is what the move then does', (() => { const pv = M.preview(T, M.moveGrow(0.18)), R = M.cloneState(T); while (R.x < 0.18) M.step(R, false); return Math.abs(R.t - pv.tEnd) < 1e-9 && Math.abs((1 - Math.exp(-(R.H - T.H))) - pv.risk) < 1e-12; })());
   { const R = M.cloneState(T), sizes = []; for (let i = 0; i < 3; i++) { const mv = M.moveWait(R.t + G.waitQuarters); while (!mv.done(R)) M.step(R, false); sizes.push(R.x); }
-    is('three half-years of waiting from the takeover take the opposition to about 10, 18 and 24', Math.abs(sizes[0] - 0.10) < 0.01 && Math.abs(sizes[1] - 0.18) < 0.01 && Math.abs(sizes[2] - 0.24) < 0.01, sizes.map(x => x.toFixed(3)).join(', ')); }
+    is('three half years of waiting from the takeover take the opposition to about 11, 20 and 25', Math.abs(sizes[0] - 0.11) < 0.015 && Math.abs(sizes[1] - 0.20) < 0.015 && Math.abs(sizes[2] - 0.25) < 0.015, sizes.map(x => x.toFixed(3)).join(', ')); }
   { const c0 = M.preview(S, M.moveFinish(1)).cost, R = M.cloneState(S); const mv = M.moveWait(R.t + 12); while (!mv.done(R)) M.step(R, false); const c1 = M.preview(R, M.moveFinish(1)).cost;
     is('in the last quiet a last crackdown gets cheaper with waiting', c1 < c0 - 20, 'at once ' + c0.toFixed(0) + ', after three years ' + c1.toFixed(0)); }
   { const pv = M.preview(M.cloneState((() => { const R = M.cloneState(T); const mv = M.moveWait(R.t + 4); while (!mv.done(R)) M.step(R, false); return R; })()), M.movePress(0.05)), m = M.moveMoney(C, pv.dt, pv.cost, pv.calls);
@@ -111,6 +111,9 @@ out.push(''); out.push('== The game: takeover in year 7, moves, treasury (ours; 
   { const R = M.cloneState(T), pv = M.preview(R, M.moveWait(R.t + 2)); let q = 1, h0 = R.H; for (let i = 0; i < 2; i++) { const mv = M.moveWait(R.t + 1); while (!mv.done(R)) M.step(R, false); q *= Math.exp(-(R.H - h0)); h0 = R.H; }
     is('the risk on a button is its quarterly rolls taken together', Math.abs((1 - q) - pv.risk) < 1e-9, 'half a year: ' + (100 * pv.risk).toFixed(2) + ' percent'); }
   is('dice: a certain hazard topples, none does not', M.topples(50, 0.999) && !M.topples(0, 0));
+  { let n = 0, N = 200000, h = 0.0324, u; for (let i = 0; i < N; i++) { u = (i + 0.5) / N; if (M.fallMark(u) <= h) n++; } chk('one roll per half year: the regime falls with the model\'s own chance', n / N, 1 - Math.exp(-0.0324), 1e-4); }
+  { const R = M.cloneState(T); let mv = M.menuMove(R, 'out'); while (!mv.done(R)) M.step(R, mv.on(R)); const l1 = R.launches; mv = M.menuMove(R, 'out'); while (!mv.done(R)) M.step(R, mv.on(R)); const pv = M.preview(M.cloneState(T), M.menuMove(T, 'out')), m = M.moveMoney(C, pv.dt, pv.cost, pv.calls);
+    is('a crackdown of half a year costs 4 + 10; police who are out stay out and pay no second call-out', m.call === 4 && m.run === 10 && m.collect === 30 && R.launches === l1 && R.on === true, 'collect ' + m.collect + ', police ' + m.call + '+' + m.run); }
   for (const e of ['dull', 'sharp']) { const Te = M.takeover(e), Ee = M.expect(Te, st => M.planMode(st, e)); out.push('  ' + e + ': takeover in period ' + Te.t0.toFixed(1) + ', the plan from there: risk ' + Math.round(100 * Ee.risk) + ', cost ' + Ee.cost.toFixed(0) + ', value ' + Ee.pv.toFixed(0)); }
 }
 
@@ -121,7 +124,7 @@ for (const key of ['mid', 'sharp', 'dull']) { const T = M.takeover(key), best = 
   for (const name of best.path) { const mv = M.menuMove(S, name); let g = 0;
     while (!S.over && S.t < C.game.endT - 1e-9 && !mv.done(S) && g++ < 1e6) { const on = mv.on(S), l0 = S.launches, H0 = S.H; M.step(S, on); const W1 = M.accrue(C, W, on, S.launches > l0), p = 1 - Math.exp(-(S.H - H0));
       EW += alive * p * M.endWealth(C, (W + W1) / 2, S.t, false); alive *= 1 - p; W = W1; }
-    if (!S.over && S.on && mv.kind === 'press') { M.step(S, false); W = M.accrue(C, W, false, false); } }
+  }
   EW += alive * M.endWealth(C, W, S.t, true);
   const v = (S.V - T.V) * Math.exp(C.rho * T.t + T.H), plan = M.expect(T, st => M.planMode(st, key)).pv / C.coin;
   chk(key + ': the best play replayed is worth what optimum.js found', v, best.value, 0.01);

@@ -46,7 +46,8 @@ var CONFIG = {
   surpriseFactor: 2,  // the paper's labelling convention: a final lull over twice the ordinary average (Sec. 4.3)
   // ---- the game (ours): the player takes over a running regime and rules it in rounds ----
   game: {
-    takeoverAfterWave: 5,        // the player takes over at the paper's regime's fifth stand-down (benchmark: period 25.6, shown as year 7)
+    takeoverAfterWave: 5,        // the player takes over after the paper's regime's fifth stand-down, at the next whole half year
+                                 //   (benchmark: period 26, shown as the winter of year 7)
     endT: 80,                    // the game ends when the decrees have taken the last of the base: period 80, shown as the end of year 20
     // The score is the paper's objective, made visible: the treasury earns interest at rho, a throne made safe is worth
     // v/rho (375 on screen), and a toppled regime keeps its treasury, which earns interest to the end of year 20. The
@@ -55,14 +56,14 @@ var CONFIG = {
     //   value is the paper's objective at the takeover in the paper's units, path the play that achieves it, risk its
     //   chance of being toppled before the end.
     best: {
-      mid:   { risk: 0.578, value: 24.005, path: ['wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','wait','press:0.05','wait','wait','wait','wait','wait','wait','wait','wait','finish'] },
-      sharp: { risk: 0.437, value: 24.647, path: ['wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','press:0.05','wait','wait','wait','finish'] },
-      dull:  { risk: 0.647, value: 23.373, path: ['wait','wait','out','wait','wait','out','wait','wait','wait','out','letbe'] }
+      mid:   { risk: 0.570, value: 23.880, path: ['wait','wait','out','wait','wait','wait','out','wait','wait','wait','out','wait','wait','wait','wait','wait','wait','wait','wait','finish'] },
+      sharp: { risk: 0.426, value: 24.587, path: ['wait','wait','out','wait','wait','wait','out','wait','wait','wait','finish'] },
+      dull:  { risk: 0.639, value: 23.107, path: ['wait','out','wait','wait','out','wait','wait','wait','out','letbe'] }
     },
-    waitQuarters: 2,             // one turn of waiting is half a year
+    waitQuarters: 2,             // the game's one unit of time: a turn is half a year, two of the paper's periods, whatever the choice
     growTo: [0.12, 0.18, 0.25],  // not a rule of the game any more: sizes calibration.js uses to describe the last quiet
-    pressTo: [0.05],             // "crack down until it is at 5"; a crackdown of half a year, one until the opposition is
-                                 //   finished, and letting erosion take its course are on offer on every turn as well
+    // the choices, the same on every turn: wait half a year; crack down for half a year (police who are out stay out,
+    // and only a crackdown that begins pays the call-out); crack down until the opposition is doomed; let erosion take its course
     finalMargin: 0.013,          // "wait, then crack down": the last crackdown starts when the base is this far above the frontier K*
                                  //   (the paper's benchmark launches at 0.118 against K* = 0.105)
     quartersPerSecond: 3.5,      // how fast a move plays out on screen
@@ -223,8 +224,10 @@ function cloneState(R) {
 }
 // The regime the player inherits: the paper's plan, run from birth to its k-th stand-down. Everything before is the record.
 function takeover(key) {
-  var S = newState(key), k = S.P.game.takeoverAfterWave, g = 0;
+  var S = newState(key), P0 = S.P, k = S.P.game.takeoverAfterWave, g = 0;
   while (!S.over && g++ < 1e6) { var on = planMode(S, key); if (!on && S.on && S.spells.length === k) { step(S, false); break; } step(S, on); }
+  var w = P0.game.waitQuarters, tA = Math.ceil(S.t / w - 1e-9) * w; g = 0;      // wait, as the plan does, to the next whole half year
+  while (!S.over && S.t < tA - 1e-9 && g++ < 1e6) step(S, false);
   delete S._final; delete S._holdToEnd;
   S.key = key; S.t0 = S.t; S.H0 = S.H; S.bill0 = S.bill; S.n0 = S.spells.length;
   return S;
@@ -233,7 +236,7 @@ function takeover(key) {
 function moveGrow(level) { return { kind: 'grow', level: level, on: function () { return false; }, done: function (S) { return S.x >= level; } }; }
 function movePress(level) { return { kind: 'press', level: level, on: function () { return true; }, done: function (S) { return S.x <= level; } }; }
 function moveWait(tEnd) { return { kind: 'wait', tEnd: tEnd, on: function () { return false; }, done: function (S) { return S.t >= tEnd - 1e-9; } }; }
-function moveOut(tEnd) { return { kind: 'press', tEnd: tEnd, on: function () { return true; }, done: function (S) { return S.t >= tEnd - 1e-9; } }; }
+function moveOut(tEnd) { return { kind: 'out', tEnd: tEnd, on: function () { return true; }, done: function (S) { return S.t >= tEnd - 1e-9; } }; }
 function moveLetBe() { return { kind: 'letbe', on: function () { return false; }, done: function () { return false; } }; }
 function moveFinish(launchK) { return { kind: 'finish', launchK: launchK, on: function (S) { return S.on || S.K <= launchK; }, done: function () { return false; } }; }
 // What a move would do if the regime is not toppled on the way: the same steps the game then takes.
@@ -274,6 +277,11 @@ function menuMove(S, name) {
   if (name === 'finish') return moveFinish(1); if (name === 'letbe') return moveLetBe();
   return movePress(+name.split(':')[1]);
 }
+// The dice, once every half year: the roll u is against the regime if the hazard of that half year reaches this much.
+// Rolling once for the half year and falling at the moment the hazard reaches the mark is the same chance, quarter by
+// quarter and day by day, as the model's own.
+function fallMark(u) { return -Math.log(1 - Math.min(u, 1 - 1e-12));
+}
 // The money of one move, in whole coins, as the screen shows it and as the treasury books it: what power paid over the
 // stretch, the call-outs, the running cost of the time out, and what is left. Rounding each part once keeps the sums on
 // screen exact; against the model's own figures a move is off by less than one and a half coins.
@@ -289,6 +297,6 @@ var API = { CONFIG: CONFIG, regrow: regrow, removal: removal, hazard: hazard, fr
   runPlan: runPlan, runNever: runNever, runAlways: runAlways, survival: survival, ceiling: ceiling, share: share,
   classify: classify, hundred: hundred, screenNumbers: screenNumbers, Hat: Hat,
   cloneState: cloneState, takeover: takeover, moveGrow: moveGrow, moveWait: moveWait, moveOut: moveOut, movePress: movePress, moveMoney: moveMoney, moveLetBe: moveLetBe, moveFinish: moveFinish,
-  preview: preview, expect: expect, accrue: accrue, endWealth: endWealth, bestWealth: bestWealth, menuMove: menuMove, topples: topples };
+  preview: preview, expect: expect, accrue: accrue, endWealth: endWealth, bestWealth: bestWealth, menuMove: menuMove, fallMark: fallMark, topples: topples };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.MECH = API;
 })(typeof window !== 'undefined' ? window : this);

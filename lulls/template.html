@@ -41,10 +41,10 @@ footer.sig a{color:var(--stone);text-decoration:none}
 /* play */
 .top{display:flex;align-items:center;gap:10px}
 .year,.tre{font-family:"Osw";font-weight:700;line-height:1}
-.year{flex:none;min-width:92px}.tre{flex:1;text-align:right}
+.year{flex:none;min-width:128px}.tre{flex:1;text-align:right}
 .top small{display:block;font-size:12px;letter-spacing:.26em;color:var(--stone)}
 .top span{font-size:34px}
-.year em{font-style:normal;font-size:17px;margin-left:5px;color:var(--stone)}
+.year em{font-style:normal;font-size:14px;letter-spacing:.08em;margin-left:6px;color:var(--stone)}
 #cv{display:block;width:100%;height:clamp(172px,28vh,230px);flex:none;margin-top:6px;border:1px solid var(--dark)}
 #cv.last{border:3px solid var(--sulphur)}
 #dice{display:flex;align-items:center;gap:8px;min-height:20px;margin-top:5px}
@@ -102,7 +102,7 @@ footer.sig a{color:var(--stone);text-decoration:none}
     <p style="margin:7px 0 0">Each yellow bar is a crackdown: arrests, raids, bans. Between them, quiet. Then a very long quiet. <b>Why does a regime that can crack down ever stop?</b></p>
   </div>
   <div class="plate">
-    <p class="acts" style="margin-top:0">You take over a regime that is already running. The opposition can topple you in any quarter.</p>
+    <p class="acts" style="margin-top:0">You take over a regime that is already running. The opposition can topple you in any half year.</p>
     <p class="aim" style="margin-bottom:0">Stay in power and fill your treasury.</p>
   </div>
   <button class="slab" id="bStart">Begin</button>
@@ -112,12 +112,12 @@ footer.sig a{color:var(--stone);text-decoration:none}
 
 <section id="play" class="screen">
   <div class="top">
-    <div class="year"><small>YEAR</small><span id="yr">7</span><em id="qq">Q2</em></div>
+    <div class="year"><small>YEAR</small><span id="yr">7</span><em id="qq">WINTER</em></div>
     <div class="tre"><small>TREASURY</small><span id="tre">0</span></div>
     <button class="q" data-open="help" aria-label="How to play">?</button>
   </div>
   <canvas id="cv"></canvas>
-  <div id="dice" hidden><span class="lbl">Dice, one roll a quarter</span><span id="pips"></span></div>
+  <div id="dice" hidden><span class="lbl">Dice, one roll every half year</span><span id="pips"></span></div>
   <div id="said"></div>
   <div id="card"></div>
 </section>
@@ -128,14 +128,14 @@ footer.sig a{color:var(--stone);text-decoration:none}
   <h2>How to play</h2>
   <p><b>Stay in power and fill your treasury.</b></p>
   <ul>
-    <li><b>You take over in year 7.</b> The game ends at the end of year 20, or sooner if you are toppled.</li>
+    <li><b>Time.</b> The game moves in half years: a summer, then a winter. You take over in year 7. Each turn is one half year, and the game ends after the winter of year 20, or sooner if you are toppled.</li>
     <li><b>The white mass</b> is the organised opposition. The number on it is its size.</li>
     <li><b>The line at the bottom.</b> The opposition is doomed as soon as it falls below this line. Then nobody can topple you any more.</li>
-    <li><b>The dice.</b> Every quarter of a year the dice are rolled once. If they fall against you, the opposition topples you and the game is over. The taller the opposition stands, the bigger that risk. Every choice tells you its risk before you tap it: the chance of being toppled at some point during that move, all its quarterly rolls taken together.</li>
-    <li><b>The police.</b> Yellow is a crackdown: a yellow band marks every quarter the police were out. A crackdown presses the opposition down fast, but only so far: small groups are hard to find, and they grow back. The dotted yellow line shows how low the police can press it at the moment.</li>
-    <li><b>The base and the decrees.</b> The grey line above the opposition is its base: its halls, its unions, its money. The opposition grows back towards its base. Your decrees erode the base, slowly, every quarter, whatever else you do. As the base erodes, the opposition has less to grow back to, and the police can press it lower.</li>
-    <li><b>The treasury.</b> Power pays you 15 every quarter, whatever you do. The police and courts cost 4 each time you call them out, plus 5 for every quarter they stay out. Every choice shows the sum, for example <i>collect 17 − police 4+6 = net +7</i>: you collect 17 over that stretch, the police cost 4 to call out and 6 for the time they are out, and 7 is left. Your treasury earns interest, 4% a quarter, so money collected early is worth more in the end. At the end of year 20 the treasury is counted. Once the opposition is doomed the throne is safe for good, which is worth 375 on top. If you are toppled, you keep your treasury and it earns its interest abroad until the end of year 20.</li>
-    <li><b>Every turn is the same choice.</b> Wait half a year: that costs nothing, but the opposition grows and so does the risk. Or crack down: until the opposition is at 5, or for half a year whatever its size. A longer crackdown costs more, because the police are paid by the quarter. Then the police go home, and you choose again.</li>
+    <li><b>The dice.</b> Every half year the dice are rolled once. If they fall against you, the opposition topples you and the game is over. The taller the opposition stands, the bigger that risk. Every choice tells you its risk before you tap it.</li>
+    <li><b>The police.</b> Yellow is a crackdown: a yellow band marks every half year the police were out. A crackdown presses the opposition down fast, but only so far: small groups are hard to find, and they grow back. The dotted yellow line shows how low the police can press it at the moment.</li>
+    <li><b>The base and the decrees.</b> The grey line above the opposition is its base: its halls, its unions, its money. The opposition grows back towards its base. Your decrees erode the base, slowly, every half year, whatever else you do. As the base erodes, the opposition has less to grow back to, and the police can press it lower.</li>
+    <li><b>The treasury.</b> Power pays you 30 every half year, whatever you do. Calling out the police costs 4, and keeping them out costs 10 for every half year. Every choice shows the sum, for example <i>collect 30 − police 4+10 = net +16</i>: you collect 30, the police cost 4 to call out and 10 for the half year they are out, and 16 is left. If the police are already out, another half year costs only the 10. Your treasury earns interest, a little over 8% every half year, so money collected early is worth more in the end. After the winter of year 20 the treasury is counted. Once the opposition is doomed the throne is safe for good, which is worth 375 on top. If you are toppled, you keep your treasury and it earns its interest abroad until the end of year 20.</li>
+    <li><b>Every turn is the same choice: crack down, or wait.</b> Waiting costs nothing, but the opposition grows and so does the risk. A crackdown presses it down and costs money. Police who are out stay out until you send them home.</li>
     <li><b>Two choices run to the end.</b> <i>Crack down until it is doomed</i> keeps the police out until the opposition falls below the line. <i>Let erosion take its course</i> never calls them out again and leaves the rest to your decrees. Both are on every card with their full price and risk, and neither can be taken back. Watch how their prices change as the years go by.</li>
     <li><b>The score.</b> Your treasury at the end of year 20, set against what the best possible play of this game ends with on average. That average is 100. Even the best play is often toppled before the end, so a regime that lasts scores well above 100, and one that falls early scores well below: there is luck in every score, and the verdict says how much.</li>
   </ul>
@@ -165,19 +165,20 @@ var POLICE = {
   mid:   { name:'ordinary police', how:'Your police are ordinary: good at finding a big opposition, poor at finding a small one.' },
   sharp: { name:'sharp police',    how:'Your police are sharp: they find a big opposition fast, and small groups better than most.' }
 };
-var END = GC.endT, Y_END = Math.ceil(END/4);
+var END = GC.endT, Y_END = Math.ceil(END/4), TQ = GC.waitQuarters;
 
 // ---------- words ----------
 function yearOf(t){ return Math.min(Y_END, Math.floor(t/4 + 1e-9) + 1); }
-function qOf(t){ return t >= END - 1e-9 ? 4 : Math.floor((t + 1e-9) % 4) + 1; }
+// each year has a summer and then a winter; the game ends with the winter of year 20
+function seasonOf(t){ return t >= END - 1e-9 ? 'winter' : (Math.floor((t + 1e-9) % 4 / 2) === 0 ? 'summer' : 'winter'); }
+function when(t){ return 'the '+seasonOf(t)+' of year '+yearOf(t); }
 function n100(x){ return Math.round(100*x); }
-function dur(d){                                       // d in quarters
-  var m = Math.max(1, Math.round(d*3));
-  if (m === 1) return '1 month';
-  if (m === 12) return 'a year';
-  if (m < 24) return m + ' months';
-  var h = Math.round(d/4*2)/2, w = Math.floor(h), half = h-w>0;
-  return w + (half ? ' and a half' : '') + ' years';
+function dur(d){                                       // d in quarters, said in half years
+  var n = Math.max(1, Math.round(d/TQ));
+  if (n === 1) return 'half a year';
+  if (n === 2) return 'a year';
+  if (n === 3) return 'a year and a half';
+  return Math.floor(n/2) + (n % 2 ? ' and a half' : '') + ' years';
 }
 function pct2(r){ return (100*r).toFixed(2)+'%'; }      // on the choices: two decimals, so that near-equal risks can be told apart
 function pct(r){ var p = Math.round(100*r); return p < 1 ? 'under 1%' : p + '%'; }
@@ -326,90 +327,82 @@ function stepW(on){ var l0 = S.launches; M.step(S, on); G.W = M.accrue(C, G.W, o
 function wealthOn(S0, W0, rule){ var R = M.cloneState(S0), W = W0, g = 0, l0, on; while (!R.over && R.t < END - 1e-9 && g++ < 1e6) { on = rule(R); l0 = R.launches; M.step(R, on); W = M.accrue(C, W, on, R.launches > l0); } return { R:R, endW:M.endWealth(C, W, R.t, true) }; }
 function render(){
   if (!S) return;
-  $('yr').textContent = yearOf(S.t); $('qq').textContent = 'Q'+qOf(S.t); $('tre').textContent = fmt(treasuryNow());
+  $('yr').textContent = yearOf(S.t); $('qq').textContent = seasonOf(S.t).toUpperCase(); $('tre').textContent = fmt(treasuryNow());
   paint(ctx, W, H, S, { t0:S.t0, levels:G.levels, aim:(G.phase==='turn' ? G.aim : null), toppledAt:G.toppled ? G.toppled.t : null, stamp:G.stamp, bubble:G.bubble, recordLabel: G.phase==='brief' ? 'THE RECORD' : 'BEFORE YOU', present: G.phase!=='brief' });
 }
 function setCard(html, cls){ var c = $('card'); c.className = cls || ''; c.innerHTML = html; }
 function say(t){ $('said').innerHTML = t; }
 
 // ----- the two cards before the first decision -----
+function turnsLeft(){ return Math.max(0, Math.round((END - S.t)/TQ)); }
 function brief1(){
   G.phase = 'brief'; G.levels = null; say('');
-  var n = S.n0;
-  setCard('<div class="brief"><p><b>Year '+yearOf(S.t0)+'. You take over a regime that has been in power since year 1.</b> The picture is its record.</p>'
+  var n = S.n0, se = seasonOf(S.t0);
+  setCard('<div class="brief"><p><b>'+se.charAt(0).toUpperCase()+se.slice(1)+' of year '+yearOf(S.t0)+'. You take over a regime that has been in power since year 1.</b> The picture is its record.</p>'
     + '<p>The <b>white mass</b> is the opposition. The taller it stands, the likelier it topples the regime.</p>'
     + '<p>The <b>line at the bottom</b> is what you are after. The opposition is doomed as soon as it falls below this line.</p>'
     + '<p>Each <b class="sul">yellow band</b> is a crackdown. Your predecessors called out the police '+times(n)+'. A crackdown presses the opposition down fast. But for now the police cannot press it below the line: small groups are too hard to find. The dotted yellow line shows how low they can get it. And every time the police went home, the opposition grew back.</p>'
-    + '<p>The <b>grey line</b> above the opposition is its base: its halls, its unions, its money. The opposition grows back towards its base. Your decrees erode the base, slowly, every quarter, whatever else you do.</p></div>'
+    + '<p>The <b>grey line</b> above the opposition is its base: its halls, its unions, its money. The opposition grows back towards its base. Your decrees erode the base, slowly, every half year, whatever else you do.</p></div>'
     + '<button class="slab" data-act="brief2">Go on</button>');
   render();
 }
 function brief2(){
   setCard('<div class="brief"><p><b>Now it is yours.</b> '+POLICE[eyes].how+'</p>'
-    + '<p><b>The treasury.</b> Power pays you 15 every quarter, whatever you do. The police cost 4 each time you call them out, plus 5 for every quarter they stay out. And your treasury earns interest, 4% a quarter: money you collect early is worth more in the end than money you collect late.</p>'
-    + '<p><b>The dice.</b> Every quarter the dice are rolled once. If they fall against you, the opposition topples you and it is over. The taller the opposition, the bigger that risk. Every choice shows its risk before you tap it: the chance of being toppled at some point during that move, all its rolls taken together.</p>'
-    + '<p><b>The end.</b> At the end of year '+Y_END+' your treasury is counted: that is your result. Once the opposition is doomed, nobody can topple you any more, and a throne that is safe for good is worth 375 on top. If you are toppled, you keep your treasury, and it earns its interest abroad until the end of year '+Y_END+'.</p></div>'
+    + '<p><b>Time.</b> The game moves in half years: a summer, then a winter. Each turn is one half year, and each turn you decide one thing: crack down, or wait. You have '+turnsLeft()+' turns, to the winter of year '+Y_END+'.</p>'
+    + '<p><b>The treasury.</b> Power pays you 30 every half year, whatever you do. Calling out the police costs 4, and keeping them out costs 10 for every half year. So a crackdown of half a year costs 14, and if the police are already out, another half year costs 10. Your treasury also earns interest, a little over 8% every half year: money you collect early is worth more in the end than money you collect late.</p>'
+    + '<p><b>The dice.</b> Every half year the dice are rolled once. If they fall against you, the opposition topples you and it is over. The taller the opposition, the bigger that risk. Every choice shows its risk before you tap it.</p>'
+    + '<p><b>The end.</b> After the winter of year '+Y_END+' your treasury is counted: that is your result. Once the opposition is doomed, nobody can topple you any more, and a throne that is safe for good is worth 375 on top. If you are toppled, you keep your treasury, and it earns its interest abroad until the end of year '+Y_END+'.</p></div>'
     + '<button class="slab" data-act="start">Take over</button>');
   window.scrollTo(0,0);
 }
 
-// ----- one card every time: wait half a year, or crack down -----
+// ----- one card every turn: for the next half year, crack down or wait -----
 function line(parts){ return parts.join(' · '); }
 function signed(n){ return (n >= 0 ? '+' : '−') + Math.abs(n); }
 function money(pv){ return M.moveMoney(C, pv.dt, pv.cost, pv.calls); }
-// "collect 17 − police 4+6 = net +7": what power pays over the stretch, the call-out plus the time out, what is left
-function moneyLine(m){ return 'collect '+m.collect+' − police '+(m.call || m.run ? m.call+'+'+m.run : '0')+' = net '+signed(m.net); }
-// for a choice that runs to the end: the same sum counted to the end of year 20, the safe quarters after the opposition is finished included
+// "collect 30 − police 4+10 = net +16": what power pays over the stretch, the call-out plus the time out, what is left
+function moneyLine(m){ return 'collect '+m.collect+' − police '+(m.call ? m.call+'+'+m.run : m.run)+' = net '+signed(m.net); }
+// for a choice that runs to the end: the same sum counted to the end of year 20, the safe half years after the opposition is doomed included
 function moneyLineToEnd(pv){ var m = money(pv), rest = Math.round(C.coin*C.v*Math.max(0, END - pv.tEnd)); return moneyLine({ collect:m.collect + rest, call:m.call, run:m.run, net:m.net + rest }); }
-function goes(pv, shrink){ var a = n100(S.x), b = n100(pv.x1); return b > a ? 'grows to about '+b : (b < a ? (shrink ? 'shrinks to '+b : 'sinks to about '+b) : 'stays at about '+b); }
-function halfYear(mk){ var mv = mk(Math.min(END, S.t + GC.waitQuarters)), pv = M.preview(S, mv); return { mv:mv, pv:pv, whole: pv.dt > GC.waitQuarters - 0.01 }; }
+function goes(pv, shrink){ var a = n100(S.x), b = n100(pv.x1); return b > a ? 'grows to about '+b : (b < a ? (shrink ? 'shrinks to about '+b : 'sinks to about '+b) : 'stays at about '+b); }
 function optHtml(i, cls, title, l1, l2, l0){ return '<button class="opt'+(cls ? ' '+cls : '')+'" data-i="'+i+'"><b>'+title+'</b>'+(l0 ? '<small>'+l0+'</small>' : '')+'<small>'+l1+'</small><small class="sum">'+l2+'</small></button>'; }
-function waitHtml(o, i){ return optHtml(i, '', o.whole ? 'Wait half a year' : 'Wait to the end of year '+Y_END, line([dur(o.pv.dt), goes(o.pv), 'risk '+pct2(o.pv.risk)]), moneyLine(money(o.pv))); }
-function outHtml(o, i){ return optHtml(i, 'crack', o.whole ? 'Crack down for half a year' : 'Crack down to the end of year '+Y_END, line([dur(o.pv.dt), goes(o.pv, true), 'risk '+pct2(o.pv.risk)]), moneyLine(money(o.pv))); }
 function card(){
   G.phase = 'turn'; G.turns++;
-  var w = halfYear(M.moveWait); w.key = 'wait'; var opts = [w];
-  GC.pressTo.forEach(function(l){ if (S.x > l + 0.005) { var mv = M.movePress(l); opts.push({ key:'press', level:l, mv:mv, pv:M.preview(S, mv) }); } });
-  var out = halfYear(M.moveOut); out.key = 'out'; opts.push(out);
-  var fin = { key:'finish', mv:M.moveFinish(1) }; fin.pv = M.preview(S, fin.mv); opts.push(fin);
-  var lb = { key:'letbe', mv:M.moveLetBe() }; lb.pv = M.preview(S, lb.mv); opts.push(lb);
-  G.opts = opts; G.levels = opts.filter(function(o){ return o.key==='press'; }).map(function(o){ return o.level; }); G.aim = { t:w.pv.tEnd, x:w.pv.x1 };
-  var h = '<p class="ask"><b>The opposition stands at '+n100(S.x)+'.</b> '
-    + (G.first.turn ? 'The police are at home. Do you wait, or do you crack down? You collect 15 every quarter, whatever you do. The police cost 4 each time you call them out, and 5 more for every quarter they stay out. Each choice below shows this as a sum. For example, <b>police 4+10</b> means 4 for calling them out and 10 for the half year they are out. What is left of the money you collect is the <b>net</b>. The <b>risk</b> is the chance of being toppled at some point during that move. The last two choices run to the end of the game, and their sums are counted to the end of year '+Y_END+': after them you decide nothing more.' : 'Do you wait, or do you crack down?')+'</p>';
+  var out = S.on, opts = ['wait','out','finish','letbe'].map(function(k){ var mv = M.menuMove(S, k); return { key:k, mv:mv, pv:M.preview(S, mv) }; });
+  G.opts = opts; G.levels = null; G.aim = { t:opts[0].pv.tEnd, x:opts[0].pv.x1 };
+  var h = '<p class="ask"><b>'+when(S.t).charAt(0).toUpperCase()+when(S.t).slice(1)+'. The opposition stands at '+n100(S.x)+'.</b> '
+    + (out ? 'The police are out.' : 'The police are at home.')+' '
+    + (G.first.turn ? 'What do you do for the next half year: wait, or crack down? Each choice shows its sum. You collect 30 every half year, whatever you do. A crackdown costs 4 to call the police out and 10 for the half year they are out, written <b>police 4+10</b>. What is left of the money you collect is the <b>net</b>. The <b>risk</b> is the chance of being toppled in that half year. The last two choices run to the end of the game, and their sums and risks are counted to the end: after them you decide nothing more.' : 'What do you do for the next half year?')+'</p>';
   opts.forEach(function(o, i){
-    var pv = o.pv;
-    if (o.key==='wait') h += waitHtml(o, i);
-    else if (o.key==='out') h += outHtml(o, i);
-    else if (o.key==='press') { var l1 = pv.reached ? line([dur(pv.dt), 'risk '+pct2(pv.risk)]) : (pv.over ? line([dur(pv.dt)+': by then the opposition is doomed', 'risk '+pct2(pv.risk)]) : line(['not reached before the end of year '+Y_END, 'risk '+pct2(pv.risk)]));
-      h += optHtml(i, 'crack', 'Crack down until it is at '+n100(o.level), l1, moneyLine(money(pv))); }
-    else if (o.key==='finish') h += optHtml(i, 'crack', 'Crack down until it is doomed', (pv.over && pv.cause==='stock' ? line(['police out until year '+yearOf(pv.tEnd), 'risk '+pct2(pv.risk)]) : line(['police out to the end of year '+Y_END, 'risk '+pct2(pv.risk)])), moneyLineToEnd(pv), 'runs to the end · no taking it back');
-    else h += optHtml(i, '', 'Let erosion take its course', line(['no police ever again', 'risk '+pct2(pv.risk)]), moneyLineToEnd(pv), 'runs to the end · no taking it back');
+    var pv = o.pv, end = 'runs to the end · no taking it back';
+    if (o.key==='wait') h += optHtml(i, '', out ? 'Send the police home and wait' : 'Wait half a year', line([goes(pv), 'risk '+pct2(pv.risk)]), moneyLine(money(pv)));
+    else if (o.key==='out') h += optHtml(i, 'crack', out ? 'Keep them out another half year' : 'Crack down for half a year', line([goes(pv, true), 'risk '+pct2(pv.risk)]), moneyLine(money(pv)));
+    else if (o.key==='finish') h += optHtml(i, 'crack', out ? 'Keep them out until it is doomed' : 'Crack down until it is doomed', line([(pv.over && pv.cause==='stock' ? 'police out until '+when(pv.tEnd) : 'police out to the end of year '+Y_END), 'risk '+pct2(pv.risk)]), moneyLineToEnd(pv), end);
+    else h += optHtml(i, '', out ? 'Send them home, let erosion take its course' : 'Let erosion take its course', line(['no police ever again', 'risk '+pct2(pv.risk)]), moneyLineToEnd(pv), end);
   });
   G.first.turn = false; setCard(h); render();
 }
 
-// ----- a move plays out, one roll of the dice every quarter -----
+// ----- a move plays out; the dice are rolled once for every half year of it -----
+function newRoll(){ var sg = G.seg; sg.rollH = S.H; sg.rollEnd = Math.min(END, sg.rollEnd === undefined ? sg.t0 + TQ : sg.rollEnd + TQ); sg.mark = M.fallMark(rng()); }
+function pip(hit){ var p = document.createElement('i'); if (hit) p.className = 'x'; $('pips').appendChild(p); G.seg.rolls++; }
 function go(mv, pv, el){
   G.phase = 'anim'; G.mv = mv; G.levels = null; G.aim = null; G.Wprev = G.W; G.tprev = S.t; G.qps = (mv.kind==='letbe' || mv.kind==='finish') ? GC.quartersPerSecondLast : GC.quartersPerSecond;
-  G.seg = { kind:mv.kind, t0:S.t, x0:S.x, H0:S.H, bill0:S.bill, l0:S.launches, rolls:0, rollH:S.H, rollT:S.t, pv:pv };
-  $('pips').innerHTML = ''; $('dice').hidden = false;
+  G.seg = { kind:mv.kind, wasOut:S.on, t0:S.t, x0:S.x, H0:S.H, bill0:S.bill, l0:S.launches, rolls:0, pv:pv };
+  $('pips').innerHTML = ''; $('dice').hidden = false; newRoll();
   var bs = $('card').querySelectorAll('.opt'), bi; for (bi=0;bi<bs.length;bi++) bs[bi].disabled = true; if (el) el.classList.add('picked');
-  say(mv.kind==='wait' ? 'The police stay at home. The dice are rolling.' : mv.kind==='press' ? 'The police are out. The dice are rolling.' : 'The years run on. The dice are rolling.');
+  say(mv.kind==='wait' ? 'The police are at home. The dice are rolling.' : mv.kind==='out' ? 'The police are out. The dice are rolling.' : 'The years run on. The dice are rolling.');
   acc = 0; last = performance.now(); if (!raf) raf = requestAnimationFrame(frame);
-}
-function roll(){
-  var sg = G.seg, h = S.H - sg.rollH; sg.rollH = S.H; sg.rollT = S.t; sg.rolls++;
-  var hit = M.topples(h, rng()), pip = document.createElement('i'); if (hit) pip.className = 'x'; $('pips').appendChild(pip);
-  return hit;
 }
 function frame(ts){
   raf = 0; if (!G || G.phase!=='anim' || paused) return;
   var dtR = Math.min(0.05, (ts-last)/1000); last = ts; acc += dtR * G.qps * FAST;
-  var mv = G.mv, ended = false, fell = false;
+  var mv = G.mv, sg = G.seg, ended = false, fell = false;
   while (acc >= C.dt) {
     stepW(mv.on(S)); acc -= C.dt;
+    if (!S.over && S.H - sg.rollH >= sg.mark) { pip(true); fell = true; break; }      // the half year's roll falls against the regime at this moment
     ended = S.over || S.t >= END - 1e-9 || mv.done(S);
-    if (S.t - G.seg.rollT >= 1 - 1e-9 || ended) { if (roll()) { fell = true; break; } }
+    if (S.over || S.t >= sg.rollEnd - 1e-9) { pip(false); if (!ended) newRoll(); }
     if (ended) break;
   }
   render();
@@ -418,17 +411,14 @@ function frame(ts){
   raf = requestAnimationFrame(frame);
 }
 function segWords(m, interest){
-  var sg = G.seg, d = S.t - sg.t0, a = n100(sg.x0), b = n100(S.x);
-  var dice = 'You are still in power.';
+  var sg = G.seg, a = n100(sg.x0), b = n100(S.x);
   var intr = interest > 0 ? ' Interest on your treasury: +'+interest+'.' : '';
-  if (sg.kind==='wait') return 'Quiet for '+dur(d)+'. The opposition '+(b > a ? 'grew from '+a+' to '+b : (b < a ? 'sank from '+a+' to '+b : 'stayed at '+b))+'. You collected '+m.collect+'.'+intr+' '+dice;
-  if (sg.kind==='press') return 'Crackdown for '+dur(d)+'. The opposition '+(b < a ? 'went from '+a+' down to '+b : 'stayed at '+b)+'. You collected '+m.collect+' and paid the police '+(m.call+m.run)+': net '+signed(m.net)+'.'+intr+' '+dice;
+  if (sg.kind==='wait') return (sg.wasOut ? 'The police went home. ' : '')+'Half a year of quiet. The opposition '+(b > a ? 'grew from '+a+' to '+b : (b < a ? 'sank from '+a+' to '+b : 'stayed at '+b))+'. You collected '+m.collect+'.'+intr+' You are still in power.';
+  if (sg.kind==='out') return (sg.wasOut ? 'The police stayed out for another half year. ' : 'Half a year of crackdown. ')+'The opposition '+(b < a ? 'went from '+a+' down to '+b : 'stayed at '+b)+'. You collected '+m.collect+' and paid the police '+(m.call+m.run)+(m.call ? ' ('+m.call+' to call them out, '+m.run+' for the half year)' : '')+': net '+signed(m.net)+'.'+intr+' You are still in power.';
   return '';
 }
 function endMove(){
-  var sg = G.seg; G.phase = 'between';
-  if (sg.kind==='press' && !S.over && S.t < END - 1e-9) stepW(false);     // the police go home: the crackdown is closed in the record
-  var m = segMoney(), book = Math.round(G.W), interest = book - G.book - m.net; G.book = book;   // what the screen shows always adds up
+  var m = segMoney(), book = Math.round(G.W), interest = book - G.book - m.net; G.book = book; G.phase = 'between';   // what the screen shows always adds up
   if (S.over || S.t >= END - 1e-9) { finale(); return; }
   say(segWords(m, interest));
   card();
@@ -439,16 +429,16 @@ function toppled(){
   G.ghost = G.whatIf.R;
   if (S.on) { var sp = S.spells[S.spells.length-1]; sp.t1 = S.t; sp.x1 = S.x; S.on = false; }
   G.phase = 'toppled'; G.toppled = { t:S.t, x:S.x, kind:G.seg.kind, rolls:G.seg.rolls }; G.stamp = 'TOPPLED · YEAR '+yearOf(S.t); G.levels = null;
-  say('Year '+yearOf(S.t)+', quarter '+qOf(S.t)+'. The dice fell against you. The opposition, standing at '+n100(S.x)+', has toppled you. You leave with a treasury of '+fmt(G.book)+'. It goes on earning interest abroad: at the end of year '+Y_END+' it is worth '+fmt(G.endW)+'.');
+  say('In '+when(S.t)+' the dice fell against you. The opposition, standing at '+n100(S.x)+', has toppled you. You leave with a treasury of '+fmt(G.book)+'. It goes on earning interest abroad: at the end of year '+Y_END+' it is worth '+fmt(G.endW)+'.');
   setCard('<button class="slab" data-act="verdict">Read the verdict</button>'); cv.className = ''; render();
 }
 function finale(){
   G.phase = 'done'; G.endT = S.t; G.levels = null;
   var throne = C.coin*C.v/C.rho; G.endW = M.endWealth(C, G.W, S.t, true); G.final = Math.round(G.endW);
   var more = G.final - G.book - Math.round(throne);
-  var how = S.cause==='stock' ? 'In year '+yearOf(S.t)+' the crackdown has pressed the opposition below the line.' : 'Your decrees have eroded the last of its base. With nothing left to stand on, the opposition falls below the line.';
+  var how = S.cause==='stock' ? 'In '+when(S.t)+' the crackdown has pressed the opposition below the line.' : 'Your decrees have eroded the last of its base. With nothing left to stand on, the opposition falls below the line.';
   if (S.cause!=='stock') { S.x = C.eps*0.4; S.hist.push({ t:S.t, x:S.x, K:S.K, on:false, H:S.H }); }      // the picture shows it drop
-  var money = (END - S.t > 0.25 ? 'To the end of year '+Y_END+' you collect 15 a quarter and your treasury earns its interest: '+fmt(more)+' more. ' : '')+'A throne that is safe for good is worth '+fmt(throne)+' on top. Your treasury at the end of year '+Y_END+': '+fmt(G.final)+'.';
+  var money = (END - S.t > 0.25 ? 'To the end of year '+Y_END+' you collect 30 every half year and your treasury earns its interest: '+fmt(more)+' more. ' : '')+'A throne that is safe for good is worth '+fmt(throne)+' on top. Your treasury at the end of year '+Y_END+': '+fmt(G.final)+'.';
   G.bubble = ['THE OPPOSITION HAS FALLEN', 'BELOW THE LINE.', 'IT IS DOOMED!']; say(how+' It is doomed, and nobody can topple you now. '+money);
   setCard('<button class="slab" data-act="verdict">Read the verdict</button>'); cv.className = ''; render();
 }
@@ -466,10 +456,12 @@ $('bStart').addEventListener('click', function(){ begin('mid'); });
 // ---------- the verdict ----------
 // the best play's list of choices, in words
 function bestWords(path){
-  var out = [], n = 0, i, p, flush = function(){ if (n) { out.push('wait '+dur(n*GC.waitQuarters)); n = 0; } };
+  var out = [], n = 0, c = 0, i, p;
+  var flush = function(){ if (n) { out.push('wait '+dur(n*TQ)); n = 0; } if (c) { out.push('crack down for '+dur(c*TQ)); c = 0; } };
   for (i=0;i<path.length;i++) { p = path[i];
-    if (p==='wait') { n++; continue; } flush();
-    out.push(p==='out' ? 'crack down for half a year' : p==='finish' ? 'crack down until it is doomed' : p==='letbe' ? 'let erosion take its course' : 'crack down until it is at '+n100(+p.split(':')[1])); }
+    if (p==='wait') { if (c) flush(); n++; continue; }
+    if (p==='out') { if (n) flush(); c++; continue; }
+    flush(); out.push(p==='finish' ? 'crack down until it is doomed' : 'let erosion take its course'); }
   flush(); return out.join(', then ');
 }
 var endPic = null;
@@ -486,16 +478,17 @@ function verdict(){
   // the risk the player ran, and the paper's regime over the same stretch of years
   var myRisk = 1 - Math.exp(-(S.H - S.H0)), myCost = C.coin*(S.bill - S.bill0);
   var P = M.cloneState(T0), g = 0; while (!P.over && P.t < tEnd - 1e-9 && g++ < 1e6) M.step(P, planRule(P));
+  var yEnd = fell ? when(tEnd) : 'the end';
   var papRisk = 1 - Math.exp(-(P.H - T0.H)), papCost = C.coin*(P.bill - T0.bill);
-  var best = M.bestWealth(eyes), endW = G.endW, score = Math.round(100*endW/best), ruled = dur(tEnd - S.t0), lead, luck;
-  if (fell) lead = 'You were toppled in year '+yearOf(tEnd)+', after '+ruled+' in power. You left with a treasury of '+fmt(G.book)+'. With its interest it is worth <b>'+fmt(endW)+'</b> at the end of year '+Y_END+'.';
+  var best = M.bestWealth(eyes), endW = G.endW, score = Math.round(100*endW/best), lead, luck;
+  if (fell) lead = 'You were toppled in '+when(tEnd)+'. You left with a treasury of '+fmt(G.book)+'. With its interest it is worth <b>'+fmt(endW)+'</b> at the end of year '+Y_END+'.';
   else lead = 'You are still in power at the end of year '+Y_END+', and the opposition is gone'+(S.cause==='stock' ? ': your last crackdown pressed it below the line in year '+yearOf(G.endT) : ': it fell below the line when your decrees had eroded the last of its base')+'. Your treasury at the end of year '+Y_END+': <b>'+fmt(endW)+'</b>.';
   var yard = 'The best possible play of this game ends with a treasury of '+fmt(best)+' on average. That is the 100, and your '+fmt(endW)+' against it is your score.';
   if (fell) { var up = Math.round(100*G.whatIf.endW/best);
-    luck = 'There is luck in every score, and in yours it was bad luck. Had the dice let you through in year '+yearOf(tEnd)+', and had you then ruled on as the paper\'s regime does without being toppled, your score would have been about <b>'+up+'</b>.'; }
+    luck = 'There is luck in every score, and in yours it was bad luck. Had the dice let you through in '+when(tEnd)+', and had you then ruled on as the paper\'s regime does without being toppled, your score would have been about <b>'+up+'</b>.'; }
   else { var down = Math.round(100*M.endWealth(C, G.Wprev, G.tprev, false)/best);
-    luck = 'There is luck in every score, and in yours it was good luck. Even the best play has only a '+Math.round(100*(1-GC.best[eyes].risk))+'% chance of lasting to the end of year '+Y_END+', and its 100 is the average over the times it falls and the times it lasts. You lasted. Had the dice fallen against you at the start of your last move, in year '+yearOf(G.tprev)+', your score would have been <b>'+down+'</b>.'; }
-  luck += ' From year '+yearOf(S.t0)+' to year '+yearOf(tEnd)+' the risk you ran of being toppled added up to '+pct(myRisk)+'. The paper\'s regime, over the same years, runs '+pct(papRisk)+'.';
+    luck = 'There is luck in every score, and in yours it was good luck. Even the best play has only a '+Math.round(100*(1-GC.best[eyes].risk))+'% chance of lasting to the end of year '+Y_END+', and its 100 is the average over the times it falls and the times it lasts. You lasted. Had the dice fallen against you at the start of your last move, in '+when(G.tprev)+', your score would have been <b>'+down+'</b>.'; }
+  luck += ' From '+when(S.t0)+' to '+yEnd+', the risk you ran of being toppled added up to '+pct(myRisk)+'. The paper\'s regime, over the same time, runs '+pct(papRisk)+'.';
   var h = '<h1 class="ttl">Score '+score+'</h1><p>'+lead+'</p><p>'+yard+'</p>';
   h += '<h3>How much of it was luck</h3><p>'+luck+'</p>';
   // the picture
@@ -504,9 +497,9 @@ function verdict(){
   h += '<h3>'+(fell ? 'Your rule, and what you never saw' : 'Your rule')+'</h3><canvas id="endcv"></canvas>';
   if (fell) {
     var rest;
-    if (k.ending==='surprise') rest = 'in the end a long quiet of '+dur(k.lastLull)+' with nobody arrested, in which the opposition rises less far than before and then begins to sink. Then one last crackdown, '+dur(k.grind)+' long, presses it below the line in year '+yearOf(k.collapse)+'.';
-    else if (k.ending==='silent') rest = 'in the end no last crackdown at all: '+dur(k.lastLull)+' with nobody arrested, until the opposition falls below the line by itself at the end of year '+Y_END+'.';
-    else rest = 'in the end one crackdown that starts like the others and does not stop, '+dur(k.grind)+' long, until the opposition is doomed in year '+yearOf(k.collapse)+'.';
+    if (k.ending==='surprise') rest = 'in the end a long quiet of about '+dur(k.lastLull)+' with nobody arrested, in which the opposition rises less far than before and then begins to sink. Then one last crackdown, about '+dur(k.grind)+' long, presses it below the line in year '+yearOf(k.collapse)+'.';
+    else if (k.ending==='silent') rest = 'in the end no last crackdown at all: about '+dur(k.lastLull)+' with nobody arrested, until the opposition falls below the line by itself at the end of year '+Y_END+'.';
+    else rest = 'in the end one crackdown that starts like the others and does not stop, about '+dur(k.grind)+' long, until the opposition is doomed in year '+yearOf(k.collapse)+'.';
     h += '<p>The pale part is what you never saw: the years after your fall, had you stayed in power and ruled on as the paper\'s regime does. '+'What would have come:'+' '+rest+'</p>';
   }
   h += '<h3>What the best play does</h3><p>With '+POLICE[eyes].name+': '+bestWords(GC.best[eyes].path)+'. Turn for turn, that is what the paper\'s regime does: waves of short crackdowns'+(eyes==='dull' ? ', and then nothing at all.' : ', then a quiet, then one last crackdown.')+' Even so, its chance of lasting to the end of year '+Y_END+' is only '+Math.round(100*(1-GC.best[eyes].risk))+'%.</p>';
