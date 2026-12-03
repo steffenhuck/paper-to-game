@@ -75,7 +75,7 @@ button.quiet { font-size: 15px; padding: 6px 10px; min-height: 40px; border-widt
 .desk .n { position: absolute; right: 26px; bottom: 3px; font-family: 'Marker', cursive; font-size: 14px; color: var(--blue); }
 .desk.fixedday .n { right: 6px; }
 .desk.fixedday .ch { display: none; }
-.counter { font-family: 'Marker', cursive; font-size: 26px; color: var(--green); margin: 4px 0; min-height: 34px; }
+.counter { font-family: 'Marker', cursive; font-size: 20px; color: var(--green); margin: 4px 0; min-height: 34px; }
 .rule { font-size: 14px; color: var(--grey); margin: 0 0 4px; }
 /* result */
 .result { border-top: 3px solid var(--blue); margin-top: 8px; padding-top: 8px; }
@@ -106,7 +106,7 @@ button.quiet { font-size: 15px; padding: 6px 10px; min-height: 40px; border-widt
 .clock { font-family: 'Marker', cursive; font-size: 22px; color: var(--red); }
 /* verdict */
 .verdict { font-family: 'Marker', cursive; font-size: 38px; line-height: 1.05; color: var(--green); margin: 8px 0; transform: rotate(-1deg); }
-.ruler { position: relative; height: 340px; margin: 10px 0 6px; }
+.ruler { position: relative; height: 400px; margin: 10px 0 6px; }
 .ruler .line { position: absolute; left: 38%; top: 0; bottom: 0; width: 0; border-left: 3px solid var(--blue); }
 .ruler .tick { position: absolute; left: 38%; width: 14px; margin-left: -7px; height: 0; border-top: 2px solid var(--blue); }
 .ruler .tl { position: absolute; left: 38%; margin-left: 12px; font-size: 12px; color: var(--blue); transform: translateY(-50%); font-family: 'Marker', cursive; }
@@ -164,7 +164,7 @@ footer.sig a { color: var(--grey); text-decoration: none; }
     <div class="strbox" id="str"></div>
     <div class="typed" id="typed"><span class="cursor"></span></div>
     <div class="keys" id="keys"></div>
-    <div class="wrap" style="margin-top:8px"><span class="clock" id="clock">12</span><span class="mk ink" id="count">0 strings</span></div>
+    <div class="wrap" style="margin-top:8px"><span class="clock" id="clock">12 seconds left</span><span class="mk ink" id="count">0 strings</span></div>
   </div>
   <div class="stage" id="st-done">
     <div class="preview">
@@ -187,7 +187,7 @@ footer.sig a { color: var(--grey); text-decoration: none; }
       <button class="box" data-b="fixed80">80 cents<br><span class="small">a string</span></button>
       <button class="box" data-b="fixed100">1 euro<br><span class="small">a string</span></button>
     </div>
-    <button class="box card" data-b="card" style="width:100%">the card: 10 cents or 1 euro a string, by chip colour</button>
+    <button class="box card" data-b="card" style="width:100%">the card: 10 cents or 1 euro a string, by chip colour <span class="small">(then: who sees it)</span></button>
     <div class="row" id="subrow" style="display:none">
       <button class="box card sub" data-b="shown">unfold it now, for all to see</button>
       <button class="box card sub" data-b="ask">keep it folded; a desk may ask to see it</button>
@@ -241,7 +241,7 @@ footer.sig a { color: var(--grey); text-decoration: none; }
   <ul>
     <li><b>First, one desk.</b> You hold a red chip. A folded card on the board names the colour that gets 1 euro a string; the other colour gets 10 cents. Look at it or leave it folded, then type one string backwards: tap its letters last one first. The card unfolds at the end.</li>
     <li><b>Then six mornings.</b> Touch a box to write the pay on the board: 10 cents, 55 cents, 80 cents or 1 euro a string, for every desk; or the card. With the card, eight desks hold a red chip and eight a black one, and the card says which colour gets the euro. Choose who sees it: unfold it for all, keep it folded but let a desk ask, or keep it folded till six. Touching a box shows what the room will read and what it costs you a string. “Open the room” commits.</li>
-    <li><b>The hour.</b> Sixteen desks type strings backwards, or read the magazine. The green number is what you keep so far. Every desk’s hour is its own draw, so two days under the same board come out different.</li>
+    <li><b>The hour.</b> Sixteen desks type strings backwards, or read the magazine. The green line counts the strings typed so far, and what you keep so far where the wage is already known; under the card the wages settle at six. Every desk’s hour is its own draw, so two days under the same board come out different.</li>
     <li><b>Six o’clock.</b> On card days the card unfolds and the chips of the named colour cash in a euro a string, the others ten cents. Then the day’s sum: what the client paid (3 euros a string), what you paid the room, what you kept.</li>
     <li><b>The jars.</b> One jar a day, filled to the strings a desk; the stack beside it is the wages a desk. Compare days by eye.</li>
     <li><b>Saturday evening.</b> What you kept, what the best week keeps, and the lab’s own figures under your days.</li>
@@ -285,7 +285,7 @@ footer.sig a { color: var(--grey); text-decoration: none; }
     setStage('st-type');
     if (game.opener.looked) $('type-todo').textContent = 'The card says ' + (game.opener.cardRed ? 'RED' : 'BLACK') + '. You are red: ' + (game.opener.cardRed ? '1 euro' : '10 cents') + ' a string. Type this backwards: last letter first.';
     else $('type-todo').textContent = 'The card stays folded. Type this backwards: last letter first.';
-    newString(); op.started = false; $('clock').textContent = op.t;
+    newString(); op.started = false; $('clock').textContent = op.t + ' seconds left';
   }
   function newString() {
     op.str = M.makeString(game.rng, C.openerChars); op.pos = 0;
@@ -301,14 +301,14 @@ footer.sig a { color: var(--grey); text-decoration: none; }
     if (i === want) { op.pos++; b.classList.add('used'); renderTyped(); if (op.pos === op.str.length) { op.count++; $('count').textContent = op.count + (op.count === 1 ? ' string' : ' strings'); setTimeout(newString, 250); } }
     else { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
   }
-  function tick() { op.t--; $('clock').textContent = op.t; if (op.t <= 0) { clearInterval(op.timer); finishOpener(); } }
+  function tick() { op.t--; $('clock').textContent = op.t + (op.t === 1 ? ' second left' : ' seconds left'); if (op.t <= 0) { clearInterval(op.timer); finishOpener(); } }
   function finishOpener() {
     op.stage = 'done'; game.opener.typed = op.count;
     const red = game.opener.cardRed; const wage = red ? C.wageHigh : C.wageLow;
     cardFace($('done-card'), $('done-sq'), red);
     const earned = Math.round(op.count * wage * 100) / 100;
     $('done-big').textContent = 'The card: ' + (red ? 'RED' : 'BLACK') + '.';
-    $('done-line').textContent = 'You typed ' + op.count + (op.count === 1 ? ' string' : ' strings') + ' in ' + C.openerSeconds + ' seconds. Red ' + (red ? 'got the euro' : 'got ten cents') + ': ' + (earned < 1 ? Math.round(earned * 100) + ' cents' : M.euro(earned)) + ' for you.' + (game.opener.looked ? ' You looked first.' : ' You never looked.');
+    $('done-line').textContent = 'You typed ' + op.count + (op.count === 1 ? ' string' : ' strings') + (op.pos > 0 ? ' and part of another' : '') + ' in ' + C.openerSeconds + ' seconds; only whole strings count. Red ' + (red ? 'got the euro' : 'got ten cents') + ': ' + (earned < 1 ? Math.round(earned * 100) + ' cents' : M.euro(earned)) + ' for you.' + (game.opener.looked ? ' You looked first.' : ' You never looked.');
     $('done-berlin').textContent = 'In Berlin, in 2013, 95 students sat at a desk like this, with an hour and a magazine to read instead. 30 of them chose not to look at the card. The ones who did not look typed the most. Now you run the room.';
     setStage('st-done');
   }
@@ -340,13 +340,13 @@ footer.sig a { color: var(--grey); text-decoration: none; }
   });
   function renderPreview() {
     const cw = $('pv-cardwrap'), card = $('pv-card'), sq = $('pv-sq');
-    if (!sel.board && !sel.card) { cw.style.display = 'none'; $('pv-big').textContent = 'Nothing on the board yet.'; $('pv-cost').textContent = 'Touch a box to see what the room will read, and what it costs you a string.'; return; }
+    if (!sel.board && !sel.card) { cw.style.display = 'none'; $('pv-big').textContent = 'Nothing on the board yet.'; $('pv-cost').textContent = 'The client pays you 3 euros a string. Touch a box to see what the room will read, and what it costs you a string.'; return; }
     if (sel.card && !sel.board) { cw.style.display = 'block'; card.classList.remove('open'); sq.style.display = 'none'; $('pv-big').textContent = 'The card goes up, folded. Red or black gets the euro.'; $('pv-cost').textContent = 'Now say who gets to see it: everyone, whoever asks, or nobody till six.'; return; }
     const b = M.board(sel.board);
-    if (b.kind === 'fixed') { cw.style.display = 'none'; $('pv-big').textContent = b.title.toUpperCase() + ', for every desk'; $('pv-cost').textContent = M.costWords(b.id); }
+    if (b.kind === 'fixed') { cw.style.display = 'none'; $('pv-big').textContent = b.title.toUpperCase() + ', for every desk'; $('pv-cost').textContent = M.costWords(b.id) + ' The client pays you 3 euros a string.'; }
     else { cw.style.display = 'block'; card.classList.toggle('open', b.info === 'shown'); sq.style.display = 'none';
       $('pv-big').textContent = b.info === 'shown' ? 'THE CARD, UNFOLDED at the start: every desk knows its wage.' : b.info === 'ask' ? 'THE CARD, FOLDED. A desk that asks is shown it; the rest wait till six.' : 'THE CARD, FOLDED TILL SIX. No desk knows its wage till the hour is up.';
-      $('pv-cost').textContent = M.costWords(b.id); }
+      $('pv-cost').textContent = M.costWords(b.id) + ' The client pays you 3 euros a string.'; }
   }
   // the room: sixteen desks
   function renderRoom(day) {
@@ -365,6 +365,7 @@ footer.sig a { color: var(--grey); text-decoration: none; }
     rec = M.runDay(game, sel.board);
     const b = M.board(rec.boardId);
     $('todo').textContent = 'The room is open. The hour runs.';
+    $('roomrule').textContent = b.kind === 'card' ? 'On each desk: its chip, what it knows of its wage (? means not yet), and its strings so far. A magazine on a screen is a break.' : 'On each desk: its strings so far. A magazine on a screen is a break.';
     renderRoom(rec);
     if (b.kind === 'card') { $('pv-card').classList.toggle('open', b.info === 'shown'); if (b.info === 'shown') { $('pv-sq').style.display = 'block'; $('pv-sq').className = 'sq ' + (rec.cardRed ? 'red' : 'black'); $('pv-big').textContent = 'THE CARD, UNFOLDED: ' + (rec.cardRed ? 'RED' : 'BLACK') + ' gets the euro.'; } }
     // what each desk knows, shown on the desk
@@ -386,7 +387,8 @@ footer.sig a { color: var(--grey); text-decoration: none; }
         const s = strs[i]; el.querySelector('.scr').textContent = [...s].reverse().slice(0, chars).join('');
         el.querySelector('.n').textContent = done ? done : '';
       });
-      $('counter').textContent = 'kept so far: ' + Math.round(rec.kept * u).toLocaleString('en-GB') + ' €';
+      const typed = rec.desks.reduce((s, d) => s + Math.floor(d.strings * u), 0);
+      $('counter').textContent = 'typed so far: ' + typed + ' strings' + (M.board(rec.boardId).kind === 'card' ? ' · wages settle at six' : ' · kept so far: ' + Math.round((typed * C.pricePerString - typed * M.board(rec.boardId).wage)).toLocaleString('en-GB') + ' €');
       if (u < 1) requestAnimationFrame(frame); else sixOClock(rec);
     }
     requestAnimationFrame(frame);
@@ -394,6 +396,7 @@ footer.sig a { color: var(--grey); text-decoration: none; }
   function sixOClock(rec) {
     const b = M.board(rec.boardId);
     rec.desks.forEach((d, i) => { const el = $('desk' + i); el.classList.remove('reading'); el.querySelector('.scr').textContent = ''; el.querySelector('.n').textContent = d.strings; });
+    $('counter').textContent = 'typed: ' + rec.strings + ' strings · kept: ' + Math.round(rec.kept).toLocaleString('en-GB') + ' €';
     if (b.kind === 'card') {
       setTimeout(() => {
         $('pv-card').classList.add('open'); $('pv-sq').style.display = 'block'; $('pv-sq').className = 'sq ' + (rec.cardRed ? 'red' : 'black');
@@ -451,11 +454,11 @@ footer.sig a { color: var(--grey); text-decoration: none; }
   }
   function renderRuler(el, days) {
     el.innerHTML = '<div class="line"></div><div class="side" style="left:0">your days</div><div class="side" style="right:0">the lab</div>';
-    const lo = 16, hi = 33, H = 340, pad = 18; const y = v => (pad + (hi - Math.min(hi, Math.max(lo, v))) / (hi - lo) * (H - 2 * pad));
+    const lo = 16, hi = 33, H = 400, pad = 18; const y = v => (pad + (hi - Math.min(hi, Math.max(lo, v))) / (hi - lo) * (H - 2 * pad));
     for (let t = lo; t <= hi; t++) { if (t % 5 === 0 || t === lo || t === hi) el.insertAdjacentHTML('beforeend', '<div class="tick" style="top:' + y(t) + 'px"></div><div class="tl" style="top:' + y(t) + 'px">' + t + '</div>'); }
     // the lab's marks, to the right, labels nudged apart
     const lab = [['10 cents, told', 18.9], ['55 cents', 24.66], ['1 euro, told', 25.83], ['card unfolded', 23.44], ['card, ask', 24.26], ['80 cents', 27.87], ['card sealed', 28.02], ['chose not to look', 30]].sort((a, b) => b[1] - a[1]);
-    let last = -99; const minGap = 17;
+    let last = -99; const minGap = 19;
     lab.forEach(([n, v]) => { let ly = y(v); if (ly - last < minGap) ly = last + minGap; last = ly;
       el.insertAdjacentHTML('beforeend', '<div class="labm" style="top:' + y(v) + 'px"></div><div class="leader" style="left:40%;width:56px;top:' + ((y(v) + ly) / 2) + 'px;transform:rotate(' + (Math.atan2(ly - y(v), 56) * 180 / Math.PI) + 'deg)"></div><div class="lab" style="left:calc(38% + 62px);top:' + ly + 'px">' + n + '</div>'); });
     // the player's days, to the left, spread sideways where they collide
