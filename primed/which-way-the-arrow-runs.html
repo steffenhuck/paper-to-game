@@ -352,7 +352,7 @@ function pageInstrument() {
 function selValid() { return ui.sel.g && ui.sel.primed !== null && M.canSend(G, ui.sel.g, ui.sel.primed); }
 function pageDay() {
   var d = G.day + 1;
-  var h = '<div class="dh">DAY ' + d + ' OF ' + C.days + '</div><p class="y" style="margin:-6px 0 4px">Pick whom to ask, and which block comes first.</p>';
+  var h = '<div class="dh">DAY ' + d + ' OF ' + C.days + '</div><p class="y" style="margin:-6px 0 4px">Four days for six bars: pick whom, and which block first.</p>';
   h += boardHTML({ preview: true });
   M.GROUPS.forEach(function (g) { var ok = G.names[g] >= C.perDay && (!M.cellDone(G, g, true) || !M.cellDone(G, g, false));
     h += '<div class="opt' + (ui.sel.g === g ? ' on' : '') + (ok ? '' : ' off') + '" data-g="' + g + '"><span><span class="mk"></span>' + GN[g] + '</span><span class="nl">' + (G.names[g] >= C.perDay ? G.names[g] + ' names' : 'none left') + '</span></div>'; });
