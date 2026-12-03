@@ -60,7 +60,7 @@ button:disabled{opacity:.45;cursor:default}
 .bt .card.black{background:#222;border-color:#222}
 .bt .card.show{transform:rotateY(0)}
 .bt.idle svg{opacity:.38}
-.legend{font-size:14.5px;line-height:1.3;padding:7px 10px}
+.legend{font-size:14.5px;line-height:1.28;padding:6px 10px}
 .legend .k{display:inline-block;width:11px;height:11px;border:1px solid var(--cobalt);vertical-align:-1px;margin-right:3px}
 .legend .k.b{background:var(--cobalt)} .legend .k.m{background:var(--mang);border-color:var(--mang)}
 /* the court */
@@ -77,7 +77,7 @@ button:disabled{opacity:.45;cursor:default}
 .shut{font-size:14px;padding:6px 8px;min-height:40px;letter-spacing:0}
 /* purse and houses */
 .pocket{display:flex;gap:8px}
-.pocket .tile{flex:1;padding:6px 8px;text-align:center}
+.pocket .tile{flex:1;padding:5px 8px;text-align:center}
 .big{font-family:var(--sc);font-weight:700;font-size:26px;line-height:1}
 .lbl{font-family:var(--sc);font-size:13.5px;letter-spacing:.04em;color:var(--mute);display:block;margin-top:2px}
 .houses{display:flex;gap:3px;margin-top:4px;justify-content:center}
@@ -102,7 +102,7 @@ button:disabled{opacity:.45;cursor:default}
 .stdays div{width:100%;background:var(--cobalt)}
 .st.medium .stdays div{background:var(--mang)}
 .sth{font-family:var(--sc);font-weight:700;font-size:18px;line-height:1.2;margin-top:3px}
-.stmix{height:7px;background:var(--mang-light);margin-top:2px}
+.stmix{height:10px;background:var(--mang-light);margin-top:3px;border:1px solid var(--cobalt)}
 .stmix div{height:100%;background:var(--cobalt)}
 .bars{display:flex;align-items:flex-end;gap:5px;height:64px;margin:24px 0 2px}
 .bar{flex:1;background:var(--cobalt);position:relative}
@@ -147,18 +147,18 @@ button:disabled{opacity:.45;cursor:default}
   <div class="tile ledger" id="ledger" style="display:none"></div>
   <button class="primary" id="btn-next" style="display:none">Next season</button>
   <div class="pocket">
-    <div class="tile plain"><span class="big" id="purse">8</span><span class="lbl">purse · +4 a season</span></div>
-    <div class="tile plain"><span class="big" id="housecount">0</span><span class="lbl">houses built so far</span><div class="houses" id="houserow"></div><span class="lbl" style="margin-top:3px">this season</span></div>
+    <div class="tile plain"><span class="big" id="purse">8</span><span class="lbl">purse · +4 a season from the town</span></div>
+    <div class="tile plain"><span class="big" id="housecount">0</span><span class="lbl">houses built so far · this season’s row</span><div class="houses" id="houserow"></div></div>
   </div>
-  <div class="tile legend" id="legend"><span class="k b"></span><b>Blue builders</b> build the house they are paid for. <span class="k m"></span><b class="brown">Brown ones</b> take the money and run, when running pays. Owners know which is which.</div>
+  <div class="tile legend" id="legend">Ten builders, each offered a house by an <b>owner</b> who pays for it and knows them. <span class="k b"></span><b>Blue builders</b> build it. <span class="k m"></span><b class="brown">Brown ones</b> take the money and run, when running pays.</div>
   <div class="tile court" id="court">
     <div class="days" id="days"></div>
     <div class="courtline" id="courtline"></div>
     <div class="row" style="margin-top:6px"><button class="shut" id="btn-shut">Shut the court</button><button class="shut" id="btn-full">All I can afford</button></div>
-    <p class="small muted" style="margin-top:6px">A runaway is caught only on a day the court sits, and then pays the owner back. A day costs a coin.</p>
+    <p class="small muted" style="margin-top:6px">Each runaway draws one of the court's ten cards, as many <b class="redt">red</b> as it sits days. Red: caught, the owner is paid back, no house. Black: got away. A day costs a coin.</p>
   </div>
   <button class="primary" id="btn-open">Open the season</button>
-  <div class="tile rates" id="rates">What a job pays, owner &amp; builder: <b>built</b> 10 &amp; 10 · <b>ran, caught</b> 10 &amp; 7 · <b>ran, got away</b> −3 &amp; 20 · <b>no job</b> 0 &amp; 0. At season's end, builders see who earned more per head, and one changes colour.</div>
+  <div class="tile rates" id="rates">What a job pays, owner &amp; builder: <b>built</b> 10 &amp; 10 · <b>ran, caught</b> 10 &amp; 7 · <b>ran, got away</b> −3 &amp; 20 · <b>no job</b> 0 &amp; 0. At season's end, builders see which kind earned more on average, and one builder of the other kind (drawn by lot) changes colour.</div>
 </section>
 
 <!-- ============ END ============ -->
@@ -179,10 +179,10 @@ button:disabled{opacity:.45;cursor:default}
     <h2>How to play</h2>
     <p><b>Get as many houses built as you can in six seasons.</b></p>
     <p>Ten builders live in the town. Each season every one of them is offered a house to build, by an owner who knows them. <b>Blue builders</b> build the house. <b>Brown builders</b> take the money and run, when running pays them more than building.</p>
-    <p>You set <b>how many days in ten the court sits</b>: tap a day-tile to light the court up to that day, tap the last lit tile to put it out, or use the two buttons under the row. A runaway is caught only on a day the court sits; a caught runaway pays the owner back. Each day the court sits costs one coin. Your purse starts with 8 coins and gets 4 more every season.</p>
+    <p>You set <b>how many days in ten the court sits</b>: tap a day-tile to light the court up to that day, tap the last lit tile to put it out, or use the two buttons under the row. The court holds ten cards, as many red as it sits days. Every runaway draws one: red, he is caught and pays the owner back, but the house stays unbuilt; black, he got away. Each day the court sits costs one coin. Your purse starts with 8 coins and the town pays you 4 more every season.</p>
     <p>What a job pays, owner &amp; builder: a built house 10 &amp; 10; a runaway who is caught 10 &amp; 7; a runaway who gets away −3 &amp; 20; no job 0 &amp; 0.</p>
-    <p>Owners hire blue builders always. They hire a brown builder only when hiring pays on average, given the court. Brown builders run only when running pays on average, given the court. Which day a runaway is tried on is drawn at random; the card on the tile shows it: red, caught; black, got away.</p>
-    <p>At the end of the season, builders look at who earned more per head, blue or brown, and <b>one builder changes colour</b> to the kind that earned more. If both kinds earned the same, nobody changes.</p>
+    <p>Owners hire blue builders always. They hire a brown builder only when hiring pays on average, given the court. Brown builders run only when running pays on average, given the court. The game writes both sums under the town after you open the season.</p>
+    <p>At the end of the season, builders look at which kind earned more on average, blue or brown, and <b>one builder of the other kind changes colour</b>, drawn by lot. If both kinds earned the same, nobody changes.</p>
     <p>Press <b>Open the season</b> to commit. The season plays out on the tiles; the lines under the town say what happened and why. After six seasons the verdict compares your houses with the best possible.</p>
   </div>
   <button class="primary" id="btn-help-back">Back</button>
@@ -532,8 +532,8 @@ function setDays(d){
   var tiles = document.querySelectorAll('#days .day');
   for (var i = 0; i < tiles.length; i++) tiles[i].classList.toggle('lit', i < d);
   var pv = M.preview(state, d), cl = $('courtline');
-  if (d === 0) cl.innerHTML = 'The court is shut.<span class="sub">Costs nothing. No runaway is ever caught. Purse stays ' + state.purse + '.</span>';
-  else cl.innerHTML = 'The court sits ' + d + ' day' + (d > 1 ? 's' : '') + ' in ten.<span class="sub">Costs ' + pv.cost + ' coin' + (pv.cost > 1 ? 's' : '') + ': purse ' + state.purse + ' → ' + pv.purseAfter + '. A runaway is caught ' + d + ' time' + (d > 1 ? 's' : '') + ' in ten.</span>';
+  if (d === 0) cl.innerHTML = 'The court is shut.<span class="sub">Costs nothing. All ten cards are black: no runaway is ever caught. Purse stays ' + state.purse + '.</span>';
+  else cl.innerHTML = 'The court sits ' + d + ' day' + (d > 1 ? 's' : '') + ' in ten.<span class="sub">Costs ' + pv.cost + ' coin' + (pv.cost > 1 ? 's' : '') + ': purse ' + state.purse + ' → ' + pv.purseAfter + '. ' + d + ' red card' + (d > 1 ? 's' : '') + ' in ten: a runaway is caught about ' + d + ' time' + (d > 1 ? 's' : '') + ' in ten, by the draw.</span>';
   $('btn-full').textContent = cap >= C.DAYS ? 'All ten days' : 'All I can afford (' + cap + ')';
 }
 
@@ -583,7 +583,7 @@ function openSeason(){
   $('btn-open').style.display = 'none';
   $('court').style.display = 'none'; $('legend').style.display = 'none'; $('rates').style.display = 'none';
   window.scrollTo(0, 0);
-  $('todo').textContent = 'The season plays out';
+  $('todo').textContent = 'The season plays out: watch the tiles…';
   $('purse').textContent = e.purseAfterCourt;
   var led = $('ledger'); led.style.display = ''; led.innerHTML = '';
   var t = 0, step = 950;
@@ -634,7 +634,7 @@ function openSeason(){
   }
   // 4. reckoning
   later(t, function(){
-    var rk = '<b>Who earned more:</b> blue ' + (e.honestAvg === null ? '— (none in town)' : fmt(e.honestAvg) + ' each') + '; brown ' + (e.knaveAvg === null ? '— (none in town)' : (Number.isInteger(e.knaveAvg) ? e.knaveAvg : 'about ' + fmt(e.knaveAvg)) + ' each') + '. ';
+    var rk = '<b>Who earned more on average:</b> blue ' + (e.honestAvg === null ? '— (none in town)' : fmt(e.honestAvg) + ' each') + '; brown ' + (e.knaveAvg === null ? '— (none in town)' : (Number.isInteger(e.knaveAvg) ? e.knaveAvg : 'about ' + fmt(e.knaveAvg)) + ' each') + '. ';
     if (e.switchFrom === 'honest') rk += '<b class="brown">One blue builder turns brown.</b>';
     else if (e.switchFrom === 'knave') rk += '<b>One brown builder turns blue.</b>';
     else if (e.honestAvg === null || e.knaveAvg === null) rk += 'Nobody to copy: nobody changes.';
@@ -672,7 +672,7 @@ function endGame(){
   if (f.seasons.medium) head += '<p class="fate"><b>A court that sits some days but not most is worse than none:</b> your ' + (f.seasons.medium === 1 ? 'half-court season' : f.seasons.medium + ' half-court seasons') + ' bred ' + (f.lostToKnaves ? f.lostToKnaves + ' brown builder' + (f.lostToKnaves > 1 ? 's' : '') : 'no brown builder, this time, by luck of the cards') + '; a shut court breeds blue ones for free.</p>';
   else head += '<p class="fate"><b>You never ran a half-court</b>, the paper\'s trap: a court that sits some days but not most breeds brown builders, while a shut court breeds blue ones for free.</p>';
   head += '<div class="strip">' + state.log.map(function(e){ return '<div class="st ' + e.regime + '"><div class="stdays"><div style="height:' + (e.days * 10) + '%"></div></div><div class="sth">' + e.houses + '</div><div class="stmix"><div style="width:' + (e.honestAfter * 10) + '%"></div></div></div>'; }).join('') + '</div>';
-  head += '<p class="small muted" style="margin-top:4px">Your six seasons: the court\'s days lit, houses built that season, and the town\'s blue share after it.</p>';
+  head += '<p class="small muted" style="margin-top:4px">Your six seasons, left to right: how many days the court sat, houses built that season, and under it the town after that season, blue against brown.</p>';
   v.innerHTML = head;
   // your road
   var s = f.seasons, road = '<h2>What you did</h2>';
@@ -682,11 +682,11 @@ function endGame(){
   road += '<p class="small muted">The best road: three full courts of eight days and three shut seasons, in any order the purse allows, and never a half-court: ' + f.best + ' houses. The court shut all six seasons: ' + f.dark.houses + ' houses and a town of ' + f.dark.honestEnd + ' blue builders, with nothing spent.</p>';
   $('yourroad').innerHTML = road;
   $('paper').innerHTML = '<h2>What the paper found</h2><p>More law does not mean more order. A court that catches runaways <b>some</b> of the time is the worst of all: hiring a cheat is still worth the gamble, cheating still pays, and the cheats come out ahead, so honesty is bred out of the town. A court that catches hardly anyone makes owners refuse the cheats; the cheats earn nothing, and honesty is bred in: <b>more order with less law</b>, slowly and for free. A court that catches nearly everyone orders the town at once, costs the most, and changes nobody. Which of the two extremes is better the paper does not say; it only says the middle is worst.</p>';
-  var lab = '<h2>What the lab saw</h2><p class="small">154 students played this game for money, nine rounds, under courts that caught runaways 1, 5 or 9 times in ten for three rounds, then 1 in ten for six. Under the weak court, the share of contracts performed climbed round by round:</p>';
+  var lab = '<h2>What the lab saw</h2><p class="small">154 students played this game for money, nine rounds, under courts that caught runaways 1, 5 or 9 times in ten for three rounds, then 1 in ten for six. Under the weak court, the share of hired builders who built the house climbed round by round:</p>';
   lab += '<div class="bars">' + C.LAB_PERFORMANCE_ROUNDS_4_9.map(function(x){ return '<div class="bar" style="height:' + Math.round(x * 100) + '%"><span>' + Math.round(x * 10) + ' in 10</span></div>'; }).join('') + '</div><div class="barlbl">' + C.LAB_PERFORMANCE_ROUNDS_4_9.map(function(x, i){ return '<span>round ' + (i + 4) + '</span>'; }).join('') + '</div>';
-  lab += '<p class="small" style="margin-top:8px">Of ' + C.LAB_SWITCHERS.n + ' players who had cheated, ' + C.LAB_SWITCHERS.breachToPerform + ' switched to performing under the weak court, and none switched back.</p>';
+  lab += '<p class="small" style="margin-top:8px">Of ' + C.LAB_SWITCHERS.n + ' players who had run with the money, ' + C.LAB_SWITCHERS.breachToPerform + ' switched to building under the weak court, and none switched back.</p>';
   $('lab').innerHTML = lab;
-  $('seedline').textContent = 'This game\'s cards were drawn with seed ' + f.seed + '. Add ?seed=' + f.seed + ' to the address to replay the same draws.';
+  $('seedline').textContent = 'The cards were drawn by lot; this game\'s lot was number ' + f.seed + '. To meet the same draws again, add ?seed=' + f.seed + ' to the address.';
   show('end');
 }
 function nSeasons(n){ return n === 1 ? 'one season' : n + ' seasons'; }
