@@ -209,3 +209,18 @@ The sensible way, taking what the ministry pays for, gets it wrong for the reaso
 - Fixed from the screenshots: the pink tape widened the page (now clipped in its own box); the bench label showed the next year's ceiling after a year was sat; *Sit the year* fell below the fold (now in a sticky bar with a paper fade); the play screen is tighter (shorter share line and legend, smaller cards); stamps that overflowed their cards and seats; the earnings labels; a judgment sentence with two *and*s; pronouns for runners, clients and judges made neutral; the preview moved into the picture as pencilled notes on the sharp portraits, so that the control (the bench) and what it changes are on screen together.
 - Self-review from the screenshots: the start screen states the aim in its own line, after three typed acts; the top of the judgment states the finding in words (*Every year you seated half a court, the town turned sharper*, or the other two headlines); on each play screen the top line says what to do now and the year of six. The look (laid paper, Caslon and typewriter, rubber stamps, pink tape, red seal) is unlike any game in the README table.
 - Session length: an estimate of four to six minutes; nobody has timed it.
+
+## 20. 3 December 2026: the author's first play — the court and the town were confused
+
+**The author's report:** the game seemed to say he could pick judges, but he could not click on them; and, more fundamentally, the design confused the judges (the enforcement) with the perpetrators.
+
+**What went wrong.** The play screen opened with *Seat your judges* and then, first and largest, ten portraits with names and HONEST or SHARP under them. They read as ten candidate judges, some honest and some not, and tapping one did nothing. The judges themselves were tiny chairs on a bench lower down, with no judge drawn anywhere until a seat was tapped. Section 13's layout put the town first because the town is what changes; it put the control second, and the control looked like a caption. The screenshots passed the builder's review because the builder knew what the chairs were. A second, real fault: on a short phone screen (360 × 560) the sticky *Sit the year* bar lay over the bench, so a tap on a seat hit the button.
+
+**What changed.**
+- The play screen now runs: the year and what to do (*Seat judges in your court, then sit the year*), the ministry's letter, then **YOUR COURT**, a framed box with a red shadow: one line on how a case reaches the bench, the ten seats (taller; every seat that may be filled shows a red +), and two large buttons, *+ Seat a judge* and *− Send one home*. Tapping a seat still works. Below it, **THE TOWN: TEN TRADESPEOPLE, PAID IN ADVANCE**, *Not yours to choose. Your court judges the ones who run off with the money*, then the portraits, the share bar, the legend and the sums.
+- A tap on a tradesperson now says *The tradespeople are not yours to choose. Seat judges in your court, above.*
+- The start screen says who the player is (*You run the court of a small town. Its tradespeople are paid in advance …*) and its acts name the court and the tradespeople; How to play describes the court first and says the judges are the only people the player controls.
+- When two cases land on the same empty seat, the stamp says *EMPTY ×2*, so the stamps add up to the sentence.
+- Checked at 1280 × 720, 360 × 560 and 390 × 664: the bench is near the top and a tap on a seat reaches the seat at all three.
+
+The mechanism, the calibration and the judgment are unchanged.

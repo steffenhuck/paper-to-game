@@ -82,11 +82,18 @@ footer.sig a{color:var(--dust);text-decoration:none}
 .share .fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:width 1.2s ease}
 .share .tick{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--pink)}
 .legend{font-size:12px;line-height:1.25;margin:3px 0 0}
-.benchwrap{margin:10px 0 0}
 .benchlab{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.04em}
-.bench{display:grid;grid-template-columns:repeat(10,1fr);border-bottom:4px solid var(--ink);margin-top:2px;position:relative}
-.seat{height:46px;position:relative}
-.seat svg{width:100%;height:46px;display:block}
+.courtbox{position:relative;border:1.5px solid var(--ink);background:var(--card);padding:7px 8px 8px;margin:0 0 4px;box-shadow:3px 3px 0 var(--red)}
+.courthow{font-size:12.5px;line-height:1.25;margin:2px 0 4px}
+.bench{display:grid;grid-template-columns:repeat(10,1fr);border-bottom:5px solid var(--ink);margin-top:2px;position:relative}
+.seat{height:56px;position:relative}
+.seat svg{width:100%;height:56px;display:block}
+.steps{display:flex;gap:8px;margin-top:8px}
+.step{flex:1;min-height:44px;border:2px solid var(--ink);font-weight:700;font-size:15px;background:var(--paper)}
+.step:active{transform:scale(.96)}
+.step[disabled]{opacity:.3}
+.townhead{font-size:12px;letter-spacing:.04em;margin:6px 0 0}
+.townhow{font-size:12.5px;line-height:1.25;margin:1px 0 5px}
 .seat .st{top:30%;font-size:7.5px;padding:0 1px;letter-spacing:0;border-width:1.5px}
 .panel{margin:10px 0 0;font-size:14.5px;line-height:1.3}
 .panel p{margin:0 0 6px}
@@ -146,9 +153,9 @@ footer.sig a{color:var(--dust);text-decoration:none}
     <h1 class="title">The Empty Bench</h1>
     <svg class="seal" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 C38 4 41 1 45 5 C49 8 54 7 56 12 C58 17 62 19 61 25 C60 30 63 34 60 39 C58 44 59 49 54 52 C50 55 48 60 42 60 C37 60 34 63 29 61 C24 59 19 61 15 57 C11 53 6 52 5 46 C4 41 1 37 3 32 C5 27 2 22 6 18 C9 13 10 8 16 6 C21 4 26 2 32 3Z" fill="#AE1630"/><circle cx="32" cy="32" r="20" fill="none" stroke="#7d0f22" stroke-width="2"/><g fill="#7d0f22"><rect x="18" y="36" width="28" height="3"/><rect x="20" y="27" width="4" height="9"/><rect x="30" y="27" width="4" height="9"/><rect x="40" y="27" width="4" height="9"/></g></svg>
   </div>
-  <ul class="acts typed"><li>Read the ministry's letter.</li><li>Seat your judges on the bench.</li><li>Watch the town do business for a year.</li></ul>
+  <ul class="acts typed"><li>Read the ministry's letter.</li><li>Seat judges on your court's bench.</li><li>Watch the town's tradespeople do business for a year.</li></ul>
   <p class="aim">Get the town to keep its word.</p>
-  <p class="premise">Everybody in this town knows who is honest. The <b>honest</b> always do the job they are paid for. The <b>sharp</b> do it only when running off with the money does not pay.</p>
+  <p class="premise">You run the court of a small town. Its tradespeople are paid in advance. The <b>honest</b> always do the job. The <b>sharp</b> run off with the money whenever that pays. Everybody knows who is which.</p>
   <button id="bStart" class="stamp red">Open the court</button>
   <p style="text-align:center;margin:10px 0 0"><button class="link" data-open="help">How to play</button><button class="link" data-open="about">About this game and the paper</button></p>
   <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
@@ -156,17 +163,21 @@ footer.sig a{color:var(--dust);text-decoration:none}
 
 <section id="play" class="screen"><div class="wrap">
   <div class="bar"><span id="yr" class="typed">YEAR 1 OF 6</span><button class="q" data-open="help" aria-label="How to play">?</button></div>
-  <p id="todo" class="todo">Seat your judges, then sit the year.</p>
+  <p id="todo" class="todo">Seat judges in your court, then sit the year.</p>
   <p class="aimsmall">Get the town to keep its word.</p>
   <div id="letter" class="letter typed"></div>
+  <div class="courtbox">
+    <div class="benchlab typed"><span>YOUR COURT</span><span id="paid"></span></div>
+    <p class="courthow">A runner's case lands on one of these ten seats at random. It is heard only if a judge sits there.</p>
+    <div id="bench" class="bench"></div>
+    <div id="steps" class="steps"><button class="step" data-step="-1">&minus; Send one home</button><button class="step" data-step="1">+ Seat a judge</button></div>
+  </div>
+  <div id="note" class="note"></div>
+  <div class="townhead typed">THE TOWN: TEN TRADESPEOPLE, PAID IN ADVANCE</div>
+  <p class="townhow">Not yours to choose. Your court judges the ones who run off with the money.</p>
   <div id="town" class="town"></div>
   <div class="share"><span id="shareTxt"></span><div class="meter"><div id="shareFill" class="fill"></div><div id="shareTick" class="tick"></div></div></div>
   <p class="legend"><b>Honest</b>, facing you: always do the job. <b>Sharp</b>, looking away and shaded: do it only when running off does not pay.</p>
-  <div class="benchwrap">
-    <div class="benchlab typed"><span>THE BENCH</span><span id="paid"></span></div>
-    <div id="bench" class="bench"></div>
-  </div>
-  <div id="note" class="note"></div>
   <div id="panel" class="panel"></div>
   <div class="actbar"><button id="bGo" class="stamp red">Sit the year</button></div>
   <div id="ledger" class="ledger"></div>
@@ -179,16 +190,16 @@ footer.sig a{color:var(--dust);text-decoration:none}
   <h2>How to play</h2>
   <p class="aim" style="font-size:19px">Get the town to keep its word.</p>
   <h3>What is on the screen</h3>
-  <p>Ten people of the town, each paid in advance for a job once a year. The <b>honest</b> look at you; they always do the job. The <b>sharp</b> look away and are shaded; they do the job only when running off with the money would not pay them more. Everybody in town can tell who is which. The bar under them is the whole town: how many in a hundred are honest.</p>
-  <p>Under them, the <b>bench</b>: ten seats. A judge in red sits in each seat you fill.</p>
+  <p>At the top, <b>your court</b>: a bench of ten seats. A judge in a red robe sits in each seat you fill. The judges are the only people you control.</p>
+  <p>Under it, <b>the town</b>: ten tradespeople, each paid in advance by a client for a job once a year. You do not choose them. The <b>honest</b> look at you; they always do the job. The <b>sharp</b> look away and are shaded; they do the job only when running off with the money would not pay them more. Everybody in town can tell who is which. The bar under them is the whole town: how many in a hundred are honest.</p>
   <h3>What you do</h3>
-  <p>Each year a letter from the ministry says how many judges it will pay for. Tap seats to seat judges, up to that number, or fewer, or none. Tap a judge to send them home. Then press <b>Sit the year</b>.</p>
+  <p>Each year a letter from the ministry says how many judges it will pay for. Tap an empty seat, or <b>+ Seat a judge</b>, to seat one, up to that number, or fewer, or none. Tap a judge, or <b>&minus; Send one home</b>, to take one off the bench. Then press <b>Sit the year</b>.</p>
   <h3>What happens</h3>
   <ul>
     <li>When someone runs, the case lands on one of the ten seats at random. If a judge sits there, the case is <b>heard</b>: the court makes the client whole, 100, and the runner keeps 70 after paying for the trial. If the seat is empty, the runner <b>walks</b> with 200 and the client is 30 down. A job done is worth 100 to each side.</li>
     <li>Clients hire the honest always. They hire the sharp only when that pays them on average, counting how often a runner's case is heard.</li>
     <li>The sharp, once hired, run if running pays them more than 100 on average.</li>
-    <li>Before you commit, a pencilled note on each sharp portrait says what will happen to them with the judges you have seated (<i>not hired</i>, <i>would run</i>, <i>would do it</i>), and under the bench you see the sums behind it.</li>
+    <li>Before you commit, a pencilled note on each sharp portrait says what will happen to them with the judges you have seated (<i>not hired</i>, <i>would run</i>, <i>would do it</i>), and under the town you see the sums behind it.</li>
     <li>After the year, the town looks at who did better. If the sharp did better on average, some of the honest go sharp; if the honest did, some of the sharp go straight. The bigger the gap, the more turn. Of the ten you see, the one at the edge turns first.</li>
   </ul>
   <h3>The years</h3>
@@ -429,6 +440,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M; else ro
 var M = window.Mech, C = M.CONFIG;
 var hash = {}; location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) hash[p[0]] = decodeURIComponent(p[1] || ''); });
 var FAST = +hash.fast || 1, T = function (ms) { return ms / FAST; };
+var FILL = [0, 9, 4, 5, 2, 7, 1, 8, 3, 6];   // where + puts the next judge: spread along the bench (which seat makes no difference)
 var g, seats, phase = 'start', back = 'start', lastShown = null;
 var $ = function (id) { return document.getElementById(id); };
 function show(id) { document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); }); window.scrollTo(0, 0); }
@@ -463,10 +475,11 @@ function face(i, sharp) {
   s += '<path d="M30 31 L28.8 35 L31 35" fill="none" stroke="var(--ink)" stroke-width="1.4"/>';
   return s + HATS[i] + '</svg>';
 }
-function seatSvg(state) {   // 'judge', 'empty', 'unpaid'
+function seatSvg(state) {   // 'judge', 'open' (can be filled), 'empty', 'unpaid'
   if (state === 'judge') return '<svg viewBox="0 0 30 46" aria-hidden="true"><rect x="5" y="4" width="20" height="26" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M6 46 L9 26 C12 22 18 22 21 26 L24 46 Z" fill="var(--red)"/><path d="M9.5 18 C8 7 22 7 20.5 18 L22 24 L18.5 21.5 L11.5 21.5 L8 24 Z" fill="#D9D3C5" stroke="var(--ink)" stroke-width="1"/><circle cx="15" cy="16.5" r="4.6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.2"/><rect x="13.3" y="23.5" width="1.4" height="5" fill="#fff"/><rect x="15.3" y="23.5" width="1.4" height="5" fill="#fff"/></svg>';
   var col = state === 'unpaid' ? 'var(--dust)' : 'var(--ink)', dash = state === 'unpaid' ? ' stroke-dasharray="2 2"' : '';
-  return '<svg viewBox="0 0 30 46" aria-hidden="true"><rect x="5" y="4" width="20" height="26" rx="5" fill="none" stroke="' + col + '" stroke-width="1.6"' + dash + '/><path d="M3 34 L27 34 M6 34 L6 46 M24 34 L24 46" stroke="' + col + '" stroke-width="1.6"' + dash + '/></svg>';
+  var plus = state === 'open' ? '<path d="M15 11 L15 23 M9 17 L21 17" stroke="var(--red)" stroke-width="2.2"/>' : '';
+  return '<svg viewBox="0 0 30 46" aria-hidden="true"><rect x="5" y="4" width="20" height="26" rx="5" fill="none" stroke="' + col + '" stroke-width="1.6"' + dash + '/><path d="M3 34 L27 34 M6 34 L6 46 M24 34 L24 46" stroke="' + col + '" stroke-width="1.6"' + dash + '/>' + plus + '</svg>';
 }
 
 // ---------- drawing ----------
@@ -492,10 +505,13 @@ function drawShare(h, prev) {
 function countSeats() { return seats.filter(Boolean).length; }
 function drawBench(locked, y) {
   var cap = y ? y.ceiling : M.ceiling(g), k = countSeats(), t = '', fixed = y ? y.closing : M.closing(g);
-  for (var i = 0; i < 10; i++) { var st = seats[i] ? 'judge' : (k >= cap ? 'unpaid' : 'empty');
+  for (var i = 0; i < 10; i++) { var st = seats[i] ? 'judge' : k >= cap ? 'unpaid' : locked ? 'empty' : 'open';
     t += '<button class="seat" data-seat="' + i + '" aria-label="seat ' + (i + 1) + '"' + (locked ? ' disabled' : '') + '>' + seatSvg(st) + '</button>'; }
   $('bench').innerHTML = t;
   $('paid').textContent = fixed ? 'ONE JUDGE, FIXED' : k + ' SEATED OF ' + cap + ' PAID FOR';
+  $('steps').style.display = fixed ? 'none' : 'flex';
+  $('steps').querySelector('[data-step="-1"]').disabled = locked || k === 0;
+  $('steps').querySelector('[data-step="1"]').disabled = locked || k >= cap;
 }
 function drawLedger() {
   if (!g.years.length) { $('ledger').innerHTML = ''; return; }
@@ -550,7 +566,7 @@ function newYear(first) {
       var r = g.record;
       $('panel').insertAdjacentHTML('afterbegin', '<p class="said typed" style="font-size:13.5px">Last year one judge sat. Clients hired the ' + r.honestStart + ' honest and would not hire the ' + r.idle + ' sharp, who earned nothing. ' + (n100(r.hEnd) - n100(r.hStart)) + ' in 100 of the town went straight, ' + list(r.turned.map(function (t) { return t.name; })) + ' among them.</p>');
     }
-    setTodo('Seat your judges, then sit the year.'); $('bGo').textContent = 'Sit the year'; $('bGo').className = 'stamp red'; phase = 'decide';
+    setTodo('Seat judges in your court, then sit the year.'); $('bGo').textContent = 'Sit the year'; $('bGo').className = 'stamp red'; phase = 'decide';
   }
   $('bGo').disabled = false;
 }
@@ -558,12 +574,21 @@ document.addEventListener('click', function (e) {
   var o = e.target.closest && e.target.closest('[data-open]');
   if (o) { var cur = document.querySelector('.screen.on'); if (cur.id !== 'help' && cur.id !== 'about') back = cur.id; show(o.getAttribute('data-open')); return; }
   if (e.target.closest && e.target.closest('[data-close]')) { show(back); return; }
+  var tp = e.target.closest && e.target.closest('#town .p');
+  if (tp && phase === 'decide') { $('note').textContent = 'The tradespeople are not yours to choose. Seat judges in your court, above.'; return; }
+  var stp = e.target.closest && e.target.closest('[data-step]');
+  if (stp && phase === 'decide') {
+    var cap2 = M.ceiling(g), j;
+    if (+stp.getAttribute('data-step') > 0) { if (countSeats() >= cap2) return; for (j = 0; j < 10; j++) if (!seats[FILL[j]]) { seats[FILL[j]] = true; break; } }
+    else { for (j = 9; j >= 0; j--) if (seats[FILL[j]]) { seats[FILL[j]] = false; break; } }
+    $('note').textContent = ''; drawBench(false); preview(); return;
+  }
   var s = e.target.closest && e.target.closest('.seat');
   if (s && phase === 'decide') {
     var i = +s.getAttribute('data-seat'), cap = M.ceiling(g);
     if (seats[i]) seats[i] = false;
     else if (countSeats() < cap) seats[i] = true;
-    else { $('note').textContent = 'The ministry pays for ' + cap + '. Tap a judge to send them home.'; return; }
+    else { $('note').textContent = 'The ministry pays for ' + cap + '. Tap a judge, or Send one home, to free a seat.'; return; }
     $('note').textContent = ''; drawBench(false); preview(); return;
   }
   if (e.target.closest && e.target.closest('#bStart')) { startGame(); return; }
@@ -583,14 +608,15 @@ async function playOne() {
   for (i = 0; i < 10; i++) { var f2 = y.folk[i]; if (!f2.hired) continue; stamp($('p' + i), f2.kept ? 'Job done' : 'Ran'); await wait(70); }
   await wait(300);
   // cases fly to the bench
-  var runners = y.folk.filter(function (p) { return p.ran; }), flights = [];
+  var runners = y.folk.filter(function (p) { return p.ran; }), flights = [], landed = {};
   runners.forEach(function (p, n) {
     flights.push(wait(260 * n).then(function () {
       var from = $('p' + p.i).getBoundingClientRect(), seatEl = document.querySelector('[data-seat="' + p.seat + '"]'), to = seatEl.getBoundingClientRect();
       var c = document.createElement('div'); c.className = 'case'; c.style.left = (from.left + from.width / 2 - 10) + 'px'; c.style.top = (from.top + 30) + 'px';
       c.style.transitionDuration = T(550) + 'ms'; document.body.appendChild(c);
       return wait(20).then(function () { c.style.left = (to.left + to.width / 2 - 10) + 'px'; c.style.top = (to.top + 14) + 'px'; return wait(600); }).then(function () {
-        c.remove(); stamp(seatEl, p.heard ? 'Heard' : 'Empty', p.heard ? 'red' : '');
+        c.remove(); landed[p.seat] = (landed[p.seat] || 0) + 1; var x = landed[p.seat] > 1 ? ' ×' + landed[p.seat] : '';
+        stamp(seatEl, (p.heard ? 'Heard' : 'Empty') + x, p.heard ? 'red' : '');
         stamp($('p' + p.i), p.heard ? 'Ran<br>heard' : 'Ran<br>walked', p.heard ? 'red big' : 'big');
       });
     }));
