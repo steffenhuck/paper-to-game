@@ -1,0 +1,148 @@
+The Folded Card: calibration of mechanism.js against Huck, Szech & Wenner (2025), EER 174:104965
+Date: 2026-12-03. Kind: RECONSTRUCTED (each board is a treatment; each desk an hour drawn from that cell).
+
+1. Each cell of the tables: 200,000 draws; mean within 0.3, sd within 0.3 (the draw is a normal clipped at 0, with pre-clip parameters solved so the clipped moments are the table's), median within 1 where the cell is not skewed
+  fixed10   table 18.9 (11.03)  pre-clip normal 18.64 (11.57)
+  fixed55   table 24.66 (9.58)  pre-clip normal 24.64 (9.63)
+  fixed80   table 27.87 (8.57)  pre-clip normal 27.87 (8.57)
+  fixed100  table 25.83 (8.56)  pre-clip normal 25.83 (8.57)
+  sealed    table 28.02 (8.41)  pre-clip normal 28.02 (8.41)
+  shownHigh table 26.21 (8.75)  pre-clip normal 26.21 (8.76)
+  shownLow  table 20.67 (10.49)  pre-clip normal 20.55 (10.75)
+  askAvoid  table 30 (9.35)  pre-clip normal 30.00 (9.36)
+  askHigh   table 25.53 (9.86)  pre-clip normal 25.51 (9.91)
+  askLow    table 17.69 (11.37)  pre-clip normal 17.26 (12.19)
+PASS fixed10: mean 18.90 vs 18.9
+PASS fixed10: sd 11.02 vs 11.03
+PASS fixed10: median 19 vs 19
+PASS fixed10: all draws in [0, 60]  [min 0 max 60]
+PASS fixed55: mean 24.65 vs 24.66
+PASS fixed55: sd 9.59 vs 9.58
+PASS fixed55: median 25 vs 24
+PASS fixed55: all draws in [0, 60]  [min 0 max 60]
+PASS fixed80: mean 27.86 vs 27.87
+PASS fixed80: sd 8.58 vs 8.57
+PASS fixed80: median 28 vs 28
+PASS fixed80: all draws in [0, 60]  [min 0 max 60]
+PASS fixed100: mean 25.83 vs 25.83
+PASS fixed100: sd 8.57 vs 8.56
+PASS fixed100: median 26 vs 25
+PASS fixed100: all draws in [0, 60]  [min 0 max 60]
+PASS sealed: mean 28.03 vs 28.02
+PASS sealed: sd 8.40 vs 8.41
+PASS sealed: median 28 vs 28
+PASS sealed: all draws in [0, 60]  [min 0 max 60]
+PASS shownHigh: mean 26.20 vs 26.21
+PASS shownHigh: sd 8.78 vs 8.75
+PASS shownHigh: median 26 vs 26
+PASS shownHigh: all draws in [0, 60]  [min 0 max 60]
+PASS shownLow: mean 20.66 vs 20.67
+PASS shownLow: sd 10.51 vs 10.49
+PASS shownLow: median 21 vs 22
+PASS shownLow: all draws in [0, 60]  [min 0 max 60]
+PASS askAvoid: mean 29.99 vs 30
+PASS askAvoid: sd 9.34 vs 9.35
+PASS askAvoid: median 30 vs 29
+PASS askAvoid: all draws in [0, 60]  [min 0 max 60]
+PASS askHigh: mean 25.54 vs 25.53
+PASS askHigh: sd 9.86 vs 9.86
+NOTE askHigh: median 26 vs 23 (the lab's cell is skewed: mean 25.53, median 23; the draw is symmetric and keeps the mean and sd, so its median sits near the mean. Noted as a divergence.)
+PASS askHigh: all draws in [0, 60]  [min 0 max 60]
+PASS askLow: mean 17.69 vs 17.69
+PASS askLow: sd 11.39 vs 11.37
+PASS askLow: median 17 vs 17
+PASS askLow: all draws in [0, 60]  [min 0 max 60]
+
+2. The mixtures the game builds reproduce the paper's aggregate rows (Table 1) and Sect. 3
+PASS Full Info aggregate: 23.44 vs 23.44
+PASS Info Choice aggregate: 24.26 vs 24.05 (the game splits lookers half/half by chip where the lab had 35 low and 30 high; tolerance 0.4)
+PASS Info Choice receivers: 21.61 vs 21.31 (same half/half caveat; tolerance 0.5)
+PASS No Info (sealed) 28.02 = Table 1, 28.02
+PASS Fixed 0.55: 24.66 = 24.66
+PASS Fixed 0.8: 27.87 = 27.87
+
+3. The paper's comparisons hold in the mechanism's expectations (direction and rough size)
+PASS sealed beats fixed 55c by 3.36 strings a desk (paper: 28.02 vs 24.66, p = 0.0015)
+PASS sealed at least matches a told euro: 28.02 vs 25.83 (paper: p = 0.0645)
+PASS sealed beats unfolded card by 4.58 (paper: 28.02 vs 23.44, p = 0.0274)
+PASS told euro beats told ten cents by 5.54 (paper: 26.21 vs 20.67, p = 0.043)
+PASS fixed 80c within 1 of sealed: 27.87 vs 28.02 (paper: 27.87 vs 28.78, p = 0.60)
+PASS refusers out-type lookers: 30 vs 21.61 (paper: 30 vs 21.31, p = 0.0002)
+PASS told euro about the same as fixed 55c: 25.83 vs 24.66 (paper: p = 0.2073)
+
+4. Cost per string: sure boards exact; the card about 55 cents (half the room at 1 euro, half at 10 cents)
+PASS fixed10 costs 0.100
+PASS fixed55 costs 0.550
+PASS fixed80 costs 0.800
+PASS fixed100 costs 1.000
+PASS sealed card costs 0.550 a string in expectation
+PASS sealed card over 2,000 days: 0.550 a string (within 0.01 of 0.55)
+unfolded card costs 0.603; ask costs 0.600 (the told-euro half types more, so the card costs a little over 55 cents when seen)
+
+5. The one price that is ours: for which prices does the sealed card keep the most? (expected euros kept a week)
+  price 1: fixed10 1633, sealed 1210, fixed55 1065, ask 932, shown 893, fixed80 535, fixed100 0
+  price 1.25: fixed10 2087, sealed 1883, fixed55 1657, ask 1514, shown 1456, fixed80 1204, fixed100 620
+  price 1.5: sealed 2555, fixed10 2540, fixed55 2249, ask 2097, shown 2018, fixed80 1873, fixed100 1240
+  price 1.75: sealed 3228, fixed10 2994, fixed55 2841, ask 2679, shown 2581, fixed80 2542, fixed100 1860
+  price 2: sealed 3900, fixed10 3447, fixed55 3433, ask 3261, fixed80 3211, shown 3143, fixed100 2480
+  price 2.5: sealed 5245, fixed55 4616, fixed80 4548, ask 4426, fixed10 4355, shown 4268, fixed100 3720
+  price 3: sealed 6590, fixed80 5886, fixed55 5800, ask 5590, shown 5393, fixed10 5262, fixed100 4959
+  price 4: sealed 9280, fixed80 8562, fixed55 8167, ask 7919, shown 7644, fixed100 7439, fixed10 7076
+  price 6: sealed 14660, fixed80 13913, fixed55 12902, ask 12577, fixed100 12398, shown 12144, fixed10 10705
+PASS at the game's price (3) the best board is the sealed card
+PASS the sealed card is the best board from price 1.5 upward; the ten-cent room wins below only because its wages are near zero
+
+6. The discovery does not depend on the designer's choices: sealed beats every other board on both counts (strings and wages) except ten cents, for any crew and any number of days
+PASS sealed dominates fixed55: more strings (28.0 vs 24.7) and no dearer a string (0.550 vs 0.550)
+PASS sealed dominates fixed80: more strings (28.0 vs 27.9) and no dearer a string (0.550 vs 0.800)
+PASS sealed dominates fixed100: more strings (28.0 vs 25.8) and no dearer a string (0.550 vs 1.000)
+PASS sealed dominates shown: more strings (28.0 vs 23.4) and no dearer a string (0.550 vs 0.603)
+PASS sealed dominates ask: more strings (28.0 vs 24.3) and no dearer a string (0.550 vs 0.600)
+  (ten cents is cheaper a string and types less; which keeps more is the price's call, section 5)
+
+6b. Alternative cells the paper also reports: does the ordering survive them?
+PASS sealed = pooled unknown (Table 2: 28.78, sd 8.78): sealed still dominates the five boards; best board at price 3 is sealed
+PASS sealed = Info Choice refusers (30.00, sd 9.35): sealed still dominates the five boards; best board at price 3 is sealed
+PASS told euro = Full Info w=1 cell (26.21, sd 8.75): sealed still dominates the five boards; best board at price 3 is sealed
+PASS told ten cents = Full Info w=0.1 cell (20.67, sd 10.49): sealed still dominates the five boards; best board at price 3 is sealed
+
+7. Noise the player sees: how often one sealed day keeps more than one day of another board, by crew size (3,000 seeds)
+  crew 8: fixed55 77%, fixed80 78%, fixed100 96%, shown 87%, ask 79%
+  crew 12: fixed55 82%, fixed80 82%, fixed100 99%, shown 91%, ask 85%
+  crew 16: fixed55 86%, fixed80 85%, fixed100 99%, shown 94%, ask 88%
+  crew 24: fixed55 90%, fixed80 90%, fixed100 100%, shown 97%, ask 92%
+PASS crew restored to 16
+
+8. The draw's shape over 1,000 seeds
+PASS the card comes up red about half the time: 50.0%
+PASS the opener's card is red about half the time: 50.4%
+PASS chips always dealt half red, half black
+PASS refusers under ask: mean 5.10 of 16 (paper: 31.6% = 5.05), min 0, max 11
+PASS no desk outside [0, 60] and no NaN pay
+PASS the day's sum in words balances: client paid - you paid = kept, every day
+
+9. The verdict and the words
+PASS best week = sealed every day: sealed, about 6590 euros
+PASS total kept equals the sum of the days: 5949
+PASS the verdict names the day the card was found: "You found the folded card on Thursday and kept it sealed on 2 days."
+  sample day: Thursday. The card, folded till six. The room typed 411 strings, about 26 a desk. At six the card said BLACK: the 8 black chips get 1 euro a string, the other 8 get 10 cents. The client paid 1,233 euros, you paid the room 239 euros, so you kept 994 euros. About as many strings a desk as Wednesday.
+  fate: Your room typed the most under 1 euro a string: about 29 strings a desk, at 1 euro each. Your sealed-card days came out at about 27 a desk where the lab’s came out at 28: luck, in a room of sixteen.
+PASS an opener string has 8 characters from the task's alphabet: sCbEuccJ
+
+10. Ways of playing (3,000 seeds; the memo's table)
+  generous: 1 euro all week                                 4956 (sd 172, 4272 to 5540)
+  thrifty: 10 cents all week                                5254 (sd 320, 4034 to 6389)
+  fair: 55 cents all week                                   5795 (sd 236, 4871 to 6593)
+  cautious: 80 cents all week                               5882 (sd 190, 5130 to 6527)
+  transparent: card unfolded all week                       5401 (sd 239, 4548 to 6315)
+  kind: card, ask, all week                                 5596 (sd 282, 4573 to 6575)
+  card player: sealed all week                              6596 (sd 203, 5898 to 7349)
+  explorer: 55c, 1e, sealed, shown, ask, then best seen     5780 (sd 232, 4962 to 6744)
+  bandit: 55c, 1e, sealed, then best seen                   6140 (sd 230, 5054 to 6968)
+  late finder: 1e, 55c, 80c, 10c, sealed, then best seen    5811 (sd 234, 5022 to 6667)
+  sceptic: 1e, 55c, then best seen                          5606 (sd 278, 4341 to 6431)
+PASS the sealed-all-week player keeps the most on average
+PASS the generous boss keeps the least on average
+PASS the spread between the best and the worst way is over 1,000 euros a week
+
+ALL CHECKS PASSED
