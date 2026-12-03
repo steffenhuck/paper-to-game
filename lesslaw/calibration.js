@@ -1,4 +1,4 @@
-/* Calibration check for Five Days in Ten, against Bohnet, Frey & Huck (2001). Run: node calibration.js
+/* Calibration check for Court Days, against Bohnet, Frey & Huck (2001). Run: node calibration.js
    Exits non-zero on any failed check. The build refuses to embed a mechanism that fails here. */
 var M = require('./mechanism.js'), C = M.CONFIG;
 var fails = 0, lines = [];
@@ -6,7 +6,7 @@ function out(s) { lines.push(s); console.log(s); }
 function check(name, ok, detail) { out((ok ? 'PASS ' : 'FAIL ') + name + (detail ? ' — ' + detail : '')); if (!ok) fails++; }
 function close(x, y, tol) { return Math.abs(x - y) <= tol; }
 
-out('Five Days in Ten — calibration against the paper (typeset text and tables; nothing read off a figure)');
+out('Court Days — calibration against the paper (typeset text and tables; nothing read off a figure)');
 
 // 1. Units: coins = (lab cents - 50)/10, Appendix C payoff table.
 var lab = { build: [150, 150], caught: [150, 120], free: [20, 250], idle: [50, 50] };
