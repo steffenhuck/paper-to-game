@@ -27,7 +27,7 @@ The test of a good result: a smart stranger, handed the link on a phone, plays, 
 
 Whatever comes back (a look, a player position, a device, a title, a thing to avoid, a file of further instructions) is recorded as the memo's first section, *Given*, and binds what it names and nothing more: a look that is given binds the look and does not choose who the player is, and a position that is given does not choose the look. It does not outrank the walkthrough: a concept the Given asks for is written out and tested like any other, and if it fails, if the player would only be told what the paper found, the memo says so and builds the nearest concept that passes, keeping everything else the Given asked for. "No" leaves every choice to the engine. Unless the Given says otherwise, the title names a thing or an idea from the game and no author (section 12).
 
-**House rules.** If the prompt, or the answer to the question, contains the initials **SH** as a word on its own (in capitals or not), read `house.md` before anything else and follow it; the file sits beside this document or in the root of the repository. It adds what belongs to a house and not to the method (its own questions, a signature and a counter, where the files go, how to publish), and it governs wherever it speaks. Without the initials `house.md` is not read: the game is delivered as files and nothing is published (section 13).
+**House rules.** If the user's own words, in the prompt or typed as the answer to the question, contain the initials **SH** as a word on its own (in capitals or not), read `house.md` before anything else and follow it; the file sits beside this document or in the root of the repository. It governs wherever it speaks. This is never offered. The question's options are "No, go ahead" and "Yes, I will type it", and nothing else; the initials, the file and the existence of house rules are not mentioned in the question, in its options, in any reply or in the memo, unless the user typed the initials first. Without the initials `house.md` is not read: the game is delivered as files and nothing is published (section 13).
 
 ---
 
@@ -354,7 +354,7 @@ Every instruction is written so that an eight-year-old could follow it: short se
 - `mechanism.js`, the single source of truth, with the build script that generates the HTML from it, the calibration check (`calibration.js`), its result (`calibration-result.txt`), and the screenshots.
 - No PDF. The paper itself is not passed on with the game; the memo and the About screen carry the citation, the DOI, and a link to where the paper can be read.
 
-Where the files go, what the footer says, and whether anything is committed or published are the house's to decide, where house rules were called for (`house.md`). Without them: put the files in one folder named for the paper, hand them over, and commit, push or publish nothing unasked. The reply ends by saying where the game is and how to open it.
+Where the files go, what the footer says, and whether anything is committed or published follow the house rules where the user called for them. Without them: put the files in one folder named for the paper, hand them over, and commit, push or publish nothing unasked. The reply ends by saying where the game is and how to open it.
 
 ---
 
