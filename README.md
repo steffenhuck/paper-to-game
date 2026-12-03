@@ -4,7 +4,7 @@ Send me a paper; you get back a playable browser game built from it.
 
 The game is a beta: one self-contained HTML file, playable on a phone, with every number it uses sitting in a commented config block at the top of the source, tagged with the table, figure or equation it came from. You tweak it from there. The paper stays the authority wherever the two disagree.
 
-How it works is in two documents. [`SKILL.md`](SKILL.md) finds the game: a design memo first (what the paper hands over, who lives in it, where the player sits, what the last games did and how this one differs, what it looks like). [`build.md`](build.md) builds it: the mechanism in one file, a headless check that it is calibrated to the paper's reported numbers, the claim boundaries, and the commit.
+How it works is in one document, [`SKILL.md`](SKILL.md), in the order of the work: a design memo first (what the paper hands over, who lives in it, where the player sits, what the game looks like), then the concept tested in numbers before it is picked, then the build: the mechanism in one file, a headless check that it is calibrated to the paper's reported numbers, and the claim boundaries. Anyone can use it as it stands. [`house.md`](house.md) holds this repository's own rules (signature, counter, filing, publishing) and is read only when asked for.
 
 ## Games
 

@@ -1,11 +1,11 @@
 ---
 name: "paper-to-game"
-description: "Turn a scientific paper (any field) into a playable single-file HTML browser game that gives a stranger a good few minutes and leaves them with something the paper discovered. Trigger when the user attaches or links a paper and asks for a game, a playable version, or invokes /paper-to-game. Writes a design memo, builds the game, checks it, commits it. Not for Steffen's own house-style teaching games (those are built by hand in their own threads)."
+description: "Turn a scientific paper (any field) into a playable single-file HTML browser game that gives a stranger a good few minutes and leaves them with something the paper discovered. Trigger when the user attaches or links a paper and asks for a game, a playable version, or invokes /paper-to-game. Writes a design memo, tests the concept in numbers, builds the game, checks it, and delivers it."
 ---
 
 # Paper to Game
 
-This skill is two documents. This one is for finding the game: who the player is, what they do, where the discovery lands, what the game looks like. The second, `build.md` (in the repository root, and beside this file where the skill is installed), is for building it: the mechanism file, the calibration check, the claim boundaries, the deliverables. Read `build.md` after the design memo's pick is written, not before. Its rules are right, but an engine that reads them while choosing a concept chooses the one they cannot object to, which is the dullest one.
+This is one document, in the order of the work: read the paper, find the game, test it in numbers, pick, build, check, deliver. The sections on building (8 to 13) are strict, because the author who receives the game must be able to trust it. They constrain the build; they are never a reason to choose a tamer concept. What can overturn a concept is its walkthrough and its numbers, and both come before the pick.
 
 ---
 
@@ -21,13 +21,13 @@ The test of a good result: a smart stranger, handed the link on a phone, plays, 
 
 ---
 
-## Before reading: three questions
+## Before reading: one question
 
-Asked together, in the first reply, before the paper is opened, and skipped where the prompt already answers them (a prompt that says "mine" or "for Rauh", names the kind of title, and says "no ideas" or names a look, gets no questions; a prompt that answers some asks only the rest). In a Code session, ask with the question widget so the answer is a tap; otherwise in plain text. One pause, at the start; then the run continues without stopping.
+**Do you want to add anything?** Asked in the first reply, before the paper is opened, and skipped where the prompt already says what to add, or says that there is nothing to add. Where the session has a question widget, use it, so that "No" is one tap; otherwise ask in plain text. One pause, at the start; then the run continues without stopping.
 
-1. **Is this one of yours?** Yes: the game carries Steffen's signature (build.md, section 7). No: it is a gift for someone else; the footer is the one line *Built from the paper.*, with no signature (build.md, section 7). Either way the game carries the counter script, and the recipient's name, if given, goes in the author-note.
-2. **Should the title name the author, or the substance?** Author: the title carries the author's name and a thing from the game (build.md, section 6). Substance: the title names a thing or an idea from the game and no author at all, so no co-author is left out. If the prompt does not say and the question goes unanswered, a game of Steffen's names the author and a gift names the substance.
-3. **Any specific ideas for this one?** Whatever comes back (a look, a player position, a device, a title, a thing to avoid) is recorded as the memo's first section, *Given*, and binds what it names and nothing more: a look that is given binds the look and does not choose who the player is, and a position that is given does not choose the look. It outranks the precedent rule (section 5) where the two conflict, and the memo says where it did. It outranks precedent, not the walkthrough: a concept the Given asks for is written out and tested like any other, and if it fails, if the player would only be told what the paper found, the memo says so and builds the nearest concept that passes, keeping everything else the Given asked for. "No" leaves every choice to the engine.
+Whatever comes back (a look, a player position, a device, a title, a thing to avoid, a file of further instructions) is recorded as the memo's first section, *Given*, and binds what it names and nothing more: a look that is given binds the look and does not choose who the player is, and a position that is given does not choose the look. It does not outrank the walkthrough: a concept the Given asks for is written out and tested like any other, and if it fails, if the player would only be told what the paper found, the memo says so and builds the nearest concept that passes, keeping everything else the Given asked for. "No" leaves every choice to the engine. Unless the Given says otherwise, the title names a thing or an idea from the game and no author (section 12).
+
+**House rules.** If the prompt, or the answer to the question, contains the initials **SH** as a word on its own (in capitals or not), read `house.md` before anything else and follow it; the file sits beside this document or in the root of the repository. It adds what belongs to a house and not to the method (its own questions, a signature and a counter, where the files go, how to publish), and it governs wherever it speaks. Without the initials `house.md` is not read: the game is delivered as files and nothing is published (section 13).
 
 ---
 
@@ -93,7 +93,7 @@ The player commits before the outcome is shown. The strong form is a consequenti
 
 ### True to the story; numbers under the hood
 
-The mechanism is ported from the paper's model, reconstructed from its estimates, or built to illustrate its argument, and it is calibrated to the paper's numbers in the config block, where the author can see and tweak them (`build.md`). That calibration is for the author. The player sees the story: the kind of discovery, the direction of effects, their rough size, what the paper claims and does not.
+The mechanism is ported from the paper's model, reconstructed from its estimates, or built to illustrate its argument, and it is calibrated to the paper's numbers in the config block, where the author can see and tweak them (section 9). That calibration is for the author. The player sees the story: the kind of discovery, the direction of effects, their rough size, what the paper claims and does not.
 
 The presentation may simplify without limit: fewer agents, bigger ones, a compressed clock, exaggerated parameters, a stylised payoff, one regime instead of twelve. When the only fully faithful game would be dull, pick the playable concept, keep the mechanism calibrated where it is used, and declare what was dropped. The author can put it back.
 
@@ -103,7 +103,7 @@ Direction first, then rough size: about half, roughly double, a few points, almo
 
 ### Minimal controls, simple loop
 
-The fewest controls that preserve the paper's central mechanism. One is the default. Two or more are right when their *interaction* is the finding — severity and probability of punishment, price and quality, effort and luck. A choice offered to the player has at least three live options or a continuous control, unless binary is the paper's own variable. An option is live only if some sensible way of playing takes it; an option no reasonable player would choose makes the choice a quiz with one answer, and either the option goes or the choice does. A pick among many things on screen is a choice only when the things differ in a way the player can see and reason about; if any of them would do, the screen offers one button drawn many times. The stretch of play reaches the point where the paper's trade-off bites: where the cost of a path lies beyond the last screen, the player has seen only its benefit, and the game has shown half the paper. The same holds for a way out: where the paper leaves two roads open, the game does not close one so that the other is found. The loop stays simple: act → mechanism → visible result → where you stand. Every format has an **aim** the player can repeat and a **verdict** at the end.
+The fewest controls that preserve the paper's central mechanism. One is the default. Two or more are right when their *interaction* is the finding — severity and probability of punishment, price and quality, effort and luck. A choice offered to the player has at least three live options or a continuous control, unless binary is the paper's own variable. A control that costs nothing to turn has one right setting, and the player finds it and leaves it there. That holds most of all for what the paper takes as given from outside: put in the player's hand for free, the paper's comparison of one state of the world with another becomes a menu, and the player picks from it. An option is live only if some sensible way of playing takes it; an option no reasonable player would choose makes the choice a quiz with one answer, and either the option goes or the choice does. A pick among many things on screen is a choice only when the things differ in a way the player can see and reason about; if any of them would do, the screen offers one button drawn many times. The stretch of play reaches the point where the paper's trade-off bites: where the cost of a path lies beyond the last screen, the player has seen only its benefit, and the game has shown half the paper. The same holds for a way out: where the paper leaves two roads open, the game does not close one so that the other is found. The loop stays simple: act → mechanism → visible result → where you stand. Every format has an **aim** the player can repeat and a **verdict** at the end.
 
 ### The ending
 
@@ -111,7 +111,7 @@ A game ends. Where there are rounds, there is a last one, and no retry past it; 
 
 A score needs an objective, and an objective picks a side. Where the paper sets two values against each other and does not rank them (Benjamin's cult value against exhibition value), the game does not rank them either: no number, no best path, no "could have done". The verdict says what became of things on the path the player took, in the paper's own terms, and the player judges. The arithmetic stays underneath, unseen, so that the pictures and the lines agree with each other; nothing is shown as a quantity. Such a game is replayed to see the other fates, not to beat a number, and the aim is phrased as a decision ("decide who sees the face, and how"), not a maximum.
 
-The verdict compares the player with the paper, in words, so that the player can see what they did, what the paper found and where the two differ. Everything else about it is this game's to decide: its form, its length, its order, what it shows and what it leaves to the player. It is written in the game's register from the game's own material, and it looks like no other verdict in the repository. A fixed set of headings is not a verdict; neither is a table of the rounds.
+The verdict compares the player with the paper, in words, so that the player can see what they did, what the paper found and where the two differ. Everything else about it is this game's to decide: its form, its length, its order, what it shows and what it leaves to the player. It is written in the game's register from the game's own material. A fixed set of headings is not a verdict; neither is a table of the rounds.
 
 A game ends when its discovery has landed. A paper's second half, a corollary, an epilogue, a moral, is read on the verdict screen, not played, unless it holds a second mystery the player can act on with a real outcome at stake. A last choice with nothing at stake is a reading dressed as a decision, and the verdict is not the place for one.
 
@@ -133,7 +133,7 @@ A control shows what it sets before the player commits. Touching it previews, in
 
 After a move, the game states the result in its own voice before any character speaks: what the move was, what came of it, what the quantity or the reading did, and what that means. A character's line is colour, not the explanation. Explanation of *why* the paper's answer is what it is comes after the discovery.
 
-The game explains what a control does and never whether the player is using it well. A preview shows what a change does to the picture and nothing about whether the world will accept it. Orientation does not say the procedure and does not say the answer. From the moment of commitment the screen shows the consequence of a move and withholds the judgement of it until the player has committed: no "match found", no button that waits for the right answer, no hint that arrives on a stall, no words restating what the picture shows. The paper's own answer appears after the player's (a ghost under their reading), never as a target before. The yardstick during play describes; only the verdict concludes.
+The game explains what a control does and never whether the player is using it well. A preview shows what a change does to the picture and nothing about whether the world will accept it. Orientation does not say the procedure and does not say the answer. From the moment of commitment the screen shows the consequence of a move and withholds the judgement of it until the player has committed: no "match found", no button that waits for the right answer, no hint that arrives on a stall, no words restating what the picture shows. The paper's own answer appears after the player's (a ghost under their reading), never as a target before. And after a round it answers only what the player asked: the game shows what came of the move that was made, not what every other move would have brought. The whole map belongs to the verdict, or to the player, who draws it by playing. The yardstick during play describes; only the verdict concludes.
 
 The **How to play** page is written last, from the finished screens, in their words: reachable from the start screen and from a small ? on every play screen, returning the player to where they were. Button labels say what happens.
 
@@ -145,7 +145,7 @@ A neuron, a molecule, a voxel, an institution, a text may be the agent the playe
 
 ## 4. Reading the paper
 
-Read all of it: text, tables, figure captions (captions often state the mechanism more plainly than the text), supplementary material if attached. The paper may be in any language; the game, the memo and everything on screen are in English, and a quoted term is translated. The paper is read from `inbox/` and never committed; note where it can be read online, for the memo. If code or data are attached, the mechanism is ported from the code and calibrated from the data. If only the PDF is available, say so; numbers read off a figure are marked as such.
+Read all of it: text, tables, figure captions (captions often state the mechanism more plainly than the text), supplementary material if attached. The paper may be in any language; the game, the memo and everything on screen are in English, and a quoted term is translated. The paper itself is not passed on with the game; note where it can be read online, for the memo. If code or data are attached, the mechanism is ported from the code and calibrated from the data. If only the PDF is available, say so; numbers read off a figure are marked as such.
 
 Then answer, in writing:
 
@@ -161,15 +161,7 @@ Then answer, in writing:
 
 ---
 
-## 5. Precedent
-
-Before any concept is chosen, read the games table in the repository README and the "pick", "shape", "aim and verdict" and "look" sections of the three most recent memos. Write down, in the memo, for each of those three games: the player position, the format, the feedback device, the shape of play (section 6), the form of the verdict, and the chassis (register and its family, palette, type).
-
-The look always differs from all three: register and family, palette, type. The other five are a check and not a source. Where the new game matches one of the three on position, format, device, shape or verdict form, the memo says what in this paper asked for it; if nothing did, the match is habit, and the concept is thought again. But nothing enters a game because the last three lacked it. A seat, a shape or a device that is there to be different is decoration, and the memo's sentence for each says what in the paper asked for it, never what the table had not yet seen.
-
----
-
-## 6. Finding the game
+## 5. Finding the game
 
 ### Player positions
 
@@ -200,9 +192,13 @@ Write, for the first action, the middle one and the last, what the player is thi
 
 Each walkthrough is written by the concept's advocate, in its best form: a runner-up drawn to lose has not been tested, and neither has the pick that beat it. Then, for the pick, write its dullest minute: the first press made without a thought, and what the player knows by then that makes it so. If every decision can be read off the screen, or the whole game was learned in the first round and is repeated to the last, the game ends at that press, and so does the concept, unless something the player still does not know can be put in their way.
 
+### Play it in numbers
+
+Before the pick is final, write its mechanism roughly, as plain functions with no screen, and run the obvious ways of playing against it: the maximiser, the spreader, the player who follows the physics and ignores the economics, the player who does the reverse, the optimum. A few lines of code. Look at the spread: if every heuristic lands in the same place, the decisions do not matter and the design is not ready; if one simple rule wins everywhere, ask what finding it costs the player: a rule that is plain after the first round and repeated to the last is a game one round long, and a best path that consists of leaving the controls alone is no game at all. Run the cautious player too, the one who always takes the biggest or the safest: if that path wins everything, nothing in the game is scarce, and the aim has no bite. The question the table answers is not whether every way of playing finds the lesson but whether some way of playing gets it wrong, for a reason the paper names. A game no strategy can get wrong is a demonstration with a budget, and the memo may not call that robustness; the fix is a decision whose wrong branch the paper describes, not a wider band. Read the table for the options as well as the paths: an option no heuristic takes is dead, and the choice it belongs to is a quiz; cut the option or the choice. Check that the stretch of play shows both sides of any trade-off the paper states, not the benefit on screen and the cost past the last round, or cut in the memo before this table was run: read the memo's list of cuts against the table, and put back whatever made the losing road worth taking. Where the score ranks paths, find the best path by search and read it: if it wins by a loophole (a denominator, a horizon, a quantity the paper never valued), the score is wrong, not the player, and it is redefined before any screen exists. Where the game has no score, count what the aim counts. Record the table in the memo; tune the parameters from it, not from taste. If the table kills the pick, the runner-up is run the same way: this is the last place a concept can be overturned, and it is here so that one can be.
+
 ### The pick
 
-Which concept gives the stranger the best five minutes, with real deliberation in them and the discovery landing inside them, and passes the author test. Between two concepts that both pass, the risky one beats the safe one. Originality is what a paper gives when the game is taken from it and from nothing else; it is not a thing to add. Calibration is a constraint, not a criterion: a ported model with a dull walkthrough loses to a toy that declares itself. Record the runner-up and what would make you switch.
+Which concept gives the stranger the best five minutes, with real deliberation in them and the discovery landing inside them, passes the author test, and survives its numbers. Between two concepts that both pass, the risky one beats the safe one. Originality is what a paper gives when the game is taken from it and from nothing else; it is not a thing to add. Calibration is a constraint, not a criterion: a ported model with a dull walkthrough loses to a toy that declares itself. Record the runner-up and what would make you switch.
 
 Take your fancy! If the reckless concept is the one you want to build, build it; the memo can say why it was a risk. A defensible game nobody wanted is the worse failure.
 
@@ -210,13 +206,13 @@ If no concept survives the walkthrough, say so: explain why the paper resists pl
 
 ### The shape
 
-One long round or several short; how many screens; presets or none; score or none. The number of rounds is the number of distinct things there are to find out, plus one or two to practise; a round that teaches nothing the round before it did not is cut. The unit is the player's action, not the stage: a stage of seven identical taps is seven rounds, and the player's N-th action must have something new to think about, or the game has N−1 actions too many. First builds run long, and the fix has always been fewer actions, each carrying one new thing. Presets are the paper's own regimes — baseline, comparative statics, the counterintuitive corner, subgroups, experimental conditions. Order them for the player, not as the paper orders them: the discovery arrives early. Five to eight minutes is the default target, not a minimum; some discoveries land best in ninety seconds and are left that short.
+One long round or several short; how many screens; presets or none; score or none. The number of rounds is the number of distinct things there are to find out, plus one or two to practise; a round that teaches nothing the round before it did not is cut. The unit is the player's action, not the stage: a stage of seven identical taps is seven rounds, and the player's N-th action must have something new to think about, or the game has N−1 actions too many. Fewer actions, each carrying one new thing, is almost always the better game. Presets are the paper's own regimes — baseline, comparative statics, the counterintuitive corner, subgroups, experimental conditions. Order them for the player, not as the paper orders them: the discovery arrives early. Five to eight minutes is the default target, not a minimum; some discoveries land best in ninety seconds and are left that short.
 
 ---
 
-## 7. The look
+## 6. The look
 
-The game does not look like the paper, nor like a journal, a website, a slide, a dashboard or a form. It looks like something a stranger would be happy to find on their phone, and that can be loud or austere: a pop-art comic is one register, and the Olive's green phosphor on black, as austere as a lab monitor, is another, and both are the paper's day off. Pick one register and commit to it; the whole surface — palette, type, buttons, motion, the way numbers are drawn — comes from that register and nowhere else. The register list, to choose from or to add to:
+The game does not look like the paper, nor like a journal, a website, a slide, a dashboard or a form. It looks like something a stranger would be happy to find on their phone, and that can be loud or austere: a pop-art comic is one register, and green phosphor on black, as austere as a lab monitor, is another, and both are the paper's day off. Pick one register and commit to it; the whole surface — palette, type, buttons, motion, the way numbers are drawn — comes from that register and nowhere else. The register list, to choose from or to add to:
 
 - **Instrument.** The paper's own apparatus and data, drawn live: a confocal stack glowing on black, a field of agents moving, a spectrogram, a heat map that breathes, a phase portrait, a star chart, a seismograph trace. Contemporary, technical, striking, animated. Not a page with pictures on it; a picture you can act on. When the paper's object has a visual form (cells, networks, fields, flows, maps, waves), consider this one first; it is never required.
 - **Austere.** Green phosphor on black; a blueprint, white on navy; an engineer's drawing; a scientific plate from an old atlas; a Swiss grid poster; a museum label.
@@ -229,26 +225,26 @@ The game does not look like the paper, nor like a journal, a website, a slide, a
 
 Where the register comes from: first the paper's subject, if it has a picture in it (a neuron, a balance, an orchestra pit); if not, the setting of the data (a Kampala street, a Brussels press room, a 1990 concert hall, a kitchen table in 1997); if even that is thin, pick a register from the list that fits the kind of play and let the paper's world live inside it. When the paper's object can be drawn from the mechanism itself, drawing it is an option worth writing out: the drawing becomes the play screen, and the data are drawn, not illustrated. Comic means the register, not jokes and not a mascot; austere means the register, not the journal.
 
-The memo declares the chassis before the build: the register and its family from the list; the palette (three to five colours, named); the type family (an embedded font is allowed, inlined as data so the file stays self-contained); the shape of the buttons; and the one visual rule that makes this game recognisably itself. All of these differ from the last three games in the table (section 5), and the register family differs from the last three as well: after a comic, not another comic; after a dark screen, a light one. A chunky outline with a hard offset shadow is one button style among many, not the house button.
+The memo declares the chassis before the build: the register and its family from the list; the palette (three to five colours, named); the type family (an embedded font is allowed, inlined as data so the file stays self-contained); the shape of the buttons; and the one visual rule that makes this game recognisably itself. A chunky outline with a hard offset shadow is one button style among many, not the house button.
 
 What stays: every screen is looked at at phone width with the question "what would a stranger see here?"; pictures that need their captions are simplified; a few big things beat many small ones. A loud game that cannot be read on a phone has failed, and so has an austere one.
 
 ---
 
-## 8. The design memo
+## 7. The design memo
 
 Written in full and shown to the user before the build, as a record, not a question; the build follows immediately. Stop only if the user interrupts. Length scales with the paper's difficulty. Sections:
 
-0. **Given** — the answers to the three questions: whose game it is, which kind of title, and any ideas the user gave, with where they overrode precedent. "Mine, author title, no ideas" is a complete entry.
+0. **Given** — what the user added at the opening question, or in the prompt. "Nothing added" is a complete entry.
 1. **Paper** — citation, DOI, what was available.
 2. **What the paper hands over** — model / estimate / argument, primary and secondary.
 3. **The discovery, and its kind.**
 4. **The core narrative** — one paragraph that almost anybody could follow.
 5. **Who lives in the paper** — the candidate players and what each controls.
-6. **Precedent** — the last three games' position, format, device, shape, verdict form and chassis; how this game's look differs from all three; and, wherever it matches one of them on anything else, what in the paper asked for it.
-7. **The aim and the verdict** — the aim as the sentence the player will read; the verdict as the end screen will carry it, in words.
-8. **Three concepts** — each with position, format, controls, deliberation, discovery moment, sources of fun, replayability; the reckless one marked.
-9. **The first five minutes** for the pick and the runner-up, each written as its advocate; then the pick's dullest minute.
+6. **The aim and the verdict** — the aim as the sentence the player will read; the verdict as the end screen will carry it, in words.
+7. **Three concepts** — each with position, format, controls, deliberation, discovery moment, sources of fun, replayability; the reckless one marked.
+8. **The first five minutes** for the pick and the runner-up, each written as its advocate; then the pick's dullest minute.
+9. **Playing it in numbers** — the table of ways of playing, and what it changed.
 10. **The pick, and why**; runner-up and switch condition; the author test; what the reckless concept would have given if it was not picked.
 11. **The shape** — the shape of play in a sentence and what in the paper asked for it; then rounds, screens, presets and their sources, order and reason, score or none.
 12. **Controls, mechanism, feedback, moment** — named concretely for the pick.
@@ -256,10 +252,112 @@ Written in full and shown to the user before the build, as a record, not a quest
 14. **What is cut.**
 15. **Divergences** — clock, parameters, payoffs, presentation; each with its reason.
 
-Then read `build.md` and continue. It adds the mechanism kind and claim boundaries, the calibration plan, and the build log to the memo, and governs everything from here to the commit.
+Then build. As the build goes, the memo gains the mechanism kind and claim boundaries (section 8), the calibration plan and its result (section 9), and a build log.
 
 ---
 
-## 9. Testing the skill itself
+## 8. Mechanism level and claim boundaries
 
-The skill is judged on a heterogeneous set: a theoretical model, a randomised experiment, a descriptive empirical study, a biological mechanism, a mathematical result, a conceptual argument. The question is whether players *do different things* across the six and whether the six *look like six different games*. If they converge on one position, one device or one chassis, the skill is prescribing a formula, and the fix is to loosen this document, not to add a rule to `build.md`.
+The game is true to the paper's story, and the About screen says, in plain words, what the game **demonstrates**, what it **assumes**, and what the paper itself **establishes**. The three are not the same, and conflating them is the most serious failure this skill can produce: the sentence the player leaves with must be one the authors would sign.
+
+Every mechanism is one of three kinds, declared in the memo and on the About screen:
+
+- **Ported.** The game runs the paper's own model or algorithm. It demonstrates the model's behaviour; it assumes the paper's functional forms and whatever parameters were chosen for play; the paper establishes the theorems or simulation results, not that the world is like the model.
+- **Reconstructed.** The game runs a constructed data-generating process that reproduces the paper's reported patterns — distributions, correlations, effect sizes. It demonstrates those patterns; it assumes everything the construction had to invent (the shape of the joint distribution, the individual-level process behind an average); the paper establishes the reported estimates and nothing finer.
+- **Toy.** The game runs a model built to illustrate the paper's argument. It demonstrates that the argument *can* work as described; it assumes the toy; the paper establishes the argument's claims only to the extent it does, which the memo states.
+
+Two traps, named because reconstructed mechanisms fall into them easily:
+
+- **Correlation is not causation.** A paper that reports a correlation does not license a game in which the player moves one variable and the other responds. If the player must have a lever, the mechanism is a toy and says so, or the lever is a selection the player makes (an experimenter choosing what to measure), not an intervention.
+- **An average effect is not an individual response.** A treatment effect of 0.3 does not mean each person responds by 0.3. A game that shows individuals responding draws them from a distribution the paper constrains, and the About screen says that individual responses are constructed.
+
+The kind bounds the writing inside the game: a ported game may say "in this model"; a reconstructed game says "in this reconstruction, built from the paper's data" — "in the data" only where actual observations are displayed; a toy says "under this game's assumptions" — never "if the argument is right", since an argument can be right while a particular toy of it is wrong. Preserve the paper's reported uncertainty wherever it matters to the lesson. A simulated outcome supplies no independent evidence for the paper's claim, and the game never implies that it does.
+
+**The discovery comes from the paper, not from the rules.** A game's objectives, payoffs, scoring rules and constraints are the designer's, and they can produce "findings" of their own: a strategy that wins because of how the game scores, a trade-off that exists only because of a budget the designer invented. For every discovery the game stages, the memo says whether it follows from the paper's mechanism or from a design choice, and the calibration plan includes a check that the central discovery survives plausible changes to the designer's choices. A discovery that depends on the rules is a game mechanic, not a finding, and the game does not present it as what the paper found. The same goes for what the designer takes away: a ceiling, a budget or a rule that removes an option the paper leaves open has decided something the paper did not.
+
+**Robustness of the discovery.** Many data-generating processes reproduce the same reported estimates and imply different counterfactuals; a subgroup-optimal strategy generated from invented heterogeneity is not a finding of the paper. Whenever the game's central discovery depends on an assumption the paper does not identify, re-run the mechanism under one or two plausible alternative assumptions and see whether the discovery survives. If it does, say so in the memo. If it does not, either redesign so the discovery rests on what the paper identifies, or say so *in the gameplay itself*, at the moment of discovery — not only on the About screen.
+
+---
+
+## 9. Calibration
+
+Calibration is for the author, not the player. The player sees the story (section 3, "Numbers on screen"); the author sees the numbers, in one place, with their sources.
+
+Every tunable scientific parameter and every gameplay parameter sits in one `CONFIG` block at the top of `mechanism.js`, each line tagged with its source or its design rationale (`// Table 4, median`, `// eq. 7`, `// read off Fig. 2b`, `// our choice: clock compression`); mathematical constants, array indices and layout dimensions need not.
+
+Numbers read off a figure, and numbers taken from a scanned or OCR'd PDF rather than typeset text, are tagged as such in the config block, and the author-note says so; for a paper older than about 1990, look for a transcription before trusting a scan, because OCR misreads digits and the calibration check would then test the mechanism against the wrong numbers.
+
+The calibration plan says what the headless check will verify: against the paper's cited equations, known solutions or reported estimates, with explicit tolerances. Tests of our own construction alone establish nothing. Exercise several random seeds and the boundary actions where they matter. If the check fails, fix the mechanism or revise the memo; never build on a mechanism that misstates the paper at its declared kind.
+
+Rounded, qualitative numbers on screen are not a calibration failure. The mechanism carries 26.7; the screen says "about the same as an academic abstract". The config block is where the author finds the 26.7.
+
+Where the game draws its rounds from a seed: the seed is visible and replayable; constraints on the draw only where an early failure would be unfair or a lesson could fail to appear, and no more (a floor, not a ramp); and the calibration check tests the draw's shape over hundreds of seeds, separately from the mechanism's patterns, which it tests on random parameters.
+
+---
+
+## 10. The build
+
+In this order; do not skip to the skin.
+
+1. **Mechanism, headless, and the only copy.** Plain functions, no DOM, in one file, `mechanism.js`, executable unchanged in Node and in the browser. All rules that affect outcomes live in this file — the model or data-generating process, scoring, aggregation, and every random draw; the interface only passes the player's actions in and displays what comes back. Run the calibration plan against this file in Node; record the result.
+
+   This file is the single source of truth. The HTML is *generated* from it by a build script that inlines the mechanism verbatim; the game's own code never re-implements, copies by hand, or adjusts any part of the mechanism. The build script verifies, byte for byte, that the mechanism embedded in the published HTML is identical to the file the calibration check ran against, and fails the build otherwise. A change to the mechanism is made in the file, re-checked, and rebuilt — never patched into the HTML.
+
+2. **Loop on placeholder graphics.** The play loop with boxes and numbers. Play it headlessly with a script that prints, after each action, what changed and where the player now stands. Read the printout as the stranger: did something visible change, did it say whether the action worked, was there a reason to think before it? Fix the loop before any skin exists.
+
+3. **Skin.** Apply the look declared in the memo — the register, the palette, the type, the buttons, the one visual rule — and nothing from any other register. Do not fall back to a default look because the declared one is harder: a stock yellow, a stock display font or a chunky-outline button that the register did not ask for means the skin is not done. Numbers are drawn in the register too (a prompter, a scoreboard, a stamp, a jar), not typed into a card. Screenshot every screen at phone width (≈380 px) and look at each with the question "what would a stranger see here?" Simplify pictures that need their captions; make small things fewer and bigger. Every distinction the player must make by eye is checked with a second question: would someone who does not know it is there see it? The builder measures pixels; the player sees. A difference of a few pixels or one shade is not seen; two things that must be told apart differ in colour and in size, and in position where they can. A control and the thing it changes are on screen together at 380 × 700 without scrolling.
+
+4. **Text.** Everything in this step is a test of the screen, not a list of sentences to print: a screen that answers every test in words is a page, and the player came to avoid pages. Say each thing once, in the picture where it can be said there, and cut until what is left is read. No decimals anywhere on screen; rough sizes in words. Nothing on any screen says how long the game takes. The start screen carries, before the aim, the two or three physical acts the player's hands will do, in the paper's own setting, and then the aim on its own line. The top of every play screen says, large, the one thing to do now and where the player is (which round of how many); after a move, the same line says what to do next. Before the help page is written, list every noun and verb the play screens use and the screen that defines each, and replace any word with no defining screen. Every rule that moves a number on screen is shown as a sum after the move, in the rule's own words. The final verdict comes first on the end screen, large, in words, before anything else. How to play is written last, from the finished screens. The About screen carries the memo lightly edited, the mechanism kind, the three claim-boundary lines, and the attribution: title, authors, journal, year, DOI, and "Game built from this paper; the paper is the authority where the two disagree."
+
+5. **Self-review from screenshots.** Questions the builder answers from the screenshots alone, with the How to play page closed. Can the aim be stated in one sentence after reading only the start screen? Can the discovery be stated after reading only the top of the end screen? For every play screen: can a stranger who has never opened How to play say what to do here, and, on the screen after a move, what just happened and what it means? A screen that fails this is not finished, and the fix is on that screen, not on the help page. This is the builder's review, not stranger testing; real stranger testing is the user's to do, and the author-note says so (the author-note only, never the game).
+
+6. **Full session in a browser.** Drive the final HTML through a real headless browser at phone width: a complete session with a plausible strategy, the help page opened and returned from mid-play, a retry, screenshots along the way; no errors, no horizontal scroll at 380 px, the discovery reachable. Screenshots alone do not establish that controls work. Session length is reported as an estimate until a person has measured it.
+
+Hard constraints throughout: one self-contained HTML file; no external dependencies, no CDN, nothing fetched (an embedded font, inlined as data, is allowed); touch targets, no hover-only interaction; the player never reads a paragraph before acting; something visible happens on every action.
+
+---
+
+## 11. Feedback devices that work on a phone
+
+Pick one or two; do not stack.
+
+- **The fill** — a panel, jar, bar or grid of large cells fills as the choice takes effect. Shares, budgets, allocations.
+- **The drop** — each decision drops a marker onto a ruler or histogram, coloured by what the player said; a pattern accumulates. Sorting, judgement, estimation.
+- **The reveal** — the screen the player acted on is redrawn with the hidden layer on. Inference; the natural home of discovery.
+- **The before/after** — two states side by side or on a slider: what the player set, what the paper's answer gives.
+- **The race** — two or three large figures or bars whose relative size follows the player's choice. Competition, selection, treated against control.
+- **The counter** — one number counting up or down after each action, in the aim's units.
+- **The trajectory** — one line drawn over the rounds, with the paper's line appearing at the end.
+- **The prediction round** — after exploring, the player is asked to predict a new case; accuracy is the yardstick. The natural close of a discovery game.
+- **The bet and the card** — the player commits to a prediction, then the card turns. An opening or a close, never the loop.
+- **One of your own** — a device the paper's world suggests and this list does not have. Name it in the memo.
+
+Anti-patterns: a running point total; a tally as a verdict; a grid of tiny sprites; a dashboard of moving numbers; a metaphor on a button; a word the help page defines and the play screen uses cold; a thing the screen's words talk about that is not in the picture; an instrument whose verdict arrives as a stamp and a paragraph instead of being watched; a measure that moves before it is named; a picture that is beautiful and answers no question; a slider the player moves "to see what happens" with nothing at stake; a Yes/No button pair where the paper's variable has more than two values.
+
+---
+
+## 12. Writing inside the game
+
+Plain, concrete, numbers only where they help and rounded to what the lesson needs. Match the substance of the paper; never quote it. Field terms only where the player must use them to act, defined in the same sentence. Greek letters stay in the paper. Explanation after discovery. Claims bounded by the mechanism kind (section 8). The register of the writing matches the look: a comic strip does not talk like a journal.
+
+The title names the substance unless the Given asks for the author. An author title carries the author's name and either a thing from the game or what the player does, as a verb with the name after it; not the paper's subject. A substance title names a thing or an idea from the game and no author: no surname, no first author standing in for the others.
+
+Every instruction is written so that an eight-year-old could follow it: short sentences; the things on screen named by what they look like (the teal line, not the diagonal); one verb for one action; and the result of a round said plainly by the game itself before any character comments on it. Adults need the handholding too.
+
+---
+
+## 13. Deliverables
+
+- The game: one HTML file.
+- `memo.md` — the design memo, with the mechanism kind, claim boundaries, calibration plan, calibration result and build log appended.
+- `author-note.md` — three lines: what to look at first; where the config block is; what we were least sure about. Plus one line saying the game has had the builder's review only. That line lives here and nowhere else: nothing in the HTML (footer, About, end screen) says who has reviewed, tested or played the game.
+- `mechanism.js`, the single source of truth, with the build script that generates the HTML from it, the calibration check (`calibration.js`), its result (`calibration-result.txt`), and the screenshots.
+- No PDF. The paper itself is not passed on with the game; the memo and the About screen carry the citation, the DOI, and a link to where the paper can be read.
+
+Where the files go, what the footer says, and whether anything is committed or published are the house's to decide, where house rules were called for (`house.md`). Without them: put the files in one folder named for the paper, hand them over, and commit, push or publish nothing unasked. The reply ends by saying where the game is and how to open it.
+
+---
+
+## 14. Testing the skill itself
+
+The skill is judged on a heterogeneous set: a theoretical model, a randomised experiment, a descriptive empirical study, a biological mechanism, a mathematical result, a conceptual argument. The question is whether players *do different things* across the six and whether the six *look like six different games*. If they converge on one position, one device or one chassis, the skill is prescribing a formula, and the fix is to loosen this document, not to add a rule to it.
