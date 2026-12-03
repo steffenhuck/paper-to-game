@@ -36,7 +36,7 @@ p { margin: 0 0 8px; } .c { color: var(--c); } .y { color: var(--y); } .r { colo
 .bar.sel { border-color: var(--c); } .bar.sel .lab, .bar.sel .say { color: var(--c); }
 .bar.empty .say { color: #666; }
 .bar.ghostly .say, .bar.ghostly .lab { color: #d08a8a; }
-.bar.today .lab { width: 70px; }
+.bar.today .lab { width: 70px; } .bar.wk .lab { width: 104px; }
 /* choosers */
 .opt { display: flex; justify-content: space-between; align-items: center; padding: 2px 8px; margin: 3px 0; border: 2px solid var(--dd); color: var(--w); cursor: pointer; user-select: none; min-height: 40px; }
 .opt.on { border-color: var(--c); color: var(--c); background: #061a1a; }
@@ -274,7 +274,7 @@ function pageConvention() {
 function natBoardHTML(frac) { var h = '';
   M.GROUPS.forEach(function (g) { h += '<div class="grp"><div class="gh"><span>' + GN[g] + '</span></div>';
     [0, 1].forEach(function (p) { var cell = G.town.natural[g][p], upto = Math.round(cell.length * frac), sub = cell.slice(0, upto), s = M.share(sub);
-      h += barHTML(p ? 'convention' : 'other days', s, upto ? per100(s) + ' in 100' : ''); }); h += '</div>'; });
+      h += barHTML(p ? 'convention' : 'other days', s, upto ? per100(s) + ' in 100' : '', 'wk'); }); h += '</div>'; });
   return h; }
 function runConvention() {
   if (!betsValid()) return;
