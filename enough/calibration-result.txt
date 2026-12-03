@@ -1,0 +1,75 @@
+Enough to Tip — calibration against Schweighofer-Kodritsch, Huck & Humphreys (2025), Section 2.5 illustration
+N = 30, rhoA = 1, values uniform on [-1, 0.5]
+
+ok   1. m_1 = 1 − F(0) = 1/3 (Section 2.5)  [0.3333]
+ok   2. 10 of 30 figures want the government gone (wish > 0)
+ok   3. figures sit at the quantiles: F(e_j) = (j + 0.5)/N
+ok   4. m_0(ρ_D=0.2) = 0.1667: fearStay = fearMarch there (eq. 2)
+ok   5.    at m_0 the line sits at the politically indifferent citizen, τ(m_0) = 0, for any σ
+ok   6. m_0(ρ_D=0.4) = 0.2857: fearStay = fearMarch there (eq. 2)
+ok   7.    at m_0 the line sits at the politically indifferent citizen, τ(m_0) = 0, for any σ
+ok   8. m_0(ρ_D=0.8) = 0.4444: fearStay = fearMarch there (eq. 2)
+ok   9.    at m_0 the line sits at the politically indifferent citizen, τ(m_0) = 0, for any σ
+ok   10. τ(m) = (ρ_D + ρ_A)(p(m_0) − p(m))/σ̃ (eq. 3) on 2000 random (m, σ, ρ_D)
+ok   11. τ is decreasing in m (coordination incentives)
+ok   12. town count/N within 1/N of the continuous μ(m) on 2000 random draws  [worst gap 0.0167]
+ok   13. μ is non-decreasing in m
+ok   14. μ(m_0) = m_1 for any σ: no bandwagoning at the countervailing-coordination share
+ok   15. m* = (0.5σ̃ − ρ_D)/((0.5σ̃ − ρ_D) + (σ̃ − ρ_A)) is a fixed point of μ wherever interior (Section 2.5)  [2523 cases]
+ok   16. "none attack" is an equilibrium iff σ̃ ≤ 2ρ_D; "all attack" iff σ̃ ≤ ρ_A (Section 2.5, Prop. 1 i)
+ok   17. weak safeguards (2ρ_D < ρ_A): the threat point falls as σ rises (Prop. 1 iii, Cor. 1)
+ok   18.    and reaches 0 at σ̃ = 2ρ_D: "none attack" vanishes
+ok   19.    below that, with σ̃ < ρ_A, "all attack" is the other stable equilibrium (Fig. 2 upper right)
+ok   20. strong safeguards (2ρ_D > ρ_A): the threat point rises as σ rises (Prop. 1 iii, Cor. 1)
+ok   21.    and for ρ_A ≤ σ̃ < 2ρ_D "none attack" is the unique equilibrium (no shock holds)
+ok   22. σ̃ > max(2ρ_D, ρ_A): a unique interior equilibrium, decreasing in ρ_D (Prop. 2, stable case; Fig. 3 right)
+ok   23.    and decreasing in σ towards m_1 = 1/3 (Prop. 1 iii; Lemma 1 ii as σ → 1)
+ok   24. stable interior equilibria have slope of μ below 1; the threat points above 1 (eq. 6)
+
+The seven towns as shipped (continuous threat point from the paper; town counts from the cascade):
+town  σ     ρ_D   safeguards  threat point  first n that tips  best n  own crowd  finals n=0..30
+1     0.05  0.20  weak        0.155         5                  5       0         0 0 0 0 0 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+2     0.25  0.20  weak        0.048         2                  2       0         0 0 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+3     0.05  0.80  strong      0.450         14                 14      0         0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+4     0.38  0.80  strong      0.560         18                 18      0         0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 17 30 30 30 30 30 30 30 30 30 30 30 30 30
+5     0.60  0.80  strong      none (unique) null               0       0         0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+6     0.85  0.20  weak        0.000         null               0       11        11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+7     0.30  0.40  weak        0.245         8                  8       0         0 0 0 0 0 0 0 7 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+ok   25. town 1: first tipping count 5 is within one person of 30 × threat point 4.65
+ok   26.    town 1 first tipping count as the memo expects (5)
+ok   27. town 2: first tipping count 2 is within one person of 30 × threat point 1.43
+ok   28.    town 2 first tipping count as the memo expects (2)
+ok   29. town 3: first tipping count 14 is within one person of 30 × threat point 13.49
+ok   30.    town 3 first tipping count as the memo expects (14)
+ok   31. town 4: first tipping count 18 is within one person of 30 × threat point 16.81
+ok   32.    town 4 first tipping count as the memo expects (18)
+ok   33. town 5: no paid crowd tips it by itself ("none attack" unique)
+ok   34.    town 5 first tipping count as the memo expects (null)
+ok   35. town 6: no paid crowd tips it by itself (no "none attack" equilibrium)
+ok   36.    town 6 first tipping count as the memo expects (null)
+ok   37. town 7: first tipping count 8 is within one person of 30 × threat point 7.36
+ok   38.    town 7 first tipping count as the memo expects (8)
+ok   39. town 5: thirty paid unwind to nobody (30>23>18>14>11>8>6>4>3>2>1>0>0)
+ok   40. town 6: every start ends at the same crowd (11 of 30), the paper's unique stable equilibrium
+ok   41. town 6: bandwagoning has vanished: nobody marches or stays against their wish
+ok   42. town 1: the five who tip it drag the rest in by fear: on the last day 20 march against their wish
+ok   43. town 3: twelve paid go home; the red ones stay home out of fear of the courts
+ok   44. every shipped town settles within the day cap
+ok   45. the best path is the first tipping count in every town that tips, and nobody elsewhere
+best total (expected, dice town at its chance): 114.00
+ok   46. the best crowd per town does not move under fee 60, price 2 (the threshold is the paper's, not the books')
+ok   47. the die: a crowd of 11 in 30 wins about 11 times in 30 over 2000 seeds  [0.370 vs 0.367]
+ok   48. taken needs no die, melted never wins
+ok   49. the ledger in days: the Marshal 100, courts 20 / 80 / 40
+ok   50. feelings : fear parts sum to 20
+
+Ways of playing (coins cleared; the dice town at its expected value):
+  optimum                                             5:25 2:28 14:16 18:12 0:0 0:11 8:22          total 114
+  pay nobody                                          0:0 0:0 0:0 0:0 0:0 0:11 0:0                 total 11
+  pay everyone (cautious)                             30:0 30:0 30:0 30:0 30:-30 30:-19 30:0       total -49
+  pay half                                            15:15 15:15 15:15 15:-15 15:-15 15:-4 15:15  total 26
+  pay a third                                         10:20 10:20 10:-10 10:-10 10:-10 10:1 10:20  total 31
+  intuitive: caring is harder (8/16/24)               8:22 16:14 8:-8 16:-16 24:-24 24:-13 16:14   total -11
+  over-generalised from town 2: caring is easier (8/3/1)8:22 3:27 8:-8 3:-3 1:-1 1:10 3:-3           total 44
+
+all 50 checks passed
