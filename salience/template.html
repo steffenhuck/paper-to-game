@@ -106,9 +106,9 @@ footer.sig a{color:var(--dim);text-decoration:none}
     <div class="bulbs bt"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="acts">
-    <p>You produce a TV show. Each night a room answers six questions of fact on keypads, and a lit board shows what they said.</p>
+    <p>You produce a TV show. Each night a room answers six questions of fact on keypads, and a lit board shows what they said. The room is rebuilt from a real experiment on 1,863 people; the end sets your season beside it.</p>
     <p>Pick what the host asks <b>before</b> the facts: nothing, a question of right and wrong, or that question with money or a stranger added.</p>
-    <p>Fill the stands from the <b>1,863</b> people waiting outside. Then read the board: the whole room, or the left stands against the right.</p>
+    <p>Fill the stands from the <b>1,863</b> people waiting outside. Then read the board: the whole room, or the left stands against the right, for the room is seated by politics.</p>
   </div>
   <p class="aim">Find out what makes a room change its mind about the facts.</p>
   <button class="slab" id="begin">On air</button>
@@ -134,7 +134,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
     <div class="cards" id="cards">
       <button class="card" data-op="cold"><span class="k">Nothing</span><span>The host goes straight to the six facts.</span></button>
       <button class="card" data-op="moral"><span class="k">The moral question</span><span>First, six questions of right and wrong: "It is wrong to eat animals: do you agree?"</span></button>
-      <button class="card" data-op="jar"><span class="k">Moral + the jar</span><span>The same, with $3 and a charity jar on the same screen.</span></button>
+      <button class="card" data-op="jar"><span class="k">Moral + the jar</span><span>The same, but the $3 and the charity jar on the same screen as the questions, not after.</span></button>
       <button class="card" data-op="stranger"><span class="k">Moral + a stranger</span><span>The same, and "a stranger will see your answers, then decide a gift".</span></button>
     </div>
     <div class="chips" id="chips">
@@ -161,6 +161,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
 <section id="end" class="screen">
   <div class="cap">The season is wrapped</div>
   <div class="b" id="verdict"></div>
+  <p class="dim" style="font-size:14px;margin:0 0 6px">Your boards, opener by opener, beside the experiment this game is rebuilt from: 1,863 people in five groups, published by Barron, Becker and Huck in 2025. "The paper" below is that experiment.</p>
   <div id="vlines"></div>
   <div class="paperline" id="paperline"></div>
   <p class="dim" id="seedline" style="font-size:13px"></p>
@@ -176,15 +177,15 @@ footer.sig a{color:var(--dim);text-decoration:none}
   <h3>Each night</h3>
   <p>Pick the <b>opener</b>, what the host asks before the six facts: <b>Nothing</b>; <b>The moral question</b> (six questions of right and wrong, one per debate); <b>Moral + the jar</b> (the same, with $3 and a charity jar on the same screen); or <b>Moral + a stranger</b> (the same, and a note that a stranger will see the answers and then decide a gift). Night one is always the cold night, with no opener, so that every later night has something to sit against.</p>
   <p>Pick the <b>room</b>: a small room seats 100, the usual room 375, a packed room 750, all from the 1,863 people waiting outside. A bigger room gives a steadier board and leaves fewer people for other nights. The season ends when you wrap it, or when fewer than 100 are left outside.</p>
-  <p>Press <b>Roll tape</b>. The host reads the opener, then the six facts; the room answers on keypads from "very unlikely" to "very likely"; the board lights up.</p>
+  <p>Press <b>Roll tape</b>. The host reads the opener, then the six facts; the room answers on keypads from "very unlikely" to "very likely"; the board lights up. Answers are counted so that "likely" is the answer the left's values welcome, so some facts count backwards. After the questions, every night, each person is handed $3 per debate to split with a charity, as a surprise (on jar nights the jar sits on the same screen as the questions instead).</p>
   <h3>Reading the board</h3>
   <p>Every lit column is a stack of bulbs. Hollow bulbs beside a column are the <b>ghost</b>: the same column on the cold night (and, on jar and stranger nights, a second ghost for the moral night). The soft glow around a column's top is the <b>wobble</b>: another night with the same kind of people lands somewhere inside it. One night in ten lands outside it by luck.</p>
   <p><b>The room</b>: five columns, how many answered very unlikely, unlikely, neutral, likely, very likely; the lit marker on the rail above is the room's average.</p>
-  <p><b>By seat</b>: the stands are seated by politics, far left to far right. Two big columns are the average answer of the left stands and of the right stands, on the middle of the scale (neutral to likely); the bridge of bulbs between them counts the gap in tenths of a point. The ten dots below are the ten blocks of seats, far left to far right, with the ghost night's dots hollow.</p>
-  <p><b>By giving</b>: the room split by what they later put in the jar: nothing, some, or most of the $3.</p>
+  <p><b>By seat</b>: the stands are seated by politics, far left to far right. Two big columns are the average answer of the left stands and of the right stands, on the middle of the scale (neutral to likely); the gap column of bulbs between them counts the gap in tenths of a point. On jar and stranger nights the moral night is the fair test, since those nights asked the moral question too. The ten dots below are the ten blocks of seats, far left to far right, with the ghost night's dots hollow.</p>
+  <p><b>By giving</b>: the room split by what they put in the jar after the questions: nothing, some, or most of the $3.</p>
   <p><b>By moral answer</b>: the room split by how they answered the moral question, from strongly disagree to strongly agree. The cold night never asked it, so this lens is dark there and has no ghost.</p>
   <p>A second night with the same opener pools with the first: the board shows everyone who has been asked that way.</p>
-  <p>The tiles at the bottom keep your season: seats used per opener, and what the board showed once you looked.</p>
+  <p>The tiles at the bottom keep your season: seats used per opener, what the room did, and what the stands did once you looked by seat.</p>
   <h3>The end</h3>
   <p>Wrap the season and read what your boards showed, opener by opener, beside what the paper found with its own 1,863.</p>
   <button class="slab" data-close>Back</button>
@@ -429,7 +430,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
       text(x + 4, 212, labels[i], { 'font-size': 10 });
     });
     [0.1, 0.2, 0.3].forEach(function (t) { var y = BASE - t / 0.02 * PITCH; text(338, y + 3, Math.round(t * 100) + '%', { fill: 'var(--dim)', 'font-size': 9, 'text-anchor': 'end' }); });
-    text(176, 226, 'How the room answered the six facts, all together. One bulb = 2 in 100.', { fill: 'var(--dim)', 'font-size': 10 });
+    text(176, 226, 'The six facts together, one bulb = 2 in 100. Likely = the answer the left\'s values welcome.', { fill: 'var(--dim)', 'font-size': 9.5 });
     sayRoom(S, rf);
   }
   function drawSeat(S, rf) {
@@ -453,7 +454,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
     text(x0 - 4, 212, 'far left', { 'text-anchor': 'start', fill: 'var(--peri)', 'font-size': 9 });
     text(x0 + 9 * dx + 4, 212, 'far right', { 'text-anchor': 'end', fill: 'var(--pink)', 'font-size': 9 });
     text(x0 + 4.5 * dx, 36, 'the ten blocks of seats', { fill: 'var(--dim)', 'font-size': 9 });
-    text(176, 226, 'Bridge: the gap in tenths of a point · hollow: the ghost night · glow: the wobble', { fill: 'var(--dim)', 'font-size': 9.5 });
+    text(176, 226, 'Gap column: tenths of a point · hollow: the ghost night · glow: the wobble', { fill: 'var(--dim)', 'font-size': 9.5 });
     saySeat(S, rf);
   }
   function drawGroups(groups, labels, ghosts, rf, title) {
@@ -477,10 +478,11 @@ footer.sig a{color:var(--dim);text-decoration:none}
       var c = M.compare(S, r.S);
       s += ' Against ' + r.name + ' (hollow): the average is <b>' + (c.avgWord === 'flat' ? 'flat' : c.avgWord + ' a little, ' + (Math.abs(c.avg.d) < 0.15 ? 'about a tenth' : 'about ' + Math.round(Math.abs(c.avg.d) * 10) + ' tenths')) + '</b>' + (c.avgWord === 'flat' ? ', and the five columns sit on their ghosts.' : ' (outside the wobble, which luck does one night in ten).');
     });
-    if (!rf.length) s += ' This is the cold board: later nights sit against it as hollow bulbs.';
+    if (!rf.length) s += ' Answers are counted so that "likely" is the answer the left\'s values welcome (some facts count backwards). This is the cold board: later nights sit against it as hollow bulbs.';
+    if (show.opener === 'jar' || show.opener === 'stranger') s += ' The moral night is the fair test here: this night asked the moral question too.';
     $('#said').innerHTML = s;
     tileWords[show.opener] = tileWords[show.opener] || (show.opener === 'cold' ? 'the cold board' : '');
-    if (show.opener !== 'cold' && rf.length) { var c0 = M.compare(S, rf[0].S); tileWords[show.opener] = 'room ' + c0.avgWord + (looked[show.index].seat || /·/.test(tileWords[show.opener]) ? tileWords[show.opener].replace(/^room \w+/, '') : ''); }
+    if (show.opener !== 'cold' && rf.length) { var c0 = M.compare(S, rf[0].S); tileWords[show.opener] = 'room ' + c0.avgWord + (season.lookedBySeat[show.opener] ? tileWords[show.opener].replace(/^room \w+/, '') : ' · look by seat'); }
   }
   function saySeat(S, rf) {
     var s = '<b>Left stands</b> ' + posWord(S.left.mean) + '; <b>right stands</b> ' + posWord(S.right.mean) + '. The gap: about ' + (S.gap.mean > 0.05 ? Math.round(S.gap.mean * 10) + ' tenths' : 'nothing') + '.';
@@ -488,7 +490,8 @@ footer.sig a{color:var(--dim);text-decoration:none}
       var c = M.compare(S, r.S);
       s += ' Against ' + r.name + ': left ' + moveWord(c.left.d) + ', right ' + moveWord(c.right.d) + '; the gap is <b>' + ratioWord(c.gap.d, r.S.gap.mean) + '</b>' + (c.gap.clear ? ' (outside the wobble).' : (Math.abs(c.gap.d) > c.gap.se ? ' (but inside the wobble: it could be luck; more seats would tell).' : ' (inside the wobble).'));
     });
-    if (!rf.length) s += ' The left stands answer "likely" a little more than the right, cold.';
+    if (!rf.length) s += ' The left stands lean a little more to "likely" than the right, cold.';
+    if (show.opener === 'jar' || show.opener === 'stranger') s += ' The moral night is the fair test here: this night asked the moral question too.';
     $('#said').innerHTML = s + wobbleNote();
     if (show.opener !== 'cold' && rf.length) {
       var c0 = M.compare(S, rf[0].S), word = c0.gapWord === 'wider' ? 'stands split' : c0.gapWord === 'wider-ish' ? 'split? luck?' : c0.gapWord === 'same' ? 'stands as cold' : c0.gapWord === 'narrower' ? 'stands closer' : 'closer? luck?';
@@ -499,7 +502,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
     var s = '<b>' + title + '</b>: ';
     var parts = groups.map(function (g, i) { return labels[i] + ' ' + posWord(g.mean); });
     s += parts.join('; ') + '.';
-    if (title === 'By giving') s += ' Those who give believe the facts the left likes a little more' + (ghosts.length ? ', and the ghosts sit about where tonight sits: no night changed that.' : '.');
+    if (title === 'By giving') s += ' After the questions, every night, each person was handed $3 per debate to split with a charity, as a surprise; this sorts them by how much they gave. Those who give lean a little more to the facts the left\'s values welcome' + (ghosts.length ? ', and the ghosts sit about where tonight sits: no night changed that.' : '.');
     else s += ' Beliefs climb with the moral answer. ' + (ghosts.length ? 'The ghost is the moral night, which asked the same.' : 'The cold night never asked it, so there is no cold ghost here: this lens cannot say what the question did.');
     $('#said').innerHTML = s + wobbleNote();
   }
@@ -538,7 +541,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
         mine = fmt(e.n) + ' people. Against the cold night the room\'s average was <b>' + (c.avgWord === 'flat' ? 'flat' : c.avgWord + ' a little') + '</b>';
         if (season.lookedBySeat[o]) mine += '; by seat, the left stands ' + moveWord(c.left.d) + ', the right ' + moveWord(c.right.d) + ', and the gap <b>' + ratioWord(c.gap.d, S.cold.gap.mean) + '</b>' + (c.gap.clear ? ', outside the wobble.' : (Math.abs(c.gap.d) > c.gap.se ? ', but inside the wobble: with these seats it could have been luck.' : ', inside the wobble.'));
         else mine += '. You never looked at this night by seat.';
-        if (e.vsMoral) { var cm = e.vsMoral; mine += ' Against the moral night: the room ' + (cm.avgWord === 'flat' ? 'flat' : cm.avgWord) + ', the gap ' + (cm.gap.clear ? ratioWord(cm.gap.d, S.moral.gap.mean) + ', outside the wobble, which luck does one night in ten' : 'the same within the wobble') + '.'; }
+        if (e.vsMoral) { var cm = e.vsMoral; mine += ' Against the moral night, the fair test: the room ' + (cm.avgWord === 'flat' ? 'flat' : cm.avgWord) + ', the gap ' + ratioWord(cm.gap.d, S.moral.gap.mean) + (cm.gap.clear ? ', outside the wobble, which luck does one night in ten' : ', inside the wobble') + '.'; }
         else if (o !== 'moral') mine += ' There was no moral-only night to set it against, so nothing here says whether the ' + (o === 'jar' ? 'jar' : 'stranger') + ' or the moral question did it.';
       }
       if (o === 'moral') paper = 'The paper: 385 people. The room\'s average and its whole spread stayed put. By politics, the left rose about a tenth and the right fell about a tenth, and the gap grew by about three quarters, well outside its wobble. The same question, asked first, pulled each side toward its own camp.';
