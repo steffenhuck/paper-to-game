@@ -1,61 +1,69 @@
 == Levels: Table 1 (cols I and II) anchored to Table 2 col I constant ==
-ok   non-AfD, no prime (Table 2 constant): got 0.191, paper 0.191 (tol 1e-9)
-ok   new AfD prime minus no prime (Table 1 I: B-A): got 0.104, paper 0.104 (tol 1e-9)
-ok   other AfD prime minus no prime (Table 1 I: D-C): got 0.025, paper 0.025 (tol 1e-9)
-ok   non-AfD prime minus no prime (Table 1 I: F-E): got 0.024, paper 0.024 (tol 1e-9)
-ok   new AfD above non-AfD, no prime (Table 1 I: A-E): got 0.176, paper 0.176 (tol 1e-9)
-ok   marginal AfD convention minus off (Table 1 II): got 0.034, paper 0.034 (tol 1e-9)
-ok   other AfD convention minus off (Table 1 II): got -0.069, paper -0.069 (tol 1e-9)
-ok   non-AfD convention minus off (Table 1 II): got -0.005, paper -0.005 (tol 1e-9)
-ok   record: new AfD level (Table 2 I): got 0.35, paper 0.35 (tol 1e-9)
-ok   record: steady AfD level (Table 2 I): got 0.357, paper 0.357 (tol 1e-9)
-ok   the record and the controlled no-prime levels agree within 0.02 (two waves, two specifications)
-ok   every level is a share between 0 and 1
-== The draw: mean jar share over 400 towns against each level ==
-ok   controlled just decided plain mean share: got 0.3614, paper 0.367 (tol 0.012)
-ok   controlled just decided primed mean share: got 0.4748, paper 0.471 (tol 0.012)
-ok   controlled long-time plain mean share: got 0.3324, paper 0.331 (tol 0.012)
-ok   controlled long-time primed mean share: got 0.3558, paper 0.356 (tol 0.012)
-ok   controlled everyone else plain mean share: got 0.1975, paper 0.191 (tol 0.012)
-ok   controlled everyone else primed mean share: got 0.2218, paper 0.215 (tol 0.012)
-ok   natural just decided plain mean share: got 0.2759, paper 0.276 (tol 0.012)
-ok   natural just decided primed mean share: got 0.313, paper 0.31 (tol 0.012)
-ok   natural long-time plain mean share: got 0.3881, paper 0.385 (tol 0.012)
-ok   natural long-time primed mean share: got 0.3147, paper 0.316 (tol 0.012)
-ok   natural everyone else plain mean share: got 0.1985, paper 0.191 (tol 0.012)
-ok   natural everyone else primed mean share: got 0.1941, paper 0.186 (tol 0.012)
-note: the floors bias the converts' cells by up to a point; every mean is within 0.012 of its level
-ok   towns re-drawn per seed is below 0.6 (about one in three first draws fails a floor): 0.22 redraws per town
-ok   converts' order gap reads "more" in every town (the floor): 400 of 400
-ok   old hands read "fewer" on the convention days in at least 90% of towns: 95%
-ok   converts never read "fewer" on the convention days in at least 95% of towns: 99%
-ok   everyone else reads "about the same" on the convention days in at least 65% of towns: 75%
-== Individuals: four yes/no answers each; the per-person spread is our construction ==
-ok   mean of 20000 respondents at p=0.367: got 0.3656, paper 0.367 (tol 0.01)
-ok   some respondents say "worse" to all four and some to none: 4342/6485/5487/2953/733
-ok   every answer is a boolean
-== The game: four days, names, pairs, claims ==
-ok   four days, 80 a day, three groups
-ok   the converts have names for two days and no more
-ok   day 1 is heard: 80 people, no pair yet
-ok   the same cell cannot be sent twice
-ok   day 2 completes the pair
-ok   the converts are used up
+ok   non-AfD, mood first (Table 2 constant): got 0.191, want 0.191 (tol 1e-9)
+ok   new AfD, party first minus mood first (Table 1 I: B-A): got 0.104, want 0.104 (tol 1e-9)
+ok   other AfD, party first minus mood first (Table 1 I: D-C): got 0.025, want 0.025 (tol 1e-9)
+ok   non-AfD, party first minus mood first (Table 1 I: F-E): got 0.024, want 0.024 (tol 1e-9)
+ok   new AfD above non-AfD, mood first (Table 1 I: A-E): got 0.176, want 0.176 (tol 1e-9)
+ok   marginal AfD convention minus other days (Table 1 II): got 0.034, want 0.034 (tol 1e-9)
+ok   other AfD convention minus other days (Table 1 II): got -0.069, want -0.069 (tol 1e-9)
+ok   non-AfD convention minus other days (Table 1 II): got -0.005, want -0.005 (tol 1e-9)
+ok   record: new AfD level (Table 2 I): got 0.35, want 0.35 (tol 1e-9)
+ok   record: steady AfD level (Table 2 I): got 0.357, want 0.357 (tol 1e-9)
+ok   the record and the controlled mood-first levels agree within 0.03 (two waves, two specifications)
+ok   no chance of "worse" leaves [0,1]: lowest level - spread + best news >= 0, highest + spread + worst news <= 1
+== A respondent: the mean number of "worse" answers is 4 x the chance ==
+ok   mean share of "worse" at a mean chance of 0.30: got 0.2999, want 0.3 (tol 0.004)
+ok   a reminder never turns a "worse" answer of the same person into "not worse"
+== Coin days over 400 towns: the bars against the paper's levels plus the day's news ==
+ok   just decided, coin day, party-first bar less the news: got 0.4712, want 0.471 (tol 0.008)
+ok   just decided, coin day, mood-first bar less the news: got 0.3674, want 0.367 (tol 0.008)
+ok   just decided, mean coin gap (the news cancels): got 0.1038, want 0.104 (tol 0.006)
+ok   long-time, coin day, party-first bar less the news: got 0.3554, want 0.356 (tol 0.008)
+ok   long-time, coin day, mood-first bar less the news: got 0.3317, want 0.331 (tol 0.008)
+ok   long-time, mean coin gap (the news cancels): got 0.0237, want 0.025 (tol 0.006)
+ok   everyone else, coin day, party-first bar less the news: got 0.2153, want 0.215 (tol 0.008)
+ok   everyone else, coin day, mood-first bar less the news: got 0.1911, want 0.191 (tol 0.008)
+ok   everyone else, mean coin gap (the news cancels): got 0.0242, want 0.024 (tol 0.006)
+ok   every town has a bad-news day and a good-news day
+ok   the four days carry four different headlines
+ok   every day's news effect lies in its kind's range
+ok   a coin day rarely leaves fewer than 28 doors on one side: 0.5% of coin days
+== Whole days: the bar is the level plus the news; a pair of days carries the difference in news ==
+ok   just decided, party first at all doors, less the news: got 0.4693, want 0.471 (tol 0.006)
+ok   just decided, mood first at all doors, less the news: got 0.3681, want 0.367 (tol 0.006)
+ok   the news part of a two-day gap is the difference of the two days' news: got 0, want 0 (tol 1e-12)
+ok   a two-day gap less its news part is near the paper's effect (mean distance): got 0.0152, want 0 (tol 0.03)
+== The convention: bars against Table 1 col II ==
+ok   natural just decided other days: got 0.2762, want 0.276 (tol 0.004)
+ok   natural just decided convention days: got 0.3099, want 0.31 (tol 0.004)
+ok   natural long-time other days: got 0.3846, want 0.385 (tol 0.004)
+ok   natural long-time convention days: got 0.3157, want 0.316 (tol 0.004)
+ok   natural everyone else other days: got 0.1911, want 0.191 (tol 0.004)
+ok   natural everyone else convention days: got 0.1852, want 0.186 (tol 0.004)
+ok   the old hands say "worse" less often on the convention days in >= 95% of towns: {"fewer":399,"same":1}
+ok   everyone else stays about the same in >= 90% of towns: {"same":363,"fewer":33,"more":4}
+ok   the converts never read "fewer" in more than 2% of towns: {"more":283,"same":117}
+== The game: rules ==
+ok   a way that is not P, M or C is refused
+ok   a party-first day fills one bar from 80 doors
+ok   one bar: the week cannot say
+ok   two whole days: a mixed reading
+ok   a coin day fills two bars from 80 doors
+ok   with a coin day the headline rests on the coin day
+ok   the just-decided have names for three days
+ok   everyone else has names to spare
 ok   after four days the phase is the convention
-ok   a fifth day is refused
-ok   claims: the converts carry the headline, the old hands have a reading, everyone else none
 ok   the bet turns three cards and the phase is the verdict
-ok   a card is right exactly when the bet matches the draw's reading
-ok   without the converts' pair the fortnight cannot tell
-ok   everyone else has names for many days
+ok   a card is right exactly when the bet matches the reading
 ok   the same seed gives the same town
 ok   different seeds give different towns
+ok   without the just-decided the week cannot say
 ok   the paper's own readings: converts more, old hands same, others same (controlled); more / fewer / same (convention)
-ok   words for shares run in order
-== Robustness: the two discoveries under other choices of ours (floors off) ==
-ok   gloomSD 0, 80 a day: converts' primed jar higher in >= 95% of towns, old hands lower on convention days in >= 90%: 100% / 99%
-ok   gloomSD 0.3, 80 a day: converts' primed jar higher in >= 95% of towns, old hands lower on convention days in >= 90%: 97% / 95%
-ok   gloomSD 0.15, 60 a day: converts' primed jar higher in >= 95% of towns, old hands lower on convention days in >= 90%: 98% / 97%
-ok   gloomSD 0.15, 120 a day: converts' primed jar higher in >= 95% of towns, old hands lower on convention days in >= 90%: 100% / 100%
+== Robustness: the discovery under other choices of ours ==
+ok   no spread between respondents: a coin day puts the converts' party-first bar higher in >= 90% of towns, the old hands lower on convention days in >= 95%: 100% / 100%
+ok   stronger news: a coin day puts the converts' party-first bar higher in >= 90% of towns, the old hands lower on convention days in >= 95%: 100% / 100%
+ok   no news at all: a coin day puts the converts' party-first bar higher in >= 90% of towns, the old hands lower on convention days in >= 95%: 100% / 100%
+ok   60 doors a day: a coin day puts the converts' party-first bar higher in >= 90% of towns, the old hands lower on convention days in >= 95%: 99% / 100%
+ok   120 doors a day: a coin day puts the converts' party-first bar higher in >= 90% of towns, the old hands lower on convention days in >= 95%: 100% / 100%
 
-53 passed, 0 failed
+60 passed, 0 failed

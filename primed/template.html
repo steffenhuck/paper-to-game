@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Which Way the Arrow Runs</title>
 <script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<meta name="description" content="A teletext game built from Adena & Huck (2024): knock on doors, choose which block of questions comes first, and find out which way the arrow runs between misery and a populist party.">
+<meta name="description" content="A teletext game built from Adena & Huck (2024): knock on doors, choose whom to ask and which questions come first, and find out whether a populist party makes its own people feel worse.">
 <style>
 @font-face { font-family: 'VT323'; font-style: normal; font-weight: 400; src: url(data:font/woff2;base64,/*__F_VT__*/) format('woff2'); }
 :root { --k:#000; --w:#fff; --y:#ffff00; --c:#00ffff; --r:#ff0000; --g:#00ff00; --m:#ff00ff; --b:#4a5fe0; --d:#1a1a1a; --dd:#3a3a3a; }
@@ -13,53 +13,69 @@
 html, body { margin: 0; background: var(--k); color: var(--w); }
 body { font-family: 'VT323', 'Courier New', monospace; font-size: 22px; line-height: 1.15; }
 #page { max-width: 520px; margin: 0 auto; min-height: 100vh; padding: 0 10px 124px 10px; }
-#hdr { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0 2px; font-size: 20px; border-bottom: 2px solid var(--dd); margin-bottom: 8px; white-space: nowrap; overflow: hidden; }
+#hdr { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0 2px; font-size: 20px; border-bottom: 2px solid var(--dd); margin-bottom: 6px; white-space: nowrap; overflow: hidden; }
 #hdr .pn { color: var(--g); } #hdr .tx { color: var(--w); } #hdr .dt { color: var(--y); }
 .dh { font-size: 42px; line-height: 0.95; margin: 4px 0 10px; color: var(--y); }
-.dh.c { color: var(--c); } .dh.sm { font-size: 34px; }
+.dh.c { color: var(--c); } .dh.sm { font-size: 34px; margin-bottom: 6px; }
 p { margin: 0 0 8px; } .c { color: var(--c); } .y { color: var(--y); } .r { color: var(--r); } .g { color: var(--g); } .m { color: var(--m); } .dim { color: #9a9a9a; } .wh { color: var(--w); }
 .aim { color: var(--c); border-top: 2px solid var(--c); border-bottom: 2px solid var(--c); padding: 6px 0; margin: 10px 0; }
 .banner { background: var(--r); color: var(--w); padding: 4px 8px; margin: 10px 0; font-size: 26px; line-height: 1; }
 .row { display: flex; align-items: center; gap: 8px; }
-/* the board: horizontal bars in character cells */
+/* bars: horizontal, in character cells; each cell is 3 answers in 100 */
 .board { margin: 6px 0; }
 .grp { margin: 0 0 6px; }
-.grp .gh { display: flex; justify-content: space-between; color: var(--y); line-height: 1.1; }
-.grp .gh .nl { color: var(--w); } .grp .gh .nl.none { color: var(--r); }
-.bar { display: flex; align-items: center; gap: 6px; height: 25px; padding: 0 2px; border: 2px solid transparent; font-size: 20px; }
-.bar .lab { width: 116px; color: var(--w); flex: none; white-space: nowrap; }
+.grp .gh { color: var(--y); line-height: 1.1; white-space: nowrap; overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 6px; height: 23px; padding: 0 2px; font-size: 18px; }
+.bar .lab { width: 116px; color: var(--w); flex: none; white-space: nowrap; overflow: hidden; }
 .bar .cells { display: flex; gap: 1px; flex: none; }
-.bar .cell { width: 6px; height: 17px; background: var(--d); }
+.bar .cell { width: 5px; height: 16px; background: var(--d); }
 .bar .cell.on { background: var(--r); } .bar .cell.half { background: linear-gradient(90deg, var(--r) 50%, var(--d) 50%); }
-.bar .cell.ghost { background: repeating-linear-gradient(90deg, #8a3030 0 2px, #2a1010 2px 3px); }
+.bar .cell.out { background: #000; outline: 1px solid #0a6a6a; outline-offset: -1px; }
 .bar .say { color: var(--w); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
-.bar.sel { border-color: var(--c); } .bar.sel .lab, .bar.sel .say { color: var(--c); }
-.bar.empty .say { color: #666; }
-.bar.ghostly .say, .bar.ghostly .lab { color: #d08a8a; }
-.bar.today .lab { width: 70px; } .bar.wk .lab { width: 104px; }
+.bar.pre .lab, .bar.pre .say { color: var(--c); }
+/* the week: one entry per survey day, under that day's news */
+.week { margin: 4px 0 6px; }
+.dayrow { margin: 0 0 5px; }
+.dayrow .dhd { font-size: 17px; line-height: 1.1; white-space: nowrap; overflow: hidden; }
+.dayrow .dhd .dn { color: var(--k); background: var(--y); padding: 0 3px; }
+.dayrow .dhd .who { color: var(--y); } .dayrow .dhd .nw { color: #b9b9b9; }
+.dayrow .fx { font-size: 20px; line-height: 1.1; }
+.dayrow .pair { border-left: 6px solid var(--c); padding-left: 2px; margin-left: 1px; }
+.dayrow .one { border-left: 6px solid var(--dd); padding-left: 2px; margin-left: 1px; }
+.dayrow.todayrow .dhd .dn { background: var(--c); }
+.news { margin: 0 0 2px; font-size: 22px; line-height: 1.05; } .news .nb { background: var(--w); color: var(--k); padding: 0 4px; }
+.sm { font-size: 17px; line-height: 1.1; }
 /* choosers */
+.lbl { color: var(--y); margin: 3px 0 0; font-size: 18px; line-height: 1.1; white-space: nowrap; overflow: hidden; }
+.rare { font-size: 16px; line-height: 1.1; color: #b9b9b9; margin: 0 0 2px; white-space: nowrap; overflow: hidden; }
 .opt { display: flex; justify-content: space-between; align-items: center; padding: 2px 8px; margin: 3px 0; border: 2px solid var(--dd); color: var(--w); cursor: pointer; user-select: none; min-height: 40px; }
-.opt.on { border-color: var(--c); color: var(--c); background: #061a1a; }
-.opt.off { color: #555; border-color: #222; cursor: default; } .opt.off .nl { color: var(--r); }
-.opt .mk { display: inline-block; width: 20px; } .opt.on .mk::before { content: '\25B6'; }
-.optrow { display: flex; gap: 6px; } .optrow .opt { flex: 1; justify-content: flex-start; padding: 3px 6px; }
-.betrow { display: flex; align-items: center; gap: 6px; margin: 2px 0; } .betrow .bl { color: var(--y); width: 118px; flex: none; line-height: 1; } .betrow .optrow { flex: 1; } .betrow .opt { padding: 2px 4px; min-height: 34px; margin: 2px 0; } .betrow .opt .mk { width: 14px; }
+.opt.on { border-color: var(--c); color: var(--c); background: #062222; }
+.opt.off { color: #555; border-color: #222; cursor: default; }
+.opt .mk { display: inline-block; width: 14px; } .opt.on .mk::before { content: '\25B6'; }
+.optrow { display: flex; gap: 5px; } .optrow .opt { flex: 1; justify-content: center; text-align: center; padding: 2px 0; font-size: 15px; line-height: 1.1; min-height: 42px; white-space: nowrap; overflow: hidden; }
+.optrow .opt small { display: block; font-size: 14px; color: #9a9a9a; } .optrow .opt.on small { color: var(--c); } .optrow .opt.off small { color: var(--r); }
+.opt.how { min-height: 30px; margin: 2px 0; padding: 0 6px; justify-content: flex-start; gap: 8px; font-size: 15px; white-space: nowrap; overflow: hidden; min-height: 34px; }
+.opt.how .hn { color: var(--y); flex: none; width: 106px; font-size: 17px; } .opt.how.on .hn { color: var(--c); } .opt.how .hd { color: #cfcfcf; } .opt.how.on .hd { color: var(--c); }
+.week.tight .bar { height: 21px; } .week.tight .dayrow { margin-bottom: 3px; }
+.betrow { display: flex; align-items: center; gap: 6px; margin: 2px 0; } .betrow .bl { color: var(--y); width: 118px; flex: none; line-height: 1; } .betrow .optrow { flex: 1; } .betrow .opt { min-height: 36px; margin: 2px 0; font-size: 19px; } .betrow .bl { font-size: 19px; } .conv p { font-size: 20px; line-height: 1.12; }
 /* the keys: teletext fastext row, fixed at the bottom */
 #keys { position: fixed; left: 0; right: 0; bottom: 0; background: var(--k); padding: 4px 10px calc(8px + env(safe-area-inset-bottom)); border-top: 2px solid var(--dd); }
 #keys .inner { max-width: 500px; margin: 0 auto; }
-#keys .say { color: var(--w); min-height: 25px; margin-bottom: 4px; line-height: 1.1; }
+#keys .say { color: var(--w); min-height: 23px; margin-bottom: 4px; line-height: 1.1; font-size: 20px; }
 #keys .ks { display: flex; gap: 6px; }
 #keys button { flex: 1; min-height: 46px; border: 0; font: inherit; font-size: 24px; color: var(--k); padding: 4px 2px; cursor: pointer; text-transform: uppercase; }
 #keys button.red { background: var(--r); } #keys button.green { background: var(--g); } #keys button.yellow { background: var(--y); } #keys button.cyan { background: var(--c); }
 #keys button.none { background: #141414; color: #141414; cursor: default; }
 #keys button:disabled { opacity: 0.35; cursor: default; }
 /* faces: mosaic blocks */
-.face { display: grid; grid-template-columns: repeat(7, 14px); grid-auto-rows: 14px; gap: 1px; flex: none; }
+.face { display: grid; grid-template-columns: repeat(7, 13px); grid-auto-rows: 13px; gap: 1px; flex: none; }
 .face i { display: block; } .face i.on { background: var(--y); }
 .face.small { grid-template-columns: repeat(7, 7px); grid-auto-rows: 7px; }
 /* the door: one interview */
 .door { display: flex; gap: 10px; align-items: flex-start; }
-.card { border: 2px solid var(--dd); padding: 3px 6px; margin-bottom: 6px; font-size: 19px; line-height: 1.1; }
+.coin { font-size: 19px; line-height: 1.1; margin: 0 0 4px; min-height: 25px; } .coin .cb { background: var(--y); color: var(--k); padding: 0 4px; }
+.card { border: 2px solid var(--dd); padding: 3px 6px; margin-bottom: 5px; font-size: 19px; line-height: 1.1; }
+.door .card { font-size: 14px; } .door .face { grid-template-columns: repeat(7, 11px); grid-auto-rows: 11px; }
 .card.party { border-color: var(--m); } .card.mood { border-color: var(--c); }
 .card .ct { color: var(--m); } .card.mood .ct { color: var(--c); }
 .card .q { display: flex; justify-content: space-between; gap: 6px; }
@@ -67,20 +83,24 @@ p { margin: 0 0 8px; } .c { color: var(--c); } .y { color: var(--y); } .r { colo
 .card .wait { color: #777; }
 /* the arrow */
 .arrow { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; font-size: 30px; line-height: 1; }
-.arrow .box { border: 3px solid var(--y); color: var(--y); padding: 4px 8px; } .arrow .box.c { border-color: var(--c); color: var(--c); } .arrow .box.r { border-color: var(--r); color: var(--r); }
+.arrow .box { border: 3px solid var(--y); color: var(--y); padding: 4px 8px; }
 .arrow .shaft { display: flex; align-items: center; } .arrow .shaft i { display: block; width: 10px; height: 10px; background: var(--w); margin-right: 2px; }
 .arrow .shaft b { display: block; width: 0; height: 0; border-top: 14px solid transparent; border-bottom: 14px solid transparent; border-left: 16px solid var(--w); }
-.arrow .q { color: var(--w); font-size: 40px; }
-.arrow.flip .shaft i { background: var(--c); } .arrow.flip .shaft b { border-left-color: var(--c); }
+.arrow .q { color: var(--w); font-size: 40px; width: 20px; }
+.arrow.found .box { border-color: var(--c); color: var(--c); } .arrow.found .shaft i { background: var(--c); } .arrow.found .shaft b { border-left-color: var(--c); }
+.arrow.open .box { border-color: #8a8a8a; color: #8a8a8a; } .arrow.open .shaft i { background: #8a8a8a; } .arrow.open .shaft b { border-left-color: #8a8a8a; }
+.arrow.sml { font-size: 24px; margin: 4px 0 0; justify-content: flex-start; } .arrow.sml .box { padding: 2px 6px; }
+.cap { margin: 0 0 8px; }
 /* cards that turn */
-.cards { margin: 6px 0; } .cardt { display: flex; justify-content: space-between; gap: 6px; border: 2px solid var(--dd); padding: 3px 8px; margin: 4px 0; font-size: 18px; white-space: nowrap; padding: 3px 6px; }
+.cards { margin: 6px 0; } .cardt { display: flex; justify-content: space-between; gap: 6px; border: 2px solid var(--dd); margin: 4px 0; font-size: 16px; white-space: nowrap; padding: 3px 6px; }
 .cardt.right { border-color: var(--g); } .cardt.wrong { border-color: var(--r); }
 .sig { text-align: center; margin: 22px 0 6px; font-style: italic; } .sig a { color: #8a8a8a; text-decoration: none; }
 .seedline { color: #777; text-align: center; margin-top: 10px; } .seedline a { color: var(--c); }
 .help h3, .about h3 { color: var(--y); font-weight: normal; font-size: 26px; margin: 14px 0 4px; }
 .about { font-size: 20px; } .about a { color: var(--c); } .about code { font-family: inherit; color: var(--c); }
 .link { background: none; border: 0; color: var(--c); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
-@media (max-width: 360px) { body { font-size: 20px; } .dh { font-size: 36px; } .dh.sm { font-size: 30px; } .bar { font-size: 18px; } .bar .lab { width: 104px; } .bar .cell { width: 5px; } }
+.sec { font-size: 30px; line-height: 1; color: var(--c); margin: 16px 0 6px; }
+@media (max-width: 372px) { body { font-size: 20px; } .dh { font-size: 36px; } .dh.sm { font-size: 30px; } .bar { font-size: 18px; } .bar .lab { width: 84px; } .bar .cell { width: 5px; } .optrow .opt { font-size: 18px; } .dayrow .dhd { font-size: 18px; } }
 </style>
 </head>
 <body>
@@ -101,245 +121,330 @@ var seed = param('seed') || String(1000 + Math.floor(Math.random() * 9000));
 var FAST = +param('fast') || 1;
 var townNo = (M.hashSeed(seed) % 9000 + 1000);
 var G = M.newGame(seed);
-var ui = { page: 'start', sel: { g: null, primed: null }, bets: { J: null, L: null, E: null }, lastResult: null, natural: null, stack: [], anim: false };
+var ui = { page: 'start', sel: { g: null, how: null }, bets: { J: null, L: null, E: null }, last: null, natural: null, stack: [], anim: false };
 // ---- the header clock ------------------------------------------------------------------------------------------------
-var DAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+var WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 function clock() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; };
-  document.getElementById('clock').textContent = DAYS[d.getDay()] + ' ' + p(d.getDate()) + '.' + p(d.getMonth() + 1) + '. ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  document.getElementById('clock').textContent = WD[d.getDay()] + ' ' + p(d.getDate()) + '.' + p(d.getMonth() + 1) + '. ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
 setInterval(clock, 5000); clock();
+// ---- names --------------------------------------------------------------------------------------------------------------
+var DN = C.dayNames, DL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday'];
+var GN = { J: 'JUST DECIDED', L: 'LONG-TIME', E: 'EVERYONE ELSE' };
+var GW = { J: 'the just-decided', L: 'the long-time voters', E: 'everyone else' };
+var p100 = M.per100;
 // ---- faces -----------------------------------------------------------------------------------------------------------
 var FACES = [
-  ['.XXXXX.', 'XXXXXXX', 'X.XXX.X', 'XXXXXXX', 'X.XXX.X', 'XX...XX', '.XXXXX.', '..XXX..'],   // 0 worse: a smile
-  ['.XXXXX.', 'XXXXXXX', 'X.XXX.X', 'XXXXXXX', 'XXXXXXX', 'X.....X', '.XXXXX.', '..XXX..'],   // 1: flat
-  ['.XXXXX.', 'XXXXXXX', 'X.XXX.X', 'XXXXXXX', 'XX...XX', 'X.XXX.X', '.XXXXX.', '..XXX..'],   // 2: a frown
-  ['.XXXXX.', 'X.XXX.X', 'XX.X.XX', 'XXXXXXX', 'XX...XX', 'X.XXX.X', '.XXXXX.', '..XXX..'],   // 3: brows down
-  ['.XXXXX.', 'X.XXX.X', 'XX.X.XX', 'XXXXXXX', 'X.....X', 'X.XXX.X', '.X...X.', '..XXX..']    // 4: all four worse
+  ['.XXXXX.', 'XXXXXXX', 'X.XXX.X', 'XXXXXXX', 'X.XXX.X', 'XX...XX', '.XXXXX.', '..XXX..'],
+  ['.XXXXX.', 'XXXXXXX', 'X.XXX.X', 'XXXXXXX', 'XXXXXXX', 'X.....X', '.XXXXX.', '..XXX..'],
+  ['.XXXXX.', 'XXXXXXX', 'X.XXX.X', 'XXXXXXX', 'XX...XX', 'X.XXX.X', '.XXXXX.', '..XXX..'],
+  ['.XXXXX.', 'X.XXX.X', 'XX.X.XX', 'XXXXXXX', 'XX...XX', 'X.XXX.X', '.XXXXX.', '..XXX..'],
+  ['.XXXXX.', 'X.XXX.X', 'XX.X.XX', 'XXXXXXX', 'X.....X', 'X.XXX.X', '.X...X.', '..XXX..']
 ];
 function faceHTML(n, small) { var rows = FACES[Math.max(0, Math.min(4, n))], h = '<div class="face' + (small ? ' small' : '') + '" aria-hidden="true">';
   for (var r = 0; r < rows.length; r++) for (var c = 0; c < 7; c++) h += '<i class="' + (rows[r][c] === 'X' ? 'on' : '') + '"></i>'; return h + '</div>'; }
 // ---- bars ------------------------------------------------------------------------------------------------------------
-var CELLS = 20, FULL = 0.6; // a full bar is 6 answers in 10 "worse"; each cell is 3 in 100
-function barCells(share, ghost) { var n = share / FULL * CELLS, h = '<span class="cells">';
-  for (var i = 0; i < CELLS; i++) { var cls = 'cell'; if (ghost) { if (i < n) cls += ' ghost'; } else if (i + 1 <= n) cls += ' on'; else if (i < n) cls += ' half'; h += '<span class="' + cls + '"></span>'; }
+var CELLS = 20, FULL = 0.6; // a full bar is 60 answers in 100 "worse"; each cell is 3 in 100
+function barCells(share, outline) { var n = share / FULL * CELLS, h = '<span class="cells">';
+  for (var i = 0; i < CELLS; i++) { var cls = 'cell'; if (outline) cls += ' out'; else if (i + 1 <= n) cls += ' on'; else if (i < n) cls += ' half'; h += '<span class="' + cls + '"></span>'; }
   return h + '</span>'; }
-function barHTML(lab, share, say, cls) { return '<div class="bar ' + (cls || '') + '"><span class="lab">' + lab + '</span>' + barCells(share, /ghostly/.test(cls)) + '<span class="say">' + say + '</span></div>'; }
-var GN = { J: 'JUST DECIDED', L: 'LONG-TIME', E: 'EVERYONE ELSE' };
-var GW = { J: 'the just-decided', L: 'the long-time AfD voters', E: 'everyone else' };
-function per100(s) { return Math.round(s * 100); }
-function boardHTML(opts) { opts = opts || {}; var h = '<div class="board">';
-  M.GROUPS.forEach(function (g) {
-    var nl = G.names[g]; var noneLeft = nl < C.perDay;
-    h += '<div class="grp"><div class="gh"><span>' + GN[g] + '</span><span class="nl' + (noneLeft ? ' none' : '') + '">' + (opts.names === false ? '' : (noneLeft ? 'no names left' : nl + ' names')) + '</span></div>';
-    [true, false].forEach(function (p) {
-      var done = M.cellDone(G, g, p), lab = p ? 'party first' : 'mood first', cls = '';
-      var sel = opts.preview && ui.sel.g === g && ui.sel.primed === p && !done;
-      if (sel) cls += ' sel';
-      if (done) { var s = M.share(G.town.controlled[g][p ? 1 : 0]); h += barHTML(lab, s, M.short(s), cls); }
-      else if (opts.ghost) { var l = M.level('controlled', g, p); h += barHTML(lab, l, M.short(l), cls + ' ghostly'); }
-      else h += barHTML(lab, 0, sel ? 'today' : (noneLeft ? '' : '—'), cls + ' empty');
-    });
-    h += '</div>';
-  });
+function barHTML(lab, share, say, cls) { return '<div class="bar ' + (cls || '') + '"><span class="lab">' + lab + '</span>' + barCells(share, /pre/.test(cls || '')) + '<span class="say">' + say + '</span></div>'; }
+function in100(c) { return p100(c.share) + ' in 100'; }
+// ---- the week: one entry per day, under that day's news ----------------------------------------------------------------
+function newsWords(eff) { var n = Math.abs(p100(eff)); return n < 2 ? '<span class="dim">the news changed next to nothing</span>' : eff > 0 ? '<span class="r">the news added about ' + n + ' in 100</span>' : '<span class="g">the news took off about ' + n + ' in 100</span>'; }
+function dayRowHTML(e, reveal) { var nw = G.town.news[e.d];
+  var h = '<div class="dayrow"><div class="dhd"><span class="dn">' + DN[e.d] + '</span> <span class="who">' + GN[e.g] + '</span> <span class="nw">· ' + nw.t + '</span></div>';
+  if (reveal) h += '<div class="fx">' + newsWords(nw.effect) + '</div>';
+  h += '<div class="' + (e.how === 'C' ? 'pair' : 'one') + '">';
+  if (e.P) h += barHTML('party first', e.P.share, in100(e.P));
+  if (e.M) h += barHTML('mood first', e.M.share, in100(e.M));
+  return h + '</div></div>'; }
+function weekHTML(opts) { opts = opts || {}; var h = '<div class="week' + (opts.preview ? ' tight' : '') + '">';
+  G.log.forEach(function (e) { h += dayRowHTML(e, opts.reveal); });
+  if (opts.preview) { var d = G.day, s = ui.sel;
+    h += '<div class="dayrow todayrow"><div class="dhd"><span class="dn">' + DN[d] + '</span> <span class="who">' + (s.g ? GN[s.g] : 'TODAY') + '</span> <span class="nw">· today’s bars</span></div>';
+    if (s.how) { h += '<div class="' + (s.how === 'C' ? 'pair' : 'one') + '">';
+      if (s.how !== 'M') h += barHTML('party first', 0, s.how === 'C' ? '≈40 doors' : '80 doors', 'pre');
+      if (s.how !== 'P') h += barHTML('mood first', 0, s.how === 'C' ? '≈40 doors' : '80 doors', 'pre');
+      h += '</div>'; }
+    h += '</div>'; }
   return h + '</div>'; }
 // ---- pages -----------------------------------------------------------------------------------------------------------
 var content = document.getElementById('content');
 function setKeys(say, keys) { document.getElementById('ksay').innerHTML = say || ''; var ks = document.getElementById('ks'); ks.innerHTML = '';
   var slots = { red: null, green: null, yellow: null, cyan: null }; keys.forEach(function (k) { slots[k.color] = k; });
   ['red', 'green', 'yellow', 'cyan'].forEach(function (col) { var k = slots[col], b = document.createElement('button');
-    if (k) { b.className = col; b.textContent = k.label; b.disabled = !!k.disabled; b.setAttribute('data-key', k.id || col); b.onclick = k.fn; } else { b.className = 'none'; b.textContent = ' '; b.disabled = true; b.tabIndex = -1; }
+    if (k) { b.className = col; b.textContent = k.label; b.disabled = !!k.disabled; b.setAttribute('data-key', k.id || col); b.onclick = k.fn; } else { b.className = 'none'; b.textContent = ' '; b.disabled = true; b.tabIndex = -1; }
     ks.appendChild(b); }); }
 function show(page, html, pn) { ui.page = page; document.getElementById('pn').textContent = pn; content.innerHTML = html; window.scrollTo(0, 0); }
 function leave() { if (ui.page !== 'help' && ui.page !== 'about') ui.stack.push(ui.page); if (ui.anim) skipAnim = true; }
 var helpKey = { color: 'yellow', label: 'HELP', id: 'help', fn: function () { leave(); pageHelp(); } };
 var aboutKey = { color: 'cyan', label: 'ABOUT', id: 'about', fn: function () { leave(); pageAbout(); } };
 var SIG = '<footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>';
-function arrowHTML(from, to, q, flip) { return '<div class="arrow' + (flip ? ' flip' : '') + '"><span class="box' + (flip ? ' r' : '') + '">' + from + '</span><span class="shaft"><i></i><i></i><i></i><b></b></span><span class="box' + (flip ? ' c' : '') + '">' + to + '</span>' + (q ? '<span class="q">?</span>' : '') + '</div>'; }
+var AIM = 'Everyone says misery sends people to the populist party. Find out if the arrow also runs back: does that party make its own people feel worse?';
+function arrowHTML(from, to, tail, cls) { return '<div class="arrow ' + (cls || '') + '"><span class="box">' + from + '</span><span class="shaft"><i></i><i></i><i></i><b></b></span><span class="box">' + to + '</span>' + (tail ? '<span class="q">' + tail + '</span>' : '') + '</div>'; }
 
 function pageStart() {
-  show('start', '<div class="dh">WHICH WAY THE ARROW RUNS</div>' + arrowHTML('MISERY', 'PARTY', true) +
-    '<p>Knock on 80 doors a day. Choose which block of questions comes first. Bet on the party’s big weekend.</p>' +
-    '<p class="aim">Find out which way the arrow runs: does misery turn people to the party, or does turning to the party make them feel worse?</p>' +
-    '<p class="dim">Four survey days, then one weekend of news. Built from a real German survey.</p>' + SIG, 'P100');
-  setKeys('Green: start day 1.', [{ color: 'green', label: 'START', id: 'start', fn: pageRecord }, helpKey, aboutKey]);
+  show('start', '<div class="dh">WHICH WAY THE ARROW RUNS</div>' + arrowHTML('MISERY', 'PARTY', '') + arrowHTML('PARTY', 'MISERY', '?', 'found') +
+    '<p>Send 80 interviewers out each day. Choose whom they visit, and which questions they ask first. Then bet on the populist party’s big weekend.</p>' +
+    '<p class="aim">' + AIM + '</p>' +
+    '<p class="dim">Four survey days, then one weekend.</p>' + SIG, 'P100');
+  setKeys('Green: start.', [{ color: 'green', label: 'START', id: 'start', fn: pageRecord }, helpKey, aboutKey]);
 }
 function pageRecord() {
-  var h = '<div class="dh sm">LAST YEAR’S PANEL</div>' +
-    '<p>Thousands of German voters answer us every year. Last year each told us who they vote for. Three kinds:</p>';
+  var h = '<div class="dh sm">LAST YEAR’S SURVEY</div>' +
+    '<p>Thousands of German voters answer our survey every year. Last year each told us who they vote for. There are three kinds of people:</p>';
   var R = C.record;
   h += '<div class="board">';
-  [['J', 'told us they had <span class="y">just decided</span> to vote AfD, the right-wing populist party', 2], ['L', 'AfD voters of <span class="y">long standing</span>', 2], ['E', 'voters of <span class="y">other parties</span>', 1]].forEach(function (x) {
-    h += '<div class="grp"><div class="row" style="margin:6px 0 2px">' + faceHTML(x[2], true) + '<span><span class="y">' + GN[x[0]] + '</span> — ' + x[1] + '</span></div>' + barHTML('worse', R[x[0]], M.short(R[x[0]])) + '</div>'; });
+  [['J', 'had <span class="y">just decided</span> to vote AfD, the right-wing populist party', 2], ['L', 'have voted AfD <span class="y">for years</span>', 2], ['E', 'vote for <span class="y">other parties</span>', 1]].forEach(function (x) {
+    h += '<div class="grp"><div class="row" style="margin:6px 0 2px">' + faceHTML(x[2], true) + '<span><span class="y">' + GN[x[0]] + '</span> — ' + x[1] + '</span></div>' + barHTML('said WORSE', R[x[0]], p100(R[x[0]]) + ' in 100') + '</div>'; });
   h += '</div>' +
-    '<p>Each year we ask everyone <span class="c">four mood questions</span>: you, and your money, better or worse than a year ago? And next year? The red bar is how many of their answers were <span class="r">WORSE</span>: the longer, the gloomier; the words say roughly how many.</p>' +
+    '<p>We asked everyone <span class="c">four mood questions</span>. One: are you better or worse off than a year ago? Two: is your money better or worse than a year ago? Three and four: the same two questions about next year.</p><p>A red bar shows how many of every 100 answers said <span class="r">WORSE</span>. A longer bar means gloomier people.</p>' +
     '<div class="banner">MISERY DRIVES VOTERS TO THE POPULISTS</div>' +
-    '<p>That is what everyone says these bars mean. But a bar can’t say which way the arrow runs. Gloom could send a person to the party. Or the party could make a person gloomy.</p>';
+    '<p>That is what everyone reads into these bars. But the bars cannot say what came first. Maybe gloomy people pick the party. Maybe the party makes its people gloomy. Maybe both.</p>';
   show('record', h, 'P101');
-  setKeys('Green: the questionnaire you will send out.', [{ color: 'red', label: 'BACK', fn: pageStart }, { color: 'green', label: 'NEXT', id: 'next', fn: pageInstrument }, helpKey, aboutKey]);
+  setKeys('Green: your questions.', [{ color: 'red', label: 'BACK', fn: pageStart }, { color: 'green', label: 'NEXT', id: 'next', fn: pageInstrument }, helpKey, aboutKey]);
 }
 function pageInstrument() {
-  var h = '<div class="dh sm">THE QUESTIONNAIRE</div><p>Two blocks. <span class="y">You choose which comes first.</span></p>' +
-    '<div class="card party"><div class="ct">PARTY block</div><div>About the party they vote for: 7 points of its programme, agree or not? 3 of its politicians, doing well? Should they have more say?</div></div>' +
-    '<div class="card mood"><div class="ct">MOOD block</div><div>You, than last year? Your money, than last year? You, next year? Your money, next year? Each answer: <span class="a worse">WORSE</span> or <span class="a not">NOT WORSE</span>.</div></div>' +
-    '<p><span class="y">Party first</span>: the interviewer asks all about their party, then how they are. <span class="y">Mood first</span>: the other way round. Only MOOD answers are counted: every <span class="r">WORSE</span> adds a block to the day’s red bar.</p>' +
-    '<p><span class="c">The rule of the day:</span> the same questions, the same kind of people, the same interviewers. The order is the only thing you change.</p>';
+  var h = '<div class="dh sm">YOUR TWO SETS OF QUESTIONS</div>' +
+    '<div class="card party"><div class="ct">PARTY questions</div><div>About the party this person votes for. 7 points of its programme: do you agree? 3 of its politicians: are they doing well?</div></div>' +
+    '<div class="card mood"><div class="ct">MOOD questions</div><div>You, compared with last year? Your money, compared with last year? You, next year? Your money, next year? Each answer is <span class="a worse">WORSE</span> or <span class="a not">NOT WORSE</span>.</div></div>' +
+    '<p>Only the MOOD answers are counted. The PARTY questions are there to do one thing: they <span class="y">remind</span> a person of their party.</p>' +
+    '<p><span class="c">Your test.</span> Ask the PARTY questions first. Then the person has their party fresh in mind when the MOOD questions come.</p><p>Or ask the MOOD questions first. Then the person answers them without the reminder.</p><p>If the party makes its people feel worse, the reminder should bring more WORSE answers.</p>';
   show('instrument', h, 'P102');
-  setKeys('Green: go to day 1.', [{ color: 'red', label: 'BACK', fn: pageRecord }, { color: 'green', label: 'NEXT', id: 'next', fn: pageDay }, helpKey, aboutKey]);
+  setKeys('Green: go to Monday, day 1.', [{ color: 'red', label: 'BACK', fn: pageRecord }, { color: 'green', label: 'NEXT', id: 'next', fn: pageDay }, helpKey, aboutKey]);
 }
-function selValid() { return ui.sel.g && ui.sel.primed !== null && M.canSend(G, ui.sel.g, ui.sel.primed); }
+var HOWN = { P: 'PARTY FIRST', M: 'MOOD FIRST', C: 'COIN' };
+var WHO_SM = { J: 'new AfD voters', L: 'AfD for years', E: 'other parties' };
+var HOWD = {
+  P: 'all doors: party, then mood',
+  M: 'all doors: mood, then party',
+  C: 'each door: a coin picks one'
+};
+function selValid() { return ui.sel.g && ui.sel.how && M.canSend(G, ui.sel.g, ui.sel.how); }
+function daysLeft(g) { return Math.floor(G.names[g] / C.perDay); }
 function pageDay() {
-  var d = G.day + 1;
-  var h = '<div class="dh">DAY ' + d + ' OF ' + C.days + '</div><p class="y" style="margin:-6px 0 4px">Four days for six bars: pick whom, and which block first.</p>';
-  h += boardHTML({ preview: true });
-  M.GROUPS.forEach(function (g) { var ok = G.names[g] >= C.perDay && (!M.cellDone(G, g, true) || !M.cellDone(G, g, false));
-    h += '<div class="opt' + (ui.sel.g === g ? ' on' : '') + (ok ? '' : ' off') + '" data-g="' + g + '"><span><span class="mk"></span>' + GN[g] + '</span><span class="nl">' + (G.names[g] >= C.perDay ? G.names[g] + ' names' : 'none left') + '</span></div>'; });
-  h += '<div class="optrow">';
-  [[true, 'PARTY FIRST'], [false, 'MOOD FIRST']].forEach(function (x) { var ok = ui.sel.g ? M.canSend(G, ui.sel.g, x[0]) : true;
-    h += '<div class="opt' + (ui.sel.primed === x[0] ? ' on' : '') + (ok ? '' : ' off') + '" data-p="' + (x[0] ? 1 : 0) + '"><span><span class="mk"></span>' + x[1] + '</span></div>'; });
-  h += '</div>';
-  show('day', h, 'P11' + (d - 1));
-  content.querySelectorAll('.opt[data-g]').forEach(function (el) { el.onclick = function () { if (el.classList.contains('off')) return; ui.sel.g = el.getAttribute('data-g'); if (ui.sel.primed !== null && !M.canSend(G, ui.sel.g, ui.sel.primed)) ui.sel.primed = null; pageDay(); }; });
-  content.querySelectorAll('.opt[data-p]').forEach(function (el) { el.onclick = function () { if (el.classList.contains('off')) return; ui.sel.primed = el.getAttribute('data-p') === '1'; pageDay(); }; });
-  var say = selValid() ? 'Green: 80 interviewers to ' + GW[ui.sel.g] + ', ' + (ui.sel.primed ? 'party' : 'mood') + ' first.' : (G.day === 0 ? 'Pick a kind and an order. Each bar runs once; a day uses 80 names.' : 'Pick a kind and an order. A bar already filled can’t be run again.');
-  setKeys(say, [{ color: 'green', label: 'SEND', id: 'send', disabled: !selValid(), fn: function () { if (selValid()) runDay(ui.sel.g, ui.sel.primed); } }, helpKey, aboutKey]);
+  var d = G.day, nw = G.town.news[d];
+  var h = '<div class="dh sm">' + DN[d] + ' · DAY ' + (d + 1) + ' OF ' + C.days + '</div>' +
+    '<p class="news"><span class="nb">NEWS TODAY</span> ' + nw.t + '</p><p class="dim sm" style="margin-bottom:3px">News moves everybody’s mood that day.</p>';
+  h += weekHTML({ preview: true });
+  h += '<div class="lbl">WHOM do the 80 interviewers visit?</div><div class="optrow">';
+  M.GROUPS.forEach(function (g) { var left = daysLeft(g), ok = left > 0;
+    h += '<div class="opt' + (ui.sel.g === g ? ' on' : '') + (ok ? '' : ' off') + '" data-g="' + g + '"><span>' + GN[g] + '<small>' + (ok ? WHO_SM[g] : 'no names left') + '</small></span></div>'; });
+  var jl = daysLeft('J');
+  h += '</div><div class="rare">' + (jl ? 'Just-decided are rare: ' + jl + (jl === 1 ? ' day' : ' days') + ' of names.' : 'No just-decided names are left.') + '</div><div class="lbl">HOW? Which questions come first?</div>';
+  M.HOWS.forEach(function (w) { h += '<div class="opt how' + (ui.sel.how === w ? ' on' : '') + '" data-h="' + w + '"><span class="hn">' + HOWN[w] + '</span><span class="hd">' + HOWD[w] + '</span></div>'; });
+  show('day', h, 'P11' + d);
+  content.querySelectorAll('.opt[data-g]').forEach(function (el) { el.onclick = function () { if (el.classList.contains('off')) return; ui.sel.g = el.getAttribute('data-g'); pageDay(); }; });
+  content.querySelectorAll('.opt[data-h]').forEach(function (el) { el.onclick = function () { ui.sel.how = el.getAttribute('data-h'); pageDay(); }; });
+  var say = selValid() ? 'Green: send the 80 interviewers.' : 'Pick WHOM and HOW. Then green.';
+  setKeys(say, [{ color: 'green', label: 'SEND', id: 'send', disabled: !selValid(), fn: function () { if (selValid()) runDay(ui.sel.g, ui.sel.how); } }, helpKey, aboutKey]);
 }
 // ---- a survey day, watched -------------------------------------------------------------------------------------------
 function wait(ms) { return new Promise(function (res) { setTimeout(res, Math.max(0, ms / FAST)); }); }
 var skipAnim = false;
-function watchHTML(g, primed, d, faceN, cardsHTML, share, worse, total, asked) {
-  return '<div class="dh sm">DAY ' + d + ': AT THE DOORS</div><p class="y" style="margin:-4px 0 6px">' + GN[g] + ', ' + (primed ? 'party' : 'mood') + ' block first</p>' +
-    '<div class="door"><div style="flex:none"><div id="face">' + faceHTML(faceN) + '</div><div class="dim" id="door" style="font-size:19px;text-align:center">door ' + asked + ' of ' + C.perDay + '</div></div><div id="cards" style="flex:1;min-width:0">' + cardsHTML + '</div></div>' +
-    '<div class="board"><div class="grp"><div class="gh"><span>today’s bar</span><span class="nl" id="cnt">asked ' + asked + ' of ' + C.perDay + '</span></div><div id="daybar">' + barHTML('worse', share, total ? worse + ' of ' + total : '', 'today') + '</div></div></div>' +
+var HOWS_SUB = { P: 'party questions first', M: 'mood questions first', C: 'a coin at each door' };
+function todayBars(e, cP, cM) { var h = '';
+  if (e.how !== 'M') h += barHTML('party first', cP.total ? cP.worse / cP.total : 0, cP.total ? p100(cP.worse / cP.total) + ' in 100' : '');
+  if (e.how !== 'P') h += barHTML('mood first', cM.total ? cM.worse / cM.total : 0, cM.total ? p100(cM.worse / cM.total) + ' in 100' : '');
+  return h; }
+function watchHTML(e) {
+  return '<div class="dh sm">' + DN[e.d] + ' · <span id="wt">AT THE DOORS</span></div><p class="y sm" style="margin:-2px 0 6px">' + GN[e.g] + ' · ' + HOWS_SUB[e.how] + '</p>' +
+    '<div class="coin" id="coin"></div>' +
+    '<div class="door" id="doorbox"><div style="flex:none"><div id="face">' + faceHTML(1) + '</div><div class="dim" id="door" style="font-size:15px;text-align:center">door 1 of ' + C.perDay + '</div></div><div id="cards" style="flex:1;min-width:0"></div></div>' +
+    '<div class="week"><div class="dayrow todayrow"><div class="dhd"><span class="dn">' + DN[e.d] + '</span> <span class="who">TODAY</span> <span class="nw">· WORSE answers in 100</span></div><div class="' + (e.how === 'C' ? 'pair' : 'one') + '" id="daybar"></div></div></div>' +
     '<div id="said"></div>';
 }
-function runDay(g, primed) {
-  var res = M.send(G, g, primed); if (!res) return;
-  ui.sel = { g: null, primed: null }; ui.lastResult = res; ui.anim = true; skipAnim = false;
-  show('watch', watchHTML(g, primed, G.day, 1, primed ? partyCard(false) + moodCard(null, 0) : moodCard(null, 0) + partyCard(false), 0, 0, 0, 1), 'P11' + (G.day - 1));
-  setKeys('The interviewers are at the doors. Watch the bar.', [{ color: 'green', label: 'SKIP', id: 'skip', fn: function () { skipAnim = true; } }, helpKey, aboutKey]);
-  animateDay(res, g, primed);
+function runDay(g, how) {
+  var e = M.send(G, g, how); if (!e) return;
+  ui.sel = { g: null, how: null }; ui.last = e; ui.anim = true; skipAnim = false;
+  show('watch', watchHTML(e), 'P11' + e.d);
+  setKeys('Watch the red bars fill.', [{ color: 'green', label: 'SKIP', id: 'skip', fn: function () { skipAnim = true; } }, helpKey, aboutKey]);
+  animateDay(e);
 }
-var QS = ['You, than last year?', 'Money, than last year?', 'You, next year?', 'Money, next year?'];
-function partyCard(state) { return '<div class="card party"><div class="ct">PARTY block</div>' + (state ? '<div>7 points of the programme, 3 politicians… <span class="dim">answered</span></div>' : '<div class="wait">…</div>') + '</div>'; }
-function moodCard(answers, upto) { var h = '<div class="card mood"><div class="ct">MOOD block</div>';
-  for (var q = 0; q < 4; q++) { var a = answers && q < upto ? (answers[q] ? '<span class="a worse">WORSE</span>' : '<span class="a not">NOT WORSE</span>') : '<span class="a dim">…</span>'; h += '<div class="q"><span>' + QS[q] + '</span>' + a + '</div>'; }
+var QS = ['You, vs last year', 'Money, vs last year', 'You, next year', 'Money, next year'];
+function partyCard(done) { return '<div class="card party"><div class="ct">PARTY questions</div>' + (done ? '<div>7 points, 3 politicians… <span class="dim">answered</span></div>' : '<div class="wait">…</div>') + '</div>'; }
+function moodCard(a, upto) { var h = '<div class="card mood"><div class="ct">MOOD questions</div>';
+  for (var q = 0; q < 4; q++) { var s = a && q < upto ? (a[q] ? '<span class="a worse">WORSE</span>' : '<span class="a not">NOT WORSE</span>') : '<span class="a dim">…</span>'; h += '<div class="q"><span>' + QS[q] + '</span>' + s + '</div>'; }
   return h + '</div>'; }
-function animateDay(res, g, primed) {
-  var people = res.people, worse = 0, total = 0, i = 0;
-  var cards = document.getElementById('cards'), cnt = document.getElementById('cnt'), face = document.getElementById('face'), daybar = document.getElementById('daybar'), door = document.getElementById('door');
-  function paint(answersShown, upto, partyDone) { cards.innerHTML = primed ? partyCard(true) + moodCard(answersShown, upto) : moodCard(answersShown, upto) + partyCard(partyDone);
-    var s = total ? worse / total : 0; daybar.innerHTML = barHTML('worse', s, worse + ' of ' + total, 'today'); cnt.textContent = 'asked ' + Math.min(i + 1, C.perDay) + ' of ' + C.perDay; door.textContent = 'door ' + Math.min(i + 1, C.perDay) + ' of ' + C.perDay; }
-  function one(person, pace) {
-    return new Promise(function (resolve) { (async function () {
-      face.innerHTML = faceHTML(1);
-      if (primed) { cards.innerHTML = partyCard(false) + moodCard(null, 0); await wait(pace * 0.6); cards.innerHTML = partyCard(true) + moodCard(null, 0); await wait(pace * 0.9); }
-      var shown = 0;
-      for (var q = 0; q < 4; q++) { total++; if (person[q]) worse++; shown = q + 1; face.innerHTML = faceHTML(M.worseCount(person.slice(0, shown))); paint(person, shown, false); await wait(pace * 0.5); }
-      if (!primed) { await wait(pace * 0.3); paint(person, 4, true); await wait(pace * 0.6); }
-      resolve(); })(); });
-  }
+function coinHTML(e, door) { return e.how === 'C' ? '<span class="cb">COIN</span> ' + (door.primed ? 'heads: <span class="m">party questions first</span>' : 'tails: <span class="c">mood questions first</span>') : ''; }
+function animateDay(e) {
+  var cP = { worse: 0, total: 0 }, cM = { worse: 0, total: 0 }, i = 0;
+  var cards = document.getElementById('cards'), face = document.getElementById('face'), daybar = document.getElementById('daybar'), doorEl = document.getElementById('door'), coin = document.getElementById('coin');
+  function cardsHTML(door, upto, partyDone) { return door.primed ? partyCard(partyDone) + moodCard(door.a, upto) : moodCard(door.a, upto) + partyCard(partyDone); }
+  function paint(door, upto, partyDone) { cards.innerHTML = cardsHTML(door, upto, partyDone); daybar.innerHTML = todayBars(e, cP, cM); doorEl.textContent = 'door ' + Math.min(i + 1, C.perDay) + ' of ' + C.perDay; coin.innerHTML = coinHTML(e, door); }
+  function one(door, pace) { return new Promise(function (resolve) { (async function () {
+    var c = door.primed ? cP : cM; face.innerHTML = faceHTML(1);
+    paint(door, 0, false); if (e.how === 'C') await wait(pace * 0.5);
+    if (door.primed) { await wait(pace * 0.5); paint(door, 0, true); await wait(pace * 0.7); }
+    for (var q = 0; q < 4; q++) { c.total++; if (door.a[q]) c.worse++; face.innerHTML = faceHTML(M.worseCount(door.a.slice(0, q + 1))); paint(door, q + 1, door.primed); await wait(pace * 0.5); }
+    if (!door.primed) { await wait(pace * 0.3); paint(door, 4, true); await wait(pace * 0.5); }
+    resolve(); })(); }); }
   (async function () {
-    for (i = 0; i < people.length; i++) {
-      if (skipAnim) { for (; i < people.length; i++) { for (var q = 0; q < 4; q++) { total++; if (people[i][q]) worse++; } } i = people.length - 1; face.innerHTML = faceHTML(M.worseCount(people[i])); paint(people[i], 4, true); break; }
-      var pace = i === 0 ? 1500 : i < 5 ? 500 : i < 20 ? 110 : 40;
-      await one(people[i], pace);
+    for (i = 0; i < e.doors.length; i++) {
+      if (skipAnim) { for (; i < e.doors.length; i++) { var c = e.doors[i].primed ? cP : cM; for (var q = 0; q < 4; q++) { c.total++; if (e.doors[i].a[q]) c.worse++; } } i = e.doors.length - 1; face.innerHTML = faceHTML(M.worseCount(e.doors[i].a)); paint(e.doors[i], 4, true); break; }
+      var pace = i === 0 ? 1500 : i < 4 ? 600 : i < 16 ? 130 : 40;
+      await one(e.doors[i], pace);
     }
-    finishDay(res, g, primed);
+    finishDay(e);
   })();
 }
-function compareWords(gap) { return gap >= 0.10 ? 'With the party asked about first, WORSE came up <span class="r">far more often</span>.' : gap >= C.seenGap ? 'With the party asked about first, WORSE came up <span class="r">more often</span>.' : gap <= -C.seenGap ? 'With the party asked about first, WORSE came up <span class="g">less often</span>.' : 'The two bars are <span class="c">close</span>: the order made hardly any difference.'; }
-function finishDay(res, g, primed) {
+function often(gap) { return gap >= C.farGap ? '<span class="r">far more often</span>' : gap >= C.seenGap ? '<span class="r">more often</span>' : gap <= -C.seenGap ? '<span class="g">less often</span>' : '<span class="c">about as often as with the mood questions first</span>'; }
+function dayResultHTML(e) {
+  var g = e.g, h = '', prev = G.log.filter(function (x) { return x.g === g && x.d < e.d; });
+  if (e.how === 'C') {
+    var gp = p100(e.P.share) - p100(e.M.share);
+    h += '<p><span class="y">' + DL[e.d] + ', ' + GW[g] + ', a coin at each door.</span> ' + e.nP + ' doors got the party questions first. ' + e.nM + ' doors got the mood questions first.</p>' +
+      '<p>Party first: <span class="wh">' + p100(e.P.share) + '</span> of every 100 mood answers said WORSE. Mood first: <span class="wh">' + p100(e.M.share) + '</span> of every 100. With the party questions first, WORSE came up ' + often(e.gap) + '.</p>' +
+      '<p class="c">These two bars come from the same day, with the same news, and from the same kind of people. A coin decided who was asked which way. So only one thing differs between the two bars: which questions came first.</p>';
+    var pc = prev.filter(function (x) { return x.how === 'C'; });
+    if (pc.length) { var o = pc[pc.length - 1], og = p100(o.P.share) - p100(o.M.share), lev = (e.P.share + e.M.share) / 2 - (o.P.share + o.M.share) / 2;
+      h += '<p>You asked ' + GW[g] + ' with a coin before, on ' + DL[o.d] + '. Then party first was ' + (og >= 0 ? og + ' higher' : -og + ' lower') + ' than mood first. Today it is ' + (gp >= 0 ? gp + ' higher' : -gp + ' lower') + '.' +
+        (Math.abs(lev) >= 0.03 ? ' Both of today’s bars sit ' + (lev > 0 ? 'higher' : 'lower') + ' than ' + DL[o.d] + '’s. That is the day and its news. It moves both bars together.' : '') + '</p>'; }
+  } else {
+    var mine = e.how === 'P' ? e.P : e.M, first = e.how === 'P' ? 'party' : 'mood', other = e.how === 'P' ? 'M' : 'P';
+    h += '<p><span class="y">' + DL[e.d] + ', ' + GW[g] + ', ' + first + ' questions first at all 80 doors.</span> <span class="wh">' + p100(mine.share) + '</span> of every 100 mood answers said WORSE.</p>';
+    var opp = prev.filter(function (x) { return x.how === other; });
+    if (opp.length) { var o2 = opp[opp.length - 1], os = (other === 'P' ? o2.P : o2.M).share, pS = e.how === 'P' ? mine.share : os, mS = e.how === 'P' ? os : mine.share, diff = p100(pS) - p100(mS);
+      h += '<p>On ' + DL[o2.d] + ' you asked the same kind of people with the ' + (other === 'P' ? 'party' : 'mood') + ' questions first: <span class="wh">' + p100(os) + '</span> of every 100. So party first is ' + (diff >= 0 ? diff + ' higher' : -diff + ' lower') + ' than mood first.</p>' +
+        '<p class="c">But these two bars come from two different days. Two things differ between them: which questions came first, and the day with its news. The gap between the bars is both things, mixed together.</p>'; }
+    else if (prev.some(function (x) { return x.how === 'C'; })) { var pc2 = prev.filter(function (x) { return x.how === 'C'; }).pop(); h += '<p class="c">This is one bar, from one day. Your coin day for ' + GW[g] + ' was ' + DL[pc2.d] + ', a different day with different news. So today’s bar cannot be set cleanly against ' + DL[pc2.d] + '’s bars: the day differs too.</p>'; }
+    else h += '<p class="dim">This is one bar, asked one way. There is no bar yet for ' + GW[g] + ' with the ' + (other === 'P' ? 'party' : 'mood') + ' questions first, so there is nothing to compare it with.</p>';
+  }
+  return h;
+}
+function finishDay(e) {
   ui.anim = false; if (ui.page !== 'watch') return;
-  var pair = res.pair, s = res.share, n = res.n * C.questions, w = Math.round(s * n);
-  var h = '<p style="margin-top:6px"><span class="y">Day ' + G.day + ', ' + GW[g] + ', ' + (primed ? 'party' : 'mood') + ' block first:</span> ' + w + ' of ' + n + ' answers were WORSE, <span class="wh">' + M.roughly(s) + '</span>.</p>';
-  if (pair) { var pw = Math.round(pair.primedShare * n), mw = Math.round(pair.plainShare * n);
-    h += '<p>Set against their other day: party first <span class="wh">' + pw + ' of ' + n + '</span>, mood first <span class="wh">' + mw + ' of ' + n + '</span>. ' + compareWords(pair.gap) + ' Same kind of people, same questions, same interviewers; only the order differed.</p>';
-  } else h += '<p class="dim">No ' + (primed ? 'mood-first' : 'party-first') + ' day for ' + GW[g] + ' yet, so there is nothing to set this bar against.</p>';
-  document.getElementById('said').innerHTML = h + boardHTML({});
+  var wt = document.getElementById('wt'); if (wt) wt.textContent = '80 DOORS DONE';
+  ['coin', 'doorbox'].forEach(function (id) { var el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  document.getElementById('said').innerHTML = dayResultHTML(e) + (G.log.length > 1 ? '<div class="lbl">YOUR WEEK SO FAR</div>' + weekHTML({}) : '');
   var last = G.day >= C.days;
-  setKeys(last ? 'Green: the fortnight’s news.' : 'Green: go to day ' + (G.day + 1) + '.', [{ color: 'green', label: 'NEXT', id: 'next', fn: last ? pageConvention : pageDay }, helpKey, aboutKey]);
+  setKeys(last ? 'Green: the party’s big weekend.' : 'Green: go to ' + DL[G.day] + ', day ' + (G.day + 1) + '.', [{ color: 'green', label: 'NEXT', id: 'next', fn: last ? pageConvention : pageDay }, helpKey, aboutKey]);
 }
 // ---- the convention --------------------------------------------------------------------------------------------------
 var BETS = [['more', 'MORE'], ['same', 'SAME'], ['fewer', 'FEWER']];
 function betsValid() { return M.GROUPS.every(function (g) { return ui.bets[g]; }); }
 function pageConvention() {
-  var h = '<div class="dh sm">THE BIG WEEKEND</div>' +
-    '<p>This weekend the AfD holds its convention; it is all over the news. All fortnight your interviewers ask the <span class="c">MOOD block only</span>. The news is the reminder.</p>' +
-    '<p><span class="y">Bet, for each kind:</span> on the convention days, set against the other days, WORSE answers will be MORE, about the SAME (within 3 in 100), or FEWER.</p>';
+  var h = '<div class="dh sm">THE BIG WEEKEND</div><div class="conv">' +
+    '<p>This weekend the AfD holds its big party meeting. It is all over the news. So this weekend the news reminds people of the party.</p>' +
+    '<p>No coin this time: the weekend comes for everybody. For two weeks the interviewers ask the <span class="c">MOOD questions only</span>. Then you compare the weekend with the other days of the two weeks.</p>' +
+    '<p><span class="y">Bet, for each kind of people:</span> on the weekend, will WORSE answers be MORE, about the SAME (2 or less apart), or FEWER than on the other days? Then you see if you were right.</p></div>';
   M.GROUPS.forEach(function (g) { h += '<div class="betrow"><div class="bl">' + GN[g] + '</div><div class="optrow">';
-    BETS.forEach(function (b) { h += '<div class="opt' + (ui.bets[g] === b[0] ? ' on' : '') + '" data-bg="' + g + '" data-b="' + b[0] + '"><span><span class="mk"></span>' + b[1] + '</span></div>'; }); h += '</div></div>'; });
+    BETS.forEach(function (b) { h += '<div class="opt' + (ui.bets[g] === b[0] ? ' on' : '') + '" data-bg="' + g + '" data-b="' + b[0] + '"><span>' + b[1] + '</span></div>'; }); h += '</div></div>'; });
   show('convention', h, 'P120');
   content.querySelectorAll('.opt[data-bg]').forEach(function (el) { el.onclick = function () { ui.bets[el.getAttribute('data-bg')] = el.getAttribute('data-b'); pageConvention(); }; });
-  setKeys(betsValid() ? 'Green: send the interviewers out.' : 'Place all three bets first.', [{ color: 'green', label: 'SEND', id: 'send', disabled: !betsValid(), fn: runConvention }, helpKey, aboutKey]);
+  setKeys(betsValid() ? 'Green: send them out.' : 'Place all three bets first.', [{ color: 'green', label: 'SEND', id: 'send', disabled: !betsValid(), fn: runConvention }, helpKey, aboutKey]);
 }
 function natBoardHTML(frac) { var h = '';
-  M.GROUPS.forEach(function (g) { h += '<div class="grp"><div class="gh"><span>' + GN[g] + '</span></div>';
-    [0, 1].forEach(function (p) { var cell = G.town.natural[g][p], upto = Math.round(cell.length * frac), sub = cell.slice(0, upto), s = M.share(sub);
-      h += barHTML(p ? 'convention' : 'other days', s, upto ? per100(s) + ' in 100' : '', 'wk'); }); h += '</div>'; });
+  M.GROUPS.forEach(function (g) { h += '<div class="grp"><div class="gh">' + GN[g] + '</div><div class="one">';
+    [0, 1].forEach(function (w) { var cell = G.town.natural[g][w], upto = Math.round(cell.length * frac), c = M.count(cell.slice(0, upto));
+      h += barHTML(w ? 'the weekend' : 'other days', c.share, upto ? p100(c.share) + ' in 100' : ''); }); h += '</div></div>'; });
   return h; }
 function runConvention() {
   if (!betsValid()) return;
   var out = M.bet(G, ui.bets); if (!out) return; ui.natural = out; ui.anim = true; skipAnim = false;
-  show('natwatch', '<div class="dh sm">THE FORTNIGHT’S ANSWERS</div><p class="dim" style="margin-top:-4px">Mood block only. ' + C.perWindow + ' of each kind on the convention days, ' + C.perWindow + ' on the other days; a different year of the panel, so the levels needn’t match your four days. The bars count WORSE answers in every 100.</p><div class="board" id="natboard"></div><div id="said"></div>', 'P121');
-  setKeys('The answers are coming in. Watch the bars.', [{ color: 'green', label: 'SKIP', id: 'skip', fn: function () { skipAnim = true; } }, helpKey, aboutKey]);
+  show('natwatch', '<div class="dh sm">THE TWO WEEKS’ ANSWERS</div><p class="dim sm">MOOD questions only. New doors, so the bars need not match your week’s. A red bar shows how many of every 100 answers said WORSE.</p><div class="board" id="natboard"></div><div id="said"></div>', 'P121');
+  setKeys('Watch the answers come in.', [{ color: 'green', label: 'SKIP', id: 'skip', fn: function () { skipAnim = true; } }, helpKey, aboutKey]);
   var steps = 40, board = document.getElementById('natboard');
   (async function () { for (var k = 1; k <= steps; k++) { if (skipAnim) k = steps; board.innerHTML = natBoardHTML(k / steps); await wait(90); } finishConvention(out); })();
 }
-var CAME = { more: 'MORE', same: 'about the SAME', fewer: 'FEWER' }, OFTEN = { more: 'more often', same: 'about as often', fewer: 'less often' };
+var OFTEN = { more: 'more often than', same: 'about as often as', fewer: 'less often than' };
+function betCardsHTML(out) { var h = '<div class="cards">';
+  M.GROUPS.forEach(function (g) { var o = out[g];
+    h += '<div class="cardt ' + (o.right ? 'right' : 'wrong') + '"><span>' + GN[g] + '</span><span>bet <span class="y">' + o.bet.toUpperCase() + '</span>, came <span class="y">' + o.came.toUpperCase() + '</span> <span class="' + (o.right ? 'g' : 'r') + '">' + (o.right ? 'RIGHT' : 'WRONG') + '</span></span></div>'; });
+  return h + '</div>'; }
 function finishConvention(out) {
   ui.anim = false; if (ui.page !== 'natwatch') return;
-  var h = '<div class="cards">';
-  M.GROUPS.forEach(function (g) { var o = out[g];
-    h += '<div class="cardt ' + (o.right ? 'right' : 'wrong') + '"><span>' + GN[g] + '</span><span>bet <span class="y">' + o.bet.toUpperCase() + '</span>, came <span class="' + (o.right ? 'g' : 'r') + '">' + o.came.toUpperCase() + '</span></span></div>'; });
-  h += '</div>';
-  var J = out.J, L = out.L, E = out.E;
-  h += '<p>On the convention days the just-decided said WORSE ' + OFTEN[J.came] + ' (' + per100(J.plainShare) + ' → ' + per100(J.primedShare) + ' in every 100 answers); the long-time voters ' + OFTEN[L.came] + ' (' + per100(L.plainShare) + ' → ' + per100(L.primedShare) + '); everyone else ' + OFTEN[E.came] + ' (' + per100(E.plainShare) + ' → ' + per100(E.primedShare) + ').</p>';
+  var J = out.J, L = out.L, E = out.E, h = betCardsHTML(out);
+  var HOWOFT = { more: 'more often than', same: 'about as often as', fewer: 'less often than' };
+    h += E.came === 'same'
+    ? '<p class="c">Look at everyone else first. The meeting is not their party’s, and their answers stayed put. So this was not a gloomy or a cheerful weekend in general.</p>'
+    : '<p class="c">Look at everyone else first. The meeting is not their party’s, and still their answers moved. So the weekend itself was different from the other days. Part of what the AfD’s people did may be the weekend, not the party.</p>';
+  h += '<p>Now the AfD’s people, on their own party’s big weekend. The long-time voters said WORSE <span class="wh">' + HOWOFT[L.came] + '</span> on the other days. The just-decided said WORSE <span class="wh">' + HOWOFT[J.came] + '</span> on the other days.</p>';
+  if (J.came === 'same') h += '<p>So for the just-decided, a weekend of news about the party did less than party questions asked at their own door.</p>';
   document.getElementById('said').innerHTML = h;
   setKeys('Green: the verdict.', [{ color: 'green', label: 'VERDICT', id: 'next', fn: pageVerdict }, helpKey, aboutKey]);
 }
 // ---- the verdict ------------------------------------------------------------------------------------------------------
+function daysList(ds) { return ds.map(function (d) { return DL[d]; }).join(' and '); }
+function newsDid(d) { var nw = G.town.news[d], n = Math.round(nw.effect * 100);
+  return DL[d] + '’s news (' + nw.t + ') ' + (Math.abs(n) < 2 ? 'did next to nothing' : n > 0 ? 'added about ' + n + ' to everybody’s WORSE answers' : 'took about ' + (-n) + ' off everybody’s WORSE answers') + '.'; }
+function mixedWords(mx, who) { // what the news did to a gap between two different days; only the game can know it
+  var gap = p100(mx.P.share) - p100(mx.M.share), r1 = function (d) { return Math.round(G.town.news[d].effect * 100); };
+  var nw = mx.pDays.length === 1 && mx.mDays.length === 1 ? r1(mx.pDays[0]) - r1(mx.mDays[0]) : Math.round(mx.newsPart * 100), clean = gap - nw;
+  var s = 'You asked ' + who + ' with the party questions first on ' + daysList(mx.pDays) + ', and with the mood questions first on ' + daysList(mx.mDays) + '. Party first came out ' + (gap >= 0 ? gap + ' higher' : -gap + ' lower') + '. Here is what only the game can know. ';
+  s += mx.pDays.concat(mx.mDays).map(newsDid).join(' ') + ' ';
+  var would = 'Without the news, party first would have come out ' + (clean >= 0 ? 'about ' + clean + ' higher' : 'about ' + (-clean) + ' lower') + '.';
+  if (Math.abs(nw) < 2) s += 'So the news weighed about the same on both bars, and your gap is close to what the questions alone did. You could not have known that.';
+  else if (nw > 0) s += 'So the news pushed the party-first bar up against the mood-first bar, by about ' + nw + '. That part of your gap was the news, not the questions. ' + would;
+  else s += 'So the news pushed the party-first bar down against the mood-first bar, by about ' + (-nw) + '. That hid part of what the questions did. ' + would;
+  return s; }
+function sideLine(X, who, own) { // old hands and everyone else
+  if (X.clean) { var gp = p100(X.clean.P.share) - p100(X.clean.M.share);
+    return who + ', with a coin: party first ' + p100(X.clean.P.share) + ' in 100, mood first ' + p100(X.clean.M.share) + '. ' + (X.clean.reading === 'same' ? 'The two bars are close. A reminder of ' + own + ' party did little to them.' : X.clean.reading === 'more' ? 'Party first was ' + gp + ' higher. A reminder of ' + own + ' party made them gloomier too.' : 'Party first was ' + (-gp) + ' lower.'); }
+  if (X.mixed) return mixedWords(X.mixed, who.charAt(0).toLowerCase() + who.slice(1));
+  if (X.single) return who + ' you asked one way only, so there is nothing to compare.';
+  return ''; }
 function pageVerdict() {
-  var cl = M.claims(G), out = ui.natural, h = '';
-  var head, why;
-  if (cl.arrow === 'party-to-misery') { head = 'A REMINDER OF THE PARTY MAKES FRESH CONVERTS GLOOMIER'; why = 'Your fortnight can carry this: the just-decided, asked about the party first, said WORSE clearly more often than the just-decided asked about their mood first, and only the order differed.'; }
-  else if (cl.arrow === 'no-effect-seen') { head = 'THE ORDER DID LITTLE TO THE FRESH CONVERTS YOU ASKED'; why = 'Your two just-decided bars came out close. In this town that is what you heard; the paper, with many more people, heard a clear gap.'; }
-  else { head = 'YOUR FORTNIGHT CAN’T SAY WHICH WAY THE ARROW RUNS'; why = cl.levelsOnly.indexOf('J') >= 0 ? 'You heard the just-decided in one order only, so their bar has nothing to be set against: a gloomy bar can’t tell a gloomy person from a reminder.' : 'You never asked the just-decided at all, and they are the people the headline is about.'; }
+  var cl = M.claims(G), J = cl.groups.J, out = ui.natural, h = '', head, why;
+  if (cl.arrow === 'clean-more') { head = 'A REMINDER OF THEIR PARTY MAKES THE JUST-DECIDED GLOOMIER';
+    why = 'Your week shows this. On ' + daysList(J.clean.days) + ' you let a coin decide at each door of the just-decided. With the party questions first, ' + p100(J.clean.P.share) + ' of every 100 mood answers said WORSE. With the mood questions first, ' + p100(J.clean.M.share) + '. ' + (J.clean.days.length > 1 ? 'Same days' : 'Same day') + ', same news, same kind of people: only the order of the questions differed.'; }
+  else if (cl.arrow === 'clean-little') { head = 'THE REMINDER DID LITTLE TO THE JUST-DECIDED YOU ASKED';
+    why = 'On ' + daysList(J.clean.days) + ' you let a coin decide, so your two bars can be trusted: party first ' + p100(J.clean.P.share) + ' in 100, mood first ' + p100(J.clean.M.share) + '. In this town, at the doors you asked, the gap came out small. The real study asked many more people and found a clear gap.'; }
+  else if (cl.arrow === 'mixed') { head = 'YOUR TWO BARS DIFFER BY MORE THAN THE QUESTIONS';
+    why = mixedWords(J.mixed, GW.J) + ' Two bars from two different days always carry the two days’ news with them.'; }
+  else if (cl.arrow === 'one-order') { head = 'ONE BAR CANNOT SAY WHAT THE REMINDER DOES';
+    why = 'You asked the just-decided one way only, always with the ' + (J.single.how === 'P' ? 'party' : 'mood') + ' questions first. A bar has to be set against another bar. Yours has nothing to be set against.'; }
+  else { head = 'YOUR WEEK CANNOT SAY IF THE ARROW RUNS BACK'; why = 'You never asked the just-decided. They are the people who have only just taken the step to the party, so the question is about them.'; }
   h += '<div class="banner">' + head + '</div><p>' + why + '</p>';
-  if (cl.oldHands) { var gJ = cl.pairs.J ? M.gap(G.town, 'controlled', 'J') : null, gL = M.gap(G.town, 'controlled', 'L');
-    h += '<p>' + (cl.oldHands === 'same' ? 'The long-time voters’ two bars were close: the reminder did little to them.' : cl.oldHands === 'more' ? 'The long-time voters also said WORSE more often when asked about the party first' + (gJ === null ? '.' : gL < gJ ? ', though by less than the just-decided.' : ', as much as the just-decided.') : 'The long-time voters said WORSE a little less often when asked about the party first.') + '</p>'; }
-  if (cl.others) h += '<p>' + (cl.others === 'same' ? 'Everyone else, asked about their own party first, hardly moved.' : cl.others === 'more' ? 'Everyone else, asked about their own party first, said WORSE a little more often too.' : 'Everyone else, asked about their own party first, said WORSE a little less often.') + '</p>';
-  h += '<div class="dh sm c" style="margin-top:14px">WHAT THE PAPER FOUND</div>' + arrowHTML('PARTY', 'MISERY', false, true) +
-    '<p>Not misery first. Turning to the party is the step that hurts: in the paper’s own survey, fresh converts reminded of the AfD said WORSE about half the time instead of a third. Long-time voters moved a little, others not at all. ' +
-    'And on the convention weekend the fresh converts moved the opposite way from the long-time voters, who said WORSE <span class="g">less</span> often on the party’s big days. Once the allegiance has settled, a reminder no longer stings.</p>' +
-    '<p class="dim">The paper’s own caveats: on the convention days the converts’ own rise was within the noise; what is clear is that they moved against the old hands. The long-time voters’ small rise in the questionnaire was not clearly different from nothing. And nothing here rules out that discontent also sends people to the party; what the paper shows is that the step itself makes them feel worse.</p>' +
-    '<p>The paper’s conjecture for anyone who wants such voters back: act early, before the allegiance settles, and talk about something other than the party’s own anxious themes.</p>';
-  h += '<div class="dh sm c" style="margin-top:14px">YOUR BOARD</div><p class="dim" style="margin-top:-4px">Hatched pink bars are the paper’s reading, in the gaps you left.</p>' + boardHTML({ ghost: true, names: false });
-  if (out) { h += '<div class="dh sm c" style="margin-top:14px">YOUR THREE BETS</div><div class="cards">';
-    M.GROUPS.forEach(function (g) { var o = out[g]; h += '<div class="cardt ' + (o.right ? 'right' : 'wrong') + '"><span>' + GN[g] + '</span><span>bet <span class="y">' + o.bet.toUpperCase() + '</span>, came <span class="' + (o.right ? 'g' : 'r') + '">' + o.came.toUpperCase() + '</span></span></div>'; }); h += '</div>'; }
-  h += '<p class="seedline">Town no. ' + townNo + '. <a href="#seed=' + encodeURIComponent(seed) + '" data-act="same">Same town again</a></p>' +
-    '<p style="text-align:center"><button class="link" data-open="about">About this game and the paper</button></p>' + SIG;
+  if (J.clean && J.mixed) h += '<p class="dim">' + mixedWords(J.mixed, GW.J) + '</p>';
+  var l = sideLine(cl.groups.L, 'The long-time voters', 'their'), e2 = sideLine(cl.groups.E, 'Everyone else', 'their own');
+  if (l) h += '<p>' + l + '</p>'; if (e2) h += '<p>' + e2 + '</p>';
+  // the week, with the hidden layer on
+  h += '<div class="sec">YOUR WEEK, AND WHAT THE NEWS DID</div><p class="dim sm">Under each day you now see what that day’s news did to everybody’s WORSE answers. As the pollster you could not see this. On a coin day the two bars are joined by a blue line on the left. The news moved both of them by the same amount. So the news cannot change the gap between them.</p>' + weekHTML({ reveal: true });
+  // the paper
+  var lv = function (g, p) { return p100(M.level('controlled', g, p)); };
+  h += '<div class="sec">WHAT THE REAL STUDY FOUND</div>' +
+    '<p>This game is built from a real study of German voters, by Maja Adena and Steffen Huck. The study ran your test on thousands of people. Half of them got the party questions first. The other half got the mood questions first.</p>' +
+    '<div class="board"><div class="grp"><div class="gh">JUST DECIDED</div><div class="pair">' + barHTML('party first', M.level('controlled', 'J', true), lv('J', true) + ' in 100') + barHTML('mood first', M.level('controlled', 'J', false), lv('J', false) + ' in 100') + '</div></div>' +
+    '<div class="grp"><div class="gh">LONG-TIME</div><div class="pair">' + barHTML('party first', M.level('controlled', 'L', true), lv('L', true) + ' in 100') + barHTML('mood first', M.level('controlled', 'L', false), lv('L', false) + ' in 100') + '</div></div>' +
+    '<div class="grp"><div class="gh">EVERYONE ELSE</div><div class="pair">' + barHTML('party first', M.level('controlled', 'E', true), lv('E', true) + ' in 100') + barHTML('mood first', M.level('controlled', 'E', false), lv('E', false) + ' in 100') + '</div></div></div>' +
+    '<p>People who had just decided for the AfD said WORSE much more often when the party questions came first. For long-time AfD voters the gap is small, too small to be sure of. For voters of other parties, a reminder of their own party did next to nothing.</p>' +
+    arrowHTML('PARTY', 'MISERY', '', 'found sml') + '<p class="cap c">This arrow is there. Something about this party weighs on the people who have just joined it.</p>' +
+    arrowHTML('MISERY', 'PARTY', '?', 'open sml') + '<p class="cap dim">This arrow was not tested. It may be there as well.</p>' +
+    '<div class="sec">WHAT THE TEST CANNOT SAY</div>' +
+    '<p>Without any reminder, the just-decided already say WORSE far more often than everyone else: ' + lv('J', false) + ' in 100 against ' + lv('E', false) + '. The reminder adds ' + (lv('J', true) - lv('J', false)) + ' more.</p>' +
+    '<p>The test explains what the reminder adds. It does not explain why the just-decided are already at ' + lv('J', false) + ' when everyone else is at ' + lv('E', false) + '.</p>' +
+    '<p>That gap may be misery that sent people to the party. It may be the party at work on ordinary days. The test cannot tell these two apart. The study says so itself: it cannot rule out that unhappy people also turn to the party.</p>' +
+    '<p>Also, being reminded of a party is not the same as joining it. So the study adds one more fact. It followed the same people for three years. In the year a person switched to the AfD, that person’s own answers were gloomier than in their other years.</p>' +
+    '<div class="sec">THE WEEKEND, IN THE STUDY</div>' +
+    '<p>The study watched a real weekend like yours: the AfD’s party meeting of November 2020. On those days the long-time voters said WORSE <span class="g">less</span> often. For them the party’s big days seem to feel good.</p>' +
+    '<p>The newer AfD supporters did not cheer up with them. Their WORSE answers rose a little. That rise is so small that it could be chance. What is clearer: the two kinds of AfD people moved apart. Once a person has been with the party for years, a reminder of it no longer hurts.</p>' +
+    '<p class="dim">The study’s guess for anyone who wants such voters back: talk to them early, in their first months with the party, and about something other than the party’s own gloomy themes.</p>';
+  if (out) h += '<div class="sec">YOUR THREE BETS</div>' + betCardsHTML(out);
+  h += '<p class="seedline">Your doors were in survey town no. ' + townNo + '. <a href="#seed=' + encodeURIComponent(seed) + '" data-act="same">Play the same town again</a></p>' +
+    '<p style="text-align:center"><button class="link" data-open="about">About this game and the study</button></p>' + SIG;
   show('verdict', h, 'P130');
-  content.querySelector('[data-act=same]').onclick = function (e) { e.preventDefault(); location.hash = '#seed=' + encodeURIComponent(seed); location.reload(); };
+  content.querySelector('[data-act=same]').onclick = function (ev) { ev.preventDefault(); location.hash = '#seed=' + encodeURIComponent(seed); location.reload(); };
   content.querySelector('[data-open=about]').onclick = function () { leave(); pageAbout(); };
-  setKeys('Green: play again, in a new town.', [{ color: 'green', label: 'AGAIN', id: 'again', fn: function () { location.hash = ''; location.reload(); } }, helpKey, aboutKey]);
+  setKeys('Green: play again.', [{ color: 'green', label: 'AGAIN', id: 'again', fn: function () { location.hash = ''; location.reload(); } }, helpKey, aboutKey]);
 }
 // ---- help and about --------------------------------------------------------------------------------------------------
 function goBack() { var b = ui.stack.pop() || 'start';
   if (b === 'start') pageStart(); else if (b === 'record') pageRecord(); else if (b === 'instrument') pageInstrument(); else if (b === 'day') pageDay();
-  else if (b === 'watch') runDayResume(ui.lastResult);
-  else if (b === 'convention') pageConvention(); else if (b === 'natwatch') finishConventionResume(); else if (b === 'verdict') pageVerdict(); else pageStart(); }
-function runDayResume(res) { var g = res.g, primed = res.primed, last = res.people[res.people.length - 1], n = res.n * C.questions;
-  show('watch', watchHTML(g, primed, G.day, M.worseCount(last), primed ? partyCard(true) + moodCard(last, 4) : moodCard(last, 4) + partyCard(true), res.share, Math.round(res.share * n), n, C.perDay), 'P11' + (G.day - 1));
-  finishDay(res, g, primed); }
-function finishConventionResume() { show('natwatch', '<div class="dh sm">THE FORTNIGHT’S ANSWERS</div><div class="board" id="natboard">' + natBoardHTML(1) + '</div><div id="said"></div>', 'P121'); finishConvention(ui.natural); }
+  else if (b === 'watch') { show('watch', watchHTML(ui.last), 'P11' + ui.last.d); document.getElementById('daybar').innerHTML = todayBars(ui.last, ui.last.P || { total: 0 }, ui.last.M || { total: 0 }); document.getElementById('door').textContent = 'door ' + C.perDay + ' of ' + C.perDay; var ld = ui.last.doors[C.perDay - 1]; document.getElementById('face').innerHTML = faceHTML(M.worseCount(ld.a)); document.getElementById('cards').innerHTML = ld.primed ? partyCard(true) + moodCard(ld.a, 4) : moodCard(ld.a, 4) + partyCard(true); document.getElementById('coin').innerHTML = coinHTML(ui.last, ld); finishDay(ui.last); }
+  else if (b === 'convention') pageConvention();
+  else if (b === 'natwatch') { show('natwatch', '<div class="dh sm">THE TWO WEEKS’ ANSWERS</div><div class="board" id="natboard">' + natBoardHTML(1) + '</div><div id="said"></div>', 'P121'); finishConvention(ui.natural); }
+  else if (b === 'verdict') pageVerdict(); else pageStart(); }
 function pageHelp() {
   var h = '<div class="dh sm">HOW TO PLAY</div><div class="help">' +
-    '<p class="aim">Find out which way the arrow runs: does misery turn people to the party, or does turning to the party make them feel worse?</p>' +
-    '<h3>The people</h3><p>Last year’s panel sorts voters into three kinds: JUST DECIDED (told us last year they had just decided to vote AfD, the right-wing populist party), LONG-TIME (AfD voters of long standing) and EVERYONE ELSE (voters of other parties). Each kind has a number of names on the list; a survey day uses up 80.</p>' +
-    '<h3>The questionnaire</h3><p>Two blocks. The PARTY block asks about the party they vote for: 7 points of its programme, 3 of its politicians. The MOOD block asks four questions: you, and your money, than last year, and next year. Each MOOD answer is WORSE or NOT WORSE. You choose which block comes first. Only MOOD answers are counted.</p>' +
-    '<h3>The bars</h3><p>A red bar shows how many of a day’s 320 answers (80 people, 4 questions) were WORSE: the longer, the gloomier; the words beside it say roughly how many. Two bars of the same kind of people, one party first and one mood first, can be set against each other: the same questions, the same kind of people, only the order differed.</p>' +
-    '<h3>The four days</h3><p>Each day: pick whom to ask and which block comes first, then press the green key, SEND. Watch the first interview, then the rest. After the day, the game says what the bar shows and, if that kind of people has a bar in the other order, sets the two against each other. A bar already filled can’t be run again.</p>' +
-    '<h3>The party’s big weekend</h3><p>After four days, the AfD’s convention is all over the news and the interviewers go out with the MOOD block only. For each kind of person, bet whether WORSE answers on the convention days will be MORE, about the SAME (within 3 in 100), or FEWER than on the other days. Then watch the bars, and the cards turn.</p>' +
-    '<h3>The verdict</h3><p>The headline your own fortnight can carry, in words, then what the paper found, your board with the paper’s reading in the gaps you left, and your three bets.</p>' +
+    '<p class="aim">' + AIM + '</p>' +
+    '<h3>The people</h3><p>Three kinds. JUST DECIDED: they had just decided to vote AfD, the right-wing populist party. LONG-TIME: they have voted AfD for years. EVERYONE ELSE: they vote for other parties. The just-decided are rare: there are names for three days only, and each day you visit them uses one up.</p>' +
+    '<h3>The questions</h3><p>The PARTY questions ask about the party a person votes for. They remind the person of their party. The MOOD questions ask four things: you and your money, compared with last year, and next year. Each mood answer is WORSE or NOT WORSE. Only mood answers are counted.</p>' +
+    '<h3>The bars</h3><p>A red bar counts the WORSE answers in every 100 mood answers. A longer bar means gloomier people.</p>' +
+    '<h3>The four days</h3><p>Each day has its news, and the news moves everybody’s mood a little that day. Each day you pick WHOM the 80 interviewers visit and HOW. PARTY FIRST: party questions first at all 80 doors, one bar. MOOD FIRST: mood questions first at all 80 doors, one bar. COIN: a coin at each door picks one of the two orders, so you get two bars from the same day. Then press the green key, SEND, and watch the doors.</p>' +
+    '<h3>Comparing bars</h3><p>Two bars from the same day differ only in which questions came first. Two bars from different days also differ in the day and its news.</p>' +
+    '<h3>The big weekend</h3><p>After the four days the AfD holds its big party meeting, and it is all over the news. The interviewers ask the mood questions only, for two weeks. For each kind of people you bet: on the weekend, will WORSE answers be MORE, about the SAME (2 or less apart), or FEWER than on the other days?</p>' +
+    '<h3>The verdict</h3><p>What your own week shows, what the news did on each of your days, what the real study found, and your three bets.</p>' +
     '<h3>The keys</h3><p>Green does the thing it names. Yellow is this page. Cyan is about the game and the paper. Red goes back.</p></div>';
   show('help', h, 'P199');
   setKeys('Red: back to where you were.', [{ color: 'red', label: 'BACK', id: 'back', fn: goBack }, aboutKey]);
