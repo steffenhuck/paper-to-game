@@ -33,8 +33,8 @@ const path = require('path');
     }
     console.log('  button: ' + (await page.textContent('#go')).trim());
     await page.click('#go');
-    await page.waitForTimeout(1880); await shot('town' + (i + 1) + '-day2');
-    if (i === 4) { await page.waitForTimeout(4500); await shot('town5-unwinding'); }
+    await page.waitForTimeout(2400); await shot('town' + (i + 1) + '-day2');
+    if (i === 4) { await page.waitForTimeout(6000); await shot('town5-unwinding'); }
     await page.waitForSelector('#next', { state: 'visible', timeout: 30000 });
     console.log('  ' + (await page.textContent('#todo')).trim());
     console.log('  ' + (await page.textContent('#said')).trim());
