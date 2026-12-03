@@ -175,6 +175,11 @@ function runDay(game, boardId) {
   const kept = Math.round((revenue - wages) * 100) / 100;
   const rec = { day: game.day, name: CONFIG.dayNames[game.day], boardId, cardRed, desks, strings, perHead: strings / n, wages, revenue, kept,
     askers: b.info === 'ask' ? desks.filter(d => d.asked).length : null, costPerString: strings ? wages / strings : 0 };
+  if (b.kind === 'card') {
+    const hi = desks.filter(d => d.wage === CONFIG.wageHigh), lo = desks.filter(d => d.wage === CONFIG.wageLow);
+    rec.split = { hiStrings: hi.reduce((s, d) => s + d.strings, 0), loStrings: lo.reduce((s, d) => s + d.strings, 0) };
+    rec.splitWords = 'The ' + (CONFIG.crew / 2) + ' desks on 1 euro typed ' + rec.split.hiStrings + ' strings, the ' + (CONFIG.crew / 2) + ' on 10 cents typed ' + rec.split.loStrings + ': ' + centsPerString(rec.costPerString) + ' a string, ' + (rec.costPerString > 0.56 ? 'over' : rec.costPerString < 0.54 ? 'under' : 'about') + ' the 55 cents an even split would cost.';
+  }
   rec.words = dayWords(rec, game.days);
   game.days.push(rec); game.day++;
   return rec;
@@ -231,7 +236,7 @@ function bestBoard(price) {
 
 // ---- The verdict ----------------------------------------------------------------------------------------------------
 function verdict(game) {
-  const days = game.days; const total = Math.round(days.reduce((s, d) => s + d.kept, 0));
+  const days = game.days; const total = days.reduce((s, d) => s + Math.round(d.kept), 0); // the sum of the days' figures as the player saw them
   const best = bestBoard(); const bestWeek = Math.round(best.kept * CONFIG.days);
   const used = {}; days.forEach(d => { (used[d.boardId] = used[d.boardId] || []).push(d); });
   const ids = Object.keys(used);
@@ -248,6 +253,9 @@ function verdict(game) {
   // the fate, in words, from what the player's own room did
   const bestOwn = perBoard[0];
   let fate = 'Your room typed the most under ' + board(bestOwn.id).title + ': about ' + Math.round(bestOwn.perHead) + ' strings a desk, at ' + centsPerString(bestOwn.cost) + ' each' + (bestOwn.days > 1 ? ', over ' + bestOwn.days + ' days' : '') + '.';
+  const ownSealed = perBoard.find(p => p.id === 'sealed');
+  if (ownSealed && bestOwn.id !== 'sealed') fate += ' Your sealed-card day' + (ownSealed.days > 1 ? 's' : '') + ' came out at about ' + Math.round(ownSealed.perHead) + ' a desk where the lab\u2019s came out at 28: luck, in a room of sixteen.';
+  else if (ownSealed && ownSealed.perHead > CONFIG.out.sealed.mean + 2) fate += ' That is a little above the lab\u2019s 28: a lucky room.';
   // the comparison with the paper, in words
   const paper = [
     'In the lab, the desks that never saw their wage typed the most of all: about 28 strings an hour, for 55 cents a string on average.',

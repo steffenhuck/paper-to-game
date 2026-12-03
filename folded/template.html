@@ -72,7 +72,7 @@ button.quiet { font-size: 15px; padding: 6px 10px; min-height: 40px; border-widt
 .desk.reading .scr { opacity: 0.35; }
 .desk .ch { position: absolute; right: 4px; bottom: 4px; }
 .desk .wage { position: absolute; left: 5px; bottom: 3px; font-family: 'Marker', cursive; font-size: 13px; color: var(--ink); }
-.desk .n { position: absolute; right: 26px; bottom: 3px; font-family: 'Marker', cursive; font-size: 14px; color: var(--blue); }
+.desk .n { position: absolute; right: 26px; bottom: 2px; font-family: 'Marker', cursive; font-size: 16px; color: var(--blue); }
 .desk.fixedday .n { right: 6px; }
 .desk.fixedday .ch { display: none; }
 .counter { font-family: 'Marker', cursive; font-size: 20px; color: var(--green); margin: 4px 0; min-height: 34px; }
@@ -161,6 +161,7 @@ footer.sig a { color: var(--grey); text-decoration: none; }
   </div>
   <div class="stage" id="st-type">
     <p class="todo" id="type-todo">Type this backwards: last letter first.</p>
+    <p class="small ink" style="margin:0 0 4px">Tap the keys below, last letter first. The 12-second clock starts at your first tap; only whole strings count.</p>
     <div class="strbox" id="str"></div>
     <div class="typed" id="typed"><span class="cursor"></span></div>
     <div class="keys" id="keys"></div>
@@ -413,7 +414,7 @@ footer.sig a { color: var(--grey); text-decoration: none; }
     $('r-sum').textContent = n0(rec.revenue) + ' from the client (3 euros a string) − ' + n0(rec.wages) + ' paid to the room = ' + n0(rec.kept) + ' kept';
     $('r-strings').textContent = rec.name + ', ' + b.title + '. The room typed ' + n0(rec.strings) + ' strings, about ' + Math.round(rec.perHead) + ' a desk, at ' + M.centsPerString(rec.costPerString) + ' each.';
     let cardLine = '';
-    if (b.kind === 'card') { if (b.info === 'ask') cardLine += rec.askers + ' of ' + C.crew + ' desks asked to see the card; ' + (C.crew - rec.askers) + ' did not. '; cardLine += 'At six the card said ' + (rec.cardRed ? 'RED' : 'BLACK') + '.'; }
+    if (b.kind === 'card') { if (b.info === 'ask') cardLine += rec.askers + ' of ' + C.crew + ' desks asked to see the card; ' + (C.crew - rec.askers) + ' did not. '; cardLine += 'At six the card said ' + (rec.cardRed ? 'RED' : 'BLACK') + '. ' + rec.splitWords; }
     $('r-card').textContent = cardLine; $('r-card').style.display = cardLine ? 'block' : 'none';
     const prev = game.days.length > 1 ? game.days[game.days.length - 2] : null;
     let cmp = '';

@@ -72,7 +72,7 @@ button.quiet { font-size: 15px; padding: 6px 10px; min-height: 40px; border-widt
 .desk.reading .scr { opacity: 0.35; }
 .desk .ch { position: absolute; right: 4px; bottom: 4px; }
 .desk .wage { position: absolute; left: 5px; bottom: 3px; font-family: 'Marker', cursive; font-size: 13px; color: var(--ink); }
-.desk .n { position: absolute; right: 26px; bottom: 3px; font-family: 'Marker', cursive; font-size: 14px; color: var(--blue); }
+.desk .n { position: absolute; right: 26px; bottom: 2px; font-family: 'Marker', cursive; font-size: 16px; color: var(--blue); }
 .desk.fixedday .n { right: 6px; }
 .desk.fixedday .ch { display: none; }
 .counter { font-family: 'Marker', cursive; font-size: 20px; color: var(--green); margin: 4px 0; min-height: 34px; }
@@ -161,6 +161,7 @@ footer.sig a { color: var(--grey); text-decoration: none; }
   </div>
   <div class="stage" id="st-type">
     <p class="todo" id="type-todo">Type this backwards: last letter first.</p>
+    <p class="small ink" style="margin:0 0 4px">Tap the keys below, last letter first. The 12-second clock starts at your first tap; only whole strings count.</p>
     <div class="strbox" id="str"></div>
     <div class="typed" id="typed"><span class="cursor"></span></div>
     <div class="keys" id="keys"></div>
@@ -446,6 +447,11 @@ function runDay(game, boardId) {
   const kept = Math.round((revenue - wages) * 100) / 100;
   const rec = { day: game.day, name: CONFIG.dayNames[game.day], boardId, cardRed, desks, strings, perHead: strings / n, wages, revenue, kept,
     askers: b.info === 'ask' ? desks.filter(d => d.asked).length : null, costPerString: strings ? wages / strings : 0 };
+  if (b.kind === 'card') {
+    const hi = desks.filter(d => d.wage === CONFIG.wageHigh), lo = desks.filter(d => d.wage === CONFIG.wageLow);
+    rec.split = { hiStrings: hi.reduce((s, d) => s + d.strings, 0), loStrings: lo.reduce((s, d) => s + d.strings, 0) };
+    rec.splitWords = 'The ' + (CONFIG.crew / 2) + ' desks on 1 euro typed ' + rec.split.hiStrings + ' strings, the ' + (CONFIG.crew / 2) + ' on 10 cents typed ' + rec.split.loStrings + ': ' + centsPerString(rec.costPerString) + ' a string, ' + (rec.costPerString > 0.56 ? 'over' : rec.costPerString < 0.54 ? 'under' : 'about') + ' the 55 cents an even split would cost.';
+  }
   rec.words = dayWords(rec, game.days);
   game.days.push(rec); game.day++;
   return rec;
@@ -502,7 +508,7 @@ function bestBoard(price) {
 
 // ---- The verdict ----------------------------------------------------------------------------------------------------
 function verdict(game) {
-  const days = game.days; const total = Math.round(days.reduce((s, d) => s + d.kept, 0));
+  const days = game.days; const total = days.reduce((s, d) => s + Math.round(d.kept), 0); // the sum of the days' figures as the player saw them
   const best = bestBoard(); const bestWeek = Math.round(best.kept * CONFIG.days);
   const used = {}; days.forEach(d => { (used[d.boardId] = used[d.boardId] || []).push(d); });
   const ids = Object.keys(used);
@@ -519,6 +525,9 @@ function verdict(game) {
   // the fate, in words, from what the player's own room did
   const bestOwn = perBoard[0];
   let fate = 'Your room typed the most under ' + board(bestOwn.id).title + ': about ' + Math.round(bestOwn.perHead) + ' strings a desk, at ' + centsPerString(bestOwn.cost) + ' each' + (bestOwn.days > 1 ? ', over ' + bestOwn.days + ' days' : '') + '.';
+  const ownSealed = perBoard.find(p => p.id === 'sealed');
+  if (ownSealed && bestOwn.id !== 'sealed') fate += ' Your sealed-card day' + (ownSealed.days > 1 ? 's' : '') + ' came out at about ' + Math.round(ownSealed.perHead) + ' a desk where the lab\u2019s came out at 28: luck, in a room of sixteen.';
+  else if (ownSealed && ownSealed.perHead > CONFIG.out.sealed.mean + 2) fate += ' That is a little above the lab\u2019s 28: a lucky room.';
   // the comparison with the paper, in words
   const paper = [
     'In the lab, the desks that never saw their wage typed the most of all: about 28 strings an hour, for 55 cents a string on average.',
@@ -693,7 +702,7 @@ else if (typeof window !== 'undefined') window.MECH = MECH;
     $('r-sum').textContent = n0(rec.revenue) + ' from the client (3 euros a string) − ' + n0(rec.wages) + ' paid to the room = ' + n0(rec.kept) + ' kept';
     $('r-strings').textContent = rec.name + ', ' + b.title + '. The room typed ' + n0(rec.strings) + ' strings, about ' + Math.round(rec.perHead) + ' a desk, at ' + M.centsPerString(rec.costPerString) + ' each.';
     let cardLine = '';
-    if (b.kind === 'card') { if (b.info === 'ask') cardLine += rec.askers + ' of ' + C.crew + ' desks asked to see the card; ' + (C.crew - rec.askers) + ' did not. '; cardLine += 'At six the card said ' + (rec.cardRed ? 'RED' : 'BLACK') + '.'; }
+    if (b.kind === 'card') { if (b.info === 'ask') cardLine += rec.askers + ' of ' + C.crew + ' desks asked to see the card; ' + (C.crew - rec.askers) + ' did not. '; cardLine += 'At six the card said ' + (rec.cardRed ? 'RED' : 'BLACK') + '. ' + rec.splitWords; }
     $('r-card').textContent = cardLine; $('r-card').style.display = cardLine ? 'block' : 'none';
     const prev = game.days.length > 1 ? game.days[game.days.length - 2] : null;
     let cmp = '';
