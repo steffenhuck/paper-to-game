@@ -156,3 +156,56 @@ Four decisions, each with something new; no year repeats one. Screens: start; th
 - **Payoffs** are the paper's normalised ones times a hundred: done 100 and 100; ran and heard 100 and 70; ran and walked −30 and 200; not hired 0 and 0.
 - **Matching:** every tradesperson gets one offer a year (the paper's random matching, made regular).
 - **Names, trades, letters and lines** are ours.
+
+## 16. Mechanism kind and claim boundaries
+
+**Ported.** `mechanism.js` runs the paper's model: the contract game of Figure 1 with the payoffs of the experiment (Appendix C), normalised as the paper normalises them (a = .3, b = 1, c = .3) and shown times 100; Proposition 1's behaviour for types H and M with full type visibility; and a payoff-monotone dynamic inside the class of Appendix B's Theorem 1.
+
+- **Demonstrates:** how this model behaves on the ministry's letters. Three or more judges get the sharp hired; eight or more stop them running; in between they are hired, run, out-earn the honest, and the town turns sharp; with two or fewer the sharp are not hired and the town turns honest; at eight or more nobody changes.
+- **Assumes:** the paper's functional forms and payoffs; perfect type visibility (the main model; Appendix A's imperfect signals are cut); a large town whose share moves on expected earnings; our exponential dynamic and its speed β; our letters (5, 9, 6, 3, then 1); our record year with one judge; the bench as a device for p.
+- **The paper establishes:** Propositions 1 and 2 about the model; and in its experiment (154 students, Berkeley and Harvard, 1999) that under the same weak court performance rose, that the room that began with a middling court did worst, and that 33 early breachers went on to perform with none switching back. Not how fast or how far any of this happens outside the laboratory.
+
+The game's in-play writing says what happened in this town; the judgment says "Bohnet, Frey and Huck showed this in their model" and presents Exhibit A as the experiment's own numbers (Table 4), with the difference (no type visibility in the lab) said in the exhibit.
+
+**Discovery from the paper or from the rules?** The discovery (half a court is worse than none; less law can mean more honesty) is Proposition 2 itself. The game's rules add the letters and the yardstick (promises kept over six years, the honest share at the end). The ledger is not a score the designer invented: promises kept is the paper's efficiency measure (the share of pairs who trust and perform, Table 4 and Figure 2). The robustness check (section 17) re-runs the central comparison under 160 variants of the designer's choices.
+
+**The preview.** The panel and the pencilled notes on the sharp portraits show, before commitment, what Proposition 1 says clients and the sharp will do with the judges seated, with the sums. That is the paper's instrument (the court's reach and the incentives it sets), not the score: the turning of the town and the ledger are shown only after the year is sat.
+
+## 17. Calibration plan and result
+
+`calibration.js`, run by `build.py` before every build (which refuses to finish on any failure); result in `calibration-result.txt`: **91 checks, all pass.**
+
+1. **Normalisation:** the payoffs of Appendix C give a = .3, b = 1, c = .3; the paper's assumptions (b < 1 + a, ac < b); Appendix C's expected earnings after a breach at p = .5 (85 and 185 cents), exactly.
+2. **Proposition 1 by independent backward induction** on Figure 1 for every bench from 0 to 10 judges, against the mechanism's formulas: the regimes switch at 3 (a/(1 + a) = .2308) and 8 (b/(b + c) = .7692).
+3. **Tables 1 and 2:** the evolutionary games' entries at p = .1, .5, .9 and their stable states.
+4. **Proposition 2:** from 40 starting towns, the honest share rises at low p, falls at medium p and stands still at high p; long-run limits 1, 0, unchanged.
+5. **Table 4 against Tables 3 and 5 and Figure 2:** subject counts, performance rates, Figure 2's efficiency within .05; the sentences of Exhibit A (the half-court-first room never above either other room in rounds 4–9; the strong-court-first room robbed in round 4); the fixed-pairs end game; Table 7's totals.
+6. **The game:** the record year, sums on screen, the turning order, the ministry's ceilings, the closing years, six years in all, seed replay, the share of cases heard over many seeds, and that the pattern of seats does not change the town's path.
+7. **Robustness of the discovery (section 1 of build.md):** seating every judge offered against seating only enough to stop the running, or none, under 160 variants (β from 0.003 to 0.03, starting town from 4 to 8 honest in 10, the letters in other orders, exponential or the paper's replicator dynamic): fewer promises kept, a less honest town at the end, and only the first road with promises broken, in 160 of 160.
+
+Nothing in the config block is read off a figure except Figure 2's efficiency, which is checked against Table 4 (typeset), not used.
+
+## 18. Playing it in numbers
+
+From `numbers.js` (`numbers-result.txt`), the four letters 5, 9, 6, 3, then one judge for two years; kept of 60, ran, honest portraits by year:
+
+| Way of playing | Judges | Kept | Ran | Honest portraits after years 1–6 (6 at the start) |
+|---|---|---|---|---|
+| Seat every judge offered (more law is better) | 5 9 6 3 1 1 | 35 | 14 | 5 5 5 3 6 8 |
+| Seat none, ever | 0 0 0 0 1 1 | 53 | 0 | 8 9 10 10 10 10 |
+| Only enough to stop the running, or none | 0 9 0 0 1 1 | 53 | 0 | 8 8 9 10 10 10 |
+| Half of what is offered | 2 4 3 1 1 1 | 44 | 5 | 8 7 6 8 9 10 |
+| A token court, one or two | 2 2 2 2 1 1 | 53 | 0 | 8 9 10 10 10 10 |
+| Three when you can (lightest court that gets the sharp hired) | 3 3 3 3 1 1 | 19 | 25 | 4 3 2 1 3 5 |
+| Learn once: all of the first two letters, then none | 5 9 0 0 1 1 | 47 | 4 | 5 5 7 9 10 10 |
+
+The sensible way, taking what the ministry pays for, gets it wrong for the reason the paper names; the learner recovers. One letter changed from the best road, any choice of three to seven judges costs two to eight promises; eight or nine cost nothing, which is the paper's high regime. No choice is dead: every count from 0 to the ceiling is taken by some way of playing, and the year-2 choice between nine and none is a real fork (same promises, different reasons, and the judgment says which). The two roads the judgment sets beside the player's are the first and third rows.
+
+## 19. Build log
+
+- `mechanism.js` first, headless; `calibration.js` against it; `numbers.js` for section 18; `loop.js` printed years as a stranger would read them (`loop-log.txt`). β was set from that printout so that the trap year turns one portrait and an empty bench about two.
+- `template.html` + `about.html` + four embedded fonts → `build.py` → `the-empty-bench.html`. The build inlines the mechanism verbatim and checks byte for byte that the embedded copy is the file calibration ran against.
+- `shots.js` drives the built page in headless Chromium at 390 × 664: a full session seating every judge offered (with How to play opened and closed mid-play, a tap past the ministry's ceiling, About, and a second game), a session at normal speed to catch the case files in flight, the deterrence road and the learner road to the judgment, and 30 games with random benches. Result in `session-log.txt`: no page errors, no horizontal scroll, no decimals on any screen.
+- Fixed from the screenshots: the pink tape widened the page (now clipped in its own box); the bench label showed the next year's ceiling after a year was sat; *Sit the year* fell below the fold (now in a sticky bar with a paper fade); the play screen is tighter (shorter share line and legend, smaller cards); stamps that overflowed their cards and seats; the earnings labels; a judgment sentence with two *and*s; pronouns for runners, clients and judges made neutral; the preview moved into the picture as pencilled notes on the sharp portraits, so that the control (the bench) and what it changes are on screen together.
+- Self-review from the screenshots: the start screen states the aim in its own line, after three typed acts; the top of the judgment states the finding in words (*Every year you seated half a court, the town turned sharper*, or the other two headlines); on each play screen the top line says what to do now and the year of six. The look (laid paper, Caslon and typewriter, rubber stamps, pink tape, red seal) is unlike any game in the README table.
+- Session length: an estimate of four to six minutes; nobody has timed it.
