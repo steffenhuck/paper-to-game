@@ -16,6 +16,7 @@ const path = require('path');
   await shot('start'); await noHScroll('start');
   await page.click('#begin'); await page.waitForTimeout(300);
   await shot('town1-choose'); await noHScroll('town1');
+  { const r = await page.evaluate(() => { const g = document.getElementById('go').getBoundingClientRect(), p = document.getElementById('pic').getBoundingClientRect(); return { goBottom: g.bottom, picTop: p.top }; }); console.log('control and picture on one screen: button bottom ' + Math.round(r.goBottom) + 'px, picture top ' + Math.round(r.picTop) + 'px'); if (r.goBottom > 700 || r.picTop < 0) errors.push('control and picture not on one 380x700 screen'); }
   const plan = [8, 12, 12, 14, 25, 0, 10];
   const setPay = async n => { await page.$eval('#pay', (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, String(n)); };
   for (let i = 0; i < 7; i++) {
@@ -23,6 +24,7 @@ const path = require('path');
     console.log('TOWN ' + (i + 1) + ': ' + where.trim() + ' / ' + todo.trim() + ' / ' + (await page.textContent('#mood')).trim() + ' / ' + (await page.textContent('#courts')).trim());
     await setPay(plan[i]);
     if (i === 1) { await shot('town2-pay12'); }
+    if (i === 0) { await shot('town1-choose-paid'); }
     if (i === 3) { await shot('town4-pay14'); }
     if (i === 2) { // open help mid-play and return
       await page.click('#play .q'); await page.waitForTimeout(200); await shot('help', true);

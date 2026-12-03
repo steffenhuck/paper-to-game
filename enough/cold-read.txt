@@ -1,0 +1,93 @@
+COLD READ 1 — a fresh agent, given the built HTML and nothing else, playing at 380 × 700 with How to play closed. Its report in full, then what was changed.
+
+COLD PLAY REPORT - "ENOUGH TO TIP" (game.html, 380x700 viewport, Playwright/Chromium)
+Screenshots: shots/001-063 in this folder. Running notes written during play: notes.txt.
+
+=== 1. START SCREEN (shot 001) ===
+In one sentence, from the start screen alone: I am going to pay a small number of people in each of seven towns to march on day one so that the protest tips and the town is "taken for the Marshal", spending as few coins as possible.
+What was unclear on it: who "the Marshal" is (never explained anywhere); what "taking a town" means in practice; whether the row of little figures under the title (black then red) is decoration or a meter (it turned out to be a preview of the town row). The bullets ("who wants the government gone, how much the town cares, what its courts do to a marcher who fails") made sense only after I saw the three cards on the town screen.
+
+=== 2. PRESSES ===
+Town screen layout (shot 002): header "PAY THE DAY-ONE CROWD", "CLEARED 0" top right with a "?" button (not opened). Three cards: THE TOWN (e.g. "CARES LITTLE, feelings 1 : fear 19"), ITS COURTS ("SOFT, a marcher who fails: 20 days in a cell"), THE MARSHAL ("100 DAYS for anyone at home if the march wins"). An empty box "THE SQUARE - WHO MARCHES". A row of 30 figures, 20 black ("want the government kept") 10 red ("want it gone"), captioned "AT HOME - THE TOWN, SORTED BY WHAT EACH ONE WANTS", with a "FEAR LINE" triangle parked at the far right. A paragraph: "NOBODY IS MARCHING. Each person weighs their own wish against two fears: the courts if the march fails, the Marshal if it wins. Pay some to march on day one; from day two everyone decides for themselves." Slider 0-30; at 0 the button says "PAY NOBODY - WATCH THE TOWN", otherwise "MARCH - N COINS". Moving the slider only changes the number in the square's corner and on the button; nothing shows who would be paid or where the fear line would go.
+
+PRESS 1 - Town 1 (cares little 1:19, courts soft 20 days, Marshal 100 days). Slider defaulted to 8.
+ Before: I reasoned the Marshal's 100 days is five times the courts' 20 and the town barely cares about its wishes, so if a march looks at all likely to win, staying home is the scarier option and people should pile in. I expected a cascade from a small seed and chose 5 (below the default) hoping to win cheaply.
+ After (shots 007-012): Day 1 "Your 5 marched, the keenest first" (the 5 rightmost reds went up). Day 2 "Crowd yesterday 5 OF 30. Marching risks about 17 days, staying about 17. The fears balance; everyone right of the line marches: 10" (the fear line jumped to the black/red boundary). Day 3 "Marching risks about 13 days, staying about 33 ... the line is off the left end: everyone marches: 30." Day 4 holds. "TOWN TAKEN - +25. The Marshal pays 30; you paid 5: +25 COINS. 20 of the thirty marched against their own wish, out of fear of the Marshal." CLEARED 0 -> 25.
+ Expected? Mostly yes. Surprises: CLEARED is a coin count, not a count of towns (I had read it as towns cleared); the payout rule (Marshal pays 30 per town, minus what you paid) was only revealed here; the "days risked" numbers made "feelings 1 : fear 19" and the fear line comprehensible for the first time.
+
+PRESS 2 - Town 2 (cares some 5:15, courts soft 20, Marshal 100). Slider now defaulted to 0.
+ Before: the fears are identical to town 1 and the town cares more, so the reds should be keener; the button "PAY NOBODY - WATCH THE TOWN" read to me like a free look. I chose 0, expecting either nothing to move (and then to bid for real) or a few reds to go on their own and cascade. Hoping for a free +30.
+ After (shots 014-017): Day 2 "Crowd yesterday 0 OF 30. Marching risks about 20 days, staying about 0. Fear pushes toward home; the line is off the right end: nobody marches: 0." Header "NOTHING MOVED". "DAY 2: NOBODY IN THE SQUARE. THE CROWD MELTED AWAY. Nothing moved and nothing was spent. 10 who want the government gone stayed home out of fear of the courts." Then "NEXT TOWN - 3 OF 7" - no second try.
+ Expected? Half. I had not understood that "watch the town" ends the town; I forfeited it. Also learned: with an empty square, staying home risks 0 days, so nobody ever starts unpaid (in a town like this). "The crowd melted away" is an odd phrase when there never was a crowd. The end screen later told me 2 would have been enough here.
+
+PRESS 3 - Town 3 (cares little 1:19, courts HARD 80 days, Marshal 100). THE PRESS I HAD TO THINK ABOUT.
+ Before: from town 1's numbers I worked out the rule: chance the march wins = crowd/30; marching risks courts x (1 - crowd/30) days; staying risks 100 x crowd/30. With courts at 80 the fears balance at about 13-14 marchers, and at balance only the 10 reds go, after which the crowd would shrink. In town 1 a 20-day gap in favour of marching threw the line off the left end, so I wanted a gap of about 20: 17 paid gives marching ~35 vs staying ~57. Chose 17, expecting everyone to march on day 2 and +13. Worried that a failure would cost me the 17 (nothing on screen said what failure costs).
+ After (shots 020-024): Day 2 "Marching risks about 35 days, staying about 57 ... the line is off the left end: everyone marches: 30." TOWN TAKEN +13, CLEARED 25 -> 38. Exactly as predicted (the numbers matched my arithmetic). No feedback on whether 15 or 16 would have done; end screen later said 14.
+
+PRESS 4 - Town 4 (cares some 8:12, courts hard 80, Marshal 100). Felt different: wishes now carry real weight.
+ Before: the 20 blacks want the government kept and their wish now pulls against marching, so a 22-day gap might not drag the line all the way left; I also did not know whether a town counts as taken with fewer than 30 in the square. Chose 18 (one more than last time) as insurance; expected +12.
+ After (shots 027-033): a slow creep instead of a jump: 18 -> 19 -> 21 -> 25 -> 30, taken on day 6, +12, CLEARED 38 -> 50. Win as hoped but the shape surprised me: the crowd only needs to grow by one each day and it snowballs. End screen said 18 was exactly enough, so I was lucky rather than clever.
+
+PRESS 5 - Town 5 (cares a lot 12:8, courts hard 80, Marshal 100). Felt different: wishes outweigh fear.
+ Before: I feared the blacks would hold back and the crowd would stall below 30, and I had no idea what a stalled crowd meant. Chose 20 (a ~40-day gap on day 2) as insurance, expecting a strong creep and +10.
+ After (shots 036-044): Day 2 "Crowd yesterday 20 OF 30. Marching risks about 27 days, staying about 67. Fear pushes toward the square; everyone right of the line marches: 15." Five of the people I had paid went home even though fear pushed toward the square by 40 days. Then 15 -> 11 -> 8 -> 6 -> 4 -> 3 -> 2 -> 1 -> 0 over 11 days (about 11 seconds). "CROWD MELTED - -20. Your 20 go to the cells for 80 days each: -20 COINS. 10 who want the government gone stayed home out of fear of the courts. They went home one by one: each who left made the march look weaker, so the next feared the courts more." CLEARED 50 -> 30.
+ Expected? No. This is where I learned (a) failure costs every coin paid, and (b) paying someone does not keep them in the square past day one: paid blacks walk off whenever their wish beats the fear gap. The right move was to pay nobody; the end screen confirms "no crowd holds: all go home". The sentence "10 who want the government gone stayed home" is slightly off: they marched and then left.
+
+PRESS 6 - Town 6 (cares about nothing but politics 17:3, courts soft 20, Marshal 100). A deliberate zero.
+ Before: after town 5 I believed any coin spent on a black is burned here, and the 10 reds will either march on their own wish or not at all. Chose 0, expecting either the reds to march alone and hold at 10 (and then find out what that means) or nothing to move at no cost.
+ After (shots 046-051): Day 2 "Crowd yesterday 0 OF 30 ... Fear pushes toward home; everyone right of the line marches: 9" - the first time anyone went unpaid from an empty square. Day 3: 11. Day 4: 11, "the crowd holds". Then header "DIE: HELD - +0": "THE CROWD STOOD STILL AT 11 OF 30. Nobody joined, nobody left. A crowd of 11 in 30 takes the town 11 times in 30, so a thirty-face die is rolled: it shows 14, above 11: THE TOWN HOLDS. Nothing was spent. Nobody in the square or at home is there out of fear: the 11 are the ten who want the government gone, and one more."
+ Expected? The crowd of 11 yes; the die roll no. The first five towns were fully deterministic and nothing on any screen had mentioned chance. I read "DIE: HELD" as a command ("die!") for a second before parsing it as dice. I still don't know what a won roll would have paid, or what a lost roll costs if you had paid people.
+
+PRESS 7 - Town 7 (cares some 6:14, courts middling 40, Marshal 100).
+ Before: fear outweighs wish here, so paid blacks should stay while the gap favours the square and the creep of town 4 should work; fears balance near 9, so 12 paid gives a 16-day gap on day 2. Chose 12 expecting a creep to 30 and +18.
+ After (shots 055-060): 12 -> 17 -> 28 -> 30, taken day 5, +18, CLEARED 30 -> 48. As hoped. End screen said 8 would have been enough.
+
+=== 3. END SCREEN (shots 061 full page, 062-063) ===
+"THE RECKONING - FOUR TOWNS FELL. You cleared 48 coins over seven towns. The best any plotter can do is about 114: the smallest crowd that tips, in each town that tips, and nobody where none does." Red line: "THE MARSHAL KEEPS MOST OF WHAT YOU CLEARED FOR HIS OWN CELLS." Banner: "A TOWN THAT CARES IS EASIER TO TIP UNDER SOFT COURTS, AND HARDER, THEN IMPOSSIBLE, UNDER HARD ONES." Then a boxed essay: "Now turn it round. In this model the crowd a plotter needs is how safe a town is. With soft courts, the town was safest when nobody cared about politics, and in danger the moment people started to: two were enough where five had been, and a little more caring would have set it marching on its own. With hard courts it ran the other way: the more the town cared, the bigger the crowd it took, until no crowd at all could hold. And when people cared about nothing but politics, courts and crowds stopped mattering: the ten who wanted the government gone marched, one more joined, and the rest stayed home whatever you paid. The paper says it in its own words: a rise in how much citizens care about politics threatens a democracy whose safeguards are weak and protects one whose safeguards are strong. The people who tip a town are not the ones who want it tipped; they are the ones acting against their own wish out of fear, and caring more is what frees them to do what they wanted all along."
+Then "THE MAP YOU DREW: THE CROWD THAT WAS ENOUGH, AND THE CROWD YOU PAID", a bar chart 0-30 with one row per town: 1 SOFT cares little: 5 enough, you paid 5 taken. 2 SOFT cares some: 2 enough, you paid 0 melted. 3 HARD cares little: 14 enough, you paid 17 taken. 4 HARD cares some: 18 enough, you paid 18 taken. 5 HARD cares a lot: "no crowd holds: all go home", you paid 20 melted. 6 SOFT cares nothing but politics: "11 march on their own, whatever is paid", you paid 0 held. 7 MIDDLING cares some: 8 enough, you paid 12 taken. Below: PLAY AGAIN, About, How to play, "die seed 82426 - the same seed rolls the same die", "steffen huck". Page height 1397px, scrolls vertically only.
+
+=== 4. ANSWERS FROM PLAY ALONE ===
+What was I trying to do? Seed a protest in each town with the fewest paid marchers that still makes everybody else join, because the Marshal pays 30 for a town where the whole square fills, and every coin I paid is lost whether the march wins or melts.
+Where did each gain/loss come from? +25, +13, +12, +18: the Marshal's 30 minus what I paid, when all 30 ended up in the square (towns 1, 3, 4, 7). 0 in towns 2 and 6: nothing spent, nothing won (town 2 nobody moved; town 6 the crowd stood still at 11 and a 30-sided die rolled 14 > 11). -20 in town 5: my 20 paid marchers all went home one by one and "go to the cells", so I lost the whole stake. Final 48.
+Was there a press I had to think about? Town 3 (hard courts, 80 days): I had to reverse-engineer the days-risked formula from town 1 to pick 17. Town 5 was the one I got wrong by thinking too little about what "cares a lot" does to paid people.
+What did the game find out, in one sentence? How much a town cares about politics cuts both ways: under soft courts caring makes it tip more easily, under hard courts caring makes it harder and finally impossible to tip, because the people who actually tip a town are those marching against their wish out of fear of the Marshal.
+
+Surprises, in order (screen in brackets):
+ - [Start] "The Marshal" is never introduced; I only inferred from "100 days for anyone at home if the march wins" that he punishes stay-at-homes and from the town-taken text that he pays the plotter.
+ - [Town 1 bid screen] "feelings 1 : fear 19" - a ratio of what to what? Only the day-2 text ("marching risks about 17 days, staying about 17") made it half-clear; I still cannot say what the units of "feelings" are.
+ - [Town 1 bid screen] The FEAR LINE triangle parked at the far right edge with no explanation; it only made sense once it moved on day 2.
+ - [Town 1 bid screen] The slider gives no preview of who gets paid or where the line would land; only after pressing did "the keenest first" tell me the reds go first.
+ - [Town 1 bid screen] "CLEARED 0" - I read it as towns cleared; it is net coins.
+ - [Town 1 result] The payout rule (Marshal pays 30; you paid N) appears only after the first win.
+ - [Town 2 bid screen] Slider default changed from 8 (town 1) to 0 (all later towns), and "PAY NOBODY - WATCH THE TOWN" reads like a free preview but ends the town.
+ - [Town 2 result] "THE CROWD MELTED AWAY" when no crowd ever formed.
+ - [Town 5 day 2] Paid people left the square on day 2 even though "fear pushes toward the square" by 40 days - the single thing I most wish the game had warned me about: a coin buys one day, not loyalty.
+ - [Town 5 result] What failure costs (all of your stake, framed as "your 20 go to the cells") appears only when it happens.
+ - [Town 5 result] "10 who want the government gone stayed home out of fear of the courts" - they did not stay home, they marched and left.
+ - [Town 6 result] A thirty-sided die appears for the first time in town 6; nothing before mentioned chance. Header "DIE: HELD - +0" is cryptic at a glance.
+ - [Town 6 result] Unknown what a won roll pays or what a lost roll costs when coins were paid.
+ - [End screen] "The best any plotter can do is about 114" - I could only partly reconstruct that (25+28+16+12+0+?+22 = 103 plus something for town 6), so the "about" and the die make it fuzzy. The map row for town 6 says "11 march on their own, whatever is paid" but my roll lost, and the row doesn't say what the die would have paid.
+ - [End screen] "die seed 82426 - the same seed rolls the same die" is developer-speak; a stranger does not know what to do with it.
+ - [All town screens] Blacks and reds in exactly the same 20/10 split in every town; I kept expecting the split to change and it never did, which made the "sorted by what each one wants" row feel static.
+
+=== 5. LAYOUT / BROKEN THINGS AT 380px ===
+ - No horizontal scroll anywhere (scrollWidth == clientWidth == 380 on every screen).
+ - [End screen, shots 061/063] The label "you paid 20 - melted" on the town 5 bar is clipped at the right edge: it reads "you paid 20 - melte". The bar runs to 30 PAID at the right margin so there is no room for the label.
+ - [Every day screen with a big crowd, e.g. shots 020, 029, 037] The large "DAY N" label in the square overlaps the right-hand figure icons; readable but it sits on top of them.
+ - [Town 6 result, shot 051] The fear line's dotted vertical line runs through the word "WHAT" in the "AT HOME - THE TOWN, SORTED BY WHAT EACH ONE WANTS" caption.
+ - [Town 1 result, shot 012] When the line is "off the left end" a small red sliver and the "FEAR LINE" label float at the left margin above an otherwise empty at-home row; odd but not broken.
+ - [Town 6 bid screen, shot 045] The long label "CARES ABOUT NOTHING BUT POLITICS" wraps to three lines in its card and pushes the ratio down; fits, no clipping.
+ - Browser console: one "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED" at load (probably a web font or similar external fetch; the page rendered fine with whatever it fell back to). No JavaScript errors.
+ - Pacing: each day advances by itself about once a second; a melting town takes 11 seconds to watch with nothing to do, a win 4-6 seconds. No skip button.
+
+=== WHAT WAS CHANGED AFTER COLD READ 1 ===
+Surprises about the world (the outcome the paper found) were left as they are: the reader's one-sentence finding is the paper's, and town 3 was the press it had to think about.
+Surprises about rules were fixed on the screen where they happened:
+- Start screen: the Marshal is introduced (wants the towns, pays 30 a town), the price of a marcher, what a failed marcher costs, and that paid people decide for themselves from day two.
+- Town screen, top: "Coins" instead of "Cleared"; the Marshal card says "pays 30 a town"; the mood card says "wishes weigh 1, fears weigh 19" instead of a bare ratio.
+- Town screen, before the move: the slider previews the day-one crowd in the picture (the paid step into the square as it is dragged); the fear line is parked at the nobody end with its label; the text says "One move per town", that everyone decides for themselves from day two paid or not, and names the three kinds of outcome (all thirty, empty, standstill with a die).
+- The slider starts at 0 in every town; the button at 0 says "Pay nobody · the town runs alone".
+- Results: "nobody came to the square" when nobody was paid, instead of "the crowd melted away"; "are at home out of fear of the courts" instead of "stayed home"; "Die rolled: taken/held" instead of "Die: held".
+- End screen: the best total says the die town is counted at its odds; the map row for the own-crowd town says "11 chances in 30"; the seed line says what to do with the seed.
+- Layout: the DAY label moved above the square so it no longer sits on figures; the dotted line stops above the caption; the clipped "you paid 20 · melted" label anchors left of its marker; the row caption shortened; the play screen tightened so the picture and the March button share one 380 × 700 screen (checked by the session script).
+- Pacing: a day is 0.95 s instead of 1.05 s.

@@ -45,23 +45,23 @@ footer.sig a{color:var(--ochre);text-decoration:none}
 .top{display:flex;align-items:flex-start;gap:8px}
 .top .lft{flex:1;min-width:0}
 #where{font-size:12px}
-#todo{font-size:21px;margin-top:3px}
+#todo{font-size:20px;margin-top:3px}
 #todo.ok{color:var(--red)}
 .purse{text-align:right;flex:none}
 .purse b{display:block;font-family:"Osw";font-weight:700;font-size:26px;line-height:1}
 .cond{display:flex;gap:4px;margin:8px -2px 0}
-.cond div{flex:1;background:var(--paper2);padding:5px 6px 6px;min-width:0;border-top:3px solid var(--ink)}
+.cond div{flex:1;background:var(--paper2);padding:4px 6px 5px;min-width:0;border-top:3px solid var(--ink)}
 .cond div.r{border-top-color:var(--red)}
 .cond .cap{display:block;margin-bottom:2px}
 .cond b{display:block;font-family:"Osw";font-weight:700;font-size:15px;line-height:1.1;text-transform:uppercase}
-.cond small{display:block;font-size:12.5px;line-height:1.15;margin-top:2px;color:var(--ink)}
+.cond small{display:block;font-size:12px;line-height:1.15;margin-top:2px;color:var(--ink)}
 #pic{display:block;width:100%;height:auto;margin-top:6px;flex:none;background:var(--paper);border-bottom:2px solid var(--ink)}
-#said{font-size:15px;line-height:1.28;margin:7px 0 0;min-height:58px}
+#said{font-size:14.5px;line-height:1.26;margin:6px 0 0;min-height:54px}
 #said b{font-family:"Osw";font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:15.5px}
-#ctl{margin-top:auto;padding-top:8px}
+#ctl{margin-top:auto;padding-top:4px}
 #paylbl{font-family:"Osw";font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.03em;text-align:center;margin:0 0 4px}
 #paylbl em{font-style:normal;color:var(--red)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--red) 0 var(--pct,0%),var(--ink) var(--pct,0%) 100%)}
 input[type=range]::-moz-range-track{height:8px;background:var(--ink)}
 input[type=range]::-moz-range-progress{height:8px;background:var(--red)}
@@ -109,8 +109,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:28px;background:var(--red)
   </div>
   <div class="acts">
     <p>Look at a town: who wants the government gone, how much the town cares, and what its courts do to a marcher who fails.</p>
-    <p>Pay some of its people to march on day one.</p>
-    <p>Watch who joins them and who goes home.</p>
+    <p>Pay some of its people to march on day one, one coin each. From day two they decide for themselves like everyone else.</p>
+    <p>Watch who joins them and who goes home. The Marshal, who wants the towns, pays 30 coins for each one taken; a marcher who fails goes to the cells and your coin is gone.</p>
   </div>
   <div class="band red">Take each town for the Marshal, paying as few marchers as it takes.</div>
   <button class="slab" id="begin">Begin · town 1 of 7</button>
@@ -122,29 +122,29 @@ input[type=range]::-moz-range-thumb{width:24px;height:28px;background:var(--red)
 <section id="play" class="screen">
   <div class="top">
     <div class="lft"><div id="where" class="cap">Town 1 of 7</div><div id="todo" class="d">Pay the day-one crowd</div></div>
-    <div class="purse"><span class="cap">Cleared</span><b id="purse">0</b></div>
+    <div class="purse"><span class="cap">Coins</span><b id="purse">0</b></div>
     <button class="q" data-ov="help" aria-label="How to play">?</button>
   </div>
   <div class="cond">
-    <div><span class="cap">The town</span><b id="mood">cares little</b><small id="moodp">about politics · feelings 1 : fear 19</small></div>
-    <div><span class="cap">Its courts</span><b id="courts">soft</b><small id="courtsp">a marcher who fails: 20 days in a cell</small></div>
-    <div class="r"><span class="cap">The Marshal</span><b>100 days</b><small>for anyone at home if the march wins</small></div>
+    <div><span class="cap">The town</span><b id="mood">cares little</b><small id="moodp">wishes weigh 1, fears weigh 19</small></div>
+    <div><span class="cap">Its courts</span><b id="courts">soft</b><small id="courtsp">a failed marcher: 20 days in a cell</small></div>
+    <div class="r"><span class="cap">The Marshal</span><b>100 days</b><small>for staying home if the march wins · pays 30 a town</small></div>
   </div>
-  <svg id="pic" viewBox="0 0 360 262" aria-label="the town">
+  <svg id="pic" viewBox="0 0 360 248" aria-label="the town">
     <defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#17150F"/><stop offset=".66" stop-color="#17150F"/><stop offset=".67" stop-color="#C8201A"/><stop offset="1" stop-color="#C8201A"/></linearGradient></defs>
-    <rect id="sqbg" x="0" y="14" width="360" height="98" fill="#E4D6B2"/>
-    <text x="6" y="27" class="cap" font-family="Osw" font-size="11" letter-spacing="1.6" fill="#8A7340">THE SQUARE · who marches</text>
-    <text id="dayt" x="354" y="40" text-anchor="end" font-family="Osw" font-weight="700" font-size="26" fill="#17150F"></text>
+    <text id="dayt" x="354" y="22" text-anchor="end" font-family="Osw" font-weight="700" font-size="24" fill="#17150F"></text>
+    <rect id="sqbg" x="0" y="28" width="360" height="82" fill="#E4D6B2"/>
+    <text x="6" y="41" class="cap" font-family="Osw" font-size="11" letter-spacing="1.6" fill="#8A7340">THE SQUARE · who marches</text>
     <text id="cnt" x="354" y="104" text-anchor="end" font-family="Osw" font-weight="700" font-size="15" fill="#C8201A"></text>
-    <text x="6" y="226" class="cap" font-family="Osw" font-size="11" letter-spacing="1.6" fill="#8A7340">AT HOME · the town, sorted by what each one wants</text>
-    <rect x="6" y="244" width="348" height="6" fill="url(#gr)"/>
-    <text x="6" y="259" font-family="Bar" font-size="11.5" fill="#17150F">want the government kept</text>
-    <text x="354" y="259" text-anchor="end" font-family="Bar" font-size="11.5" fill="#C8201A">want it gone</text>
+    <text x="6" y="213" class="cap" font-family="Osw" font-size="10.5" letter-spacing="1.4" fill="#8A7340">AT HOME · the same thirty, sorted by wish</text>
+    <rect x="6" y="230" width="348" height="6" fill="url(#gr)"/>
+    <text x="6" y="245" font-family="Bar" font-size="11.5" fill="#17150F">want the government kept</text>
+    <text x="354" y="245" text-anchor="end" font-family="Bar" font-size="11.5" fill="#C8201A">want it gone</text>
     <g id="figs"></g>
     <g id="wedge" style="transition:transform .45s ease">
-      <polygon points="-9,118 9,118 0,138" fill="#C8201A"/>
-      <line x1="0" y1="138" x2="0" y2="240" stroke="#C8201A" stroke-width="2" stroke-dasharray="3 3"/>
-      <text id="wlbl" x="0" y="150" text-anchor="middle" font-family="Osw" font-weight="700" font-size="10.5" letter-spacing="1" fill="#C8201A">FEAR LINE</text>
+      <polygon points="-9,114 9,114 0,132" fill="#C8201A"/>
+      <line x1="0" y1="132" x2="0" y2="200" stroke="#C8201A" stroke-width="2" stroke-dasharray="3 3"/>
+      <text id="wlbl" x="0" y="144" text-anchor="middle" font-family="Osw" font-weight="700" font-size="10.5" letter-spacing="1" fill="#C8201A">FEAR LINE</text>
     </g>
   </svg>
   <div id="said"></div>
@@ -190,18 +190,18 @@ input[type=range]::-moz-range-thumb{width:24px;height:28px;background:var(--red)
     <li><b>Fear of the courts.</b> If they march and the march fails, the town's courts give them days in a cell: soft courts 20 days, middling 40, hard 80.</li>
     <li><b>Fear of the Marshal.</b> If they stay home and the march wins, the Marshal gives them 100 days.</li>
   </ul>
-  <p>How much the wish counts against the fears is the town's mood: <b>feelings 1 : fear 19</b> means the town cares little about politics and fear decides almost everything; <b>feelings 17 : fear 3</b> means the town cares about nothing but politics and wishes decide almost everything.</p>
+  <p>How much the wish counts against the fears is the town's mood: <b>wishes weigh 1, fears weigh 19</b> means the town cares little about politics and fear decides almost everything; <b>wishes weigh 17, fears weigh 3</b> means the town cares about nothing but politics and wishes decide almost everything.</p>
   <h3>The fear line</h3>
   <p>A march is as likely to win as it is big: a crowd of 6 in 30 wins 6 times in 30. So the bigger yesterday's crowd, the smaller the risk of marching (the courts are less likely to win) and the bigger the risk of staying home (the Marshal is more likely to win). The red fear line shows where the two fears, weighed against wishes, split the row: everyone to its right marches today, everyone to its left stays home. The ledger under the picture shows the two risks for yesterday's crowd, in days.</p>
   <h3>Your move</h3>
-  <p>Drag the slider to choose how many to pay to march on day one. You pay the keenest first, one coin each. Press <b>March</b>. From day two, everyone, paid or not, decides for themselves by the fear line. The days run until the crowd stops changing.</p>
+  <p>Drag the slider to choose how many to pay to march on day one; the people you would pay step into the square as you drag. You pay the keenest first, one coin each. Press <b>March</b>. From day two, everyone, paid or not, decides for themselves by the fear line. The days run until the crowd stops changing.</p>
   <h3>What can happen</h3>
   <ul>
     <li><b>Thirty in the square:</b> the town is taken. The Marshal pays 30 coins; you keep 30 minus what you paid.</li>
     <li><b>Nobody in the square:</b> the crowd melted away. The marchers you paid go to the cells, and the coins are gone.</li>
     <li><b>The crowd stands still:</b> nobody joins, nobody leaves. A crowd of 17 in 30 takes the town 17 times in 30, so a die with thirty faces is rolled: a face of 17 or less takes the town.</li>
   </ul>
-  <p>Paying nobody is a move: press <b>Pay nobody · watch the town</b> and see what the town does on its own.</p>
+  <p>Paying nobody is a move too: press <b>Pay nobody · the town runs alone</b> and see what the town does by itself. One move per town; the next town follows.</p>
   <h3>The end</h3>
   <p>Seven towns, one move each, no retry. The reckoning compares what you cleared with the best any plotter can do, and shows for every town the crowd that was enough beside the crowd you paid.</p>
   <div class="back" style="margin-top:14px"><button class="slab" data-close="help">Back to the game</button></div>
@@ -422,7 +422,7 @@ if (typeof module !== 'undefined') module.exports = {
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var N=CONFIG.N, towns=CONFIG.towns, vals=values(N);
-var X0=14, X1=346, FIG_W=7, SQ_Y=56, HOME_Y=192;   // layout only
+var X0=14, X1=346, FIG_W=7, SQ_Y=68, HOME_Y=180;   // layout only
 function xOf(j){return X0+(X1-X0)*(j+0.5)/N;}
 function xVal(e){var lo=CONFIG.valueLo,hi=CONFIG.valueHi; var t=(e-lo)/(hi-lo); if(t<0)t=0; if(t>1)t=1; return X0+(X1-X0)*t;}
 var seed=(function(){var m=/s=(\d+)/.exec(location.hash); return m?parseInt(m[1],10):(Date.now()%100000);})();
@@ -470,13 +470,13 @@ function setupTown(){
   $('todo').textContent='Pay the day-one crowd'; $('todo').classList.remove('ok');
   $('purse').textContent=coins;
   $('mood').textContent=moodWord(t.sigma).replace(' about politics','').replace(' but politics',' but politics');
-  $('moodp').textContent='feelings '+fp.feelings+' : fear '+fp.fear;
+  $('moodp').textContent='wishes weigh '+fp.feelings+', fears weigh '+fp.fear;
   $('courts').textContent=courtsWord(t.rhoD).replace(' courts','');
-  $('courtsp').textContent='a marcher who fails: '+days(t.rhoD)+' days in a cell';
+  $('courtsp').textContent='a failed marcher: '+days(t.rhoD)+' days in a cell';
   $('dayt').textContent=''; $('cnt').textContent='';
-  placeFigs(null,null); setWedge(null,'');
-  $('said').innerHTML='<b>Nobody is marching.</b> Each person weighs their own wish against two fears: the courts if the march fails, the Marshal if it wins. Pay some to march on day one; from day two everyone decides for themselves.';
-  $('pay').value=ti===0?8:0; $('pay').disabled=false; onPay();
+  placeFigs(null,null); setWedge(Infinity,'FEAR LINE');
+  $('said').innerHTML='<b>One move per town.</b> Each night everyone weighs their wish against the two fears and the red line moves: everyone right of it marches next day, paid or not. All thirty in the square takes the town; an empty square loses it; a standstill rolls a die at its own odds.';
+  $('pay').value=0; $('pay').disabled=false; onPay();
   $('go').style.display='block'; $('next').style.display='none'; $('sl').style.display='block';
   $('pic').scrollIntoView&&window.scrollTo(0,0);
 }
@@ -484,10 +484,10 @@ function onPay(){
   var n=parseInt($('pay').value,10);
   $('pay').style.setProperty('--pct',(n/N*100)+'%');
   $('paylbl').innerHTML=n===0?'Pay <em>nobody</em>':'Pay <em>'+n+'</em> to march on day one';
-  $('go').textContent=n===0?'Pay nobody · watch the town':'March · '+(n*CONFIG.price)+' coin'+(n===1?'':'s');
+  $('go').textContent=n===0?'Pay nobody · the town runs alone':'March · '+(n*CONFIG.price)+' coin'+(n===1?'':'s');
   var paid=[]; for(var j=0;j<N;j++) paid.push(j>=N-n);
-  var f=$('figs').children; for(var k=0;k<N;k++) f[k].querySelector('.band').setAttribute('opacity',paid[k]?'1':'0');
-  $('cnt').textContent=n?n+' paid':'';
+  placeFigs(paid,paid);
+  $('cnt').textContent=n?n+' paid for day one':'';
 }
 $('pay').addEventListener('input',onPay);
 $('pay').addEventListener('change',onPay);
@@ -508,7 +508,7 @@ function go(){
   var n=parseInt($('pay').value,10), t=towns[ti];
   $('pay').disabled=true; $('go').style.display='none'; $('sl').style.display='none';
   var cas=cascade(n,t), paid=cas.days[0].who;
-  var D=cas.days, step=1050;
+  var D=cas.days, step=950;
   $('dayt').textContent='DAY 1'; $('todo').textContent='Day one: your crowd marches';
   placeFigs(paid,paid); $('cnt').textContent=n+' in the square';
   $('said').innerHTML='<b>Day 1.</b> '+(n?('Your '+n+' marched'+(n===1?'':', the keenest first')+'. Tonight everyone looks at the crowd and weighs tomorrow.'):'You paid nobody. Tonight everyone looks at an empty square and weighs tomorrow.');
@@ -532,14 +532,14 @@ function finish(cas,n,paid){
     if(cas.fearMarchers>0) s+=' '+cas.fearMarchers+' of the thirty marched against their own wish, out of fear of the Marshal.';
     $('todo').textContent='Town taken · '+(book.net>=0?'+':'')+book.net;
   } else if(cas.status==='melted'){
-    s='<b>Day '+dayN+': nobody in the square. The crowd melted away.</b>'+(n?' Your '+n+' go to the cells for '+days(t.rhoD)+' days each: <b>−'+book.paid+' coins</b>.':' Nothing moved and nothing was spent.');
-    if(cas.fearStayers>0) s+=' '+cas.fearStayers+' who want the government gone stayed home out of fear of the courts.';
+    s=(n?'<b>Day '+dayN+': nobody in the square. The crowd melted away.</b> Your '+n+' go to the cells for '+days(t.rhoD)+' days each: <b>−'+book.paid+' coins</b>.':'<b>Day '+dayN+': nobody came to the square.</b> Nothing moved and nothing was spent.');
+    if(cas.fearStayers>0) s+=' '+cas.fearStayers+' who want the government gone are at home out of fear of the courts.';
     if(n>=10&&cas.days.length>5) s+=' They went home one by one: each who left made the march look weaker, so the next feared the courts more.';
-    $('todo').textContent=n?'Crowd melted · −'+book.paid:'Nothing moved';
+    $('todo').textContent=n?'Crowd melted · −'+book.paid:'Nobody came · 0';
   } else {
     s='<b>Day '+dayN+': the crowd stood still at '+cas.final+' of 30.</b> Nobody joined, nobody left. A crowd of '+cas.final+' in 30 takes the town '+cas.final+' times in 30, so a thirty-face die is rolled: it shows <b>'+face+'</b>, '+(res.success?'within '+cas.final+': <b>the town is taken.</b>':'above '+cas.final+': <b>the town holds.</b>')+' '+(res.success?'The Marshal pays '+CONFIG.fee+'; you paid '+book.paid+': <b>'+(book.net>=0?'+':'')+book.net+' coins</b>.':(n?'Your '+n+' go to the cells: <b>−'+book.paid+' coins</b>.':'Nothing was spent.'));
     if(cas.final===ownCrowd(t)&&cas.fearMarchers+cas.fearStayers<=1) s+=' Nobody in the square or at home is there out of fear: the '+cas.final+' are the ten who want the government gone, and one more.';
-    $('todo').textContent=(res.success?'Die: taken · ':'Die: held · ')+(book.net>=0?'+':'')+book.net;
+    $('todo').textContent=(res.success?'Die rolled: taken · ':'Die rolled: held · ')+(book.net>=0?'+':'')+book.net;
   }
   $('todo').classList.add('ok');
   $('said').innerHTML=s;
@@ -557,10 +557,10 @@ $('again').addEventListener('click',function(){ seed=(seed*7+13)%100000; startGa
 function ending(){
   var fell=results.filter(function(r){return r.success;}).length, best=bestTotal();
   $('verd').textContent=(fell===0?'No town fell':fell===1?'One town fell':words(fell).charAt(0).toUpperCase()+words(fell).slice(1)+' towns fell');
-  $('verd2').innerHTML='You cleared <b>'+coins+' coins</b> over seven towns. The best any plotter can do is about <b>'+Math.round(best)+'</b>: the smallest crowd that tips, in each town that tips, and nobody where none does.';
+  $('verd2').innerHTML='You cleared <b>'+coins+' coins</b> over seven towns. The best any plotter can do is about <b>'+Math.round(best)+'</b>: the smallest crowd that tips, in each town that tips, nobody where none does, and the die town counted at its odds.';
   $('fate').textContent=fate(coins,best);
   $('turn').innerHTML='<p><b>Now turn it round.</b> In this model the crowd a plotter needs is how safe a town is. With soft courts, the town was safest when nobody cared about politics, and in danger the moment people started to: two were enough where five had been, and a little more caring would have set it marching on its own. With hard courts it ran the other way: the more the town cared, the bigger the crowd it took, until no crowd at all could hold. And when people cared about nothing but politics, courts and crowds stopped mattering: the ten who wanted the government gone marched, one more joined, and the rest stayed home whatever you paid.</p><p>The paper says it in its own words: a rise in how much citizens care about politics threatens a democracy whose safeguards are weak and protects one whose safeguards are strong. The people who tip a town are not the ones who want it tipped; they are the ones acting against their own wish out of fear, and caring more is what frees them to do what they wanted all along.</p>';
-  drawMap(); $('seedn').textContent='die seed '+seed+' · the same seed rolls the same die';
+  drawMap(); $('seedn').textContent='The die was rolled from seed '+seed+'. Add #s='+seed+' to the address to roll the same die again.';
   show('end');
 }
 function drawMap(){
@@ -573,9 +573,9 @@ function drawMap(){
     s+='<text x="0" y="'+(y+32)+'" font-family="Bar" font-size="10.5" fill="#8A7340">'+moodWord(t.sigma).replace(' about politics','').replace('about nothing but politics','nothing but politics')+'</text>';
     s+='<rect x="'+bx0+'" y="'+(y+14)+'" width="'+(bx1-bx0)+'" height="10" fill="#E4D6B2"/>';
     if(ft!==null){ s+='<rect x="'+bx(ft)+'" y="'+(y+14)+'" width="'+(bx1-bx(ft))+'" height="10" fill="#C8201A" opacity=".35"/><polygon points="'+bx(ft)+','+(y+26)+' '+(bx(ft)-5)+','+(y+33)+' '+(bx(ft)+5)+','+(y+33)+'" fill="#C8201A"/><text x="'+bx(ft)+'" y="'+(y+42)+'" text-anchor="'+(ft<4?'start':'middle')+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">'+ft+' enough</text>'; }
-    else if(own>0){ s+='<text x="'+(bx0+2)+'" y="'+(y+42)+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">'+own+' march on their own, whatever is paid</text>'; }
+    else if(own>0){ s+='<text x="'+(bx0+2)+'" y="'+(y+42)+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">'+own+' march on their own, whatever is paid: '+own+' chances in 30</text>'; }
     else { s+='<text x="'+(bx0+2)+'" y="'+(y+42)+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">no crowd holds: all go home</text>'; }
-    s+='<rect x="'+(bx(r.n)-2.5)+'" y="'+(y+10)+'" width="5" height="18" fill="#17150F"/><text x="'+(r.n>N-8?bx(r.n)-6:bx(r.n)+6)+'" y="'+(y+8)+'" text-anchor="'+(r.n>N-8?'end':'start')+'" font-family="Osw" font-weight="700" font-size="10" fill="#17150F">you paid '+r.n+' · '+(r.success?'taken':r.status==='melted'?'melted':'held')+'</text>';
+    s+='<rect x="'+(bx(r.n)-2.5)+'" y="'+(y+10)+'" width="5" height="18" fill="#17150F"/><text  x="'+(r.n>N-12?bx(r.n)-6:bx(r.n)+6)+'" y="'+(y+8)+'" text-anchor="'+(r.n>N-12?'end':'start')+'" font-family="Osw" font-weight="700" font-size="10" fill="#17150F">you paid '+r.n+' · '+(r.success?'taken':r.status==='melted'?'melted':'held')+'</text>';
   }
   svg.setAttribute('viewBox','0 0 '+w+' '+(22+rows*H+2)); svg.innerHTML=s;
 }
