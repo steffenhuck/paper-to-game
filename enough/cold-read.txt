@@ -91,3 +91,78 @@ Surprises about rules were fixed on the screen where they happened:
 - End screen: the best total says the die town is counted at its odds; the map row for the own-crowd town says "11 chances in 30"; the seed line says what to do with the seed.
 - Layout: the DAY label moved above the square so it no longer sits on figures; the dotted line stops above the caption; the clipped "you paid 20 · melted" label anchors left of its marker; the row caption shortened; the play screen tightened so the picture and the March button share one 380 × 700 screen (checked by the session script).
 - Pacing: a day is 0.95 s instead of 1.05 s.
+
+
+COLD READ 2 — a second fresh agent, given the HTML after the first read's fixes and nothing else. Its report in full, then what was changed.
+
+COLD PLAY REPORT: "ENOUGH TO TIP" (game.html), played at 380x700 through Playwright, source never read.
+Method note: I could not keep one browser alive between my turns, so each new step replayed my earlier choices from the start. Everything was identical on every replay EXCEPT the die in town 6 (see below), which is random per run.
+
+1. START SCREEN (one sentence)
+I am a plotter working for "the Marshal": in each of 7 towns I pay some townspeople one coin each to march on day one, hoping the rest of the town joins them so the Marshal pays me 30, while paying as few as possible because a failed marcher costs me the coin.
+(What I did not get from the start screen: what "how much the town cares" and "what its courts do" would mean in numbers, and what "a marcher who fails" means exactly. The three bullets are readable and the goal line in the red box is clear.)
+
+2. THE PRESSES
+
+Town 1 (CARES LITTLE: wishes 1 / fears 19; courts SOFT 20 days; Marshal 100 days). Slider 0..30, button label changes live ("PAY NOBODY · THE TOWN RUNS ALONE" -> "MARCH · 10 COINS"). Moving the slider moves figures from the "AT HOME" row (sorted by wish, 20 black "want it kept", 10 red "want it gone") up into "THE SQUARE", red ones first.
+  Before: I reasoned that the Marshal's 100-day threat is five times the courts' 20, so once a march looks even slightly likely to win, fear of staying home should outweigh fear of marching, and with "fears weigh 19" wishes hardly matter. I hoped 10 (a third) would make the rest join. Expected: crowd grows over a few days, town taken, +20.
+  After: It went Day 2 "10 of 30. Marching risks about 13 days, staying about 33. Fear pushes toward the square; the line is off the left end: everyone marches: 30", then Day 3 "thirty in the square, town taken, +20 coins". Exactly as hoped, if anything faster: it jumped from 10 straight to 30 in one night. Coins 0 -> 20.
+
+Town 2 (CARES SOME: wishes 5 / fears 15; SOFT 20; Marshal 100).
+  Before: same shape as town 1 but wishes count more, so the 20 loyalists pull home a bit. Town 1 had lots of slack (13 vs 33), so I chose 8, a bit less than before, deliberately probing how low I could go. Expected: still tips, maybe slower; +22.
+  After: 8 -> 17 -> 30, taken on day 4, +22. As expected. Coins 42.
+
+Town 3 (CARES LITTLE: 1/19; courts HARD 80 days; Marshal 100). This is the first press I really had to think about.
+  Before: now failing costs a marcher 80 vs 100 for staying home if the march wins, so fear only favours marching once the crowd is close to half. I computed roughly: 80*(1-p) < 100*p when p > 0.44, i.e. about 14 people. I chose 15 for a little margin. Expected: slow creep to 30, +15.
+  After: Day 2 "Marching risks about 40 days, staying about 50. Fear pushes toward the square; line off the left end: everyone marches: 30". Taken day 3, +15. As expected but, again, all at once rather than a creep. Coins 57.
+
+Town 4 (CARES SOME: 8/12; HARD 80; Marshal 100).
+  Before: like town 3 but wishes now weigh 8 of 20, so loyalists resist more. I guessed 18. Expected: slow cascade, +12.
+  After: 18 -> 19 -> 21 -> 25 -> 30, taken on day 6, +12. The slowest success; it was visibly close. Coins 69. The end screen later said 18 was exactly enough.
+
+Town 5 (CARES A LOT: wishes 12 / fears 8; HARD 80; Marshal 100). The press I agonised over.
+  Before: fear now weighs only 8 of 20, so the fear cascade is weak and loyalists with strong wishes may never march; I suspected paying anyone short of all 30 might collapse, and paying all 30 nets 0. But I had no number for how strong a wish is, so I gambled on a big crowd, 24, hoping the last 6 would be scared in or that a standstill would roll the die at good odds. Honestly I half expected trouble.
+  After: Disaster, and instructive. Day 2 text: "Crowd yesterday 24 of 30. Marching risks about 16 days, staying about 80. Fear pushes toward the square; everyone right of the line marches: 19." So even though the text said fear pushed TOWARD the square, five paid loyalists walked home because their wish outweighed it. Then 19 -> 15 -> 11 -> 6 -> 4 -> ... -> 0 over 12 days: "THE CROWD MELTED AWAY. Your 24 go to the cells for 80 days each: -24 coins. 10 who want the government gone are at home out of fear of the courts. They went home one by one: each who left made the march look weaker, so the next feared the courts more." Coins 69 -> 45. Not what I hoped; it is what I feared. The melting animation was the best moment of the game.
+
+Town 6 (CARES ABOUT NOTHING BUT POLITICS: wishes 17 / fears 3; SOFT 20; Marshal 100). A different press from the one before.
+  Before: after town 5 I believed paid loyalists would just go home when wishes dominate, so paying is wasted; the 10 who want the government gone should march by themselves since the courts are soft and fear barely weighs. I chose 0 ("PAY NOBODY · THE TOWN RUNS ALONE"). Expected: 10 march, standstill, die rolled at 10/30.
+  After: Day 2: 0 in square, "fear pushes toward home; everyone right of the line marches: 9"; Day 3: 9 -> 11; Day 4: "crowd stood still at 11 of 30 ... a thirty-face die is rolled". In the two replays where I read the text, the die showed 28 and 23, both "above 11: THE TOWN HOLDS. Nothing was spent", +0. In the final full replay (seed 52403 shown on the end screen) the die must have gone my way, because the end screen says "you paid 0 · taken" and counts +30 (coin arithmetic: 20+22+15+12-24+30+17 = 92). So the town-6 outcome is luck, as the screen says. My prediction of a standstill near 10 was right.
+
+Town 7 (CARES SOME: 6/14; courts MIDDLING 40 days; Marshal 100).
+  Before: break-even for fear is p > 40/140, about 9 people, plus some margin for wish weight 6; town 2 (5/15, soft) took 8, town 4 (8/12, hard) took 18, so I picked 13. Expected: cascade, +17.
+  After: 13 -> 20 -> 30, taken day 4, +17. As expected. Then the button said "SEE THE RECKONING".
+
+3. END SCREEN ("THE RECKONING", read in full, 1435px tall, no horizontal scroll)
+"SIX TOWNS FELL. You cleared 92 coins over seven towns. The best any plotter can do is about 114." Then "THE MARSHAL PAYS YOU AND FORGETS YOUR NAME." Then a black box: "A TOWN THAT CARES IS EASIER TO TIP UNDER SOFT COURTS, AND HARDER, THEN IMPOSSIBLE, UNDER HARD ONES." Then two paragraphs ("Now turn it round..." and "The paper says it in its own words: a rise in how much citizens care about politics threatens a democracy whose safeguards are weak and protects one whose safeguards are strong..."). Then "THE MAP YOU DREW": seven bars, one per town, each with a red triangle "N enough" and a black tick "you paid N · taken/melted": 1 SOFT cares little 5 enough/paid 10; 2 SOFT cares some 2 enough/paid 8; 3 HARD cares little 14 enough/paid 15; 4 HARD cares some 18 enough/paid 18; 5 HARD cares a lot "no crowd holds: all go home"/paid 24 melted; 6 SOFT cares nothing but politics "11 march on their own, whatever is paid: 11 chances in 30"/paid 0 taken; 7 MIDDLING cares some 8 enough/paid 13. Then PLAY AGAIN, About, How to play, "The die was rolled from seed 52403. Add #s=52403 to the address to roll the same die again." and "steffen huck".
+
+4. ANSWERS FROM PLAY ALONE
+What was I trying to do? Pay the smallest day-one crowd that makes a whole town of 30 march (because everyone else then joins out of fear of the Marshal), in each of seven towns, so that the Marshal's 30 per town minus what I paid is as large as possible.
+Where did each gain/loss come from? +20, +22, +15, +12, +17 = the Marshal's 30 minus my 10, 8, 15, 18, 13 in towns 1, 2, 3, 4, 7, each after the square filled to 30. -24 in town 5 = my 24 paid marchers going to the cells when the crowd melted to nobody. Town 6 = nothing paid; +0 when the thirty-face die came up above 11 (two runs), +30 when it came up at or below 11 (the run the end screen reports). Every number was explained on the screen where it changed.
+Was there a press I had to think about? Yes, two: town 3 (hard courts, the first time the fear sums were close and I did a rough break-even in my head) and above all town 5 (cares a lot), where I could not tell whether any payment short of 30 would hold and gambled 24 and lost. Town 6 also needed a decision but it was easy once town 5 had taught me the lesson.
+What did the game find out, in one sentence? How much a town cares about politics cuts both ways: under soft courts caring makes the town easier to tip (and eventually it marches on its own), under hard courts caring makes it harder and then impossible, because the people who tip a town are the ones marching against their own wish out of fear, and caring more frees them to follow their wish.
+Surprises / things I could not explain or only understood later:
+ - Town screen (every town, before pressing): the "FEAR LINE" label with a tiny red triangle sits at the far right of the AT HOME row with no actual line drawn, and the slider preview does not move it. I did not understand what it was until the Day 2 frame drew it as a dotted vertical line that moved.
+ - Town 1, during the animation: "Marching risks about 13 days, staying about 33" appeared with no explanation of how those were computed. I worked out later (towns 2-4) that it is the two cell sentences weighted by the crowd's share of 30. Not stated anywhere.
+ - Town 1 and 3: I expected a gradual cascade, but the crowd jumped from 10 (or 15) straight to 30 in one night ("the line is off the left end"). Not wrong, but surprising after the start screen's "watch who joins".
+ - Every town: the animation's first visible frame is "DAY 2: THE LINE MOVES"; I never saw a Day 1 frame. The square's caption shows today's crowd while the text says "Crowd yesterday: N" (e.g. town 5 day 7: "4 in the square" but "Crowd yesterday: 6 of 30"). Takes a beat to reconcile.
+ - Town 5, Day 2: "Fear pushes toward the square; everyone right of the line marches: 19" while the crowd fell from 24 to 19. The sentence reads as if fear helps me, yet five people left; I only understood after the melt summary that wishes (weight 12) beat fear (weight 8) for those five. The phrasing "Fear pushes toward the square" plus a shrinking crowd was confusing.
+ - Town screens: "a standstill rolls a die at its own odds" meant nothing to me until town 6's result spelled out "11 in 30 takes the town 11 times in 30, so a thirty-face die is rolled".
+ - Town 6: with nobody paid the first night went "fear pushes toward home ... marches: 9", i.e. 9 of the 10 who want it gone walked in despite fear pushing home, then "one more" loyalist joined. The end screen explains it ("11 march on their own, whatever is paid"), the town screen did not.
+ - End screen: "2 enough" for town 2 and "5 enough" for town 1 surprised me (I paid 8 and 10); fine, that is the point, but nothing during play hinted how much slack I had. Also "SIX TOWNS FELL" counts the die town as taken in that run while in my two earlier runs it held; a player who did not look at the seed line might not realise the die differs between games.
+ - Word I did not understand: none, though "plotter" (end screen) and "the Marshal" are never defined beyond "wants the towns".
+ - Choice I misread: none; the slider label and the big button always said exactly what I was about to do.
+
+5. LAYOUT AT PHONE WIDTH
+Nothing broken that I could see. scrollWidth stayed 380 = clientWidth on every screen (no horizontal scroll). Town screens are 706-726px tall, so the big red MARCH button bottom edge is just below the fold at 700 (its text still reads). Start screen is 793px (How to play / About / author below the fold). End screen is 1435px and scrolls cleanly. The three info cards at the top are narrow but readable; "CARES ABOUT NOTHING BUT POLITICS" in town 6 wraps to three lines and pushes that card taller than its neighbours, which looks slightly uneven but nothing overlaps. In the end-screen map, town 6's red caption "11 march on their own, whatever is paid: 11 chances in 30" runs edge to edge of the bar and its "you paid 0 · taken" tick sits on the bar's left end, touching the label, which is a little cramped. The console logged one "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED" on load (something external, probably a web font); the page still rendered with its condensed display font, so I do not know what failed.
+
+Overall: clear goal, strong visual of the fear line sliding, and the town-5 melt and the end-screen map are what taught me the lesson; the only real reading friction was the fear line before it first moves and the "fear pushes toward the square" wording while the crowd shrank.
+
+=== WHAT WAS CHANGED AFTER COLD READ 2 ===
+The reader named two presses it had to think about (towns 3 and 5), explained every coin from the screen where it moved, and gave the paper's sentence as the finding. Surprises about the world (the jump in one night under low caring, the slack it had, the die's luck) are the game working and were left alone.
+Surprises about rules, fixed on their screens:
+- Before the first move the fear line is parked inside the row at the nobody end, with its dotted line drawn and the label "FEAR LINE · moves each night".
+- The ledger says by how many days fear pushes, and when the line lands inside the row says it is weighed (fear to wishes, in the town's parts) against wishes; when people went home it says how many and why ("their wish to keep the government outweighed the fear").
+- The square's count says "in the square today" beside the ledger's "crowd yesterday".
+- The highest mood reads "cares only about politics", so its card no longer wraps to three lines; the play screen's button bottom is at 688 px at 380 × 700 with the slider at 0.
+- The map's own-crowd row reads "11 in 30 odds".
+Left for the author: the two sanctions weighted by the crowd's share of thirty are the rule behind "marching risks about N days", stated on the help page and not derived on the play screen; the Day 1 frame lasts under a second.

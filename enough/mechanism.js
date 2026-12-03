@@ -147,7 +147,7 @@ function ownCrowd(town) {          // what marches with nobody paid: the crowd a
 // ---------- words for the screen (the only place words are decided) ----------
 function moodWord(sigma) {
   return sigma <= 0.1 ? 'cares little about politics' : sigma < 0.5 ? 'cares some about politics'
-       : sigma < 0.7 ? 'cares a lot about politics' : 'cares about nothing but politics';
+       : sigma < 0.7 ? 'cares a lot about politics' : 'cares only about politics';
 }
 function courtsWord(rhoD) { return rhoD <= 0.25 ? 'soft courts' : rhoD >= 0.75 ? 'hard courts' : 'middling courts'; }
 function days(x) { return Math.round(x * CONFIG.dayUnit); }        // a sanction or a wish, in days in a cell

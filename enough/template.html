@@ -190,7 +190,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:28px;background:var(--red)
     <li><b>Fear of the courts.</b> If they march and the march fails, the town's courts give them days in a cell: soft courts 20 days, middling 40, hard 80.</li>
     <li><b>Fear of the Marshal.</b> If they stay home and the march wins, the Marshal gives them 100 days.</li>
   </ul>
-  <p>How much the wish counts against the fears is the town's mood: <b>wishes weigh 1, fears weigh 19</b> means the town cares little about politics and fear decides almost everything; <b>wishes weigh 17, fears weigh 3</b> means the town cares about nothing but politics and wishes decide almost everything.</p>
+  <p>How much the wish counts against the fears is the town's mood: <b>wishes weigh 1, fears weigh 19</b> means the town cares little about politics and fear decides almost everything; <b>wishes weigh 17, fears weigh 3</b> means the town cares only about politics and wishes decide almost everything.</p>
   <h3>The fear line</h3>
   <p>A march is as likely to win as it is big: a crowd of 6 in 30 wins 6 times in 30. So the bigger yesterday's crowd, the smaller the risk of marching (the courts are less likely to win) and the bigger the risk of staying home (the Marshal is more likely to win). The red fear line shows where the two fears, weighed against wishes, split the row: everyone to its right marches today, everyone to its left stays home. The ledger under the picture shows the two risks for yesterday's crowd, in days.</p>
   <h3>Your move</h3>
@@ -251,8 +251,8 @@ function placeFigs(who,paid){
   for(var j=0;j<N;j++){ var up=who?who[j]:false; f[j].style.transform='translate('+xOf(j)+'px,'+(up?SQ_Y:HOME_Y)+'px)'; f[j].setAttribute('transform',''); f[j].querySelector('.band').setAttribute('opacity',paid&&paid[j]?'1':'0'); }
 }
 function setWedge(tau,label){
-  var x=tau===null?(X1+16):tau===Infinity?(X1+16):tau===-Infinity?(X0-16):xVal(tau);
-  if(tau!==null&&tau!==Infinity&&tau!==-Infinity){ if(tau<CONFIG.valueLo)x=X0-16; if(tau>CONFIG.valueHi)x=X1+16; }
+  var x=tau===null?(X1+6):tau===Infinity?(X1+6):tau===-Infinity?(X0-6):xVal(tau);
+  if(tau!==null&&tau!==Infinity&&tau!==-Infinity){ if(tau<CONFIG.valueLo)x=X0-6; if(tau>CONFIG.valueHi)x=X1+6; }
   $('wedge').style.transform='translate('+x+'px,0)';
   $('wlbl').textContent=label||'FEAR LINE';
   $('wlbl').setAttribute('text-anchor', x<40?'start':'end');
@@ -269,12 +269,12 @@ function setupTown(){
   $('where').textContent='Town '+(ti+1)+' of 7';
   $('todo').textContent='Pay the day-one crowd'; $('todo').classList.remove('ok');
   $('purse').textContent=coins;
-  $('mood').textContent=moodWord(t.sigma).replace(' about politics','').replace(' but politics',' but politics');
+  $('mood').textContent=moodWord(t.sigma).replace(' about politics','');
   $('moodp').textContent='wishes weigh '+fp.feelings+', fears weigh '+fp.fear;
   $('courts').textContent=courtsWord(t.rhoD).replace(' courts','');
   $('courtsp').textContent='a failed marcher: '+days(t.rhoD)+' days in a cell';
   $('dayt').textContent=''; $('cnt').textContent='';
-  placeFigs(null,null); setWedge(Infinity,'FEAR LINE');
+  placeFigs(null,null); setWedge(Infinity,'FEAR LINE · moves each night');
   $('said').innerHTML='<b>One move per town.</b> Each night everyone weighs their wish against the two fears and the red line moves: everyone right of it marches next day, paid or not. All thirty in the square takes the town; an empty square loses it; a standstill rolls a die at its own odds.';
   $('pay').value=0; $('pay').disabled=false; onPay();
   $('go').style.display='block'; $('next').style.display='none'; $('sl').style.display='block';
@@ -293,15 +293,22 @@ $('pay').addEventListener('input',onPay);
 $('pay').addEventListener('change',onPay);
 
 function fearWords(d){
-  var fm=days(d.fearMarch), fs=days(d.fearStay);
+  var fm=days(d.fearMarch), fs=days(d.fearStay), gap=Math.abs(fs-fm);
   var s='Crowd yesterday: <b>'+d.crowdBefore+' of 30</b>. Marching risks about '+fm+' days, staying about '+fs+'. ';
-  if(fs>fm) s+='Fear pushes toward the square'; else if(fm>fs) s+='Fear pushes toward home'; else s+='The fears balance';
+  if(fs>fm) s+='Fear pushes toward the square by '+gap; else if(fm>fs) s+='Fear pushes toward home by '+gap; else s+='The fears balance';
   return s;
 }
-function lineWords(tau){
+function lineWords(tau,d){
+  var fp=feelingsParts(towns[ti].sigma);
   if(tau<=CONFIG.valueLo) return 'the line is off the left end: everyone marches';
   if(tau>CONFIG.valueHi) return 'the line is off the right end: nobody marches';
-  return 'everyone right of the line marches';
+  var w='weighed '+fp.fear+' to '+fp.feelings+' against wishes, the line lands inside the row: everyone right of it marches';
+  return w;
+}
+function wentHome(d){
+  if(d.count>=d.crowdBefore) return '';
+  var n=d.crowdBefore-d.count;
+  return ' '+n+' went home: their wish to keep the government outweighed the fear.';
 }
 function go(){
   if(busy) return; busy=true;
@@ -310,7 +317,7 @@ function go(){
   var cas=cascade(n,t), paid=cas.days[0].who;
   var D=cas.days, step=950;
   $('dayt').textContent='DAY 1'; $('todo').textContent='Day one: your crowd marches';
-  placeFigs(paid,paid); $('cnt').textContent=n+' in the square';
+  placeFigs(paid,paid); $('cnt').textContent=n+' in the square today';
   $('said').innerHTML='<b>Day 1.</b> '+(n?('Your '+n+' marched'+(n===1?'':', the keenest first')+'. Tonight everyone looks at the crowd and weighs tomorrow.'):'You paid nobody. Tonight everyone looks at an empty square and weighs tomorrow.');
   setWedge(null,'');
   D.slice(1).forEach(function(d,i){
@@ -318,8 +325,8 @@ function go(){
       $('dayt').textContent='DAY '+(d.day+1);
       $('todo').textContent='Day '+(d.day+1)+': the line moves';
       setWedge(d.tau,'FEAR LINE');
-      $('said').innerHTML='<b>Day '+(d.day+1)+'.</b> '+fearWords(d)+'; '+lineWords(d.tau)+': <b>'+d.count+'</b>.'+(d.count===d.crowdBefore?' Nobody moved: the crowd holds.':'');
-      timers.push(setTimeout(function(){ placeFigs(d.who,paid); $('cnt').textContent=d.count+' in the square'; },420));
+      $('said').innerHTML='<b>Day '+(d.day+1)+'.</b> '+fearWords(d)+'; '+lineWords(d.tau,d)+': <b>'+d.count+'</b>.'+(d.count===d.crowdBefore?' Nobody moved: the crowd holds.':wentHome(d));
+      timers.push(setTimeout(function(){ placeFigs(d.who,paid); $('cnt').textContent=d.count+' in the square today'; },420));
     }, step*(i+1)));
   });
   timers.push(setTimeout(function(){ finish(cas,n,paid); }, step*D.length+300));
@@ -359,7 +366,7 @@ function ending(){
   $('verd').textContent=(fell===0?'No town fell':fell===1?'One town fell':words(fell).charAt(0).toUpperCase()+words(fell).slice(1)+' towns fell');
   $('verd2').innerHTML='You cleared <b>'+coins+' coins</b> over seven towns. The best any plotter can do is about <b>'+Math.round(best)+'</b>: the smallest crowd that tips, in each town that tips, nobody where none does, and the die town counted at its odds.';
   $('fate').textContent=fate(coins,best);
-  $('turn').innerHTML='<p><b>Now turn it round.</b> In this model the crowd a plotter needs is how safe a town is. With soft courts, the town was safest when nobody cared about politics, and in danger the moment people started to: two were enough where five had been, and a little more caring would have set it marching on its own. With hard courts it ran the other way: the more the town cared, the bigger the crowd it took, until no crowd at all could hold. And when people cared about nothing but politics, courts and crowds stopped mattering: the ten who wanted the government gone marched, one more joined, and the rest stayed home whatever you paid.</p><p>The paper says it in its own words: a rise in how much citizens care about politics threatens a democracy whose safeguards are weak and protects one whose safeguards are strong. The people who tip a town are not the ones who want it tipped; they are the ones acting against their own wish out of fear, and caring more is what frees them to do what they wanted all along.</p>';
+  $('turn').innerHTML='<p><b>Now turn it round.</b> In this model the crowd a plotter needs is how safe a town is. With soft courts, the town was safest when nobody cared about politics, and in danger the moment people started to: two were enough where five had been, and a little more caring would have set it marching on its own. With hard courts it ran the other way: the more the town cared, the bigger the crowd it took, until no crowd at all could hold. And when people cared only about politics, courts and crowds stopped mattering: the ten who wanted the government gone marched, one more joined, and the rest stayed home whatever you paid.</p><p>The paper says it in its own words: a rise in how much citizens care about politics threatens a democracy whose safeguards are weak and protects one whose safeguards are strong. The people who tip a town are not the ones who want it tipped; they are the ones acting against their own wish out of fear, and caring more is what frees them to do what they wanted all along.</p>';
   drawMap(); $('seedn').textContent='The die was rolled from seed '+seed+'. Add #s='+seed+' to the address to roll the same die again.';
   show('end');
 }
@@ -370,10 +377,10 @@ function drawMap(){
     var t=towns[i], r=results[i], y=22+i*H, ft=firstTip(t), own=ownCrowd(t);
     var bx=function(n){return bx0+(bx1-bx0)*n/N;};
     s+='<text x="0" y="'+(y+20)+'" font-family="Osw" font-weight="700" font-size="11.5" fill="#17150F">'+(i+1)+' · '+courtsWord(t.rhoD).replace(' courts','').toUpperCase()+'</text>';
-    s+='<text x="0" y="'+(y+32)+'" font-family="Bar" font-size="10.5" fill="#8A7340">'+moodWord(t.sigma).replace(' about politics','').replace('about nothing but politics','nothing but politics')+'</text>';
+    s+='<text x="0" y="'+(y+32)+'" font-family="Bar" font-size="10.5" fill="#8A7340">'+moodWord(t.sigma).replace(' about politics','')+'</text>';
     s+='<rect x="'+bx0+'" y="'+(y+14)+'" width="'+(bx1-bx0)+'" height="10" fill="#E4D6B2"/>';
     if(ft!==null){ s+='<rect x="'+bx(ft)+'" y="'+(y+14)+'" width="'+(bx1-bx(ft))+'" height="10" fill="#C8201A" opacity=".35"/><polygon points="'+bx(ft)+','+(y+26)+' '+(bx(ft)-5)+','+(y+33)+' '+(bx(ft)+5)+','+(y+33)+'" fill="#C8201A"/><text x="'+bx(ft)+'" y="'+(y+42)+'" text-anchor="'+(ft<4?'start':'middle')+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">'+ft+' enough</text>'; }
-    else if(own>0){ s+='<text x="'+(bx0+2)+'" y="'+(y+42)+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">'+own+' march on their own, whatever is paid: '+own+' chances in 30</text>'; }
+    else if(own>0){ s+='<text x="'+(bx0+2)+'" y="'+(y+42)+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">'+own+' march on their own, whatever is paid · '+own+' in 30 odds</text>'; }
     else { s+='<text x="'+(bx0+2)+'" y="'+(y+42)+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">no crowd holds: all go home</text>'; }
     s+='<rect x="'+(bx(r.n)-2.5)+'" y="'+(y+10)+'" width="5" height="18" fill="#17150F"/><text  x="'+(r.n>N-12?bx(r.n)-6:bx(r.n)+6)+'" y="'+(y+8)+'" text-anchor="'+(r.n>N-12?'end':'start')+'" font-family="Osw" font-weight="700" font-size="10" fill="#17150F">you paid '+r.n+' · '+(r.success?'taken':r.status==='melted'?'melted':'held')+'</text>';
   }
