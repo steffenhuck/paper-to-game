@@ -6,4 +6,6 @@
 
 **Least sure about:** the speed of the clock (one switch a season turns all six knaves honest in six shut seasons; the lab turned about half in six rounds) and whether the sums in the reckoning lines ("about +3.5 on average") are the right amount of arithmetic for a stranger: they make every move checkable, and they are the paper's own inequalities, but they are the wordiest thing on the screen.
 
-The game has had the builder's review and a cold read by a fresh agent, and has not been played by people.
+Open after two cold reads: the payoff key under the Open button is dense before the first season (both readers parsed it only after the first reckoning spelled the same numbers out); and the rule that one builder a season changes colour is stated on the play screen but not motivated there (it is on the About screen).
+
+The game has had the builder's review and two cold reads by fresh agents, and has not been played by people.
