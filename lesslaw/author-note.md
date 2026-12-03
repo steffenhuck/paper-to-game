@@ -1,6 +1,6 @@
-# Five Days in Ten — author note
+# Court Days — author note
 
-**Look at first:** the fourth season of a first-time player: a full court has just been bought, the purse is down to seven, and the question "is a four-day court better than none?" is on the screen. The paper's answer is no, and the game's reckoning line says it the moment the cards are in.
+**Look at first:** the fourth season of a first-time player: a full court has just been bought, the purse is down to seven, and the question "is a four-day court better than none?" is on the screen. The paper's answer is no, and the game's averages line says it the moment the cases have landed.
 
 **The config block:** the top of `mechanism.js`. Payoffs are the lab's in (cents − 50)/10, so the thresholds fall at 3 and 8 days; the purse (8), the income (4) and the price of a court day (1) are ours and fix the best road (three full courts of eight days, three shut seasons); `SWITCH_PER_SEASON` is the clock. Change a number there, run `python3 build.py`, and the calibration check runs before the HTML is rebuilt.
 
