@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Empty Bench</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<meta name="description" content="Run a town's court as the ministry cuts and restores your judges. A game built from Bohnet, Frey and Huck, More Order with Less Law (APSR 2001).">
+<style>
+@font-face{font-family:"Caslon";src:url(data:font/woff2;base64,/*__F_C400__*/) format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Caslon";src:url(data:font/woff2;base64,/*__F_C400I__*/) format("woff2");font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:"Caslon";src:url(data:font/woff2;base64,/*__F_C700__*/) format("woff2");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"Elite";src:url(data:font/woff2;base64,/*__F_E400__*/) format("woff2");font-weight:400;font-display:block}
+:root{
+  --paper:#F6F2E8;   /* laid paper */
+  --card:#FBF8F1;    /* a fresh sheet */
+  --ink:#1B1A22;     /* ink */
+  --red:#AE1630;     /* the court */
+  --pink:#E68AA0;    /* the tape */
+  --dust:#9C978B;    /* locked, empty, never offered */
+  --soft:rgba(27,26,34,.12);
+  --hatch:rgba(27,26,34,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background-color:var(--paper);background-image:repeating-linear-gradient(90deg,rgba(27,26,34,.035) 0 1px,transparent 1px 26px),repeating-linear-gradient(0deg,rgba(27,26,34,.018) 0 1px,transparent 1px 3px);color:var(--ink);font-family:"Caslon",Georgia,serif;font-size:16px;line-height:1.38;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.typed{font-family:"Elite","Courier New",monospace}
+.wrap{max-width:440px;margin:0 auto;padding:12px 16px 28px}
+.screen{display:none;position:relative;min-height:100vh}.screen.on{display:block}
+h1,h2,h3{font-weight:700;margin:0}
+b{font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* the rubber-stamp button */
+.stamp{display:block;margin:14px auto 0;min-height:50px;padding:10px 22px;border:3px double currentColor;color:var(--ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:17px;transform:rotate(-1.2deg);background:rgba(255,255,255,.18);border-radius:2px}
+.stamp.red{color:var(--red)}
+.actbar{position:sticky;bottom:0;z-index:5;padding:16px 0 10px;margin:0 -16px;background:linear-gradient(rgba(246,242,232,0),var(--paper) 16px)}
+#bGo{margin-top:0;background:var(--paper)}
+.stamp:active{transform:rotate(-1.2deg) scale(.95)}
+.stamp[disabled]{opacity:.35}
+.link{display:inline-block;margin:6px 8px;padding:8px 4px;text-decoration:underline;text-underline-offset:3px;font-style:italic;font-size:15px}
+footer.sig{text-align:center;margin:18px 0 4px;font-style:italic;font-size:14px}
+footer.sig a{color:var(--dust);text-decoration:none}
+/* tape and seal */
+.tapebox{position:absolute;top:0;right:0;width:130px;height:150px;overflow:hidden;pointer-events:none}
+.tape{position:absolute;width:150px;height:26px;background:var(--pink);opacity:.86;top:28px;right:-36px;transform:rotate(34deg);box-shadow:0 0 0 1px rgba(174,22,48,.08)}
+.tape.small{width:44px;height:16px;position:absolute;left:-8px;top:-6px;right:auto;transform:rotate(-14deg)}
+/* start */
+#start .head{margin-top:30px}
+.court{font-size:13px;letter-spacing:.06em}
+.title{font-size:46px;line-height:1.02;margin:6px 0 10px;letter-spacing:-.01em}
+.seal{display:block;margin:8px 0 12px}
+.acts{font-size:15px;margin:0 0 14px;padding:0;list-style:none}
+.acts li{margin:2px 0}
+.aim{font-style:italic;font-size:22px;line-height:1.2;margin:10px 0 12px}
+.premise{font-size:16px;margin:0 0 6px}
+/* play */
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.q{width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;font-weight:700;font-size:20px;line-height:36px;text-align:center}
+.todo{font-size:20px;font-weight:700;line-height:1.15;margin:4px 0 0}
+.aimsmall{font-style:italic;font-size:14px;margin:2px 0 8px}
+.letter{position:relative;background:var(--card);border:1px solid var(--soft);padding:7px 10px 7px 12px;font-size:14px;line-height:1.3;margin:0 0 8px;box-shadow:1px 1px 0 var(--soft)}
+.letter .from{font-size:11px;letter-spacing:.08em;display:block}
+.town{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.p{position:relative;background:var(--card);border:1.5px solid var(--ink);text-align:center;padding:2px 1px 2px;height:90px;overflow:hidden}
+.p.S{background-color:#ECE6D8;background-image:repeating-linear-gradient(135deg,var(--hatch) 0 2px,transparent 2px 6px)}
+.p svg{width:46px;height:46px;display:block;margin:0 auto}
+.p .nm{font-weight:700;font-size:13px;line-height:1.05}
+.p .tr{font-style:italic;font-size:11px;line-height:1.1}
+.p .tg{font-size:9.5px;letter-spacing:.1em;font-weight:700;margin-top:1px}
+.p.S .tg{color:var(--ink)}
+.pv{position:absolute;left:3px;right:3px;top:3px;font-style:italic;font-size:11px;line-height:1.15;padding:1px 0;background:rgba(251,248,241,.92);border:1px dashed var(--ink);pointer-events:none}
+.p.flip{animation:flip .7s ease}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.st{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(var(--r,-6deg));border:2px double currentColor;padding:1px 3px;font-weight:700;font-size:10px;letter-spacing:.03em;line-height:1.1;white-space:nowrap;background:rgba(251,248,241,.78);text-transform:uppercase;pointer-events:none;filter:url(#rough)}
+.st.red{color:var(--red)}
+.st.dim{color:var(--dust)}
+.st.big{font-size:10px;top:44%;letter-spacing:.02em}
+.thud{animation:thud .28s ease-out}
+@keyframes thud{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r,-6deg)) scale(1.9)}100%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,-6deg)) scale(1)}}
+.share{margin:7px 0 2px;font-size:13px}
+.share .meter{position:relative;height:10px;border:1.5px solid var(--ink);background:repeating-linear-gradient(135deg,rgba(27,26,34,.18) 0 2px,transparent 2px 5px);margin-top:3px}
+.share .fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:width 1.2s ease}
+.share .tick{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--pink)}
+.legend{font-size:12px;line-height:1.25;margin:3px 0 0}
+.benchwrap{margin:10px 0 0}
+.benchlab{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.04em}
+.bench{display:grid;grid-template-columns:repeat(10,1fr);border-bottom:4px solid var(--ink);margin-top:2px;position:relative}
+.seat{height:46px;position:relative}
+.seat svg{width:100%;height:46px;display:block}
+.seat .st{top:30%;font-size:7.5px;padding:0 1px;letter-spacing:0;border-width:1.5px}
+.panel{margin:10px 0 0;font-size:14.5px;line-height:1.3}
+.panel p{margin:0 0 6px}
+.panel .sum{font-size:12.5px;display:block;color:var(--ink);opacity:.85}
+.verb{font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.verb.red{color:var(--red)}
+.note{font-size:13px;font-style:italic;min-height:18px;color:var(--red)}
+.said{font-size:15.5px;line-height:1.32;margin:0 0 6px}
+.race{margin:4px 0 6px}
+.race .row{display:flex;align-items:center;gap:6px;font-size:12.5px;margin:2px 0}
+.race .lab{width:172px;flex:none}
+.race .b{height:12px;background:var(--ink);flex:none;transition:width .8s ease}
+.race .b.S{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,#5a5862 2px 4px)}
+.race .v{font-weight:700}
+.ledger{margin-top:12px;font-size:12px}
+.ledger .r{display:flex;align-items:center;gap:6px;margin:2px 0}
+.ledger .y{width:46px;flex:none}
+.cells{display:flex;gap:2px;flex:none}
+.c{width:10px;height:10px;border:1.2px solid var(--ink)}
+.c.k{background:var(--ink)}
+.c.x{background:linear-gradient(135deg,transparent 42%,var(--ink) 42% 58%,transparent 58%)}
+.c.o{border:1.2px dashed var(--dust)}
+.case{position:fixed;width:20px;height:14px;background:var(--card);border:1.5px solid var(--ink);z-index:50;pointer-events:none;background-image:linear-gradient(90deg,transparent 40%,var(--pink) 40% 62%,transparent 62%);transition:left .55s cubic-bezier(.3,.7,.4,1),top .55s cubic-bezier(.3,.7,.4,1)}
+/* documents */
+.doc .wrap{padding-top:18px}
+.doc h2{font-size:28px;margin:6px 0 8px}
+.doc h3{font-size:17px;margin:16px 0 4px}
+.doc p,.doc li{font-size:15.5px}
+.doc ul{padding-left:20px}
+.close{float:right}
+/* the judgment */
+.jhead{font-size:12px;letter-spacing:.08em;margin-top:10px;padding-right:70px}
+.verdict{font-size:27px;line-height:1.12;margin:8px 0 12px}
+.judg p{margin:0 0 10px;font-size:15.5px}
+.exhibit{position:relative;background:var(--card);border:1.5px solid var(--ink);padding:12px 10px 10px;margin:16px 0 8px}
+.exhibit .tag{position:absolute;top:-11px;left:10px;background:var(--paper);padding:0 6px;font-size:12px;letter-spacing:.08em}
+.ex{display:flex;align-items:flex-end;gap:6px;margin:6px 0}
+.ex .who{width:92px;flex:none;font-size:12px;line-height:1.15}
+.ex .cols{display:flex;gap:3px;align-items:flex-end}
+.ex .col{width:17px;height:34px;border:1.2px solid var(--ink);position:relative;background:var(--card)}
+.ex .col i{position:absolute;left:0;right:0;bottom:0;background:var(--ink)}
+.ex .col.you i{background:var(--ink)}
+.ex .gap{width:6px}
+.ex .col.weak{border-color:var(--ink)}
+.rounds{display:flex;gap:3px;margin-left:98px;font-size:10px}
+.rounds span{width:17px;text-align:center}.rounds.lbl span{text-align:left;font-style:italic}
+.small{font-size:13px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>
+
+<section id="start" class="screen on"><div class="wrap">
+  <div class="tapebox"><div class="tape"></div></div>
+  <div class="head">
+    <div class="court typed">IN THE COURT OF A SMALL TOWN</div>
+    <h1 class="title">The Empty Bench</h1>
+    <svg class="seal" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 C38 4 41 1 45 5 C49 8 54 7 56 12 C58 17 62 19 61 25 C60 30 63 34 60 39 C58 44 59 49 54 52 C50 55 48 60 42 60 C37 60 34 63 29 61 C24 59 19 61 15 57 C11 53 6 52 5 46 C4 41 1 37 3 32 C5 27 2 22 6 18 C9 13 10 8 16 6 C21 4 26 2 32 3Z" fill="#AE1630"/><circle cx="32" cy="32" r="20" fill="none" stroke="#7d0f22" stroke-width="2"/><g fill="#7d0f22"><rect x="18" y="36" width="28" height="3"/><rect x="20" y="27" width="4" height="9"/><rect x="30" y="27" width="4" height="9"/><rect x="40" y="27" width="4" height="9"/></g></svg>
+  </div>
+  <ul class="acts typed"><li>Read the ministry's letter.</li><li>Seat your judges on the bench.</li><li>Watch the town do business for a year.</li></ul>
+  <p class="aim">Get the town to keep its word.</p>
+  <p class="premise">Everybody in this town knows who is honest. The <b>honest</b> always do the job they are paid for. The <b>sharp</b> do it only when running off with the money does not pay.</p>
+  <button id="bStart" class="stamp red">Open the court</button>
+  <p style="text-align:center;margin:10px 0 0"><button class="link" data-open="help">How to play</button><button class="link" data-open="about">About this game and the paper</button></p>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</div></section>
+
+<section id="play" class="screen"><div class="wrap">
+  <div class="bar"><span id="yr" class="typed">YEAR 1 OF 6</span><button class="q" data-open="help" aria-label="How to play">?</button></div>
+  <p id="todo" class="todo">Seat your judges, then sit the year.</p>
+  <p class="aimsmall">Get the town to keep its word.</p>
+  <div id="letter" class="letter typed"></div>
+  <div id="town" class="town"></div>
+  <div class="share"><span id="shareTxt"></span><div class="meter"><div id="shareFill" class="fill"></div><div id="shareTick" class="tick"></div></div></div>
+  <p class="legend"><b>Honest</b>, facing you: always do the job. <b>Sharp</b>, looking away and shaded: do it only when running off does not pay.</p>
+  <div class="benchwrap">
+    <div class="benchlab typed"><span>THE BENCH</span><span id="paid"></span></div>
+    <div id="bench" class="bench"></div>
+  </div>
+  <div id="note" class="note"></div>
+  <div id="panel" class="panel"></div>
+  <div class="actbar"><button id="bGo" class="stamp red">Sit the year</button></div>
+  <div id="ledger" class="ledger"></div>
+</div></section>
+
+<section id="end" class="screen"><div class="wrap" id="endw"></div></section>
+
+<section id="help" class="screen doc"><div class="wrap">
+  <button class="q close" data-close aria-label="Back">&times;</button>
+  <h2>How to play</h2>
+  <p class="aim" style="font-size:19px">Get the town to keep its word.</p>
+  <h3>What is on the screen</h3>
+  <p>Ten people of the town, each paid in advance for a job once a year. The <b>honest</b> look at you; they always do the job. The <b>sharp</b> look away and are shaded; they do the job only when running off with the money would not pay them more. Everybody in town can tell who is which. The bar under them is the whole town: how many in a hundred are honest.</p>
+  <p>Under them, the <b>bench</b>: ten seats. A judge in red sits in each seat you fill.</p>
+  <h3>What you do</h3>
+  <p>Each year a letter from the ministry says how many judges it will pay for. Tap seats to seat judges, up to that number, or fewer, or none. Tap a judge to send them home. Then press <b>Sit the year</b>.</p>
+  <h3>What happens</h3>
+  <ul>
+    <li>When someone runs, the case lands on one of the ten seats at random. If a judge sits there, the case is <b>heard</b>: the court makes the client whole, 100, and the runner keeps 70 after paying for the trial. If the seat is empty, the runner <b>walks</b> with 200 and the client is 30 down. A job done is worth 100 to each side.</li>
+    <li>Clients hire the honest always. They hire the sharp only when that pays them on average, counting how often a runner's case is heard.</li>
+    <li>The sharp, once hired, run if running pays them more than 100 on average.</li>
+    <li>Before you commit, a pencilled note on each sharp portrait says what will happen to them with the judges you have seated (<i>not hired</i>, <i>would run</i>, <i>would do it</i>), and under the bench you see the sums behind it.</li>
+    <li>After the year, the town looks at who did better. If the sharp did better on average, some of the honest go sharp; if the honest did, some of the sharp go straight. The bigger the gap, the more turn. Of the ten you see, the one at the edge turns first.</li>
+  </ul>
+  <h3>The years</h3>
+  <p>Four letters, each offering a different number of judges. Then the ministry can pay for one judge only, and two years pass without you. The ledger at the bottom keeps every year: a black square for a job done, a struck square for a job run off with, a dashed one for a job never offered. At the end the court gives its judgment, and sets your town beside three rooms of students who played this game for real money in 1999.</p>
+  <button class="stamp" data-close>Back</button>
+</div></section>
+
+<section id="about" class="screen doc"><div class="wrap">
+  <button class="q close" data-close aria-label="Back">&times;</button>
+/*__ABOUT__*/
+  <button class="stamp" data-close>Back</button>
+</div></section>
+
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function(){
+'use strict';
+var M = window.Mech, C = M.CONFIG;
+var hash = {}; location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) hash[p[0]] = decodeURIComponent(p[1] || ''); });
+var FAST = +hash.fast || 1, T = function (ms) { return ms / FAST; };
+var g, seats, phase = 'start', back = 'start', lastShown = null;
+var $ = function (id) { return document.getElementById(id); };
+function show(id) { document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); }); window.scrollTo(0, 0); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, T(ms)); }); }
+function rot() { return (Math.random() * 12 - 6).toFixed(1) + 'deg'; }
+function n100(h) { return Math.round(100 * h); }
+function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function judgesWord(ys) { var ks = ys.map(function (n) { return g.years[n - 1].judges; }), same = ks.every(function (k) { return k === ks[0]; });
+  return same ? (ks[0] === 0 ? 'no judges' : ks[0] + ' judges' + (ks.length > 1 ? ' each year' : '')) : list(ks.map(String)) + ' judges'; }
+function yearsWord(a) { return (a.length > 1 ? 'years ' : 'year ') + list(a); }
+
+// ---------- pictures ----------
+var HATS = [
+  '<path d="M18 21 L42 21 L42 15 C47 9 41 2 36 6 C34 0 26 0 24 6 C19 2 13 9 18 15 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M18 18 L42 18" stroke="var(--ink)" stroke-width="1.5"/>',
+  '<path d="M16 23 C17 12 43 12 44 23 Z" fill="var(--ink)"/><path d="M40 23 L50 24 L40 25 Z" fill="var(--ink)"/>',
+  '<path d="M17 28 C16 12 44 12 43 28 C40 20 20 20 17 28 Z" fill="var(--ink)"/><circle cx="30" cy="11" r="5" fill="var(--ink)"/>',
+  '<path d="M17 25 C18 13 42 13 43 25 C38 19 22 19 17 25 Z" fill="var(--ink)"/><path d="M18 36 C19 49 41 49 42 36 C38 42 22 42 18 36 Z" fill="var(--ink)"/>',
+  '<path d="M15 31 C13 9 47 9 45 31 C42 21 18 21 15 31 Z" fill="var(--dust)" stroke="var(--ink)" stroke-width="1.5"/><path d="M44 27 L50 33 L45 34 Z" fill="var(--dust)" stroke="var(--ink)" stroke-width="1.2"/>',
+  '<path d="M17 25 C18 12 42 12 43 24 C36 17 28 22 17 25 Z" fill="var(--ink)"/><circle cx="25" cy="30" r="4.4" fill="none" stroke="var(--ink)" stroke-width="1.5"/><circle cx="35" cy="30" r="4.4" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M29.4 30 L30.6 30" stroke="var(--ink)" stroke-width="1.5"/>',
+  '<ellipse cx="30" cy="19" rx="21" ry="3.2" fill="var(--ink)"/><path d="M20 19 L22 8 L38 8 L40 19 Z" fill="var(--ink)"/>',
+  '<path d="M16 35 C13 11 47 11 44 35 L40 35 C41 22 19 22 20 35 Z" fill="var(--ink)"/>',
+  '<g fill="var(--ink)"><circle cx="19" cy="20" r="4.5"/><circle cx="25" cy="15.5" r="4.5"/><circle cx="31" cy="14" r="4.5"/><circle cx="37" cy="16" r="4.5"/><circle cx="42" cy="21" r="4.2"/></g>',
+  '<path d="M21 18 C25 15 35 15 39 18" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M24 36.5 C27 34 33 34 36 36.5 C33 35.6 27 35.6 24 36.5 Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/>'
+];
+function face(i, sharp) {
+  var dx = sharp ? 2.4 : 0, s = '<svg viewBox="0 0 60 60" aria-hidden="true">';
+  s += '<path d="M12 60 C14 50 21 46 30 46 C39 46 46 50 48 60" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>';
+  s += '<ellipse cx="30" cy="30" rx="13" ry="15" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>';
+  s += '<circle cx="' + (25 + dx) + '" cy="30" r="1.9" fill="var(--ink)"/><circle cx="' + (35 + dx) + '" cy="30" r="1.9" fill="var(--ink)"/>';
+  if (sharp) s += '<path d="M21.5 27.6 L28 28.4 M32 28.4 L38.5 27.6" stroke="var(--ink)" stroke-width="1.6"/><path d="M22 24.6 L27.5 24.4 M32.5 23.4 L38 21.2" stroke="var(--ink)" stroke-width="1.6"/><path d="M25.5 39 Q31 40 35.5 36" fill="none" stroke="var(--ink)" stroke-width="1.8"/>';
+  else s += '<path d="M22 24.8 L27.5 24.2 M32.5 24.2 L38 24.8" stroke="var(--ink)" stroke-width="1.6"/><path d="M25.5 38 Q30 41.5 34.5 38" fill="none" stroke="var(--ink)" stroke-width="1.8"/>';
+  s += '<path d="M30 31 L28.8 35 L31 35" fill="none" stroke="var(--ink)" stroke-width="1.4"/>';
+  return s + HATS[i] + '</svg>';
+}
+function seatSvg(state) {   // 'judge', 'empty', 'unpaid'
+  if (state === 'judge') return '<svg viewBox="0 0 30 46" aria-hidden="true"><rect x="5" y="4" width="20" height="26" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M6 46 L9 26 C12 22 18 22 21 26 L24 46 Z" fill="var(--red)"/><path d="M9.5 18 C8 7 22 7 20.5 18 L22 24 L18.5 21.5 L11.5 21.5 L8 24 Z" fill="#D9D3C5" stroke="var(--ink)" stroke-width="1"/><circle cx="15" cy="16.5" r="4.6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.2"/><rect x="13.3" y="23.5" width="1.4" height="5" fill="#fff"/><rect x="15.3" y="23.5" width="1.4" height="5" fill="#fff"/></svg>';
+  var col = state === 'unpaid' ? 'var(--dust)' : 'var(--ink)', dash = state === 'unpaid' ? ' stroke-dasharray="2 2"' : '';
+  return '<svg viewBox="0 0 30 46" aria-hidden="true"><rect x="5" y="4" width="20" height="26" rx="5" fill="none" stroke="' + col + '" stroke-width="1.6"' + dash + '/><path d="M3 34 L27 34 M6 34 L6 46 M24 34 L24 46" stroke="' + col + '" stroke-width="1.6"' + dash + '/></svg>';
+}
+
+// ---------- drawing ----------
+function drawTown(h) {
+  var nH = M.honestCount(h), t = '';
+  C.people.forEach(function (p, i) { var S = i >= nH;
+    t += '<div class="p ' + (S ? 'S' : 'H') + '" id="p' + i + '">' + face(i, S) + '<div class="nm">' + p.name + '</div><div class="tr">' + p.trade + '</div><div class="tg">' + (S ? 'SHARP' : 'HONEST') + '</div></div>'; });
+  $('town').innerHTML = t;
+}
+function setPerson(i, S, flip) {
+  var el = $('p' + i); el.className = 'p ' + (S ? 'S' : 'H') + (flip ? ' flip' : ''); el.style.animationDuration = T(700) + 'ms';
+  el.innerHTML = face(i, S) + '<div class="nm">' + C.people[i].name + '</div><div class="tr">' + C.people[i].trade + '</div><div class="tg">' + (S ? 'SHARP' : 'HONEST') + '</div>';
+}
+function stamp(el, text, cls) {
+  var old = el.querySelector('.st'); if (old) old.remove();
+  var s = document.createElement('span'); s.className = 'st thud ' + (cls || ''); s.style.setProperty('--r', rot()); s.innerHTML = text; el.appendChild(s); return s;
+}
+function drawShare(h, prev) {
+  $('shareTxt').innerHTML = 'The whole town: <b>' + n100(h) + ' honest in 100</b>' + (prev == null ? '' : ' <span class="small">· pink mark, a year ago: ' + n100(prev) + '</span>');
+  $('shareFill').style.width = (100 * h) + '%';
+  $('shareTick').style.display = prev == null ? 'none' : 'block'; if (prev != null) $('shareTick').style.left = 'calc(' + (100 * prev) + '% - 1px)';
+}
+function countSeats() { return seats.filter(Boolean).length; }
+function drawBench(locked, y) {
+  var cap = y ? y.ceiling : M.ceiling(g), k = countSeats(), t = '', fixed = y ? y.closing : M.closing(g);
+  for (var i = 0; i < 10; i++) { var st = seats[i] ? 'judge' : (k >= cap ? 'unpaid' : 'empty');
+    t += '<button class="seat" data-seat="' + i + '" aria-label="seat ' + (i + 1) + '"' + (locked ? ' disabled' : '') + '>' + seatSvg(st) + '</button>'; }
+  $('bench').innerHTML = t;
+  $('paid').textContent = fixed ? 'ONE JUDGE, FIXED' : k + ' SEATED OF ' + cap + ' PAID FOR';
+}
+function drawLedger() {
+  if (!g.years.length) { $('ledger').innerHTML = ''; return; }
+  var t = '<div class="typed" style="letter-spacing:.06em">THE LEDGER</div>';
+  g.years.forEach(function (y) {
+    var cells = ''; y.folk.forEach(function (p) { cells += '<span class="c ' + (!p.hired ? 'o' : p.kept ? 'k' : 'x') + '"></span>'; });
+    t += '<div class="r"><span class="y typed">Year ' + y.year + '</span><span class="cells">' + cells + '</span><span>' + y.kept + ' done' + (y.ran ? ', ' + y.ran + ' run off with' : '') + (y.idle ? ', ' + y.idle + ' never offered' : '') + '</span></div>';
+  });
+  t += '<div class="small" style="margin-top:3px"><span class="c k" style="display:inline-block;vertical-align:-1px"></span> done &nbsp; <span class="c x" style="display:inline-block;vertical-align:-1px"></span> run off with &nbsp; <span class="c o" style="display:inline-block;vertical-align:-1px"></span> never offered</div>';
+  $('ledger').innerHTML = t;
+}
+function letterText() {
+  var n = g.years.length;
+  if (M.closing(g)) return '<span class="from">FROM THE MINISTRY</span>We regret: from now on we can pay for one judge only. The bench is no longer in your hands.';
+  var c = M.ceiling(g), lines = ['We will pay for up to ' + c + ' judges this year.', 'Good news: this year we can pay for up to ' + c + ' judges.', 'Cuts. This year we can pay for up to ' + c + ' judges.', 'Further cuts. This year, up to ' + c + ' judges.'];
+  return '<span class="from">FROM THE MINISTRY · YEAR ' + (n + 1) + '</span>' + lines[n];
+}
+function preview() {
+  var k = countSeats(), P = M.pay(), cv = M.clientValue(k), rv = M.runValue(k), hire = M.clientsHireSharp(k), run = M.sharpRuns(k);
+  var j = k === 1 ? 'judge' : 'judges', t = '';
+  t += '<p>With <b>' + k + ' ' + j + '</b>, a runner\'s case lands on a judge <b>' + (k === 0 ? 'never' : k === 1 ? '1 time in 10' : k + ' times in 10') + '</b>.</p>';
+  t += '<p><span class="verb">The sharp</span>, if hired, would <span class="verb' + (run ? '' : '') + '">' + (run ? 'run' : 'do the job') + '</span>.' +
+    '<span class="sum">Running: ' + k + ' in 10 heard, keep ' + P.heard[1] + '; ' + (10 - k) + ' in 10 walk, keep ' + P.walked[1] + '. On average ' + rv + ', against ' + P.done[1] + ' for doing the job.</span></p>';
+  if (run) t += '<p><span class="verb">Clients</span> ' + (hire ? '<span class="verb">will hire</span> the sharp.' : '<span class="verb">will not hire</span> the sharp.') +
+    '<span class="sum">If one runs: ' + k + ' in 10 the court makes the client whole, ' + P.heard[0] + '; ' + (10 - k) + ' in 10 the client is ' + (-P.walked[0]) + ' down. On average ' + (cv > 0 ? 'up ' + cv : cv < 0 ? 'down ' + (-cv) : 'even') + ', against 0 for not hiring.</span></p>';
+  else t += '<p><span class="verb">Clients</span> <span class="verb">will hire</span> the sharp: they will do the job.</p>';
+  t += '<p class="small">The honest are always hired and always do the job.</p>';
+  $('panel').innerHTML = t;
+  var tag = !hire ? 'not hired' : run ? 'would run' : 'would do it';
+  document.querySelectorAll('#town .p').forEach(function (el) { var pv = el.querySelector('.pv'); if (pv) pv.remove();
+    if (el.classList.contains('S')) el.insertAdjacentHTML('beforeend', '<span class="pv">' + tag + '</span>'); });
+}
+function setTodo(s) { $('todo').textContent = s; }
+function yearLabel() { var n = Math.min(g.years.length + 1, M.yearsTotal()); $('yr').textContent = 'YEAR ' + n + ' OF ' + M.yearsTotal(); }
+
+// ---------- the flow ----------
+function startGame() {
+  g = M.newGame(hash.seed || null); seats = M.bench(0); lastShown = null;
+  show('play'); phase = 'decide'; drawTown(g.record.hEnd); drawLedger(); newYear(true);
+}
+function newYear(first) {
+  yearLabel(); $('letter').innerHTML = letterText(); $('note').textContent = '';
+  document.querySelectorAll('#town .st').forEach(function (s) { s.remove(); });
+  drawShare(g.h, first ? g.record.hStart : g.years.length ? g.years[g.years.length - 1].hStart : null);
+  if (M.closing(g)) {
+    seats = M.bench(C.closing.judges); drawBench(true); preview();
+    $('panel').insertAdjacentHTML('afterbegin', '<p class="said">The bench is fixed at one judge. Two years now pass without you.</p>');
+    setTodo('Watch the last two years.'); $('bGo').textContent = 'Let two years pass'; $('bGo').className = 'stamp red'; phase = 'closing';
+  } else {
+    seats = M.bench(0); drawBench(false); preview();
+    if (first) {
+      var r = g.record;
+      $('panel').insertAdjacentHTML('afterbegin', '<p class="said typed" style="font-size:13.5px">Last year one judge sat. Clients hired the ' + r.honestStart + ' honest and would not hire the ' + r.idle + ' sharp, who earned nothing. ' + (n100(r.hEnd) - n100(r.hStart)) + ' in 100 of the town went straight, ' + list(r.turned.map(function (t) { return t.name; })) + ' among them.</p>');
+    }
+    setTodo('Seat your judges, then sit the year.'); $('bGo').textContent = 'Sit the year'; $('bGo').className = 'stamp red'; phase = 'decide';
+  }
+  $('bGo').disabled = false;
+}
+document.addEventListener('click', function (e) {
+  var o = e.target.closest && e.target.closest('[data-open]');
+  if (o) { var cur = document.querySelector('.screen.on'); if (cur.id !== 'help' && cur.id !== 'about') back = cur.id; show(o.getAttribute('data-open')); return; }
+  if (e.target.closest && e.target.closest('[data-close]')) { show(back); return; }
+  var s = e.target.closest && e.target.closest('.seat');
+  if (s && phase === 'decide') {
+    var i = +s.getAttribute('data-seat'), cap = M.ceiling(g);
+    if (seats[i]) seats[i] = false;
+    else if (countSeats() < cap) seats[i] = true;
+    else { $('note').textContent = 'The ministry pays for ' + cap + '. Tap a judge to send them home.'; return; }
+    $('note').textContent = ''; drawBench(false); preview(); return;
+  }
+  if (e.target.closest && e.target.closest('#bStart')) { startGame(); return; }
+  if (e.target.closest && e.target.closest('[data-act=again]')) { startGame(); return; }
+  if (e.target.closest && e.target.closest('#bGo')) {
+    if (phase === 'decide' || phase === 'closing') runYear();
+    else if (phase === 'result') { if (g.over) showEnd(); else newYear(false); }
+  }
+});
+
+async function playOne() {
+  var y = M.sit(g, seats.slice()), i, el;
+  drawBench(true, y); document.querySelectorAll('#town .pv').forEach(function (s) { s.remove(); });
+  // contracts
+  for (i = 0; i < 10; i++) { el = $('p' + i); var f = y.folk[i]; stamp(el, f.hired ? 'Hired' : 'Not<br>hired', f.hired ? '' : 'dim'); await wait(70); }
+  await wait(350);
+  for (i = 0; i < 10; i++) { var f2 = y.folk[i]; if (!f2.hired) continue; stamp($('p' + i), f2.kept ? 'Job done' : 'Ran'); await wait(70); }
+  await wait(300);
+  // cases fly to the bench
+  var runners = y.folk.filter(function (p) { return p.ran; }), flights = [];
+  runners.forEach(function (p, n) {
+    flights.push(wait(260 * n).then(function () {
+      var from = $('p' + p.i).getBoundingClientRect(), seatEl = document.querySelector('[data-seat="' + p.seat + '"]'), to = seatEl.getBoundingClientRect();
+      var c = document.createElement('div'); c.className = 'case'; c.style.left = (from.left + from.width / 2 - 10) + 'px'; c.style.top = (from.top + 30) + 'px';
+      c.style.transitionDuration = T(550) + 'ms'; document.body.appendChild(c);
+      return wait(20).then(function () { c.style.left = (to.left + to.width / 2 - 10) + 'px'; c.style.top = (to.top + 14) + 'px'; return wait(600); }).then(function () {
+        c.remove(); stamp(seatEl, p.heard ? 'Heard' : 'Empty', p.heard ? 'red' : '');
+        stamp($('p' + p.i), p.heard ? 'Ran<br>heard' : 'Ran<br>walked', p.heard ? 'red big' : 'big');
+      });
+    }));
+  });
+  await Promise.all(flights);
+  if (runners.length) await wait(400);
+  return y;
+}
+function saidYear(y) {
+  var t = '';
+  var parts = [y.kept + ' did the job they were paid for'];
+  if (y.ran) parts.push(y.ran + ' ran with the money');
+  if (y.idle) parts.push(y.idle + ' sharp ' + (y.idle === 1 ? 'one was' : 'ones were') + ' never hired');
+  t += '<p class="said">' + list(parts) + '.' + (y.ran ? ' The court heard ' + y.heard + ' of the ' + y.ran + ' cases' + (y.walked ? '; ' + y.walked + ' landed on an empty seat' : '') + '.' : '') + '</p>';
+  // the race: what each side earned
+  var S = y.earnS, H = y.earnH, w = function (v) { return Math.max(2, Math.round(v / 200 * 120)); };
+  var sLab = y.regime === 'medium' ? 'Each sharp one, on average' : y.regime === 'low' ? 'Each sharp one (not hired)' : 'Each sharp one';
+  t += '<div class="race"><div class="row"><span class="lab">Each honest one</span><span class="b" style="width:' + w(H) + 'px"></span><span class="v">' + H + '</span></div>' +
+       '<div class="row"><span class="lab">' + sLab + '</span><span class="b S" style="width:' + w(S) + 'px"></span><span class="v">' + S + '</span></div></div>';
+  if (y.ran) t += '<p class="small">Across the town ' + y.judges + ' cases in 10 are heard: ' + y.judges + ' in 10 times 70 and ' + (10 - y.judges) + ' in 10 times 200 make ' + S + '. These ' + y.ran + ' got ' + list(y.realised.map(String)) + '.</p>';
+  // the turning
+  var mv = n100(y.hEnd) - n100(y.hStart), names = y.turned.map(function (x) { return x.name + ' the ' + x.trade; });
+  if (Math.abs(S - H) < 1e-9) t += '<p class="said">Nobody did better than anybody else, so <b>nobody changed</b>.</p>';
+  else if (S > H) t += '<p class="said">The honest saw the sharp do better. <b>' + (-mv) + ' in 100</b> of the town went sharp' + (names.length ? ': ' + list(names) + '.' : '. Of these ten, nobody yet.') + '</p>';
+  else t += '<p class="said">The sharp did worse. <b>' + mv + ' in 100</b> of the town went straight' + (names.length ? ': ' + list(names) + '.' : y.honestStart === C.seats ? '. The ten you see were honest already.' : '. Of these ten, nobody yet.') + '</p>';
+  return t;
+}
+async function turnPeople(y) {
+  drawShare(y.hEnd, y.hStart);
+  for (var j = 0; j < y.turned.length; j++) { var x = y.turned[j]; setPerson(x.i, x.to === 'S', true); stamp($('p' + x.i), x.to === 'S' ? 'Went<br>sharp' : 'Went<br>straight', 'big'); await wait(500); }
+}
+async function runYear() {
+  if (phase !== 'decide' && phase !== 'closing') return;
+  var closingNow = phase === 'closing'; phase = 'anim'; $('bGo').disabled = true; $('note').textContent = '';
+  setTodo(closingNow ? 'Watch the last two years.' : 'Watch the year.');
+  var y = await playOne(), html = (closingNow ? '<p class="typed" style="font-size:12.5px;margin:0">YEAR ' + y.year + '</p>' : '') + saidYear(y);
+  $('panel').innerHTML = html; await turnPeople(y); drawLedger();
+  if (closingNow && !g.over) {
+    await wait(1600);
+    document.querySelectorAll('#town .st, #bench .st').forEach(function (s) { s.remove(); });
+    yearLabel(); var y2 = await playOne();
+    $('panel').innerHTML = html + '<p class="typed" style="font-size:12.5px;margin:8px 0 0">YEAR ' + y2.year + '</p>' + saidYear(y2);
+    await turnPeople(y2); drawLedger();
+  }
+  phase = 'result'; lastShown = g.years[g.years.length - 1];
+  setTodo(g.over ? 'The court has finished. Read its judgment.' : 'Read what happened. Then open the next letter.');
+  $('bGo').textContent = g.over ? 'Read the judgment' : 'Open the next letter'; $('bGo').className = 'stamp'; $('bGo').disabled = false;
+}
+
+// ---------- the judgment ----------
+function showEnd() {
+  var s = M.summary(g), R = M.roads(), mine = g.years.slice(0, C.letters.length), t = '';
+  var med = mine.filter(function (y) { return y.regime === 'medium'; }).map(function (y) { return y.year; });
+  var high = mine.filter(function (y) { return y.regime === 'high'; }).map(function (y) { return y.year; });
+  var low = mine.filter(function (y) { return y.regime === 'low'; }).map(function (y) { return y.year; });
+  var head = med.length && low.length ? 'Half a court turned your town sharp; a near-empty bench turned it honest.'
+    : med.length ? 'Every year you seated half a court, the town turned sharper.'
+    : s.honestEnd > s.honestStart ? 'You never seated half a court, and the town turned honest.'
+    : 'You never seated half a court, and the town never turned sharp.';
+  t += '<div class="tapebox"><div class="tape"></div></div><div class="jhead typed">IN THE COURT OF A SMALL TOWN · JUDGMENT ON SIX YEARS</div>';
+  t += '<h2 class="verdict">' + head + '</h2><div class="judg">';
+  var did = ['kept its word <b>' + s.kept + ' times out of 60</b>', s.ran ? 'ran off with the money ' + s.ran + ' times' : 'never ran off with the money'];
+  if (s.idle) did.push(s.idle + ' times nobody would hire a sharp one');
+  t += '<p>The court finds that in six years the town ' + list(did) + '. It began with 6 honest people in 10' + (s.lowest < 6 ? ', fell as low as ' + s.lowest : '') + ' and ended with <b>' + s.honestEnd + '</b>.</p>';
+  if (med.length) {
+    t += '<p>In ' + yearsWord(med) + ' you seated ' + judgesWord(med) + ': between three and seven. That is enough for a client to hire a sharp one, since if one runs the court will probably make the client whole, and not enough to make running a bad bet. So the sharp were hired, ran, and on average did better than the honest, and the honest followed them.</p>'; }
+  if (high.length) t += '<p>In ' + yearsWord(high) + ' you seated ' + judgesWord(high) + '. Running no longer paid, so the sharp did the job like everyone else. They earned what the honest earned, and <b>nobody changed</b>: the strong court made the sharp behave; it did not make them honest.</p>';
+  if (low.length) { var ref = low.filter(function (n) { return g.years[n - 1].ceiling > 2; });
+    t += '<p>In ' + yearsWord(low) + ' you seated ' + judgesWord(low) + (ref.length ? ', though the ministry would have paid for more' : '') + '. With so few judges no client would hire a sharp one, so the sharp earned nothing while the honest earned their 100, and the sharp went straight.</p>'; }
+  var y5 = g.years[C.letters.length], y6 = g.years[g.years.length - 1], mv = n100(y6.hEnd) - n100(y5.hStart);
+  t += '<p>In the last two years one judge sat. No client would hire a sharp one, so the sharp earned nothing' + (mv > 0 ? ', and ' + mv + ' in 100 of the town went straight.' : '.') + '</p>';
+  var a = R.all, d = R.deter, same = function (r) { return JSON.stringify(g.years.map(function (y) { return y.judges; })) === JSON.stringify(r); };
+  t += '<p>With the same letters, a town whose court seats every judge the ministry pays for keeps its word ' + a.kept + ' times and ends with ' + a.end + ' honest' + (same(R.allJudges) ? ' (that was yours)' : '') + '. One that seats only enough judges to stop the sharp running, or none at all, keeps it ' + d.kept + ' times, never breaks it, and ends with ' + d.end + (same(R.deterJudges) ? ' (that was yours)' : '') + '.</p>';
+  t += '<p><b>What the paper found.</b> Bohnet, Frey and Huck showed this in their model in 2001. A court that hears most cases makes everyone keep their word and changes no one. A court that hears some makes it pay to trust anybody, so the sharp prosper and honesty is crowded out. A court that hears almost none makes people careful, so honesty pays, and spreads. <b>Half a court is worse than none.</b></p></div>';
+  // Exhibit A
+  var rooms = [['RLLB', 'weak court first'], ['RMLB', 'half court first'], ['RHLB', 'strong court first']];
+  var col = function (v, cls) { return '<span class="col ' + (cls || '') + '"><i style="height:' + Math.round(100 * v) + '%"></i></span>'; };
+  t += '<div class="exhibit"><span class="tag typed">EXHIBIT A · BERKELEY, 1999</span><p class="small" style="margin:0 0 6px">Students played this game for real money, ten or fourteen pairs to a room. Each room had a weak, a half or a strong court (one, five or nine in ten heard) for three rounds; then all three had the same weak court for six. Nobody could see who was honest: clients went by what the room had done the round before. A filled column is the share of pairs who made a deal and kept it.</p>';
+  rooms.forEach(function (r) { var e = M.efficiency(r[0]);
+    t += '<div class="ex"><span class="who">' + r[1] + '</span><span class="cols">' + e.map(function (v, n) { return col(v) + (n === 2 ? '<span class="gap"></span>' : ''); }).join('') + '</span></div>'; });
+  t += '<div class="rounds"><span>1</span><span>2</span><span>3</span><span style="width:6px"></span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div><div class="rounds lbl" style="margin-bottom:12px"><span style="width:57px">rounds</span><span style="width:6px"></span><span style="width:120px">same weak court</span></div>';
+  t += '<div class="ex"><span class="who"><b>Your town</b><br>jobs done in 10</span><span class="cols">' + g.years.map(function (y, n) { return col(y.kept / 10) + (n === C.letters.length - 1 ? '<span class="gap"></span>' : ''); }).join('') + '</span></div>';
+  t += '<div class="rounds">' + g.years.map(function (y, n) { return '<span>' + y.year + '</span>' + (n === C.letters.length - 1 ? '<span style="width:6px"></span>' : ''); }).join('') + '</div><div class="rounds lbl"><span style="width:77px">your letters</span><span style="width:6px"></span><span style="width:70px">one judge</span></div>';
+  t += '<p class="small" style="margin:8px 0 0">Under the same weak court, the room that began with half a court never did better than either other room. The room that began with a strong court trusted everyone when the court weakened, and was robbed in round 4; then it learned. The room that began weak rose first.</p></div>';
+  t += '<p class="small">What the paper does not say: whether more law or less law is the better way out of half a court. More law works at once and costs the ministry; less law is slow, costs nothing, and leaves an honest town.</p>';
+  t += '<button class="stamp" data-act="again">Open the court again</button><p style="text-align:center;margin:8px 0 0"><button class="link" data-open="help">How to play</button><button class="link" data-open="about">About this game and the paper</button></p><footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>';
+  $('endw').innerHTML = t; phase = 'end'; show('end');
+}
+window.__game = { g: function () { return g; }, phase: function () { return phase; }, seats: function () { return seats; } };
+})();
+</script>
+</body>
+</html>
