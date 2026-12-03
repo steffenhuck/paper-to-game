@@ -161,7 +161,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
 <section id="end" class="screen">
   <div class="cap">The season is wrapped</div>
   <div class="b" id="verdict"></div>
-  <p class="dim" style="font-size:14px;margin:0 0 6px">Your boards, opener by opener, beside the experiment this game is rebuilt from: 1,863 people in five groups, published by Barron, Becker and Huck in 2025. "The paper" below is that experiment.</p>
+  <p class="dim" style="font-size:14px;margin:0 0 6px">Your boards, opener by opener, beside the experiment this game is rebuilt from: 1,863 people in four groups like your four openers (and a fifth, auxiliary one), published by Barron, Becker and Huck in 2025. "The paper" below is that experiment.</p>
   <div id="vlines"></div>
   <div class="paperline" id="paperline"></div>
   <p class="dim" id="seedline" style="font-size:13px"></p>
@@ -177,7 +177,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
   <h3>Each night</h3>
   <p>Pick the <b>opener</b>, what the host asks before the six facts: <b>Nothing</b>; <b>The moral question</b> (six questions of right and wrong, one per debate); <b>Moral + the jar</b> (the same, with $3 and a charity jar on the same screen); or <b>Moral + a stranger</b> (the same, and a note that a stranger will see the answers and then decide a gift). Night one is always the cold night, with no opener, so that every later night has something to sit against.</p>
   <p>Pick the <b>room</b>: a small room seats 100, the usual room 375, a packed room 750, all from the 1,863 people waiting outside. A bigger room gives a steadier board and leaves fewer people for other nights. The season ends when you wrap it, or when fewer than 100 are left outside.</p>
-  <p>Press <b>Roll tape</b>. The host reads the opener, then the six facts; the room answers on keypads from "very unlikely" to "very likely"; the board lights up. Answers are counted so that "likely" is the answer the left's values welcome, so some facts count backwards. After the questions, every night, each person is handed $3 per debate to split with a charity, as a surprise (on jar nights the jar sits on the same screen as the questions instead).</p>
+  <p>Press <b>Roll tape</b>. The host reads the opener, then the six facts; the room answers on keypads from "very unlikely" to "very likely"; the board lights up. Answers are counted so that "likely" is the answer the left's values welcome, so some facts count backwards. After the questions, every night, each person is handed $3 per question to split with a charity, as a surprise (on jar nights the jar sits on the same screen as the questions instead).</p>
   <h3>Reading the board</h3>
   <p>Every lit column is a stack of bulbs. Hollow bulbs beside a column are the <b>ghost</b>: the same column on the cold night (and, on jar and stranger nights, a second ghost for the moral night). The soft glow around a column's top is the <b>wobble</b>: another night with the same kind of people lands somewhere inside it. One night in ten lands outside it by luck.</p>
   <p><b>The room</b>: five columns, how many answered very unlikely, unlikely, neutral, likely, very likely; the lit marker on the rail above is the room's average.</p>
@@ -300,7 +300,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
     $('#lenses').style.display = ''; $('#after').style.display = '';
     $('#wrap').disabled = season.shows.length < 2;
     $('#next').disabled = M.seasonOver(season);
-    if (M.seasonOver(season)) $('#next').textContent = 'Nobody left outside'; else $('#next').textContent = 'Next night';
+    if (M.seasonOver(season)) $('#next').textContent = 'Too few outside for a room'; else $('#next').textContent = 'Next night';
     $$('.lens').forEach(function (b) { b.disabled = b.getAttribute('data-lens') === 'moral' && !C.OPENERS[show.opener].asksValues; });
     setLens('room');
     $('#todo').textContent = 'Night ' + show.index + ' · read the board';
@@ -430,7 +430,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
       text(x + 4, 212, labels[i], { 'font-size': 10 });
     });
     [0.1, 0.2, 0.3].forEach(function (t) { var y = BASE - t / 0.02 * PITCH; text(338, y + 3, Math.round(t * 100) + '%', { fill: 'var(--dim)', 'font-size': 9, 'text-anchor': 'end' }); });
-    text(176, 226, 'The six facts together, one bulb = 2 in 100. Likely = the answer the left\'s values welcome.', { fill: 'var(--dim)', 'font-size': 9.5 });
+    text(176, 226, 'The six facts together. One bulb = 2 in 100.', { fill: 'var(--dim)', 'font-size': 10 });
     sayRoom(S, rf);
   }
   function drawSeat(S, rf) {
@@ -478,7 +478,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
       var c = M.compare(S, r.S);
       s += ' Against ' + r.name + ' (hollow): the average is <b>' + (c.avgWord === 'flat' ? 'flat' : c.avgWord + ' a little, ' + (Math.abs(c.avg.d) < 0.15 ? 'about a tenth' : 'about ' + Math.round(Math.abs(c.avg.d) * 10) + ' tenths')) + '</b>' + (c.avgWord === 'flat' ? ', and the five columns sit on their ghosts.' : ' (outside the wobble, which luck does one night in ten).');
     });
-    if (!rf.length) s += ' Answers are counted so that "likely" is the answer the left\'s values welcome (some facts count backwards). This is the cold board: later nights sit against it as hollow bulbs.';
+    if (!rf.length) s += ' Answers are counted so that "likely" is the answer the left\'s values welcome (some facts count backwards). This is the cold board: later nights sit against it as hollow bulbs, its ghost.';
     if (show.opener === 'jar' || show.opener === 'stranger') s += ' The moral night is the fair test here: this night asked the moral question too.';
     $('#said').innerHTML = s;
     tileWords[show.opener] = tileWords[show.opener] || (show.opener === 'cold' ? 'the cold board' : '');
@@ -490,7 +490,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
       var c = M.compare(S, r.S);
       s += ' Against ' + r.name + ': left ' + moveWord(c.left.d) + ', right ' + moveWord(c.right.d) + '; the gap is <b>' + ratioWord(c.gap.d, r.S.gap.mean) + '</b>' + (c.gap.clear ? ' (outside the wobble).' : (Math.abs(c.gap.d) > c.gap.se ? ' (but inside the wobble: it could be luck; more seats would tell).' : ' (inside the wobble).'));
     });
-    if (!rf.length) s += ' The left stands lean a little more to "likely" than the right, cold.';
+    if (!rf.length) s += ' The left stands lean a little more to "likely" than the right, cold. The ten dots are the stands in ten blocks, far left to far right.';
     if (show.opener === 'jar' || show.opener === 'stranger') s += ' The moral night is the fair test here: this night asked the moral question too.';
     $('#said').innerHTML = s + wobbleNote();
     if (show.opener !== 'cold' && rf.length) {
@@ -502,7 +502,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
     var s = '<b>' + title + '</b>: ';
     var parts = groups.map(function (g, i) { return labels[i] + ' ' + posWord(g.mean); });
     s += parts.join('; ') + '.';
-    if (title === 'By giving') s += ' After the questions, every night, each person was handed $3 per debate to split with a charity, as a surprise; this sorts them by how much they gave. Those who give lean a little more to the facts the left\'s values welcome' + (ghosts.length ? ', and the ghosts sit about where tonight sits: no night changed that.' : '.');
+    if (title === 'By giving') s += ' After the questions, every night, each person was handed $3 per question to split with a charity, as a surprise; this sorts them by how much they gave. Those who give lean a little more to the facts the left\'s values welcome' + (ghosts.length ? ', and the ghosts sit about where tonight sits: no night changed that.' : '.');
     else s += ' Beliefs climb with the moral answer. ' + (ghosts.length ? 'The ghost is the moral night, which asked the same.' : 'The cold night never asked it, so there is no cold ghost here: this lens cannot say what the question did.');
     $('#said').innerHTML = s + wobbleNote();
   }
