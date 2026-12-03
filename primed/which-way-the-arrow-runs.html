@@ -323,8 +323,8 @@ function pageStart() {
   show('start', '<div class="dh">WHICH WAY THE ARROW RUNS</div>' + arrowHTML('MISERY', 'PARTY', true) +
     '<p>Knock on 80 doors a day. Choose which block of questions comes first. Bet on the party’s big weekend.</p>' +
     '<p class="aim">Find out which way the arrow runs: does misery turn people to the party, or does turning to the party make them feel worse?</p>' +
-    '<p class="dim">A pollster’s fortnight in Germany, built from a real survey.</p>' + SIG, 'P100');
-  setKeys('Green: start the fortnight.', [{ color: 'green', label: 'START', id: 'start', fn: pageRecord }, helpKey, aboutKey]);
+    '<p class="dim">Four survey days, then one weekend of news. Built from a real German survey.</p>' + SIG, 'P100');
+  setKeys('Green: start day 1.', [{ color: 'green', label: 'START', id: 'start', fn: pageRecord }, helpKey, aboutKey]);
 }
 function pageRecord() {
   var h = '<div class="dh sm">LAST YEAR’S PANEL</div>' +
@@ -358,12 +358,12 @@ function pageDay() {
     h += '<div class="opt' + (ui.sel.g === g ? ' on' : '') + (ok ? '' : ' off') + '" data-g="' + g + '"><span><span class="mk"></span>' + GN[g] + '</span><span class="nl">' + (G.names[g] >= C.perDay ? G.names[g] + ' names' : 'none left') + '</span></div>'; });
   h += '<div class="optrow">';
   [[true, 'PARTY FIRST'], [false, 'MOOD FIRST']].forEach(function (x) { var ok = ui.sel.g ? M.canSend(G, ui.sel.g, x[0]) : true;
-    h += '<div class="opt' + (ui.sel.primed === x[0] ? ' on' : '') + (ok ? '' : ' off') + '" data-p="' + (x[0] ? 1 : 0) + '"><span><span class="mk"></span>' + x[1] + (ok ? '' : ' <span class="dim">done</span>') + '</span></div>'; });
+    h += '<div class="opt' + (ui.sel.primed === x[0] ? ' on' : '') + (ok ? '' : ' off') + '" data-p="' + (x[0] ? 1 : 0) + '"><span><span class="mk"></span>' + x[1] + '</span></div>'; });
   h += '</div>';
   show('day', h, 'P11' + (d - 1));
   content.querySelectorAll('.opt[data-g]').forEach(function (el) { el.onclick = function () { if (el.classList.contains('off')) return; ui.sel.g = el.getAttribute('data-g'); if (ui.sel.primed !== null && !M.canSend(G, ui.sel.g, ui.sel.primed)) ui.sel.primed = null; pageDay(); }; });
   content.querySelectorAll('.opt[data-p]').forEach(function (el) { el.onclick = function () { if (el.classList.contains('off')) return; ui.sel.primed = el.getAttribute('data-p') === '1'; pageDay(); }; });
-  var say = selValid() ? 'Green: 80 interviewers to ' + GW[ui.sel.g] + ', ' + (ui.sel.primed ? 'party' : 'mood') + ' first.' : (G.day === 0 ? 'Pick a kind of person and an order. A day uses up 80 names.' : 'Pick a kind of person and an order. A bar already filled can’t be run again.');
+  var say = selValid() ? 'Green: 80 interviewers to ' + GW[ui.sel.g] + ', ' + (ui.sel.primed ? 'party' : 'mood') + ' first.' : (G.day === 0 ? 'Pick a kind and an order. Each bar runs once; a day uses 80 names.' : 'Pick a kind and an order. A bar already filled can’t be run again.');
   setKeys(say, [{ color: 'green', label: 'SEND', id: 'send', disabled: !selValid(), fn: function () { if (selValid()) runDay(ui.sel.g, ui.sel.primed); } }, helpKey, aboutKey]);
 }
 // ---- a survey day, watched -------------------------------------------------------------------------------------------
@@ -371,14 +371,14 @@ function wait(ms) { return new Promise(function (res) { setTimeout(res, Math.max
 var skipAnim = false;
 function watchHTML(g, primed, d, faceN, cardsHTML, share, worse, total, asked) {
   return '<div class="dh sm">DAY ' + d + ': AT THE DOORS</div><p class="y" style="margin:-4px 0 6px">' + GN[g] + ', ' + (primed ? 'party' : 'mood') + ' block first</p>' +
-    '<div class="door"><div id="face">' + faceHTML(faceN) + '</div><div id="cards" style="flex:1;min-width:0">' + cardsHTML + '</div></div>' +
+    '<div class="door"><div style="flex:none"><div id="face">' + faceHTML(faceN) + '</div><div class="dim" id="door" style="font-size:19px;text-align:center">door ' + asked + ' of ' + C.perDay + '</div></div><div id="cards" style="flex:1;min-width:0">' + cardsHTML + '</div></div>' +
     '<div class="board"><div class="grp"><div class="gh"><span>today’s bar</span><span class="nl" id="cnt">asked ' + asked + ' of ' + C.perDay + '</span></div><div id="daybar">' + barHTML('worse', share, total ? worse + ' of ' + total : '', 'today') + '</div></div></div>' +
     '<div id="said"></div>';
 }
 function runDay(g, primed) {
   var res = M.send(G, g, primed); if (!res) return;
   ui.sel = { g: null, primed: null }; ui.lastResult = res; ui.anim = true; skipAnim = false;
-  show('watch', watchHTML(g, primed, G.day, 1, primed ? partyCard(false) + moodCard(null, 0) : moodCard(null, 0) + partyCard(false), 0, 0, 0, 0), 'P11' + (G.day - 1));
+  show('watch', watchHTML(g, primed, G.day, 1, primed ? partyCard(false) + moodCard(null, 0) : moodCard(null, 0) + partyCard(false), 0, 0, 0, 1), 'P11' + (G.day - 1));
   setKeys('The interviewers are at the doors. Watch the bar.', [{ color: 'green', label: 'SKIP', id: 'skip', fn: function () { skipAnim = true; } }, helpKey, aboutKey]);
   animateDay(res, g, primed);
 }
@@ -389,9 +389,9 @@ function moodCard(answers, upto) { var h = '<div class="card mood"><div class="c
   return h + '</div>'; }
 function animateDay(res, g, primed) {
   var people = res.people, worse = 0, total = 0, i = 0;
-  var cards = document.getElementById('cards'), cnt = document.getElementById('cnt'), face = document.getElementById('face'), daybar = document.getElementById('daybar');
+  var cards = document.getElementById('cards'), cnt = document.getElementById('cnt'), face = document.getElementById('face'), daybar = document.getElementById('daybar'), door = document.getElementById('door');
   function paint(answersShown, upto, partyDone) { cards.innerHTML = primed ? partyCard(true) + moodCard(answersShown, upto) : moodCard(answersShown, upto) + partyCard(partyDone);
-    var s = total ? worse / total : 0; daybar.innerHTML = barHTML('worse', s, worse + ' of ' + total, 'today'); cnt.textContent = 'asked ' + Math.min(i + 1, C.perDay) + ' of ' + C.perDay; }
+    var s = total ? worse / total : 0; daybar.innerHTML = barHTML('worse', s, worse + ' of ' + total, 'today'); cnt.textContent = 'asked ' + Math.min(i + 1, C.perDay) + ' of ' + C.perDay; door.textContent = 'door ' + Math.min(i + 1, C.perDay) + ' of ' + C.perDay; }
   function one(person, pace) {
     return new Promise(function (resolve) { (async function () {
       face.innerHTML = faceHTML(1);
@@ -438,12 +438,12 @@ function pageConvention() {
 function natBoardHTML(frac) { var h = '';
   M.GROUPS.forEach(function (g) { h += '<div class="grp"><div class="gh"><span>' + GN[g] + '</span></div>';
     [0, 1].forEach(function (p) { var cell = G.town.natural[g][p], upto = Math.round(cell.length * frac), sub = cell.slice(0, upto), s = M.share(sub);
-      h += barHTML(p ? 'convention' : 'other days', s, upto ? M.short(s) : ''); }); h += '</div>'; });
+      h += barHTML(p ? 'convention' : 'other days', s, upto ? per100(s) + ' in 100' : ''); }); h += '</div>'; });
   return h; }
 function runConvention() {
   if (!betsValid()) return;
   var out = M.bet(G, ui.bets); if (!out) return; ui.natural = out; ui.anim = true; skipAnim = false;
-  show('natwatch', '<div class="dh sm">THE FORTNIGHT’S ANSWERS</div><p class="dim" style="margin-top:-4px">Mood block only. ' + C.perWindow + ' of each kind on the convention days, ' + C.perWindow + ' on the other days.</p><div class="board" id="natboard"></div><div id="said"></div>', 'P121');
+  show('natwatch', '<div class="dh sm">THE FORTNIGHT’S ANSWERS</div><p class="dim" style="margin-top:-4px">Mood block only. ' + C.perWindow + ' of each kind on the convention days, ' + C.perWindow + ' on the other days; a different year of the panel, so the levels needn’t match your four days. The bars count WORSE answers in every 100.</p><div class="board" id="natboard"></div><div id="said"></div>', 'P121');
   setKeys('The answers are coming in. Watch the bars.', [{ color: 'green', label: 'SKIP', id: 'skip', fn: function () { skipAnim = true; } }, helpKey, aboutKey]);
   var steps = 40, board = document.getElementById('natboard');
   (async function () { for (var k = 1; k <= steps; k++) { if (skipAnim) k = steps; board.innerHTML = natBoardHTML(k / steps); await wait(90); } finishConvention(out); })();
