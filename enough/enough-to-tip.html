@@ -130,21 +130,26 @@ input[type=range]::-moz-range-thumb{width:24px;height:28px;background:var(--red)
     <div><span class="cap">Its courts</span><b id="courts">soft</b><small id="courtsp">a failed marcher: 20 days in a cell</small></div>
     <div class="r"><span class="cap">The Marshal</span><b>100 days</b><small>for staying home if the march wins · pays 30 a town</small></div>
   </div>
-  <svg id="pic" viewBox="0 0 360 248" aria-label="the town">
-    <defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#17150F"/><stop offset=".66" stop-color="#17150F"/><stop offset=".67" stop-color="#C8201A"/><stop offset="1" stop-color="#C8201A"/></linearGradient></defs>
+  <svg id="pic" viewBox="0 0 360 254" aria-label="the town">
     <text id="dayt" x="354" y="22" text-anchor="end" font-family="Osw" font-weight="700" font-size="24" fill="#17150F"></text>
-    <rect id="sqbg" x="0" y="28" width="360" height="82" fill="#E4D6B2"/>
+    <rect id="sqbg" x="0" y="28" width="360" height="76" fill="#E4D6B2"/>
     <text x="6" y="41" class="cap" font-family="Osw" font-size="11" letter-spacing="1.6" fill="#8A7340">THE SQUARE · who marches</text>
-    <text id="cnt" x="354" y="104" text-anchor="end" font-family="Osw" font-weight="700" font-size="15" fill="#C8201A"></text>
-    <text x="6" y="213" class="cap" font-family="Osw" font-size="10.5" letter-spacing="1.4" fill="#8A7340">AT HOME · the same thirty, sorted by wish</text>
-    <rect x="6" y="230" width="348" height="6" fill="url(#gr)"/>
-    <text x="6" y="245" font-family="Bar" font-size="11.5" fill="#17150F">want the government kept</text>
-    <text x="354" y="245" text-anchor="end" font-family="Bar" font-size="11.5" fill="#C8201A">want it gone</text>
+    <text id="cnt" x="354" y="98" text-anchor="end" font-family="Osw" font-weight="700" font-size="15" fill="#C8201A"></text>
+    <g id="legend">
+      <circle cx="11" cy="113" r="3.4" fill="#17150F"/><rect x="8.5" y="117" width="5" height="11" fill="#17150F"/>
+      <text x="20" y="126" font-family="Osw" font-weight="700" font-size="11" letter-spacing="1.2" fill="#17150F">WANT THE GOVERNMENT KEPT</text>
+      <circle cx="216" cy="113" r="3.4" fill="#C8201A"/><rect x="213.5" y="117" width="5" height="11" fill="#C8201A"/>
+      <text x="225" y="126" font-family="Osw" font-weight="700" font-size="11" letter-spacing="1.2" fill="#C8201A">WANT IT GONE</text>
+      <text x="6" y="140" font-family="Bar" font-size="11" fill="#17150F">At home: the same thirty people in every town,</text>
+      <text x="6" y="152" font-family="Bar" font-size="11" fill="#17150F">sorted from most loyal on the left to most opposed on the right.</text>
+    </g>
+    <text id="fl1" x="6" y="238" font-family="Bar" font-weight="600" font-size="11" fill="#C8201A"></text>
+    <text id="fl2" x="6" y="250" font-family="Bar" font-weight="600" font-size="11" fill="#C8201A"></text>
     <g id="figs"></g>
     <g id="wedge" style="transition:transform .45s ease">
-      <polygon points="-9,114 9,114 0,132" fill="#C8201A"/>
-      <line x1="0" y1="132" x2="0" y2="200" stroke="#C8201A" stroke-width="2" stroke-dasharray="3 3"/>
-      <text id="wlbl" x="0" y="144" text-anchor="middle" font-family="Osw" font-weight="700" font-size="10.5" letter-spacing="1" fill="#C8201A">FEAR LINE</text>
+      <polygon points="-9,158 9,158 0,174" fill="#C8201A"/>
+      <line x1="0" y1="174" x2="0" y2="228" stroke="#C8201A" stroke-width="2" stroke-dasharray="3 3"/>
+      <text id="wlbl" x="0" y="170" text-anchor="middle" font-family="Osw" font-weight="700" font-size="10.5" letter-spacing="1" fill="#C8201A">FEAR LINE</text>
     </g>
   </svg>
   <div id="said"></div>
@@ -182,7 +187,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:28px;background:var(--red)
   <h2>How to play</h2>
   <div class="aim-line">Take each town for the Marshal, paying as few marchers as it takes.</div>
   <h3>The town</h3>
-  <p>Thirty people stand in a row, sorted by what they want. The black ones, on the left, want the government kept; the red ones, on the right, want it gone. Ten of thirty are red in every town.</p>
+  <p>Thirty people stand in a row. A black figure wants the government kept. A red figure wants it gone. They are the same thirty people in every town, sorted from the most loyal on the left to the most opposed on the right. Ten of the thirty are red.</p>
   <p>Above the town is the square. A person in the square is marching against the government. A person in the row is at home.</p>
   <h3>Three things each person weighs</h3>
   <ul>
@@ -422,7 +427,7 @@ if (typeof module !== 'undefined') module.exports = {
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var N=CONFIG.N, towns=CONFIG.towns, vals=values(N);
-var X0=14, X1=346, FIG_W=7, SQ_Y=68, HOME_Y=180;   // layout only
+var X0=14, X1=346, FIG_W=7, SQ_Y=64, HOME_Y=206;   // layout only
 function xOf(j){return X0+(X1-X0)*(j+0.5)/N;}
 function xVal(e){var lo=CONFIG.valueLo,hi=CONFIG.valueHi; var t=(e-lo)/(hi-lo); if(t<0)t=0; if(t>1)t=1; return X0+(X1-X0)*t;}
 var seed=(function(){var m=/s=(\d+)/.exec(location.hash); return m?parseInt(m[1],10):(Date.now()%100000);})();
@@ -450,13 +455,17 @@ function placeFigs(who,paid){
   var f=$('figs').children;
   for(var j=0;j<N;j++){ var up=who?who[j]:false; f[j].style.transform='translate('+xOf(j)+'px,'+(up?SQ_Y:HOME_Y)+'px)'; f[j].setAttribute('transform',''); f[j].querySelector('.band').setAttribute('opacity',paid&&paid[j]?'1':'0'); }
 }
+function flText(parked){
+  $('fl1').textContent=parked?'Nobody has marched yet, so the line sits at the far end.':'Fear line: for yesterday\'s crowd, everyone to the right of it';
+  $('fl2').textContent=parked?'It moves after the first night.':'marches today; everyone to the left stays home.';
+}
 function setWedge(tau,label){
   var x=tau===null?(X1+6):tau===Infinity?(X1+6):tau===-Infinity?(X0-6):xVal(tau);
   if(tau!==null&&tau!==Infinity&&tau!==-Infinity){ if(tau<CONFIG.valueLo)x=X0-6; if(tau>CONFIG.valueHi)x=X1+6; }
   $('wedge').style.transform='translate('+x+'px,0)';
   $('wlbl').textContent=label||'FEAR LINE';
-  $('wlbl').setAttribute('text-anchor', x<40?'start':'end');
-  $('wlbl').setAttribute('x', x<40?8:-6);
+  $('wlbl').setAttribute('text-anchor', x<72?'start':'end');
+  $('wlbl').setAttribute('x', x<72?8:-6);
 }
 // the start poster's small crowd
 (function(){var g=$('pfig'); for(var j=0;j<12;j++){var e=-1+1.5*(j+0.5)/12; var col=e<0?'#17150F':'#C8201A'; var x=130+j*18, y=290; g.innerHTML+='<circle cx="'+x+'" cy="'+(y-16)+'" r="4.6" fill="'+col+'"/><rect x="'+(x-3.5)+'" y="'+(y-10)+'" width="7" height="22" fill="'+col+'"/>';}})();
@@ -474,7 +483,7 @@ function setupTown(){
   $('courts').textContent=courtsWord(t.rhoD).replace(' courts','');
   $('courtsp').textContent='a failed marcher: '+days(t.rhoD)+' days in a cell';
   $('dayt').textContent=''; $('cnt').textContent='';
-  placeFigs(null,null); setWedge(Infinity,'FEAR LINE · moves each night');
+  placeFigs(null,null); setWedge(Infinity,'FEAR LINE'); flText(true);
   $('said').innerHTML='<b>One move per town.</b> Each night everyone weighs their wish against the two fears and the red line moves: everyone right of it marches next day, paid or not. All thirty in the square takes the town; an empty square loses it; a standstill rolls a die at its own odds.';
   $('pay').value=0; $('pay').disabled=false; onPay();
   $('go').style.display='block'; $('next').style.display='none'; $('sl').style.display='block';
@@ -513,7 +522,7 @@ function wentHome(d){
 function go(){
   if(busy) return; busy=true;
   var n=parseInt($('pay').value,10), t=towns[ti];
-  $('pay').disabled=true; $('go').style.display='none'; $('sl').style.display='none';
+  $('pay').disabled=true; $('go').style.display='none'; $('sl').style.display='none'; flText(false);
   var cas=cascade(n,t), paid=cas.days[0].who;
   var D=cas.days, step=950;
   $('dayt').textContent='DAY 1'; $('todo').textContent='Day one: your crowd marches';
@@ -566,7 +575,7 @@ function ending(){
   $('verd').textContent=(fell===0?'No town fell':fell===1?'One town fell':words(fell).charAt(0).toUpperCase()+words(fell).slice(1)+' towns fell');
   $('verd2').innerHTML='You cleared <b>'+coins+' coins</b> over seven towns. The best any plotter can do is about <b>'+Math.round(best)+'</b>: the smallest crowd that tips, in each town that tips, nobody where none does, and the die town counted at its odds.';
   $('fate').textContent=fate(coins,best);
-  $('turn').innerHTML='<p><b>Now turn it round.</b> In this model the crowd a plotter needs is how safe a town is. With soft courts, the town was safest when nobody cared about politics, and in danger the moment people started to: two were enough where five had been, and a little more caring would have set it marching on its own. With hard courts it ran the other way: the more the town cared, the bigger the crowd it took, until no crowd at all could hold. And when people cared only about politics, courts and crowds stopped mattering: the ten who wanted the government gone marched, one more joined, and the rest stayed home whatever you paid.</p><p>The paper says it in its own words: a rise in how much citizens care about politics threatens a democracy whose safeguards are weak and protects one whose safeguards are strong. The people who tip a town are not the ones who want it tipped; they are the ones acting against their own wish out of fear, and caring more is what frees them to do what they wanted all along.</p>';
+  $('turn').innerHTML='<p><b>What your seven numbers mean.</b> In each town you found how many people it took to tip it. That number says how safe the town\'s government was. A government that falls to a handful of paid marchers is in danger. A government that no crowd can tip is safe. The rest of this verdict reads your seven numbers that way.</p><p>With soft courts, a town that cares more about politics is easier to tip. At some point it marches on its own. With hard courts, a town that cares more about politics is harder to tip. At some point no crowd can tip it. When people care about nothing but politics, courts and crowds stop mattering. Only those who want the government gone march.</p><p>The paper says the same thing about countries. More political salience, which means people caring more about politics, endangers a government whose safeguards are weak. It protects a government whose safeguards are strong. And the people who tip a town are not the ones who want it tipped. They are the people marching against their own wish, out of fear.</p>';
   drawMap(); $('seedn').textContent='The die was rolled from seed '+seed+'. Add #s='+seed+' to the address to roll the same die again.';
   show('end');
 }
