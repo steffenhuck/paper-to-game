@@ -87,7 +87,7 @@ The whole apparatus of the first build: rooms, seats, boards, ghosts, the wobble
 
 ## 13. Checks
 
-`node calibration.js`, 29 checks, all pass (`calibration-result.txt`): the paper's numbers as the end screen says them (gap 0.269, growth 0.199, "about three quarters" = 0.74, each camp "about a tenth", the average moving by 0.03); the stream over 3,000 seeds (24 cards, first card a fact, three and three, the order within a debate, at least five cards before a return, never three in a row from one debate, each debate reminded half the time, seeds replay); the direction coding; the five headlines; the reminder showing only answers already given.
+`node calibration.js`, 29 checks at the time (38 since the revision in section 15), all pass (`calibration-result.txt`): the paper's numbers as the end screen says them (gap 0.269, growth 0.199, "about three quarters" = 0.74, each camp "about a tenth", the average moving by 0.03); the stream over 3,000 seeds (24 cards, first card a fact, three and three, the order within a debate, at least five cards before a return, never three in a row from one debate, each debate reminded half the time, seeds replay); the direction coding; the five headlines; the reminder showing only answers already given.
 
 ## 14. Build log
 
@@ -95,3 +95,16 @@ The whole apparatus of the first build: rooms, seats, boards, ghosts, the wobble
 2. Screens built on the first build's stylesheet. Played in a headless browser at 380 × 700 over several seeds and three ways of playing: no errors, no horizontal scroll, every card fits one screen without scrolling (the tallest, a reminded return of a long fact, at exactly 700), help opened and returned from mid-evening, About, Play again.
 3. Fixed from the screenshots: overlapping labels in the picture of the experiment; a reminded card eleven pixels too tall; the wording of two "what this means" lines that claimed more than their rule; the worked example's "somebody who thinks so" after a disagreement.
 4. Not done: a cold read by a fresh agent, and play by people.
+
+## 15. Revision, 4 December 2026: the order of the cards is curated
+
+After playing, the author found the sequence "not curated enough": many moral questions towards the end. Measured over 20,000 evenings of the free random weave: about four of the last six cards were moral statements, 59% of evenings ended on one, 42% had five or more moral statements in a row, and on average 1.2 moral statements came after the last return, where nothing could follow from them. The first four cards were almost always facts. The reminded returns waited 14 cards on average and the plain ones 7.5, which biases the comparison the verdict makes (a longer wait alone makes a change more likely).
+
+The cause is the design, not bad luck: the plain debates' moral statements can only come after their returns. The design is kept. The free weave is replaced by a list.
+
+- **`CONFIG.PACE`** in `mechanism.js` holds the rules: never three questions of one kind in a row; never three cards in a row from one debate; 5 to 12 other cards between a fact and its return; the average waits of reminded and plain returns at most 1.5 cards apart; a reminder at least two cards after the answers it shows; at most four moral statements among the last eight cards; first card a fact; last card a return with the reminder.
+- **`ORDERS`** is every order that keeps them: 60, found by exhaustive search (`orders.js`; `node orders.js --check` confirms the list is complete). An evening draws one order and draws which debate plays which place in it, and which of a debate's two moral statements comes first.
+- **Tried and not possible:** with a wait of at least six cards, or with average waits at most one card apart, no order exists once three in a row from one debate are ruled out. Six reminded debates and no plain ones allow no order under these rules either.
+- **After the change** (20,000 evenings): never more than two moral statements in a row; every evening ends on a reminded return; waits 10.7 (reminded) against 9.3 (plain); about 3.6 of the last six cards are still moral statements, which the design does not allow to go lower.
+- **A cost:** the rhythm of kinds is now much the same every evening (the 60 orders are close relatives). What changes from evening to evening is which debate comes where and which three get the reminder.
+- The ways-of-playing table (section 8) is unchanged within a point or two (`numbers-result.txt`). `calibration.js` now runs 38 checks. No wording on the play screen, the end screen or How to play changed; About's paragraph on the order is rewritten. The screenshots in this folder are from before this revision.

@@ -16,30 +16,47 @@ ok(C.PAPER.N === 1863, 'the experiment had 1,863 people (Section 1)');
 ok(C.TOPICS.length === 6 && C.TOPICS.every(t => t.morals.filter(m => m.source === 'paper').length === 1 && t.morals.filter(m => m.source === 'ours').length === 1), 'six debates; each with the paper\'s moral statement and one of ours, marked');
 
 // --- the stream, over many seeds ---
-const N = 3000; let bad = { len: 0, order: 0, gap: 0, run: 0, split: 0, firstFact: 0 }, remCount = [0, 0, 0, 0, 0, 0], minGap = 99, pos2 = [];
+const P = C.PACE, N = 3000; let bad = { len: 0, order: 0, gap: 0, run: 0, split: 0, firstFact: 0, kindRun: 0, last: 0, diff: 0, sep: 0, tail: 0, ok: 0 }, remCount = [0, 0, 0, 0, 0, 0], minGap = 99, maxGap = 0, maxDiff = 0, minSep = 99, maxTail = 0, used = {};
 for (let s = 1; s <= N; s++) {
   const g = M.newGame(s * 7919 + 13), cs = g.cards;
   if (cs.length !== 24) bad.len++;
   if (cs[0].kind !== 'fact') bad.firstFact++;
-  let nRem = 0;
+  let nRem = 0; const gapR = [], gapP = [];
   for (let t = 0; t < 6; t++) {
     const idx = k => cs.findIndex(c => c.topic === t && c.kind === k), f = idx('fact'), a = idx('again');
     const ms = cs.map((c, i) => c.topic === t && c.kind === 'moral' ? i : -1).filter(i => i >= 0);
     const rem = cs[f].reminded; if (rem) { nRem++; remCount[t]++; }
-    if (ms.length !== 2 || f < 0 || a < 0) bad.len++;
+    if (ms.length !== 2 || f < 0 || a < 0 || cs[ms[0]].m === cs[ms[1]].m) bad.len++;
     if (rem ? !(f < ms[0] && ms[1] < a) : !(f < a && a < ms[0])) bad.order++;
-    if (a - f - 1 < C.MIN_BETWEEN) bad.gap++; minGap = Math.min(minGap, a - f - 1); pos2.push(a);
+    const gap = a - f - 1; if (gap < P.GAP_MIN || gap > P.GAP_MAX) bad.gap++; minGap = Math.min(minGap, gap); maxGap = Math.max(maxGap, gap); (rem ? gapR : gapP).push(gap);
+    if (rem) { const sep = a - ms[1] - 1; if (sep < P.REMIND_AFTER) bad.sep++; minSep = Math.min(minSep, sep); }
   }
   if (nRem !== C.N_REMINDED) bad.split++;
-  for (let i = 2; i < cs.length; i++) if (cs[i].topic === cs[i - 1].topic && cs[i].topic === cs[i - 2].topic) bad.run++;
-  if (!M.streamOk(cs)) bad.gap++;
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length, diff = Math.abs(mean(gapR) - mean(gapP)); if (diff > P.GAP_DIFF + 1e-9) bad.diff++; maxDiff = Math.max(maxDiff, diff);
+  for (let i = 2; i < cs.length; i++) {
+    if (cs[i].topic === cs[i - 1].topic && cs[i].topic === cs[i - 2].topic) bad.run++;
+    const r = j => cs[j].kind === 'moral'; if (r(i) === r(i - 1) && r(i) === r(i - 2)) bad.kindRun++;
+  }
+  const lastCard = cs[cs.length - 1]; if (!(lastCard.kind === 'again' && lastCard.reminded)) bad.last++;
+  const tail = cs.slice(-P.TAIL).filter(c => c.kind === 'moral').length; if (tail > P.TAIL_RIGHT) bad.tail++; maxTail = Math.max(maxTail, tail);
+  if (!M.streamOk(cs)) bad.ok++;
+  used[g.order] = 1;
 }
 ok(bad.len === 0, 'every stream has 24 cards: each of six facts twice, twelve moral statements once');
 ok(bad.firstFact === 0, 'the first card is always a question of fact');
 ok(bad.split === 0, 'exactly three facts come back with the reminder and three come back plain');
 ok(bad.order === 0, 'a reminded fact returns after both of its moral statements; a plain fact returns before either of them');
-ok(bad.gap === 0, 'a fact never returns with fewer than ' + C.MIN_BETWEEN + ' other cards in between', 'smallest seen ' + minGap);
+ok(bad.kindRun === 0, 'never three questions of the same kind in a row (what is true, what is right)');
 ok(bad.run === 0, 'never three cards in a row from the same debate');
+ok(bad.gap === 0, 'between a fact and its return there are at least ' + P.GAP_MIN + ' and at most ' + P.GAP_MAX + ' other cards', 'seen ' + minGap + ' to ' + maxGap);
+ok(bad.diff === 0, 'the reminded returns and the plain returns wait about equally long: averages at most ' + P.GAP_DIFF + ' cards apart', 'largest seen ' + maxDiff.toFixed(2));
+ok(bad.sep === 0, 'a reminder comes at least ' + P.REMIND_AFTER + ' cards after the moral answers it shows', 'smallest seen ' + minSep);
+ok(bad.last === 0, 'the last card is always a return with the reminder, so no card comes after everything it could matter for');
+ok(bad.tail === 0, 'of the last ' + P.TAIL + ' cards, at most ' + P.TAIL_RIGHT + ' ask what is right', 'most seen ' + maxTail);
+ok(bad.ok === 0, 'every stream passes the mechanism\'s own test of the pacing rules (streamOk)');
+ok(M.ORDERS.length === 60 && new Set(M.ORDERS).size === 60 && M.ORDERS.every(o => M.orderOk(o)), 'the list holds 60 different orders and each keeps every pacing rule (node orders.js --check shows there are no others)', M.ORDERS.length);
+ok(Object.keys(used).length === 60, 'over many evenings every order on the list is used', Object.keys(used).length + ' different orders in ' + N + ' evenings');
+ok(!M.orderOk('ABaCabDb1cEc2F3d4de5ef6f') , 'an order that breaks a rule is refused');
 ok(remCount.every(c => c / N > 0.44 && c / N < 0.56), 'each debate is a reminded one in about half of all games', remCount.map(c => (c / N).toFixed(2)).join(' '));
 ok(JSON.stringify(M.newGame(4242).cards) === JSON.stringify(M.newGame(4242).cards) && JSON.stringify(M.newGame(4242).cards) !== JSON.stringify(M.newGame(4243).cards), 'the same number replays the same stream; another number gives another');
 
