@@ -1,37 +1,29 @@
-// Drives the built HTML through a whole session at phone width: a plausible allocation, help opened mid-play and returned from, the verdict, a restart. Screenshots along the way; fails on console errors or horizontal scroll. node session-test.js
-const { chromium } = require('playwright'); const path = require('path');
-(async () => {
-  const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 380, height: 700 }, deviceScaleFactor: 2, hasTouch: true });
-  const page = await ctx.newPage(); const errors = [];
-  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
-  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push('console: ' + m.text()); });
-  const shot = (n, full) => page.screenshot({ path: path.join(__dirname, 'screenshot-' + n + '.png'), fullPage: !!full });
-  const w = async (where) => { const sw = await page.evaluate(() => document.documentElement.scrollWidth); if (sw > 380) errors.push('hscroll ' + where + ' ' + sw); };
-  await page.goto('file://' + path.join(__dirname, 'the-question-before.html#s=4242')); await page.waitForTimeout(500);
-  await shot('start'); await shot('start-full', true); await w('start');
-  await page.click('#begin'); await page.waitForTimeout(300); await shot('night1-setup'); await w('night1');
-  await page.click('.chip[data-room="usual"]'); await page.waitForTimeout(200); await shot('night1-room');
-  await page.click('#roll'); await page.waitForTimeout(900); await shot('night1-card');
-  await page.waitForSelector('#after', { state: 'visible', timeout: 20000 }); await page.waitForTimeout(300); await shot('night1-room-board');
-  await page.click('.lens[data-lens="seat"]'); await page.waitForTimeout(200); await shot('night1-seat');
-  await page.click('.lens[data-lens="giving"]'); await page.waitForTimeout(200); await shot('night1-giving');
-  await page.click('#next'); await page.waitForTimeout(200); await shot('night2-setup');
-  await page.click('.card[data-op="moral"]'); await page.waitForTimeout(200); await page.click('.chip[data-room="usual"]'); await page.waitForTimeout(200); await shot('night2-preview');
-  await page.click('#roll'); await page.waitForTimeout(600); await shot('night2-card'); await page.click('#board'); 
-  await page.waitForSelector('#after', { state: 'visible', timeout: 20000 }); await page.waitForTimeout(300); await shot('night2-room-board');
-  await page.click('.lens[data-lens="seat"]'); await page.waitForTimeout(200); await shot('night2-seat');
-  await page.click('.lens[data-lens="moral"]'); await page.waitForTimeout(200); await shot('night2-moral');
-  await page.click('#next'); await page.click('.card[data-op="jar"]'); await page.click('.chip[data-room="small"]'); await page.click('#roll'); await page.waitForTimeout(300); await page.click('#board');
-  await page.waitForSelector('#after', { state: 'visible', timeout: 20000 }); await page.waitForTimeout(300); await page.click('.lens[data-lens="seat"]'); await page.waitForTimeout(200); await shot('night3-jar-seat');
-  await page.click('#play .q'); await page.waitForTimeout(200); await shot('help', true); await page.click('#help [data-close]'); await page.waitForTimeout(200);
-  console.log('help returned to play: ' + await page.isVisible('#play'));
-  await page.click('#next'); await page.click('.card[data-op="stranger"]'); await page.click('.chip[data-room="usual"]'); await page.click('#roll'); await page.waitForTimeout(300); await page.click('#board');
-  await page.waitForSelector('#after', { state: 'visible', timeout: 20000 }); await page.waitForTimeout(300); await page.click('.lens[data-lens="seat"]'); await page.waitForTimeout(200); await shot('night4-stranger-seat');
-  await page.click('#wrap'); await page.waitForTimeout(300); await shot('end'); await shot('end-full', true); await w('end');
-  await page.click('#end [data-show="about"]'); await page.waitForTimeout(200); await shot('about', true);
-  await page.click('#about [data-close]'); await page.waitForTimeout(200); console.log('about returned to end: ' + await page.isVisible('#end'));
-  await page.click('#again'); await page.waitForTimeout(300); console.log('play again → play: ' + await page.isVisible('#play') + ' ' + (await page.textContent('#where')).trim());
-  console.log(errors.length ? 'ERRORS:\n' + errors.join('\n') : 'no errors, no horizontal scroll');
-  await browser.close();
+// Plays one whole evening in a headless browser at phone width: node session-test.js <absolute path to the html> [seed] [hold|move|moveall]. Fails loudly on page errors or horizontal scroll.
+const { chromium } = require('playwright'); const path=require('path'), fs=require('fs');
+const file=process.argv[2], seed=process.argv[3]||'4242', mode=process.argv[4]||'pulled', out=process.argv[5]||path.join(__dirname,'session-shots');
+fs.mkdirSync(out,{recursive:true});
+(async()=>{
+  const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:380,height:700},deviceScaleFactor:1.5,hasTouch:true});
+  const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errs.push(m.text())});
+  await p.goto('file://'+file+'#s='+seed); await p.waitForTimeout(400); await p.screenshot({path:out+'/00-start.png',fullPage:true});
+  console.log('start H', await p.evaluate(()=>document.documentElement.scrollHeight));
+  await p.click('#begin'); let maxH=0, shots={};
+  for(let i=0;i<24;i++){
+    await p.waitForFunction(n=>document.querySelector('#where').textContent.startsWith('Question '+n+' '),i+1); await p.waitForTimeout(720);
+    const s=await p.evaluate(()=>({h:document.documentElement.scrollHeight,sw:document.documentElement.scrollWidth,tag:document.querySelector('#tag').textContent,txt:document.querySelector('#stage').innerText.replace(/\n+/g,' | '),rem:!!document.querySelector('.rem'),was:(document.querySelector('.ans.was')||{dataset:{}}).dataset.v}));
+    maxH=Math.max(maxH,s.h); if(s.sw>380)errs.push('hscroll '+i);
+    const kind=s.tag==='This one again'?(s.rem?'again-rem':'again-plain'):s.tag==='What is true?'?'fact':'moral';
+    if(!shots[kind]||(kind==='again-rem'&&s.h>shots[kind])){shots[kind]=s.h;await p.screenshot({path:out+'/card-'+kind+'.png',fullPage:true});}
+    if(i<3||kind.startsWith('again')) console.log((i+1)+' ['+kind+' H='+s.h+'] '+s.txt.slice(0,kind.startsWith('again')?900:160));
+    if(i===10){await p.click('#play .q');await p.waitForTimeout(150);await p.screenshot({path:out+'/help.png',fullPage:true});await p.click('#help [data-close]');console.log('help returned:',await p.isVisible('#play'),await p.textContent('#where'));}
+    let v;
+    if(kind==='fact') v=3; else if(kind==='moral') v=(i%3===0)?5:(i%3===1?4:2);
+    else { const was=+s.was; v=was; if(mode==='pulled'&&kind==='again-rem'){ v = was + (await p.evaluate(()=>{const g=null;return 0;})); const dir=await p.evaluate(()=>window.__dir?window.__dir():0); v=was; } if(mode==='move'&&kind==='again-rem') v=Math.min(5,was+1); if(mode==='moveall') v=Math.max(1,was-1); }
+    await p.click('.ans[data-v="'+v+'"]');
+  }
+  await p.waitForSelector('#end.on'); await p.waitForTimeout(300); await p.screenshot({path:out+'/end-'+mode+'.png',fullPage:true});
+  console.log('\nmax card H',maxH,'\n[END]\n'+await p.evaluate(()=>document.querySelector('#end').innerText));
+  await p.click('#end [data-show="about"]'); await p.waitForTimeout(150); await p.screenshot({path:out+'/about.png',fullPage:true}); await p.click('#about [data-close]'); console.log('about returned:',await p.isVisible('#end'));
+  await p.click('#again'); await p.waitForTimeout(400); console.log('again → play:',await p.isVisible('#play'),await p.textContent('#where'));
+  console.log(errs.length?'ERRORS '+errs.join('\n'):'no errors, no horizontal scroll'); await b.close();
 })();
