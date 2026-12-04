@@ -10,7 +10,7 @@ function out(s) { log.push(s); console.log(s); }
   async function shot(n) { await page.screenshot({ path: path.join(__dirname, 'screenshot-' + n + (tag ? '-' + tag : '') + '.png'), fullPage: true });
     var w = await page.evaluate(function () { return [document.documentElement.scrollWidth, document.documentElement.clientWidth]; }); if (w[0] > w[1]) out('HSCROLL on ' + n); }
   async function text(sel) { return (await page.locator(sel).innerText()).replace(/\s+/g, ' ').trim(); }
-  await page.fill('#i-name', 'Chez Margot'); await shot('start'); out('START: ' + await text('#s-start .body'));
+  await page.fill('#n-start input', 'Chez Margot'); await shot('start'); out('START: ' + await text('#s-start .body'));
   await page.click('#b-help-start'); await shot('help'); out('HELP: ' + await text('#s-help .body')); await page.click('#b-help-back');
   await page.click('#b-play'); await page.waitForTimeout(300);
   for (var i = 0; i < 3; i++) {
@@ -26,10 +26,11 @@ function out(s) { log.push(s); console.log(s); }
     await shot('year' + (i + 1) + '-result'); out('  RESULT: ' + await text('#s-year .body'));
     await page.click('#b-why'); await page.waitForTimeout(200); await shot('year' + (i + 1) + '-reveal'); out('  REVEAL: ' + await text('#s-reveal .body'));
     await page.click('#b-next'); await page.waitForTimeout(300);
+    if (await page.evaluate(function () { return window.__game().cur === 's-name'; })) { out('  NAME: ' + await text('#s-name .body')); await shot('name' + (i + 1)); await page.click('#n-again .chip:nth-child(2)'); await page.click('#b-named'); await page.waitForTimeout(300); }
   }
   await shot('end'); out('\nEND: ' + await text('#s-end .body'));
   await page.click('#b-about-end'); await shot('about'); await page.click('#b-about-back');
-  await page.click('#b-again'); await page.waitForTimeout(300); out('\nplay again -> ' + await page.evaluate(function () { var g = window.__game(); return g.cur + ' year ' + g.year.i + ' savings ' + g.game.savings; }));
+  await page.click('#b-again'); await page.waitForTimeout(300); out('\nplay again -> ' + await page.evaluate(function () { return window.__game().cur; }));
   out('ERRORS: ' + (errors.length ? errors.join('\n') : 'none'));
   await browser.close(); require('fs').writeFileSync(path.join(__dirname, 'session-log' + (tag ? '-' + tag : '') + '.txt'), log.join('\n'));
 })();

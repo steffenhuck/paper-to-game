@@ -90,7 +90,11 @@ footer.sig a{color:var(--ink);text-decoration:none}
 .about code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 .blk{transform-box:fill-box;transform-origin:center;animation:pop .18s ease-out}
-.name{display:block;width:100%;font-family:'Oswald',sans-serif;font-weight:500;font-size:22px;text-align:center;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:8px;padding:8px 6px;margin:4px 0 0}
+.name{display:block;width:100%;font-family:'Oswald',sans-serif;font-weight:500;font-size:19px;text-align:center;color:var(--ink);background:var(--paper);border:1.5px dashed var(--ink);border-radius:8px;padding:9px 6px;margin:6px 0 0}
+.name.on{border-style:solid;background:var(--ink);color:var(--cream)}
+.chip{display:block;width:100%;font-family:'Oswald',sans-serif;font-weight:500;font-size:20px;letter-spacing:.03em;text-align:center;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:8px;padding:9px 6px;margin:6px 0 0;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--cream)}
+.chip small{display:block;font-family:'Spectral',serif;font-style:italic;font-size:13.5px;letter-spacing:0;opacity:.85}
 .namelab{text-align:center;font-size:15px;margin:12px 0 0}
 .site{font-size:16.5px;margin:4px 0 6px}
 .site b{font-weight:600}
@@ -110,8 +114,8 @@ footer.sig a{color:var(--ink);text-decoration:none}
     <p class="sub">A restaurant of your own, in Paris</p>
     <p class="acts">You have savings of €300,000 and one idea: a restaurant of your own in Paris. Each year an agent shows you sites to let. You read the guide, you pick a site, you open, and you see whether your restaurant lasts.</p>
     <div class="aim">End with more money than you started with.</div>
-    <p class="namelab">What will your restaurant be called?</p>
-    <input class="name" id="i-name" maxlength="22" autocomplete="off" spellcheck="false">
+    <p class="namelab">What will your restaurant be called? Tap a name, or type your own.</p>
+    <div id="n-start"></div>
     <button class="stamp" id="b-play">Go and look at sites</button>
     <div class="links"><button id="b-help-start">How to play</button><button id="b-about-start">About</button></div>
     <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
@@ -165,6 +169,18 @@ footer.sig a{color:var(--ink);text-decoration:none}
   </div>
 </section>
 
+<!-- A NEW NAME -->
+<section class="page hidden" id="s-name">
+  <button class="q" data-help>?</button>
+  <div class="head"><span id="nm-head">A new try</span><span class="seed" id="nm-sav"></span></div>
+  <div class="body">
+    <div class="do" id="nm-do"></div>
+    <p class="site" id="nm-text"></p>
+    <div id="n-again"></div>
+    <button class="stamp" id="b-named">Go and look at sites</button>
+  </div>
+</section>
+
 <!-- END -->
 <section class="page hidden" id="s-end">
   <div class="head" style="padding-left:14px"><span>After three years</span><span class="seed" id="seed-end"></span></div>
@@ -187,7 +203,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
   <div class="body">
     <div class="aim">End with more money than you started with.</div>
     <h3>Your restaurant</h3>
-    <p>You start with savings of €300,000 and a name for your restaurant. The game runs for three years. In each year you can open one restaurant, or none.</p>
+    <p>You start with savings of €300,000 and you choose a name for your restaurant. If it closes and you try again, you can keep the name or choose a new one. The game runs for three years. In each year you can open one restaurant, or none.</p>
     <p>A restaurant lasts if its street, its chef and its menu add up to 22 or more. Each is a score from 1 to 10. The street you can see before you sign. The chef and the menu are luck: you only find out how good they are on opening night.</p>
     <p>The lease costs €100,000, paid when you sign. If the restaurant lasts, it pays you €340,000. If it closes, the lease is gone.</p>
     <h3>Each year</h3>
@@ -397,7 +413,22 @@ footer.sig a{color:var(--ink);text-decoration:none}
   var M = window.MECH, C = M.CONFIG, N = C.SIDES;
   var $ = function (id) { return document.getElementById(id); };
   var game, year, busy = false, backTo = null, cur = 's-start', name = '', firstSiteShown = false;
-  var NAMES = ['Chez Margot', 'Le Petit Pari', 'La Bonne Étoile', 'Le Lapin Têtu', 'Chez Colette', 'L’Assiette Bleue', 'Le Coq Patient'];
+  var NAMES = ['Chez Margot', 'Le Petit Pari', 'La Bonne Étoile', 'Le Lapin Têtu', 'Chez Colette', 'L’Assiette Bleue', 'Le Coq Patient', 'La Deuxième Chance', 'Le Chat Qui Dîne', 'Aux Trois Dés', 'Chez Odette', 'La Table d’en Face'];
+  var used = [], picker = {};
+  // the name picker: a few names to tap and a field to type one's own; el is its container, opts the names offered, notes a line under some of them
+  function drawNames(key, el, opts, notes) {
+    var st = picker[key] = { chosen: opts[0], typed: '' };
+    el.innerHTML = opts.map(function (n, i) { return '<button class="chip' + (i === 0 ? ' on' : '') + '" data-n="' + i + '">' + n + (notes && notes[i] ? '<small>' + notes[i] + '</small>' : '') + '</button>'; }).join('') +
+      '<input class="name" maxlength="22" autocomplete="off" spellcheck="false" placeholder="or type your own name here">';
+    var chips = el.querySelectorAll('.chip'), inp = el.querySelector('input');
+    Array.prototype.forEach.call(chips, function (c) { c.addEventListener('click', function () {
+      st.chosen = opts[+c.getAttribute('data-n')]; st.typed = ''; inp.value = ''; inp.classList.remove('on');
+      Array.prototype.forEach.call(chips, function (x) { x.classList.toggle('on', x === c); }); }); });
+    inp.addEventListener('input', function () { st.typed = inp.value.trim().slice(0, 22); var on = !!st.typed; inp.classList.toggle('on', on);
+      Array.prototype.forEach.call(chips, function (x) { x.classList.toggle('on', !on && opts[+x.getAttribute('data-n')] === st.chosen); }); });
+  }
+  function pickedName(key) { var st = picker[key]; return st.typed ? esc(st.typed) : st.chosen; }
+  function freshNames(k) { var pool = NAMES.filter(function (n) { return used.indexOf(n) < 0; }), out = []; while (out.length < k && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); return out; }
   var SRC = {
     cooks: { name: 'Le Guide', who: 'Restaurants opened by cooks who went into business for themselves. A cook can tell how good a chef is, and nothing else. Fifty restaurants are listed for each kind of street.' },
     star: { name: 'Le Guide, new edition', who: 'The cooks’ restaurants, plus the forty that Madame Perrin opened this year. She can judge the street, the chef and the menu, and none of hers has ever closed. Fifty restaurants are listed for each kind of street.' },
@@ -407,7 +438,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     'a street with a bakery and a bus stop', 'a corner by the covered market', 'a lively street near the station', 'a busy street just off the boulevard', 'the grand boulevard', 'the square in front of the opera'];
   var TRUTH = [null, 'no restaurants last', 'hardly any restaurants last', 'hardly any restaurants last', 'fewer than 1 in 10 restaurants last', 'about 1 in 10 restaurants last', 'only 1 or 2 in 10 restaurants last', 'about 2 in 10 restaurants last', 'not quite 3 in 10 restaurants last', 'about 4 in 10 restaurants last', 'a bit less than half of all restaurants last'];
   function seedFromUrl() { var m = /[?&]seed=(\d+)/.exec(location.search); return m ? +m[1] : 1 + Math.floor(Math.random() * 9000); }
-  function show(id) { ['s-start', 's-year', 's-reveal', 's-end', 's-help', 's-about'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); cur = id; window.scrollTo(0, 0); }
+  function show(id) { ['s-start', 's-year', 's-name', 's-reveal', 's-end', 's-help', 's-about'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); cur = id; window.scrollTo(0, 0); }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function eur(k) { return '€' + Math.round(Math.abs(k) * 1000).toLocaleString('en-US'); } // k in thousand euros
   function eurK(k) { return '€' + (Math.round(Math.abs(k)) * 1000).toLocaleString('en-US'); } // rounded to the thousand
@@ -415,16 +446,16 @@ footer.sig a{color:var(--ink);text-decoration:none}
   function savText() { return 'Savings ' + eur(game.savings); }
   function openBefore(i) { return game.years.slice(0, i).filter(function (y) { return y.opened; }); }
   // what this year's restaurant is called on screen: the name, a second house of it, or another try
-  function label(i) {
-    var alive = openBefore(i).filter(function (y) { return y.opened.lasted; }).length;
-    return alive ? (alive === 1 ? 'a second ' : 'a third ') + name : name;
+  function label(i, nm) {
+    var alive = openBefore(i).filter(function (y) { return y.opened.lasted; }).length; nm = nm || name;
+    return alive ? (alive === 1 ? 'a second ' : 'a third ') + nm : nm;
   }
   // one sentence on where the player stands with the restaurant so far
   function story(i) {
     var prev = openBefore(i), n = prev.length, alive = prev.filter(function (y) { return y.opened.lasted; }).length;
     if (!n) return i ? name + ' has not opened yet. ' : '';
     if (alive === n) return (n === 1 ? name + ' is open and doing well. ' : 'Both of your restaurants are open and doing well. ') + 'This would be another one, under the same name. ';
-    if (!alive) return (n === 1 ? name + ' closed last year. ' : name + ' has closed twice. ') + 'This would be a new try, paid from what is left of your savings. ';
+    if (!alive) { var last = prev[n - 1].name; return (last === name ? (n === 1 ? name + ' has closed once. ' : 'Your restaurants so far have closed. ') + 'This would be a new try under the same name' : last + ' has closed. ' + name + ' would be a new try under a new name') + ', paid from what is left of your savings. '; }
     return 'One ' + name + ' is open and one has closed. This would be another one. ';
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -472,7 +503,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
 
   // ---------- start ----------
   function start(seed) {
-    name = ($('i-name').value || '').trim().slice(0, 22) || NAMES[0]; name = esc(name);
+    name = pickedName('start'); used = [name];
     game = M.newGame(seed); firstSiteShown = false;
     $('seed-end').textContent = 'Game no. ' + seed;
     year = M.startYear(game); showSite();
@@ -534,7 +565,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     if (busy) return;
     busy = true; $('b-open').disabled = true; $('b-pass').disabled = true;
     var lab = label(year.i), before = game.savings;
-    M.openSite(game); var o = year.opened;
+    M.openSite(game); var o = year.opened; year.name = name;
     $('b-open').classList.add('hidden'); $('b-pass').classList.add('hidden');
     $('y-rules').classList.add('hidden'); $('y-guidewrap').classList.add('hidden');
     $('y-do').innerHTML = '<small>' + yearLine() + '</small>Opening night at ' + name;
@@ -590,7 +621,21 @@ footer.sig a{color:var(--ink);text-decoration:none}
     $('rv-head').textContent = head; $('rv-sav').textContent = savText(); $('rv-do').innerHTML = doLine; $('rv-pic').innerHTML = pic; $('rv-voice').innerHTML = voice;
     show('s-reveal');
   }
-  function next() { if (year.i + 1 < C.YEARS) { year = M.startYear(game); showSite(); } else endGame(); }
+  function next() {
+    if (year.i + 1 >= C.YEARS) { endGame(); return; }
+    var alive = game.years.filter(function (y) { return y.opened && y.opened.lasted; }).length;
+    if (year.opened && !year.opened.lasted && !alive) { askName(); return; } // the restaurant just closed and none is open: the next try may get a new name
+    year = M.startYear(game); showSite();
+  }
+  function askName() {
+    var opts = [name].concat(freshNames(2));
+    $('nm-head').textContent = 'Before year ' + (year.i + 2); $('nm-sav').textContent = savText();
+    $('nm-do').innerHTML = '<small>A new try</small>What will the next one be called?';
+    $('nm-text').innerHTML = name + ' has closed. You have <b>' + eur(game.savings) + '</b> left, which is enough for another lease. Next year the agent will show you new sites. You can keep the name, or start again under a new one. Tap a name, or type your own.';
+    drawNames('again', $('n-again'), opts, ['the same name again', 'a new name', 'a new name']);
+    show('s-name');
+  }
+  function named() { name = pickedName('again'); if (used.indexOf(name) < 0) used.push(name); year = M.startYear(game); showSite(); }
   // ---------- the verdict ----------
   function wordsYear(y, code) {
     var o = y.opened, g = y.guide, s = '';
@@ -601,7 +646,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
       return s + 'The ' + good[0] + ' was worth a lease: on such a street ' + TRUTH[good[0]] + ', even when the chef and the menu are luck.' + (y.source === 'club' ? ' The street-watchers’ book was honest, and it said so.' : '');
     }
     var st = o.street, ev = M.evOpen(st);
-    s = 'You opened ' + label(y.i) + ' on ' + STREET[st] + ', a street that scores ' + st + '. Street ' + st + ' + chef ' + o.chef + ' + menu ' + o.concept + ' = ' + o.sum + ': it ' + (o.lasted ? '<b>lasted</b>' : '<b>closed</b>') + '. ';
+    s = 'You opened ' + label(y.i, y.name) + ' on ' + STREET[st] + ', a street that scores ' + st + '. Street ' + st + ' + chef ' + o.chef + ' + menu ' + o.concept + ' = ' + o.sum + ': it ' + (o.lasted ? '<b>lasted</b>' : '<b>closed</b>') + '. ';
     if (code === 'rosy') {
       if (y.source === 'cooks') s += 'The guide showed ' + in10(g[st].rate) + ' still open on such streets. But those restaurants had chefs picked by cooks. ';
       else if (y.source === 'star') s += 'With Madame Perrin’s winners in it, the guide showed ' + in10(g[st].rate) + ' still open on such streets. ';
@@ -626,7 +671,8 @@ footer.sig a{color:var(--ink);text-decoration:none}
     $('e-verd').innerHTML = head;
     $('e-money').innerHTML = 'You end with ' + eur(game.savings) + '.';
     var open = ys.filter(function (y) { return y.opened && y.opened.lasted; }).length;
-    var chain = !v.opened ? '' : (open === 0 ? ' Every shutter is down.' : (open === 1 ? ' ' + name + ' is open in one place.' : ' ' + name + ' is a small chain now: open in ' + (open === 2 ? 'two' : 'three') + ' places.'));
+    var liveName = (ys.filter(function (y) { return y.opened && y.opened.lasted; })[0] || {}).name;
+    var chain = !v.opened ? '' : (open === 0 ? ' Every shutter is down.' : (open === 1 ? ' ' + liveName + ' is open in one place.' : ' ' + liveName + ' is a small chain now: open in ' + (open === 2 ? 'two' : 'three') + ' places.'));
     $('e-money2').innerHTML = 'You started with ' + eur(C.SAVINGS_EUR) + (v.net > 0 ? ', so you made <b>' + eur(v.net) + '</b>.' : (v.net < 0 ? ', so you lost <b>' + eur(v.net) + '</b>.' : ', so you are exactly where you started.')) + chain;
     var h = '';
     ys.forEach(function (y, i) { h += '<div class="entry"><h3>Year ' + (i + 1) + ' · ' + SRC[y.source].name + '</h3><p>' + wordsYear(y, c[i]) + '</p></div>'; });
@@ -650,13 +696,16 @@ footer.sig a{color:var(--ink);text-decoration:none}
     show('s-end');
   }
   // ---------- wiring ----------
-  $('i-name').value = NAMES[Math.floor(Math.random() * NAMES.length)];
-  $('b-play').addEventListener('click', function () { start(seedFromUrl()); });
+  function drawStartNames() { used = []; drawNames('start', $('n-start'), freshNames(3)); }
+  drawStartNames();
+  $('b-play').addEventListener('click', function () { var s = nextSeed || seedFromUrl(); nextSeed = null; start(s); });
   $('b-open').addEventListener('click', openHere);
   $('b-pass').addEventListener('click', pass);
   $('b-why').addEventListener('click', reveal);
   $('b-next').addEventListener('click', next);
-  $('b-again').addEventListener('click', function () { start(1 + Math.floor(Math.random() * 9000)); });
+  $('b-named').addEventListener('click', named);
+  var nextSeed = null;
+  $('b-again').addEventListener('click', function () { nextSeed = 1 + Math.floor(Math.random() * 9000); drawStartNames(); show('s-start'); });
   function openHelp() { backTo = cur; show('s-help'); }
   function openAbout() { backTo = cur; show('s-about'); }
   $('b-help-start').addEventListener('click', openHelp); $('b-help-end').addEventListener('click', openHelp);
