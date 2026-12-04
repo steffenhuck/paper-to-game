@@ -1,4 +1,4 @@
-The Hungry Tourist — calibration against Guarino, Harmgart & Huck (2011), q=0.75, r=0.5
+The Hungry Tourist — calibration against Guarino, Harmgart & Huck (2011), q=0.75 (Fig. 1) and the game's other tip levels, r=0.5
 
 ok   Section 4.1: n=3 threshold is 2 (both types)  [2/2]
 ok   Fig. 1, n=50: first-type threshold 16  [16]
@@ -15,10 +15,14 @@ ok   Prop. 5, n=5: full history (own-signal tie) < aggregate < full history (pre
 ok   Prop. 5, n=12: full history (own-signal tie) < aggregate < full history (predecessor tie)  [14.0% < 21.0% < 24.9%]
 ok   DP expectation = simulation, n=12 (±0.4pt)  [20.9% vs 20.8%]
 ok   Equilibrium: the paper's tourist beats every listed way of playing on both streets
-ok   Draw shape: truth frequency = posterior (±3pt), position = model (±3pt), streets consistent, 3000 seeds per night  [The empty room: good 51.6% vs 50.8%, pos maxdiff 0.011 | Two heads: good 14.7% vs 15.4%, pos maxdiff 0.012 | Four heads: good 53.5% vs 53.7%, pos maxdiff 0.008 | Four heads again: good 9.6% vs 10.1%, pos maxdiff 0.006 | The empty room again: good 50.4% vs 50.0%, pos maxdiff 0.013 | Sixteen heads: good 69.7% vs 70.1%, pos maxdiff 0.005]
-ok   Floor: 60 seeds, every game shows one bad crowd; retries needed at most 4
+ok   Threshold falls (weakly) as q rises, 2 <= K < n, at all tip levels on both streets  [lane: q=0.6 K=5 q=0.75 K=4 q=0.9 K=3; avenue: q=0.6 K=15 q=0.75 K=12 q=0.9 K=7]
+ok   Prop. 1 at all tip levels: bad-tip posterior < 1/2 at K-1 and >= 1/2 at K
+ok   Generator: 300 seeds, one window of each kind with counts in range, lane crowd before avenue trap, streets consistent  [bigCrowdBad 300, crowdBad 300, emptyGood 300, crowdGood 110, fewBad 388, trap 300, headsGood 102]
+ok   Draw shape: truth frequency = posterior (±3pt), position = model (±3pt), streets consistent, 3000 seeds per cell  [lane/0.75/0/1: good 51.6% vs 50.8%, pos maxdiff 0.011 | lane/0.6/2/0: good 31.4% vs 32.6%, pos maxdiff 0.009 | lane/0.9/3/0: good 54.4% vs 55.4%, pos maxdiff 0.008 | avenue/0.75/5/0: good 10.9% vs 10.4%, pos maxdiff 0.010 | avenue/0.6/18/0: good 59.9% vs 57.8%, pos maxdiff 0.011 | avenue/0.9/4/1: good 72.7% vs 72.9%, pos maxdiff 0.005]
+ok   Floor: 300 seeds, every game shows one bad crowd; retries needed at most 4
+ok   Variety: first window is the empty room in 44 of 300 games (<40%); street x tip cells seen: 6 of 6
 
-summer expectations (n=40, 90 nights):
+summer expectations (n=40, q=0.75, 90 nights):
   the paper's tourist                         73.0
   never peeks, follows the tip                67.5
   follows the crowd                           48.0
@@ -28,4 +32,4 @@ summer expectations (n=40, 90 nights):
   always goes in                              45.0
   never goes in                               45.0
 
-17 checks passed, 0 failed.
+21 checks passed, 0 failed.
