@@ -151,3 +151,15 @@ Result: all checks pass; see `calibration-result.txt`.
 - Scripted browser session (`session-test.js`, `session-log.txt`): start, help and about and back, eight cards with the help page opened mid-play, the heckle, the verdict, another deck; no page errors (the counter script is blocked in the build container), no horizontal overflow.
 - Cold read 1 (fresh agent, 8 of 8): the tab row was not read as tabs, "Free time" was a tab and a question, the tab carried over between cards, "0 of 0", "the lit piece", clipped bar labels, undefined rating words; all fixed on their screens (see `cold-read.txt`). "Free time" became the kind "Leisure" and the task "Days out".
 - Cold read 2 (a different fresh agent, 6 of 8): right while the answers pointed the other way, "almost always" for 3 in 10 against under 1 in 10, the number of kinds changing without a sentence, the key below the fold, the sharpest questions unnamed; fixed. Both readers named the Husband/Wife press as the one they had to think about and stated the finding from play alone.
+
+## 19. Revision, 4 December 2026 (in the chat thread, after the author of the skill played it)
+
+He reached a card labelled "No children at home" and could not tell what the label was about. The label sat on the stage like a clue, and How to play said it was all the player knew, but in the mechanism children at home only unlock the children's questions and change no answer; in Act 2, where those questions are banned, the label meant nothing, and the line under the stage still counted "three kinds" or "four kinds" of question while two were allowed.
+
+- The label is off the stage. The line under the stage says, in Act 1, whether this stranger has children at home and that this only adds (or removes) the kind The children; in Act 2 it names the two kinds the heckler allows and says nothing about children. The tabs show only the kinds that may be asked on this card; the separate ban line is gone. How to play says that children at home change nothing else in this game.
+- Shares on the turned card are said as "59 in 100", not "about 6 in 10": two shares that the reading calls different were shown as the same count (and the reverse).
+- The verdict's words ("cuts clean", "helps") now follow the rounded number shown beside them, as the legend above them says.
+- "The card decides, not the pointing" replaced by three plain sentences.
+- The verdict's comparison with the sharpest act is three short paragraphs instead of one sentence with two brackets.
+- The stage is thirty pixels lower so that the deck fits the screen.
+- The mechanism is unchanged; all calibration checks pass. The screenshots in this folder are from before this revision. Not read again by a cold reader.

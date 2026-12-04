@@ -47,14 +47,14 @@ a { color: var(--red); }
 .strip .count { color: var(--gold); }
 .todo { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 1px; text-transform: uppercase; color: var(--cream); text-align: center; padding: 6px 14px 4px; }
 .todo small { display: block; font-family: 'Spectral', serif; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 15px; color: #e8d9bd; margin-top: 2px; }
-.stage { position: relative; margin: 6px 10px 0; height: 236px; background: radial-gradient(ellipse 60% 70% at 50% 100%, #5a2a3e 0%, var(--plum2) 55%, var(--plum) 100%); border: 3px solid var(--gold); overflow: hidden; }
+.stage { position: relative; margin: 6px 10px 0; height: 206px; background: radial-gradient(ellipse 60% 70% at 50% 100%, #5a2a3e 0%, var(--plum2) 55%, var(--plum) 100%); border: 3px solid var(--gold); overflow: hidden; }
 .curtain { position: absolute; top: 0; bottom: 0; width: 26px; background: repeating-linear-gradient(90deg, #8e0f17 0 6px, #b5121b 6px 13px); }
 .curtain.l { left: 0; } .curtain.r { right: 0; }
 .spot { position: absolute; left: 92px; bottom: -10px; width: 190px; height: 70px; margin-left: -95px; background: radial-gradient(ellipse at center, rgba(244,232,201,0.55), rgba(244,232,201,0) 70%); }
 .beam { position: absolute; left: 92px; top: -40px; width: 160px; height: 300px; margin-left: -80px; background: linear-gradient(180deg, rgba(244,232,201,0.22), rgba(244,232,201,0.02)); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); }
-.figure { position: absolute; left: 34px; bottom: 0; width: 116px; height: 170px; }
+.figure { position: absolute; left: 34px; bottom: 0; width: 116px; height: 158px; }
 .tag { position: absolute; left: 50%; top: 7px; transform: translateX(-50%); font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); white-space: nowrap; background: rgba(26,18,16,0.55); padding: 2px 8px; }
-.bubbles { position: absolute; left: 158px; right: 32px; top: 34px; }
+.bubbles { position: absolute; left: 158px; right: 32px; top: 14px; }
 .bubble { background: var(--cream); color: var(--ink); border: 2px solid var(--ink); padding: 5px 9px; margin: 0 0 6px; font-size: 15px; line-height: 1.25; position: relative; animation: pop .28s ease-out; box-shadow: 2px 2px 0 var(--ink); }
 .bubble:not(.empty):before { content: ''; position: absolute; left: -12px; top: 10px; border: 7px solid transparent; border-right: 12px solid var(--ink); border-left: 0; }
 .bubble:not(.empty):after { content: ''; position: absolute; left: -7px; top: 12px; border: 5px solid transparent; border-right: 9px solid var(--cream); border-left: 0; }
@@ -99,7 +99,7 @@ a { color: var(--red); }
 .qrow .qh { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; }
 .qrow .qh span { color: var(--red); }
 .bars { margin-top: 4px; }
-.barline { display: grid; grid-template-columns: 64px 1fr 84px; align-items: center; gap: 6px; margin: 3px 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; }
+.barline { display: grid; grid-template-columns: 64px 1fr 74px; align-items: center; gap: 6px; margin: 3px 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; }
 .bar { display: flex; height: 22px; outline: 2px solid var(--ink); }
 .bar span { display: block; height: 100%; opacity: 0.3; }
 .barline .val { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3px; text-transform: none; }
@@ -118,7 +118,7 @@ a { color: var(--red); }
 .help p, .help li, .about p, .about li { font-size: 16px; }
 .qbtn { position: absolute; right: 12px; top: 10px; width: 34px; height: 34px; min-height: 34px; padding: 0; font-size: 20px; border-width: 2px; box-shadow: none; background: var(--gold); border-radius: 50%; }
 .strip { position: relative; padding-right: 56px; }
-@media (max-height: 640px) { .stage { height: 200px; } .figure { height: 140px; } }
+@media (max-height: 640px) { .stage { height: 190px; } .figure { height: 140px; } }
 </style>
 </head>
 <body>
@@ -146,7 +146,6 @@ a { color: var(--red); }
   <div class="stage">
     <div class="curtain l"></div><div class="curtain r"></div>
     <div class="beam"></div><div class="spot"></div>
-    <div class="tag" id="tag">No children at home</div>
     <svg class="figure" viewBox="0 0 116 170" aria-hidden="true">
       <ellipse cx="58" cy="168" rx="52" ry="6" fill="rgba(0,0,0,0.35)"/>
       <path d="M12 170 C12 120 30 104 58 104 C86 104 104 120 104 170 Z" fill="#120a0e"/>
@@ -159,7 +158,7 @@ a { color: var(--red); }
     <p class="why" id="why">You get three answers and nothing else. Pick the questions you think split husbands from wives.</p>
     <div class="tabrow"><span class="lbl">Kinds:</span><div class="tabs" id="tabs"></div></div>
     <div class="tasks" id="tasks"></div>
-    <div class="key" id="key"><span><i class="seg-me"></i>me</span><span><i class="seg-both"></i>both of us</span><span><i class="seg-partner"></i>my partner</span><span style="margin-left:auto;text-transform:none;letter-spacing:0">bars: husbands above, wives below</span></div>
+    <div class="key" id="key"><span><i class="seg-me"></i>me</span><span><i class="seg-both"></i>both of us</span><span><i class="seg-partner"></i>my partner</span></div>
     <p class="banline" id="banline" style="display:none"></p>
   </div>
   <div class="deck" id="declarebox" style="display:none">
@@ -227,11 +226,11 @@ a { color: var(--red); }
   <div class="bill help">
     <h2>How to play</h2>
     <p class="aim">Tell the husband from the wife by asking who plans what at home.</p>
-    <p><b>The card.</b> A stranger steps into the light. The line above them says whether there are children at home. That is all you know.</p>
-    <p><b>Ask.</b> The deck has four kinds of question (Every day, Leisure, Now and then, The children); tap a kind to see its questions, then tap a question: who plans the meals, who picks the gifts, and so on. The stranger answers in a bubble: <b>Me</b>, <b>Both of us</b>, or <b>My partner</b>. You get three questions per card, no more.</p>
+    <p><b>The card.</b> A stranger steps into the light. You know nothing about them. You do not know whether it is a husband or a wife; that is what you have to find out.</p>
+    <p><b>Ask.</b> The questions come in kinds: Every day, Leisure, Now and then. If the stranger has children at home, the game says so, and there is a fourth kind, The children. Children at home change nothing else in this game. Tap a kind to see its questions, then tap a question: who plans the meals, who picks the gifts, and so on. The stranger answers in a bubble: <b>Me</b>, <b>Both of us</b>, or <b>My partner</b>. You get three questions per card, no more.</p>
     <p><b>Say.</b> After three answers, tap <b>Husband</b> or <b>Wife</b>. The card turns and shows who it was.</p>
     <p><b>Learn.</b> The turned card shows, for each question you asked, how husbands and wives in the survey answered it: two bars, husbands above, wives below, red for "me", gold for "both of us", grey for "my partner". The deck keeps those bars on every question you have already seen, so you can read them before your next pick.</p>
-    <p><b>Two acts.</b> Four cards with any question. Then a heckler bans Leisure and The children, and four cards with the everyday questions only.</p>
+    <p><b>Two acts.</b> Four cards with any question. Then a heckler bans the kinds Leisure and The children. For the last four cards you may ask only from Every day and Now and then.</p>
     <p><b>The verdict.</b> How many cards you read right, against what the sharpest three questions would read and what a coin would.</p>
     <button id="helpback">Back</button>
   </div>
@@ -255,7 +254,7 @@ a { color: var(--red); }
   function $(id) { return document.getElementById(id); }
   function show(id) { document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); }); window.scrollTo(0, 0); }
   function say(a) { return a === 'me' ? 'Me.' : a === 'both' ? 'Both of us.' : 'My partner.'; }
-  function tenths(p) { var n = Math.round(p * 10); return n === 0 ? 'under 1 in 10' : n === 10 ? 'nearly all' : 'about ' + n + ' in 10'; }
+  function tenths(p) { var n = Math.round(p * 100); return n === 0 ? 'almost none' : n + ' in 100'; }
   function seedFromHash() { var m = /deck=(\d+)/.exec(location.hash); return m ? parseInt(m[1], 10) : 0; }
   var revealed = {};   // task id -> true once its bars have been shown on a turned card
 
@@ -276,7 +275,6 @@ a { color: var(--red); }
     var c = M.card(g), a = M.act(g), left = M.questionsLeft(g);
     $('where').textContent = where(c);
     $('count').textContent = countLine();
-    $('tag').textContent = c.parent ? 'Children at home' : 'No children at home';
     // bubbles
     var b = '';
     g.asked.forEach(function (qa) { var t = M.taskById(qa.task); b += '<div class="bubble"><b>' + t.label + '?</b>' + say(qa.answer) + '</div>'; });
@@ -293,17 +291,10 @@ a { color: var(--red); }
   }
   function renderDeck() {
     var c = M.card(g), a = M.act(g);
-    var groups = Object.keys(C.groups).filter(function (k) { return k !== 'children' || c.parent || a.groups.indexOf('children') < 0 ? true : true; });
-    // tabs: show all four; banned ones struck through; children's tab hidden where the card has no children
-    var th = '';
-    Object.keys(C.groups).forEach(function (k) {
-      var banned = a.groups.indexOf(k) < 0;
-      if (k === 'children' && !c.parent && !banned) return;
-      th += '<button data-tab="' + k + '" class="' + (k === tab ? 'on ' : '') + (banned ? 'banned' : '') + '"' + (banned ? ' disabled' : '') + '>' + C.groups[k] + '</button>';
-    });
-    $('tabs').innerHTML = th;
-    if (a.groups.indexOf(tab) < 0 || (tab === 'children' && !c.parent)) tab = a.groups[0];
-    $('tabs').innerHTML = th.replace('class="on ', 'class="').replace('data-tab="' + tab + '" class="', 'data-tab="' + tab + '" class="on ');
+    // tabs: only the kinds of question that may be asked on this card (the act's kinds; the children's kind only where there are children at home)
+    var kindsHere = a.groups.filter(function (k) { return k !== 'children' || c.parent; });
+    if (kindsHere.indexOf(tab) < 0) tab = kindsHere[0];
+    $('tabs').innerHTML = kindsHere.map(function (k) { return '<button data-tab="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + C.groups[k] + '</button>'; }).join('');
     var allowed = M.allowedTasks(g).map(function (t) { return t.id; });
     var tasks = C.tasks.filter(function (t) { return t.group === tab && t.played !== false; });
     $('tasks').innerHTML = tasks.map(function (t) {
@@ -313,10 +304,12 @@ a { color: var(--red); }
     }).join('');
     var anyRevealed = Object.keys(revealed).length > 0;
     $('key').style.display = anyRevealed ? '' : 'none';
-    $('banline').style.display = a.groups.length < 4 ? '' : 'none';
-    $('banline').textContent = a.groups.length < 4 ? 'The heckler has banned Leisure and The children for this act.' : '';
-    var kinds = (c.parent ? 'This card has children at home, so there are four kinds of question.' : 'No children at home, so three kinds of question.');
-    $('why').textContent = 'Three questions per card. ' + kinds + (anyRevealed ? ' A question you have asked before carries two small bars: how husbands (above) and wives (below) in the survey answered it.' : ' Pick the ones you think split husbands from wives.');
+    $('banline').style.display = 'none';
+    var banned = a.groups.indexOf('children') < 0, kinds;
+    if (banned) kinds = 'In this act the heckler allows only two kinds of question: ' + a.groups.map(function (k) { return C.groups[k]; }).join(', and ') + '.';
+    else if (c.parent) kinds = 'This stranger has children at home. So on this card there is a fourth kind of question: The children.';
+    else kinds = 'This stranger has no children at home. So on this card there are no questions about children.';
+    $('why').textContent = 'You may ask three questions. ' + kinds + (anyRevealed ? ' A question you have asked before carries two small bars: how husbands (above) and wives (below) in the survey answered it.' : ' Pick the questions you think split husbands from wives.');
   }
   $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; tab = b.getAttribute('data-tab'); renderDeck(); });
   $('tasks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; if (M.ask(g, b.getAttribute('data-task'))) renderPlay(); });
@@ -356,8 +349,8 @@ a { color: var(--red); }
     var h = '<div class="stamp">A ' + r.truth + '</div>';
     h += '<p class="said' + (r.right ? '' : ' wrong') + '">You said ' + call + '. ' + (r.right ? 'Right.' : 'Wrong.') + '</p>';
     var dir = r.odds > 1.2 ? 'wife' : r.odds < 1 / 1.2 ? 'husband' : null;
-    h += '<p class="pointed">' + pointed(r.odds) + (dir && dir !== r.truth ? ' The card decides, not the pointing: this ' + r.truth + ' answered the way many ' + (r.truth === 'wife' ? 'husbands' : 'wives') + ' do.' : '') + '</p>';
-    h += '<p class="dim" style="margin:0 0 4px">Below, for each question you asked: how the survey answered it. Red is me, gold is both of us, grey is my partner. The bright piece is the answer you heard; the count beside it says how many in 10 gave it.</p>';
+    h += '<p class="pointed">' + pointed(r.odds) + (dir && dir !== r.truth ? ' But the stranger was a ' + r.truth + '. This ' + r.truth + ' answered the way ' + (r.truth === 'wife' ? 'husbands' : 'wives') + ' more often do. That can happen: three answers make one side more likely, never certain.' : '') + '</p>';
+    h += '<p class="dim" style="margin:0 0 4px">Below, for each question you asked: how the survey answered it. Red is me, gold is both of us, grey is my partner. The bright piece is the answer you heard. The number beside it says how many out of 100 husbands, or out of 100 wives, gave that answer.</p>';
     r.asked.forEach(function (qa) {
       var t = M.taskById(qa.task); revealed[t.id] = true;
       h += '<div class="qrow"><div class="qh">' + t.label + '? <span>' + say(qa.answer) + '</span></div>' + barPair(t, qa.answer) + '<p class="read">' + readLine(t, qa.answer) + '</p></div>';
@@ -382,15 +375,17 @@ a { color: var(--red); }
   });
   $('act2').addEventListener('click', function () { tab = 'daily'; renderPlay(); show('play'); });
 
-  function worth(s) { return s >= 0.8 ? 'cuts clean' : s >= 0.65 ? 'helps' : s >= 0.55 ? 'helps a little' : 'tells nothing'; }
+  function worth(s) { var n = Math.round(s * 10); return n >= 8 ? 'cuts clean' : n === 7 ? 'helps' : n === 6 ? 'helps a little' : 'tells nothing'; }
   function renderEnd() {
     var v = M.verdict(g);
     $('score').textContent = 'You read ' + v.right + ' of ' + v.total + ' cards right';
     var share = v.right / v.total;
     $('fate').textContent = share >= 0.875 ? 'The crowd is on its feet.' : share >= 0.7 ? 'Warm applause. A few people look at their partner.' : share >= 0.5 ? 'Polite applause. The heckler is smiling.' : 'Someone wants their money back.';
     var b1 = Math.round(v.acts[0].bestNoParent.accuracy * 10), b2 = Math.round(v.acts[1].bestNoParent.accuracy * 10);
-    var names = function (set) { return set.tasks.map(function (id) { return M.taskById(id).label.toLowerCase(); }).join(', '); };
-    $('against').textContent = 'Act 1: ' + v.acts[0].right + ' of 4. Act 2: ' + v.acts[1].right + ' of 4. The sharpest three questions, asked every time, read about ' + b1 + ' cards in 10 in Act 1 (' + names(v.acts[0].bestNoParent) + '; with children at home, ' + names(v.acts[0].bestParent) + ') and about ' + b2 + ' in 10 in Act 2 (' + names(v.acts[1].bestNoParent) + '). A coin reads 5 in 10.';
+    var names = function (set) { var l = set.tasks.map(function (id) { return M.taskById(id).label.toLowerCase(); }); return l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]; };
+    $('against').innerHTML = 'In Act 1 you read ' + v.acts[0].right + ' of 4 cards right. In Act 2 you read ' + v.acts[1].right + ' of 4.' +
+      '<br><br>For comparison: somebody who asks the three sharpest questions on every card reads about ' + b1 + ' cards in 10 right in Act 1, and about ' + b2 + ' in 10 in Act 2. Somebody who tosses a coin reads 5 in 10.' +
+      '<br><br>The three sharpest questions in Act 1 are ' + names(v.acts[0].bestNoParent) + '. Where there are children at home, they are ' + names(v.acts[0].bestParent) + '. In Act 2 they are ' + names(v.acts[1].bestNoParent) + '.';
     $('lean').innerHTML = v.leaned.map(function (l) { var t = M.taskById(l.task); return '<li><span><b>' + t.label + '</b> <span class="dim">×' + l.times + '</span></span> <i>' + worth(l.sharpness) + ' · ' + Math.round(l.sharpness * 10) + ' in 10</i></li>'; }).join('');
     var askedIds = v.leaned.map(function (l) { return l.task; });
     var dead = ['bills', 'repairs', 'purchases'].filter(function (id) { return askedIds.indexOf(id) < 0; }).map(function (id) { return M.taskById(id).label.toLowerCase(); });
