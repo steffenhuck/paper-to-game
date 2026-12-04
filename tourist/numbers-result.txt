@@ -1,0 +1,37 @@
+thresholds K (second / first), q=0.75, r=0.5
+  n=3: 2 / 2
+  n=10: 4 / 4
+  n=12: 4 / 5
+  n=40: 12 / 13
+  n=50: 14 / 16
+
+posterior that the place is good, by what the player sees (others in equilibrium):
+  The empty room         n=12 K=4 T= 0 tip=good  P(good)=50.8%  paper says: go in
+  Two heads              n=12 K=4 T= 2 tip=bad   P(good)=15.4%  paper says: walk on
+  Four heads             n=12 K=4 T= 4 tip=bad   P(good)=53.7%  paper says: go in
+  Four heads again       n=40 K=12 T= 4 tip=bad   P(good)=10.1%  paper says: walk on
+  The empty room again   n=40 K=12 T= 0 tip=good  P(good)=50.0%  paper says: go in
+  Sixteen heads          n=40 K=12 T=16 tip=bad   P(good)=70.1%  paper says: go in
+
+more posteriors, n=12 and n=40, by T, bad tip then good tip:
+  n=12 bad : 0:10 1:12 2:15 3:24 4:54 5:60 6:67 7:74 8:81 9:88 10:93 11:96 12:NaN  (K=4)
+  n=12 good: 0:51 1:54 2:62 3:74 4:91 5:93 6:95 7:96 8:98 9:99 10:99 11:100 12:NaN 
+  n=40 bad : 0:10 1:10 2:10 3:10 4:10 5:10 6:11 7:12 8:14 9:17 10:21 11:28 12:57 13:60 14:63 15:67 16:70  (K=12)
+  n=40 good: 0:50 1:50 2:50 3:50 4:50 5:51 6:53 7:55 8:59 9:64 10:71 11:78 12:92 13:93 14:94 15:95 16:95 
+
+ways of playing: expected share of nights with a correct decision (feast or dodged), exact
+                                              n=12    n=40    n=400   summer of 90 nights (n=40)
+  the paper's tourist                         79.1%   81.1%   82.5%   73.0
+  never peeks, follows the tip                75.0%   75.0%   75.0%   67.5
+  follows the crowd                           60.6%   53.3%   50.3%   48.0
+  trusts the tip, but never an empty room     74.9%   75.0%   75.0%   67.5
+  joins once a few are in                     69.8%   69.8%   67.3%   62.8
+  the paper's tourist, but never an empty room78.9%   81.1%   82.5%   73.0
+  always goes in                              50.0%   50.0%   50.0%   45.0
+  never goes in                               50.0%   50.0%   50.0%   45.0
+
+mistake probability, paper model (simulated) vs canonical full-history model, n=12, 200k nights
+  aggregate (paper): 20.9%
+  full history, tie -> own signal: 14.0%
+  full history, tie -> predecessor: 25.0%
+  1-q = 25.0%  (Prop. 4: the large-n mistake rate; Prop. 5: aggregate lies between the two tie-break rules)
