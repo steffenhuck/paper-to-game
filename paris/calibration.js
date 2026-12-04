@@ -42,7 +42,7 @@ check('the right rule beats every other threshold rule over a year', [1,2,3,4,5,
 var seeds = 20000, cnt = {}, lastN = {}, drawnNet = 0, moneyOk = true, cap = true;
 for (var seed = 1; seed <= seeds; seed++) {
   var g = M.newGame(seed);
-  for (var i = 0; i < C.YEARS; i++) { var y = M.startYear(g); while (!y.done) { if (y.sites[y.at] >= 9) M.openSite(g); else M.passSite(g); }
+  for (var i = 0; i < C.YEARS && M.canOpen(g); i++) { var y = M.startYear(g); while (!y.done) { if (y.sites[y.at] >= 9) M.openSite(g); else M.passSite(g); }
     y.sites.forEach(function (s) { cnt[s] = (cnt[s] || 0) + 1; });
     if (y.opened) { var o = y.opened; lastN[o.street] = lastN[o.street] || [0, 0]; lastN[o.street][0]++; if (o.lasted) lastN[o.street][1]++; if (o.lasted !== (o.sum >= 22)) moneyOk = false; }
     if (g.savings < 0) cap = false; }
@@ -52,7 +52,7 @@ var tot = 0; for (var kk in cnt) tot += cnt[kk];
 check('sites are drawn by the stated weights (5 to 8 at 0.2 each, 9 and 10 at 0.1 each, none below 5)', [5,6,7,8].every(function (s) { return near(cnt[s] / tot, 0.2, 0.01); }) && near(cnt[9] / tot, 0.1, 0.01) && !cnt[4], (cnt[9] / tot).toFixed(3));
 check('a restaurant lasts iff its three scores reach 22, and savings never go below zero', moneyOk && cap, '');
 check('drawn lasting share on 9 and on 10 is near the truth (0.36, 0.45)', near(lastN[9][1] / lastN[9][0], 0.36, 0.02) && near(lastN[10][1] / lastN[10][0], 0.45, 0.02), (lastN[9][1] / lastN[9][0]).toFixed(3) + ', ' + (lastN[10][1] / lastN[10][0]).toFixed(3));
-check('mean drawn net of the right rule is near its expectation', near(drawnNet / seeds, M.ruleValue(9, C.SITES_PER_YEAR) * C.YEARS, 6), (drawnNet / seeds).toFixed(1) + ' vs ' + (M.ruleValue(9, C.SITES_PER_YEAR) * C.YEARS).toFixed(1));
+check('mean drawn net of the right rule is near its expectation (a little under it: a game that runs out of money stops)', near(drawnNet / seeds, M.ruleValue(9, C.SITES_PER_YEAR) * C.YEARS, 25), (drawnNet / seeds).toFixed(1) + ' vs ' + (M.ruleValue(9, C.SITES_PER_YEAR) * C.YEARS).toFixed(1));
 var r = M.rng(5), u = 0; for (var i = 0; i < 1000; i++) u += r(); check('rng is uniform-ish (mean of 1000 draws within 0.45..0.55)', u / 1000 > 0.45 && u / 1000 < 0.55, (u / 1000).toFixed(3));
 
 console.log('\n-- the study numbers carried to the verdict (read off Fig. 3) --');

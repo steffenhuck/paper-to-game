@@ -33,3 +33,9 @@ The hunt and its five sites; the site weights; one restaurant a year; the saving
 ## 5. Checks
 
 Calibration 39 of 39. Three headless sessions at 380 px (naive line, the right line with three empty years, an open-low line): no page errors, no horizontal scroll. No cold read and no human play yet.
+
+## 6. Revisions in the thread (4 Dec 2026, evening)
+
+- The name is a choice: three names to tap or one to type on the start screen, and again whenever a restaurant closes and none is open.
+- After play: too much feedback between rounds, and three rounds too few. Now nine years, three with each guide, savings of €500,000, and the game is over when less than one lease is left. The look behind a guide comes once, when its three years are over and the next guide is about to come out; there is none after the street-watchers' book, whose point is made on the verdict screen. Between ordinary years the only screen is opening night.
+- Numbers at nine years (`numbers-log.txt`): right play makes about €228,000 on average and ends ahead in 68 percent of games; reading the guides naively is about even on average, ends ahead in 45 percent and runs out of money in about 3 games in 10.

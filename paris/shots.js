@@ -13,20 +13,22 @@ function out(s) { log.push(s); console.log(s); }
   await page.fill('#n-start input', 'Chez Margot'); await shot('start'); out('START: ' + await text('#s-start .body'));
   await page.click('#b-help-start'); await shot('help'); out('HELP: ' + await text('#s-help .body')); await page.click('#b-help-back');
   await page.click('#b-play'); await page.waitForTimeout(300);
-  for (var i = 0; i < 3; i++) {
+  for (var i = 0; i < 9; i++) {
     var first = true;
     for (;;) {
       var st = await page.evaluate(function () { var y = window.__game().year; return { s: y.sites[y.at], at: y.at }; });
       out('\nY' + (i + 1) + ' SITE ' + (st.at + 1) + ': ' + await text('#s-year .body'));
-      if (first) { await shot('year' + (i + 1) + '-site'); first = false; }
-      if (st.s >= plan[i]) { await page.click('#b-open'); await page.waitForSelector('#b-why:not(.hidden)', { timeout: 15000 }); break; }
+      if (first) { if (i % 3 === 0) await shot('year' + (i + 1) + '-site'); first = false; }
+      if (st.s >= plan[Math.floor(i / 3)]) { await page.click('#b-open'); await page.waitForSelector('#b-why:not(.hidden)', { timeout: 15000 }); break; }
       await page.click('#b-pass'); await page.waitForTimeout(150);
       if (await page.evaluate(function () { return window.__game().year.done; })) break;
     }
-    await shot('year' + (i + 1) + '-result'); out('  RESULT: ' + await text('#s-year .body'));
-    await page.click('#b-why'); await page.waitForTimeout(200); await shot('year' + (i + 1) + '-reveal'); out('  REVEAL: ' + await text('#s-reveal .body'));
-    await page.click('#b-next'); await page.waitForTimeout(300);
-    if (await page.evaluate(function () { return window.__game().cur === 's-name'; })) { out('  NAME: ' + await text('#s-name .body')); await shot('name' + (i + 1)); await page.click('#n-again .chip:nth-child(2)'); await page.click('#b-named'); await page.waitForTimeout(300); }
+    if (i === 0) await shot('year1-result'); out('  RESULT: ' + await text('#s-year .body'));
+    await page.click('#b-why'); await page.waitForTimeout(250);
+    var cur = await page.evaluate(function () { return window.__game().cur; });
+    if (cur === 's-end') break;
+    if (cur === 's-reveal') { await shot('reveal-after-year' + (i + 1)); out('  REVEAL: ' + await text('#s-reveal .body')); await page.click('#b-next'); await page.waitForTimeout(250); cur = await page.evaluate(function () { return window.__game().cur; }); }
+    if (cur === 's-name') { out('  NAME: ' + await text('#s-name .body')); await shot('name'); await page.click('#n-again .chip:nth-child(2)'); await page.click('#b-named'); await page.waitForTimeout(250); }
   }
   await shot('end'); out('\nEND: ' + await text('#s-end .body'));
   await page.click('#b-about-end'); await shot('about'); await page.click('#b-about-back');

@@ -22,8 +22,9 @@
     SITES_PER_YEAR: 5,    // our choice: the agent shows five sites a year, one at a time; with five, "open on 9 or 10, else nothing" is the best rule at every site (checked in calibration.js)
     SITE_WEIGHTS: [0, 0, 0, 0, 0, 2, 2, 2, 2, 1, 1], // our choice (index = street score): the agent shows streets of 5 to 8 twice as often as a 9 or a 10; one site in five is a 9 or a 10, as with a fair die
     LEASE_EUR: 100,       // our choice of unit: the paper's cost of 1 is a lease of 100 (thousand euros); a lasting restaurant pays PAYBACK x that
-    SAVINGS_EUR: 300,     // our choice: savings of three leases, so that three tries are always affordable
-    YEARS: 3,             // our choice: one year per guide: the cooks' guide, the guide with the star in it, the club's book
+    SAVINGS_EUR: 500,     // our choice: savings of five leases; when less than one lease is left the game is over
+    YEARS: 9,             // our choice: nine years
+    YEARS_PER_GUIDE: 3,   // our choice: three years with each guide: the cooks' guide, the guide with the star in it, the club's book
     SOURCES: ['cooks', 'star', 'club'],   // Scenario 1, Scenario 3, Scenario 2, in the order the player meets them
     // --- what the paper found, for the verdict (read off Fig. 3, last five rounds; Table 2 constants) ---
     STUDY: { control: 0.28, selected: 0.36, externality: 0.43, correlated: 0.29 }, // Fig. 3, read off the figure
@@ -94,9 +95,11 @@
   function yearSites(seed, i) { var r = rng(seed * 7919 + i * 104729 + 3), out = []; for (var k = 0; k < CONFIG.SITES_PER_YEAR; k++) { var u = r(), c = 0, pick = N; for (var v = 1; v <= N; v++) { c += siteProb(v); if (u < c) { pick = v; break; } } out.push(pick); } return out; }
   function siteDice(seed, i, k) { var r = rng(seed * 7919 + i * 104729 + (k + 1) * 1009 + 17); return { chef: die(r), concept: die(r) }; }
   function newGame(seed) { return { seed: seed, years: [], savings: CONFIG.SAVINGS_EUR }; }
-  function yearGuide(i) { return printed(guide(CONFIG.SOURCES[i], 'street')); }
+  function sourceOf(i) { return CONFIG.SOURCES[Math.floor(i / CONFIG.YEARS_PER_GUIDE)]; }
+  function yearGuide(i) { return printed(guide(sourceOf(i), 'street')); }
+  function canOpen(game) { return game.savings >= CONFIG.LEASE_EUR; } // no lease, no restaurant: the game ends when this fails
   function startYear(game) {
-    var i = game.years.length, y = { i: i, source: CONFIG.SOURCES[i], guide: yearGuide(i), sites: yearSites(game.seed, i), at: 0, passed: [], opened: null, done: false, before: game.savings };
+    var i = game.years.length, y = { i: i, source: sourceOf(i), guide: yearGuide(i), sites: yearSites(game.seed, i), at: 0, passed: [], opened: null, done: false, before: game.savings };
     game.years.push(y); return y;
   }
   function passSite(game) {
@@ -123,7 +126,7 @@
     var net = game.savings - CONFIG.SAVINGS_EUR;
     var naiveT = CONFIG.SOURCES.map(function (s) { return naiveThreshold(printed(guide(s, 'street'))); });
     return { codes: codes, bayesT: bt, naiveT: naiveT, net: net, opened: opened, lasted: lasted, expectedMine: mine,
-      expectedBest: ruleValue(bt, CONFIG.SITES_PER_YEAR) * ys.length, luck: net - mine };
+      expectedBest: ruleValue(bt, CONFIG.SITES_PER_YEAR) * CONFIG.YEARS, luck: net - mine, bust: !canOpen(game) };
   }
 
   // ---------- the paper's equilibria, for calibration (Sec. II.C, Table 1, online Appendix A) ----------
@@ -149,7 +152,7 @@
   var M = { CONFIG: CONFIG, success: success, pSuccess: pSuccess, line: line, bayesThreshold: bayesThreshold, propensity: propensity,
     guide: guide, printed: printed, naiveThreshold: naiveThreshold, naivePlan: naivePlan, thresholdPlan: thresholdPlan, rng: rng,
     siteProb: siteProb, evOpen: evOpen, contValue: contValue, bestThreshold: bestThreshold, ruleValue: ruleValue, yearSites: yearSites, siteDice: siteDice,
-    newGame: newGame, yearGuide: yearGuide, startYear: startYear, passSite: passSite, openSite: openSite, verdict: verdict, scenarioRates: scenarioRates, bestResponse: bestResponse,
+    newGame: newGame, sourceOf: sourceOf, canOpen: canOpen, yearGuide: yearGuide, startYear: startYear, passSite: passSite, openSite: openSite, verdict: verdict, scenarioRates: scenarioRates, bestResponse: bestResponse,
     fixedPoints: fixedPoints, mixedIndifference: mixedIndifference };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.MECH = M;
 })(typeof window !== 'undefined' ? window : this);
