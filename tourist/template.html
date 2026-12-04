@@ -104,8 +104,8 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
   <div class="scenewrap" id="start-scene"></div>
   <p class="acts">Peek through the window. Read your tip.<br>Go in, or walk on.</p>
   <p class="aim">Six nights, six restaurants. Get each night right: eat where the food is good, walk past where it is bad.</p>
-  <p class="rules">You are hungry in a town you don't know. Half the restaurants here are good and half are bad, and you can't tell from the outside. Each night somebody gives you a tip about one place. <b>Tips are right 3 times in 4.</b></p>
-  <p class="rules">Through the window you can count the people eating. You can't see the people who looked in and walked on, and you don't know how long the place has been open. Every other tourist on the street has a tip too, right 3 times in 4, and faces the same choice as you.</p>
+  <p class="rules">You are hungry in a town you don't know. Half the restaurants here are good and half are bad, and you can't tell from the outside. Each night somebody gives you a tip about one place. <b>Some nights the tips are right 3 times in 5, some nights 3 times in 4, some nights 9 times in 10.</b> The tip card tells you which.</p>
+  <p class="rules">Through the window you can count the people eating. You can't see the people who looked in and walked on, and you don't know how long the place has been open. Every other tourist on the street has a tip too, as good as yours tonight, and faces the same choice as you.</p>
   <button class="big" id="b-start">Night 1</button>
   <div class="links"><button id="b-help-start">How to play</button> &middot; <button id="b-about-start">About</button></div>
   <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
@@ -120,7 +120,7 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
   <div class="card" id="tipcard">
     <div class="lbl">Your tip</div>
     <div class="tip" id="tiptext"></div>
-    <div class="fine">Tips are right 3 times in 4.</div>
+    <div class="fine" id="tipfine"></div>
   </div>
   <p class="street" id="streetline"></p>
   <div class="doors" id="doors">
@@ -146,7 +146,7 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
   <div class="plates" id="plates-end"></div>
   <div class="parted" id="parted"></div>
   <div class="race" id="race">
-    <p class="v2">Your six nights are few. Play a whole summer, ninety nights on the busy avenue, and here is how many nights each way of playing gets right, worked out exactly from the paper:</p>
+    <p class="v2">Your six nights are few. Play a whole summer, ninety nights on the busy avenue with tips right 3 times in 4, and here is how many nights each way of playing gets right on average, worked out from the paper's model:</p>
     <div class="bar"><div class="nm">follows the crowd: in if anyone is inside</div><div class="trk"><div class="fill" id="f-crowd" style="width:0"></div></div><div class="num" id="n-crowd"></div></div>
     <div class="bar"><div class="nm">never peeks, follows the tip</div><div class="trk"><div class="fill" id="f-tip" style="width:0"></div></div><div class="num" id="n-tip"></div></div>
     <div class="bar paper"><div class="nm">the paper's tourist</div><div class="trk"><div class="fill" id="f-paper" style="width:0"></div></div><div class="num" id="n-paper"></div></div>
@@ -154,13 +154,13 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
   <div class="finding">
     <p class="t">What the paper this game is built from found</p>
     <p><b>An empty room is never a reason to walk past a good tip.</b> Somebody has to be first, and nobody can know they are not. So a good restaurant never stays empty just for being empty: the first good tip walks in.</p>
-    <p><b>A crowd is only a crowd against its street.</b> The heads in the window are the good tips. The bad tips walked past, and you cannot see them. Four heads are a third of a quiet lane and almost nothing on a busy avenue.</p>
+    <p><b>A crowd is only a crowd against its street and its tips.</b> The heads in the window are the stars, the tips that said go. The crosses walked past, and you cannot see them. The same handful of heads can be a crowd on a quiet lane and almost nothing on a busy avenue. And the better the tips, the fewer heads it takes: each head then says more.</p>
     <p><b>Past a certain size, the crowd stops reading its tips.</b> Everyone goes in, whatever they were told, and from then on the crowd tells you nothing new. It can be wrong, and nobody inside knows.</p>
-    <p>The paper also says that in a town of endless streets, the window is worth nothing at all: you eat exactly as well as your tip. On these two streets it is worth a little, as the summer shows.</p>
+    <p>The paper also says that on a street where endlessly many tourists pass, the window is worth nothing at all: you eat exactly as well as your tip alone. On these two streets it is worth a little, as the summer shows.</p>
   </div>
   <p class="seed" id="seedline"></p>
-  <button class="big" id="b-again">Play again: new streets</button>
-  <button class="big cold" id="b-same">The same six streets again</button>
+  <button class="big" id="b-again">Play again: six new windows</button>
+  <button class="big cold" id="b-same">The same six windows again</button>
   <div class="links"><button id="b-help-end">How to play</button> &middot; <button id="b-about-end">About</button></div>
   <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
 </section>
@@ -173,19 +173,19 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
     <ul>
       <li>You stand outside one restaurant. Half the places in town are good, half are bad.</li>
       <li>Count the heads in the window: that is how many people went in before you. You cannot see who walked past, and you do not know how long the place has been open or how many tourists came before you.</li>
-      <li>Read your tip. A star is a good word, a cross is a bad one. Tips are right 3 times in 4.</li>
+      <li>Read your tip. A star is a good word, a cross is a bad one. The tip card says how often tonight's tips are right: 3 times in 5, 3 times in 4, or 9 times in 10.</li>
       <li>Every other tourist on the street has a tip of the same quality and faces the same choice.</li>
       <li>Press <b>GO IN</b> to eat there, or <b>WALK ON</b> to a sandwich at the kiosk.</li>
     </ul>
     <h2>Then the lamps come on</h2>
     <ul>
       <li>You see whether the food was good or bad, and how your night went: a feast, a disaster, a bad place dodged, or a good place missed.</li>
-      <li>You see the street as it was before you came: who went in and on what tip, who walked past, and which number you were.</li>
+      <li>You see the street as it was before you came: who went in and what their tip said (a star on the chest for go, a cross for don't), who walked past, and which number you were.</li>
       <li>You see what the tourists after you did: the lilac heads are the ones who went in after you.</li>
-      <li>A grey line says what the tourist in the paper this game is built from would have done here, and why. A night is scored by the food, so a right call can still be a lost night: tips are wrong 1 time in 4.</li>
+      <li>A grey line says what the tourist in the paper this game is built from would have done here, and why. A night is scored by the food, so a right call can still be a lost night: tips are sometimes wrong.</li>
     </ul>
     <h2>The streets</h2>
-    <p>Three nights on a quiet lane, where about a dozen tourists pass the door. Three on a busy avenue, where about forty do. The same number of heads can mean different things on the two: on the paper's rule, a crowd starts at about a third of the street.</p>
+    <p>Some nights are on a quiet lane, where about a dozen tourists pass the door, some on a busy avenue, where about forty do. The tips change from night to night too, and everyone on the street gets tips of the same quality. How many heads make a crowd depends on both: it takes more heads on a busy street, and fewer when the tips are good. The grey line after each night names the count for that street and those tips. Each game draws six new windows.</p>
     <h2>The end</h2>
     <p>How your six nights went, where you and the paper's tourist parted, and what a whole summer of each way of playing would bring.</p>
     <button class="big" id="b-help-close">Back</button>
@@ -207,7 +207,10 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
 (function(){
   var $=function(id){return document.getElementById(id);};
   var NAMES=['Da Lucia','The Blue Pot','Chez Marcel','Osteria Luna','The Copper Fish','Mama Rosa'];
-  var TIPSTERS=['the hotel clerk','a note in your guidebook','the woman at the bus stop','a taxi driver','a waiter from across the street','a kid on a bike'];
+  var TIPSTERS={ 0.6:['a kid on a bike','a stranger at the fountain','a leaflet pushed under your door','a man outside the bar'], 0.75:['the hotel clerk','a taxi driver','the woman at the bus stop','the newspaper seller'], 0.9:['a note in your guidebook','a waiter from across the street','your cousin, who lived here for years','the old chef at the market'] };
+  var WRONG={ 0.6:'wrong 2 times in 5', 0.75:'wrong 1 time in 4', 0.9:'wrong 1 time in 10' };
+  function tipster(nt){ var arr=TIPSTERS[nt.q]||TIPSTERS[0.75]; var k=0; for(var j=0;j<nt.index;j++) if(game.nights[j].q===nt.q) k++; return arr[k%arr.length]; }
+  function nOf(nt,K){ return K+' of the '+nt.streetPlain; }
   var GOODWORDS=['"Wonderful."','"The best in town."','"Go there."','"You will love it."','"Superb."','"Don\'t miss it."'];
   var BADWORDS=['"Avoid it."','"Terrible."','"Don\'t."','"Awful place."','"Stay away."','"No, not that one."'];
   var ordinal=function(n){ var s=['th','st','nd','rd'], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); };
@@ -215,13 +218,13 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
 
   // ---------- marks ----------
   function star(x,y,s,cls){ var pts=[]; for(var i=0;i<10;i++){ var r=i%2?s*0.45:s, a=-Math.PI/2+i*Math.PI/5; pts.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)); } return '<polygon class="'+(cls||'')+'" points="'+pts.join(' ')+'" fill="#ffc247" stroke="#0b0d1f" stroke-width="1"/>'; }
-  function cross(x,y,s,cls){ return '<g class="'+(cls||'')+'" stroke="#9fb0d6" stroke-width="'+(s*0.42).toFixed(1)+'" stroke-linecap="round"><line x1="'+(x-s*0.7)+'" y1="'+(y-s*0.7)+'" x2="'+(x+s*0.7)+'" y2="'+(y+s*0.7)+'"/><line x1="'+(x+s*0.7)+'" y1="'+(y-s*0.7)+'" x2="'+(x-s*0.7)+'" y2="'+(y+s*0.7)+'"/></g>'; }
+  function cross(x,y,s,cls){ return '<g class="'+(cls||'')+'" stroke="#fff2cc" stroke-width="'+(s*0.42).toFixed(1)+'" stroke-linecap="round"><line x1="'+(x-s*0.7)+'" y1="'+(y-s*0.7)+'" x2="'+(x+s*0.7)+'" y2="'+(y+s*0.7)+'"/><line x1="'+(x+s*0.7)+'" y1="'+(y-s*0.7)+'" x2="'+(x-s*0.7)+'" y2="'+(y+s*0.7)+'"/></g>'; }
   function markSvg(tip){ return '<svg class="mk" viewBox="0 0 26 26">'+(tip?star(13,13,11):cross(13,13,10))+'</svg>'; }
 
   // ---------- the scene ----------
   // heads: array of {tip, cascade, later, you}; passers: number of before-you walk-pasts; opts: {lit, state, after, youIn, youTip, choice}
   function scene(heads, passers, o){
-    o=o||{}; var W=380,H=250, s='';
+    o=o||{}; var W=380,H=262, s='';
     s+='<svg class="scene'+(o.lit?' lit':'')+(o.after?' after':'')+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
     s+='<defs><radialGradient id="g1"><stop offset="0" stop-color="#ffc247" stop-opacity=".55"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><clipPath id="win"><rect x="60" y="92" width="202" height="106" rx="9"/></clipPath><radialGradient id="g2"><stop offset="0" stop-color="#fff2cc" stop-opacity=".35"/><stop offset="1" stop-color="#fff2cc" stop-opacity="0"/></radialGradient></defs>';
     s+='<rect width="'+W+'" height="'+H+'" fill="#13204a"/>';
@@ -243,25 +246,48 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
     heads.forEach(function(h,i){ if(i>=cols*rowsY.length) return; var cx=x0+(i%cols)*dx, cy=rowsY[Math.floor(i/cols)], col=h.you?'#ff5c8a':(h.later?'#b39ddb':'#2a1d3a');
       s+='<g class="'+(h.later?'later':'')+'"><ellipse cx="'+cx+'" cy="'+(cy+r*1.5)+'" rx="'+(r*1.35)+'" ry="'+(r*0.9)+'" fill="'+col+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+col+'"/>';
       if(h.you) s+='<text x="'+cx+'" y="'+(cy+3)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="'+(r*0.95)+'" fill="#fff2cc">you</text>';
-      if(h.tip!==undefined){ var my=cy-r-8; s+= h.tip ? star(cx,my,compact?5.5:8.5,'mark') : cross(cx,my,compact?5:7.5,'mark'); }
+      if(h.tip!==undefined){ var my=cy+r*1.55; s+= h.tip ? star(cx,my,compact?5.2:7.5,'mark') : cross(cx,my,compact?4.6:6.5,'mark'); }
       s+='</g>'; });
     s+='</g>';
-    // door
+    // door, with a striped awning and a lantern
     s+='<path d="M286 196 V126 a24 24 0 0 1 48 0 V196 Z" fill="#5a3a1a" stroke="#0b0d1f" stroke-width="3"/><circle cx="326" cy="162" r="2.5" fill="#ffc247"/>';
+    s+='<path d="M278 120 h64 l-6 12 h-52 Z" fill="#ff5c8a" stroke="#0b0d1f" stroke-width="2"/>';
+    for(var a=0;a<4;a++) s+='<rect x="'+(286+a*14)+'" y="121" width="7" height="10" fill="#fff2cc" opacity=".9"/>';
+    // a potted plant by the window
+    s+='<rect x="42" y="186" width="14" height="12" fill="#a8731a" stroke="#0b0d1f" stroke-width="2"/><circle cx="49" cy="178" r="9" fill="#2e8b57" stroke="#0b0d1f" stroke-width="2"/><circle cx="43" cy="172" r="5" fill="#3cb371"/><circle cx="55" cy="171" r="5" fill="#3cb371"/>';
     // truth badge over the door
     if(o.state!==undefined){ var good=o.state===1; s+='<g class="badge"><circle cx="310" cy="112" r="34" fill="'+(good?'#ffc247':'#9fb0d6')+'" stroke="#0b0d1f" stroke-width="3"/>';
       s+='<text x="310" y="106" text-anchor="middle" font-family="Baloo,sans-serif" font-weight="800" font-size="15" fill="#0b0d1f">'+(good?'GOOD':'BAD')+'</text><text x="310" y="124" text-anchor="middle" font-family="Baloo,sans-serif" font-weight="800" font-size="15" fill="#0b0d1f">FOOD</text></g>'; }
     // pavement
-    s+='<rect x="0" y="204" width="'+W+'" height="46" fill="#2b3f7a"/><line x1="0" y1="204" x2="'+W+'" y2="204" stroke="#0b0d1f" stroke-width="3"/>';
+    s+='<rect x="0" y="204" width="'+W+'" height="58" fill="#2b3f7a"/><line x1="0" y1="204" x2="'+W+'" y2="204" stroke="#0b0d1f" stroke-width="3"/>';
+    for(var pv=0;pv<8;pv++) s+='<line x1="'+(pv*52)+'" y1="236" x2="'+(pv*52+30)+'" y2="236" stroke="#22346a" stroke-width="2"/>';
     // lamps
     [[18,'l'],[362,'r']].forEach(function(L){ var x=L[0]; s+='<g class="lamp"><circle class="glow" cx="'+x+'" cy="60" r="60" fill="url(#g1)"/><line x1="'+x+'" y1="204" x2="'+x+'" y2="70" stroke="#0b0d1f" stroke-width="4"/><circle class="bulb" cx="'+x+'" cy="60" r="9" stroke="#0b0d1f" stroke-width="3"/></g>'; });
     // passers on the pavement (before you)
-    var pc=0, px0=34, pdx=14.5, pcols=18, prow=[214,228,242];
+    var pc=0, px0=28, pdx=10.4, pcols=22, prow=[221,243];
     for(var i=0;i<passers;i++){ if(i>=pcols*prow.length) break; var cx=px0+(i%pcols)*pdx, cy=prow[Math.floor(i/pcols)];
-      s+='<g class="pave-fig" style="transition-delay:'+(Math.min(i,30)*25)+'ms"><circle cx="'+cx+'" cy="'+(cy-7)+'" r="4" fill="#dbe4ff"/><line x1="'+cx+'" y1="'+(cy-3)+'" x2="'+cx+'" y2="'+(cy+5)+'" stroke="#dbe4ff" stroke-width="4.5" stroke-linecap="round"/></g>'; }
-    // you, at the door (before) or walking off (after walking on)
-    if(!o.youIn){ var yx=o.choice==='walk'?350:304, yy=222;
-      s+='<g'+(o.choice==='walk'?' class="pave-fig" style="transition-delay:0ms"':'')+'><circle cx="'+yx+'" cy="'+(yy-14)+'" r="7" fill="#ff5c8a" stroke="#0b0d1f" stroke-width="2"/><rect x="'+(yx-8)+'" y="'+(yy-22)+'" width="16" height="4" rx="2" fill="#ffc247"/><line x1="'+yx+'" y1="'+(yy-6)+'" x2="'+yx+'" y2="'+(yy+10)+'" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round"/><text x="'+yx+'" y="'+(yy+22)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#fff2cc">you</text></g>'; }
+      s+='<g class="pave-fig" style="transition-delay:'+(Math.min(i,30)*25)+'ms"><circle cx="'+cx+'" cy="'+(cy-7)+'" r="3.4" fill="#dbe4ff"/><line x1="'+cx+'" y1="'+(cy-3)+'" x2="'+cx+'" y2="'+(cy+5)+'" stroke="#dbe4ff" stroke-width="4" stroke-linecap="round"/></g>'; }
+    // you: a tourist with a hat and a backpack, peering in at the edge of the window (before), or walking off (after walking on)
+    if(!o.youIn){ var walk=o.choice==='walk', yx=walk?356:270, fy=250;
+      s+='<g'+(walk?' class="pave-fig" style="transition-delay:0ms"':'')+' stroke="#0b0d1f" stroke-width="2" stroke-linejoin="round">';
+      // legs and shoes
+      s+='<line x1="'+(yx-5)+'" y1="'+(fy-22)+'" x2="'+(yx-6)+'" y2="'+(fy-2)+'" stroke="#2a1d3a" stroke-width="7" stroke-linecap="round"/><line x1="'+(yx+5)+'" y1="'+(fy-22)+'" x2="'+(yx+7)+'" y2="'+(fy-2)+'" stroke="#2a1d3a" stroke-width="7" stroke-linecap="round"/>';
+      s+='<ellipse cx="'+(yx-7)+'" cy="'+fy+'" rx="7" ry="3.5" fill="#0b0d1f"/><ellipse cx="'+(yx+8)+'" cy="'+fy+'" rx="7" ry="3.5" fill="#0b0d1f"/>';
+      // backpack (behind, on the street side)
+      s+='<rect x="'+(yx-(walk?-6:22))+'" y="'+(fy-50)+'" width="14" height="22" rx="5" fill="#2e8b57"/>';
+      // body: a striped shirt
+      s+='<rect x="'+(yx-12)+'" y="'+(fy-54)+'" width="24" height="34" rx="7" fill="#ff5c8a"/>';
+      s+='<rect x="'+(yx-12)+'" y="'+(fy-46)+'" width="24" height="4" fill="#fff2cc" stroke="none"/><rect x="'+(yx-12)+'" y="'+(fy-36)+'" width="24" height="4" fill="#fff2cc" stroke="none"/>';
+      // arms: one shading the eyes toward the window, one holding the strap
+      if(walk){ s+='<line x1="'+(yx-10)+'" y1="'+(fy-50)+'" x2="'+(yx-16)+'" y2="'+(fy-30)+'" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round"/><line x1="'+(yx+10)+'" y1="'+(fy-50)+'" x2="'+(yx+16)+'" y2="'+(fy-30)+'" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round"/>'; }
+      else { s+='<line x1="'+(yx+10)+'" y1="'+(fy-50)+'" x2="'+(yx+16)+'" y2="'+(fy-32)+'" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round"/><path d="M'+(yx-10)+' '+(fy-50)+' L'+(yx-22)+' '+(fy-62)+' L'+(yx-12)+' '+(fy-68)+'" fill="none" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round"/>'; }
+      // head, turned to the window; ear; a wide-brimmed hat
+      s+='<circle cx="'+yx+'" cy="'+(fy-66)+'" r="11" fill="#f6c89f"/>';
+      if(!walk){ s+='<circle cx="'+(yx-6)+'" cy="'+(fy-67)+'" r="1.6" fill="#0b0d1f" stroke="none"/><path d="M'+(yx-8)+' '+(fy-61)+' q3 2 6 0" fill="none" stroke="#0b0d1f" stroke-width="1.5"/>'; }
+      s+='<ellipse cx="'+yx+'" cy="'+(fy-74)+'" rx="19" ry="4.5" fill="#ffc247"/><path d="M'+(yx-10)+' '+(fy-74)+' v-9 a10 5 0 0 1 20 0 v9 Z" fill="#ffc247"/><rect x="'+(yx-10)+'" y="'+(fy-79)+'" width="20" height="3" fill="#ff5c8a" stroke="none"/>';
+      s+='</g>';
+      // label
+      s+='<rect x="'+(yx-16)+'" y="'+(fy+4)+'" width="32" height="7" rx="3" fill="#0b0d1f" opacity=".0"/><text x="'+yx+'" y="'+(fy+10)+'" text-anchor="middle" font-family="Baloo,sans-serif" font-weight="800" font-size="12" fill="#fff2cc">you</text>'; }
     s+='</svg>'; return s;
   }
 
@@ -283,17 +309,18 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
     $('h-do').textContent='Go in, or walk on?';
     var heads=[]; for(var k=0;k<nt.T;k++) heads.push({});
     $('scene').innerHTML=scene(heads, 0, {name:NAMES[i]});
+    $('tipfine').textContent='Tips tonight are '+nt.qWords+'. Everyone on this street has one.';
     $('tag').textContent = nt.T===0 ? 'nobody inside' : nt.T+' inside';
-    $('tiptext').innerHTML = markSvg(nt.tip)+(nt.tip?GOODWORDS[i]:BADWORDS[i])+' <span style="font-weight:600;color:#9fb0d6">says '+TIPSTERS[i]+'</span>';
+    $('tiptext').innerHTML = markSvg(nt.tip)+(nt.tip?GOODWORDS[i]:BADWORDS[i])+' <span style="font-weight:600;color:#9fb0d6">says '+tipster(nt)+'</span>';
     $('streetline').innerHTML = 'Anyone in the window went in before you. <b>You cannot see who walked past, or how many tourists came before you.</b> Half the places in town are good.';
     $('doors').classList.remove('hidden'); $('res').classList.add('hidden'); $('streetline').classList.remove('hidden');
     renderPlates($('plates'), $('platesline'));
   }
 
   function reason(nt, state){ var K=nt.K, T=nt.T;
-    if(nt.tip===1) return T===0 ? 'A good tip goes in, empty room or not. Somebody has to be first, and you cannot know you are not.' : 'A good tip goes in.';
-    if(T<K) return T+' head'+(T===1?'':'s')+' '+(T===1?'is':'are')+' too few for '+nt.streetLabel+': it takes '+K+', about a third of the '+nt.streetAbout.replace('about a ','').replace('about ','')+' who pass. The heads are the good tips; the bad tips walked past where you could not see them. Follow your tip.';
-    return T+' heads are enough for '+nt.streetLabel+': once '+K+' are inside, about a third of the '+nt.streetAbout.replace('about a ','').replace('about ','')+' who pass, the room outweighs any one tip. Join it.'+(state===0?' This time the crowd was wrong. It is right more often than not.':'');
+    if(nt.tip===1) return T===0 ? 'Your tip says go, so go in: an empty room is no reason not to. Somebody has to be first, and you cannot know you are not.' : 'Your tip says go, so go in.';
+    if(T<K) return T+' head'+(T===1?'':'s')+' '+(T===1?'is':'are')+' too few for '+nt.streetLabel+' with tips '+nt.qWords+': it takes '+nOf(nt,K)+' who pass. The heads are the stars; the crosses walked past where you could not see them. Follow your tip.';
+    return T+' heads are enough for '+nt.streetLabel+' with tips '+nt.qWords+': once '+nOf(nt,K)+' who pass are inside, the room outweighs any one tip. Join it.'+(state===0?' This time the crowd was wrong. It is right more often than not.':'');
   }
 
   function reveal(goIn){
@@ -312,26 +339,27 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
     var fe=$('fate'); fe.className='fate'+((f==='disaster'||f==='missed')?' bad':'');
     fe.textContent = {feast:'Feast!', disaster:'Disaster.', dodged:'Dodged.', missed:'Missed.'}[f];
     $('r1').innerHTML = {feast:'You went in. The food was <b>wonderful</b>.', disaster:'You went in. The food was <b>awful</b>.', dodged:'You walked on and ate a sandwich at the kiosk. The place was <b>bad</b>: good call.', missed:'You walked on and ate a sandwich at the kiosk. The place was <b>good</b>: you missed a feast.'}[f];
-    var inGood=nt.before.filter(function(b){return b.wentIn&&!b.cascade;}).length, inC=nt.before.filter(function(b){return b.cascade;}).length, nb=nt.before.length;
+    var inStar=nt.before.filter(function(b){return b.wentIn&&b.tip===1;}).length, inCross=nt.before.filter(function(b){return b.wentIn&&b.tip===0;}).length, nb=nt.before.length;
+    var stars=function(k){ return k===1?'a star':'stars'; }, crosses=function(k){ return k===1?'a cross':'crosses'; };
     var r2;
     if(nb===0) r2='Before you came: nobody. You were the <b>first</b> tourist at this door tonight.';
     else { r2='Before you came: '+nb+' tourist'+(nb===1?'':'s')+'. ';
-      if(inGood>0) r2+=inGood+' went in on good tip'+(inGood===1?'':'s')+' (the stars)'+(inC?', and '+inC+' more went in on bad tips (the crosses in the window) because '+nt.K+' were already inside':'')+'. '; else if(inC>0) r2+=inC+' went in on bad tips because '+nt.K+' were already inside. ';
-      if(passers>0) r2+=passers+' walked past on '+(passers===1?'a bad tip: the pale figure on the pavement. ':'bad tips: the pale figures on the pavement. '); else r2+='Nobody walked past. ';
+      if(inStar>0) r2+=inStar+' went in on '+stars(inStar)+' (tips that said go)'+(inCross?', and '+inCross+' on '+crosses(inCross)+', who went in all the same because '+nt.K+' were already inside':'')+'. '; else if(inCross>0) r2+=inCross+' went in on '+crosses(inCross)+' because '+nt.K+' were already inside. ';
+      if(passers>0) r2+=passers+' walked past on '+crosses(passers)+' (tips that said don\'t): the pale figure'+(passers===1?'':'s')+' on the pavement. '; else r2+='Nobody walked past. ';
       r2+='You were the <b>'+ordinal(nt.pos)+'</b>.'; }
     $('r2').innerHTML=r2;
-    var na=after.after.length, aIn=after.after.filter(function(b){return b.wentIn;}).length, aC=after.after.filter(function(b){return b.cascade;}).length, aGood=aIn-aC;
+    var na=after.after.length, aIn=after.after.filter(function(b){return b.wentIn;}).length, aCross=after.after.filter(function(b){return b.wentIn&&b.tip===0;}).length, aStar=aIn-aCross;
     var r3='After you: ';
     if(na===0) r3+='nobody else came. The night ended with '+after.finalCount+' inside.';
-    else { r3+=na+' more tourist'+(na===1?'':'s')+' came (the lilac heads). ';
-      if(aC>0){ r3+= aGood>0 ? aGood+' went in on good tips, and '+aC+' went in on bad tips' : aC+' went in on bad tips'; r3+=': once '+nt.K+' were inside, about a third of the '+nt.streetAbout.replace('about a ','').replace('about ','')+' who pass, the room outweighed any one tip and nobody read theirs any more. '; }
-      else if(aIn>0) r3+=aIn+' went in on good tips. ';
-      if(na-aIn>0) r3+=(na-aIn)+' walked past on bad tips (not in the picture). ';
-      if(after.finalCount<nt.K) r3+='The room never reached '+nt.K+', a third of this street, so everyone kept reading their own tip. ';
+    else { r3+=na+' more tourist'+(na===1?'':'s')+' came'+(aIn>0?' (the lilac heads)':'')+'. ';
+      if(aCross>0){ r3+= aStar>0 ? aStar+' went in on '+stars(aStar)+', and '+aCross+' on '+crosses(aCross) : aCross+' went in on '+crosses(aCross); r3+=': once '+nOf(nt,nt.K)+' were inside, the room outweighed any one tip and nobody read theirs any more. '; }
+      else if(aIn>0) r3+=aIn+' went in on '+stars(aIn)+'. ';
+      if(na-aIn>0) r3+=(na-aIn)+' walked past on '+crosses(na-aIn)+' (not in the picture). ';
+      if(after.finalCount<nt.K) r3+='The room never reached '+nOf(nt,nt.K)+', so everyone kept reading their own tip. ';
       r3+='The night ended with '+after.finalCount+' inside.'; }
     $('r3').textContent=r3;
     var ps=paperSays(nt.n,nt.T,nt.tip,nt.K);
-    var same = ps===goIn, okNight = correct(goIn,st); var luck = same && !okNight ? ' The same call as the paper\'s, and the night still went wrong: a tip that is right 3 times in 4 is wrong 1 time in 4, and the night is scored by the food.' : (!same && okNight ? ' Lucky tonight.' : '');
+    var same = ps===goIn, okNight = correct(goIn,st); var luck = same && !okNight ? ' The same call as the paper\'s, and the night still went wrong: a tip that is '+nt.qWords+' is '+(WRONG[nt.q]||'sometimes wrong')+', and the night is scored by the food.' : (!same && okNight ? ' Lucky tonight.' : '');
     $('r4').innerHTML='<b>This game is built from a paper. The paper\'s tourist, here: '+(ps?'goes in':'walks on')+(same?', as you did.':', not what you did.')+'</b> '+reason(nt,st)+luck;
     $('b-next').textContent = i<5 ? 'Night '+(i+2) : 'See how you did';
     renderPlates($('plates'), $('platesline'));
@@ -346,17 +374,17 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
     $('v-right').textContent = 'You got '+right+' of your six nights right. The tourist in the paper, at the same six windows: '+pr+'.';
     renderPlates($('plates-end'));
     var ph='', any=false;
-    game.nights.forEach(function(nt,i){ var ps=paperSays(nt.n,nt.T,nt.tip,nt.K); if(ps!==choices[i]){ any=true; ph+='<p><b>Night '+(i+1)+':</b> you '+(choices[i]?'went in':'walked on')+' with '+(nt.T===0?'nobody':nt.T)+' inside and a '+(nt.tip?'good':'bad')+' tip. The paper\'s tourist '+(ps?'goes in':'walks on')+': '+reason(nt,nt.state)+'</p>'; } });
+    game.nights.forEach(function(nt,i){ var ps=paperSays(nt.n,nt.T,nt.tip,nt.K); if(ps!==choices[i]){ any=true; ph+='<p><b>Night '+(i+1)+':</b> you '+(choices[i]?'went in':'walked on')+' with '+(nt.T===0?'nobody':nt.T)+' inside and a '+(nt.tip?'star':'cross')+' (tips '+nt.qWords+'). The paper\'s tourist '+(ps?'goes in':'walks on')+': '+reason(nt,nt.state)+'</p>'; } });
     $('parted').innerHTML = any ? '<p class="v2">Where you and the paper\'s tourist parted:</p>'+ph : '<p class="v2">You and the paper\'s tourist made the same call at every window.</p>';
     var n=CONFIG.STREETS.avenue.n, S=CONFIG.SUMMER, c=expectedCorrect(POLICIES.crowd.f,n)*S, t=expectedCorrect(POLICIES.tipOnly.f,n)*S, p=expectedCorrect(POLICIES.paper.f,n)*S;
-    $('n-crowd').textContent='~'+Math.round(c)+' of '+S; $('n-tip').textContent='~'+Math.round(t)+' of '+S; $('n-paper').textContent='~'+Math.round(p)+' of '+S;
+    $('n-crowd').textContent=Math.round(c)+' of '+S; $('n-tip').textContent=Math.round(t)+' of '+S; $('n-paper').textContent=Math.round(p)+' of '+S;
     setTimeout(function(){ $('f-crowd').style.width=(100*c/S)+'%'; $('f-tip').style.width=(100*t/S)+'%'; $('f-paper').style.width=(100*p/S)+'%'; }, 100);
-    $('seedline').textContent='These six streets were drawn from seed '+seed+', so they can be played again as they were.';
+    $('seedline').textContent='These six windows were drawn from seed '+seed+'. Add #seed='+seed+' to the address to play them again as they were.';
   }
 
   // ---------- wiring ----------
   $('start-scene').innerHTML=scene([], 0, {name:'Da Lucia'});
-  $('b-start').onclick=function(){ newGame(seed||CONFIG.DEFAULT_SEED); show('s-play'); renderNight(); };
+  $('b-start').onclick=function(){ newGame(seed); show('s-play'); renderNight(); };
   $('b-in').onclick=function(){ reveal(true); };
   $('b-walk').onclick=function(){ reveal(false); };
   $('b-next').onclick=function(){ idx++; if(idx<6){ renderNight(); window.scrollTo(0,0); } else { show('s-end'); renderEnd(); } };
@@ -368,7 +396,7 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
   $('b-about-start').onclick=$('b-about-end').onclick=function(){ openOverlay('o-about'); };
   $('b-help-close').onclick=function(){ closeOverlay('o-help'); };
   $('b-about-close').onclick=function(){ closeOverlay('o-about'); };
-  var m=location.hash.match(/seed=(\d+)/); seed = m ? parseInt(m[1],10) : CONFIG.DEFAULT_SEED;
+  var m=location.hash.match(/seed=(\d+)/); seed = m ? parseInt(m[1],10) : Math.floor(Math.random()*100000)+1;
 })();
 </script>
 </body>

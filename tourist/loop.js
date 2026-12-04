@@ -7,7 +7,7 @@ console.log('AIM: six nights, six restaurants. Get each night right: eat where t
 g.nights.forEach(function(nt,i){
   var heads=nt.T; console.log('NIGHT '+(i+1)+' of 6  ·  '+nt.streetLabel+' ('+nt.streetAbout+' tourists tonight)');
   console.log('  [window] '+('O'.repeat(heads)||'(nobody)')+'   '+heads+' inside');
-  console.log('  [tip] '+(nt.tip?'GOOD ★ "Wonderful."':'BAD ✕ "Avoid it."')+'   tips are right 3 times in 4');
+  console.log('  [tip] '+(nt.tip?'GOOD ★ "Wonderful."':'BAD ✕ "Avoid it."')+'   tips are '+nt.qWords+'');
   console.log('  [street] you see who went in; you cannot see who walked past, or how many came before you');
   var goIn=pol(nt.n,nt.T,nt.tip,nt.K); console.log('  >>> '+(goIn?'GO IN':'WALK ON'));
   var f=M.fate(goIn,nt.state), ok=M.correct(goIn,nt.state); right+=ok?1:0; var ps=M.paperSays(nt.n,nt.T,nt.tip,nt.K); paperRight+=M.correct(ps,nt.state)?1:0;

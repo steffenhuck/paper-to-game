@@ -4,27 +4,33 @@
 // Everything that moves an outcome lives here: the model, its equilibrium, the night generator, the player's fates, the comparison tourists.
 
 var CONFIG = {
-  Q: 0.75,          // q, precision of the private signal: a tip is right 3 times in 4. Section 2 (q > 1/2); the value of Fig. 1.
   R: 0.5,           // r, prior that the place is good: half the restaurants in town. Section 2; the case of Prop. 3, Prop. 5 and Fig. 1.
+  TIPS: [           // q, precision of the private signal, Section 2 (q > 1/2). The paper's figure uses 3/4; the other two levels are the game's, so that the threshold can be seen to move with q.
+    { q: 0.6,  words: 'right 3 times in 5' },
+    { q: 0.75, words: 'right 3 times in 4' },   // Fig. 1's value
+    { q: 0.9,  words: 'right 9 times in 10' }
+  ],
   THRESHOLD: 'second', // which pure-strategy threshold the other tourists play: 'first' (dashed line of Fig. 1, 16 at n=50) or 'second' (solid, 14 at n=50). Section 4.2. Both are equilibria.
   STREETS: {        // our choice: two street sizes, n = how many tourists walk this street tonight (the paper's n, Section 2)
-    lane:   { n: 12, label: 'a quiet lane',   about: 'about a dozen' },
-    avenue: { n: 40, label: 'a busy avenue', about: 'about forty' }
+    lane:   { n: 12, label: 'a quiet lane',   about: 'about a dozen', plain: 'dozen' },
+    avenue: { n: 40, label: 'a busy avenue', about: 'about forty',   plain: 'forty' }
   },
-  // The six nights, curated (our choice): each night shows one new thing. T = heads seen in the window, tip = the player's signal.
-  // The truth and the hidden street are drawn from the model conditional on what the player sees (exact, see sampleNight).
-  NIGHTS: [
-    { street: 'lane',   T: 0,  tip: 1, name: 'The empty room' },
-    { street: 'lane',   T: 2,  tip: 0, name: 'Two heads' },
-    { street: 'lane',   T: 4,  tip: 0, name: 'Four heads' },
-    { street: 'avenue', T: 4,  tip: 0, name: 'Four heads again' },
-    { street: 'avenue', T: 0,  tip: 1, name: 'The empty room again' },
-    { street: 'avenue', T: 16, tip: 0, name: 'Sixteen heads' }
+  // The six windows of a game, one lesson each (our choice). Each game draws a street, a tip quality and a count for every kind, and shuffles
+  // the order with one constraint: the lane's crowd comes before the avenue's trap. T ranges are relative to the threshold K of that night.
+  KINDS: [
+    { kind: 'emptyGood',  street: 'any',    tip: 1, T: 'zero' },         // the empty room with a good tip (Lemma 3)
+    { kind: 'fewBad',     street: 'lane',   tip: 0, T: 'few' },          // too few heads: follow the bad tip
+    { kind: 'crowdBad',   street: 'lane',   tip: 0, T: 'crowd' },        // enough heads: join the crowd (Prop. 1)
+    { kind: 'trap',       street: 'avenue', tip: 0, T: 'trap' },         // a count that is a crowd on the lane and nothing on the avenue (Lemma 5)
+    { kind: 'bigCrowdBad',street: 'avenue', tip: 0, T: 'bigCrowd' },     // a crowd with followers visible in it; the wrong cascade is seen here or on the lane
+    { kind: 'wild',       street: 'any',    tip: -1, T: 'wild' }         // one of: another empty room, a good tip with heads, a few heads on the avenue
   ],
-  FLOOR: { badCrowd: true }, // our choice: among the two crowd nights (3 and 6) at least one place is bad, so the wrong cascade is seen. A floor on the draw, not a ramp.
+  FLOOR: { badCrowd: true }, // our choice: among the two crowd nights at least one place is bad, so the wrong cascade is seen. A floor on the draw, not a ramp.
   SUMMER: 90,       // our choice: the verdict's long run, nights per summer, for the expected tally of each way of playing
-  DEFAULT_SEED: 7   // replayable; the seed is shown on the end screen
+  SUMMER_Q: 0.75,   // the tip quality the summer is worked out at (Fig. 1's), stated on the end screen
+  DEFAULT_SEED: 7   // used only when the address carries #seed=; otherwise each game draws its own seed, shown on the end screen
 };
+var Q_DEFAULT = 0.75; // Fig. 1's q, used by the calibration and the numbers table where a single q is needed
 
 // ---------- small maths ----------
 function lgamma(z){ // Lanczos
@@ -40,7 +46,12 @@ function logsumexp(a){ var m=-Infinity; for(var i=0;i<a.length;i++) if(a[i]>m) m
 // 'first': the first T at which an agent with a bad signal, assuming everyone up to and including T follows the bad signal, prefers to invest.
 // 'second': the first T at which an agent with a bad signal, assuming a cascade from T on (so the predecessor saw T-1 and invested), prefers to invest.
 function threshold(n, q, r, type){
-  q = q===undefined?CONFIG.Q:q; r = r===undefined?CONFIG.R:r; type = type||CONFIG.THRESHOLD;
+  q = q===undefined?Q_DEFAULT:q; r = r===undefined?CONFIG.R:r; type = type||CONFIG.THRESHOLD;
+  var key=n+'|'+q+'|'+r+'|'+type; if(threshold.cache[key]!==undefined) return threshold.cache[key];
+  var res=thresholdRaw(n,q,r,type); threshold.cache[key]=res; return res;
+}
+threshold.cache={};
+function thresholdRaw(n,q,r,type){
   var lq=Math.log(q), l1q=Math.log(1-q), lr=Math.log(r), l1r=Math.log(1-r);
   for(var T=1; T<n; T++){
     var L=[], Rr=[];
@@ -77,7 +88,7 @@ function likelihood(n, T, tip, state, q, K){
 }
 // Posterior that the place is good, given what the player sees. Lemma 3, Lemma 4, Prop. 2 are statements about this number.
 function posterior(n, T, tip, q, r, K){
-  q=q===undefined?CONFIG.Q:q; r=r===undefined?CONFIG.R:r; K=K===undefined?threshold(n,q,r):K;
+  q=q===undefined?Q_DEFAULT:q; r=r===undefined?CONFIG.R:r; K=K===undefined?threshold(n,q,r):K;
   var a=likelihood(n,T,tip,1,q,K)*r, b=likelihood(n,T,tip,0,q,K)*(1-r);
   return a/(a+b);
 }
@@ -90,7 +101,7 @@ function rng(seed){ var s=(seed>>>0)||1; return function(){ s^=s<<13; s>>>=0; s^
 // Draw one night conditional on what the player sees (n, T, tip): the truth from the posterior, the player's position and the
 // hidden street before the player by forward-filter backward-sample on the DP, so the street is exactly as likely as the model makes it.
 function sampleNight(n, T, tip, rand, q, r, K, forceState){
-  q=q===undefined?CONFIG.Q:q; r=r===undefined?CONFIG.R:r; K=K===undefined?threshold(n,q,r):K;
+  q=q===undefined?Q_DEFAULT:q; r=r===undefined?CONFIG.R:r; K=K===undefined?threshold(n,q,r):K;
   var state = forceState!==undefined ? forceState : (rand() < posterior(n,T,tip,q,r,K) ? 1 : 0);
   var pg = state===1?q:1-q;
   var f=forward(n,state,q,K);
@@ -134,24 +145,45 @@ function fate(playerIn, state){
 function correct(playerIn, state){ return (playerIn?1:0)===state; }
 
 // ---------- the whole game from a seed ----------
+function pick(rand, arr){ return arr[Math.floor(rand()*arr.length)]; }
+function between(rand, a, b){ if(b<a) b=a; return a+Math.floor(rand()*(b-a+1)); }
+// Draw the window of one kind: street, tip quality, count and tip. Returns {street, q, T, tip, kind}.
+function drawWindow(rand, spec){
+  var kind=spec.kind, street = spec.street==='any' ? pick(rand,['lane','avenue']) : spec.street, tipQ = pick(rand, CONFIG.TIPS);
+  if(kind==='wild'){ var w=pick(rand,['crowdGood','headsGood','fewBadAvenue']); if(w==='crowdGood'){ var n0=CONFIG.STREETS[street].n, K0=threshold(n0,tipQ.q); return {street:street, q:tipQ.q, T:between(rand,K0,K0+3), tip:1, kind:'crowdGood'}; }
+    if(w==='headsGood'){ var n1=CONFIG.STREETS[street].n, K1=threshold(n1,tipQ.q); return {street:street, q:tipQ.q, T:between(rand,1,K1), tip:1, kind:'headsGood'}; }
+    var Kl=threshold(CONFIG.STREETS.lane.n,tipQ.q); return {street:'avenue', q:tipQ.q, T:between(rand,1,Kl-1), tip:0, kind:'fewBad'}; }
+  var n=CONFIG.STREETS[street].n, K=threshold(n,tipQ.q), T;
+  if(spec.T==='zero') T=0;
+  else if(spec.T==='few') T=between(rand,1,K-2);
+  else if(spec.T==='crowd') T=between(rand,K,K+2);
+  else if(spec.T==='trap'){ var KL=threshold(CONFIG.STREETS.lane.n,tipQ.q); T=between(rand,KL,Math.min(K-2,KL+2)); }
+  else T=between(rand,K+2,K+5);
+  return {street:street, q:tipQ.q, T:T, tip:spec.tip, kind:kind};
+}
 function makeGame(seed){
   seed = seed===undefined?CONFIG.DEFAULT_SEED:seed;
   var tries=0;
   while(true){
-    var rand=rng(seed*1000003+tries), nights=[];
-    for(var i=0;i<CONFIG.NIGHTS.length;i++){
-      var sp=CONFIG.NIGHTS[i], st=CONFIG.STREETS[sp.street];
-      var nt=sampleNight(st.n, sp.T, sp.tip, rand);
-      nt.name=sp.name; nt.street=sp.street; nt.streetLabel=st.label; nt.streetAbout=st.about; nt.index=i; nt.seedTail=tries;
+    var rand=rng(seed*1000003+tries), wins=CONFIG.KINDS.map(function(k){ return drawWindow(rand,k); });
+    // shuffle, keeping the lane's crowd before the avenue's trap
+    for(var i=wins.length-1;i>0;i--){ var j=Math.floor(rand()*(i+1)); var t=wins[i]; wins[i]=wins[j]; wins[j]=t; }
+    var ic=-1, it=-1; wins.forEach(function(w,k){ if(w.kind==='crowdBad') ic=k; if(w.kind==='trap') it=k; });
+    if(ic>it){ var t2=wins[ic]; wins[ic]=wins[it]; wins[it]=t2; }
+    var nights=[];
+    for(var m=0;m<wins.length;m++){
+      var w=wins[m], st=CONFIG.STREETS[w.street], K=threshold(st.n,w.q);
+      var nt=sampleNight(st.n, w.T, w.tip, rand, w.q, CONFIG.R, K);
+      nt.q=w.q; nt.qWords=tipWords(w.q); nt.kind=w.kind; nt.street=w.street; nt.streetLabel=st.label; nt.streetAbout=st.about; nt.streetPlain=st.plain; nt.index=m; nt.seedTail=tries;
       nights.push(nt);
     }
-    // the floor: at least one crowd night (T >= K) is a bad place, so the wrong cascade is seen once
     var ok=true;
-    if(CONFIG.FLOOR.badCrowd){ var anyBad=false, anyCrowd=false; for(var j=0;j<nights.length;j++){ if(nights[j].T>=nights[j].K){ anyCrowd=true; if(nights[j].state===0) anyBad=true; } } if(anyCrowd && !anyBad) ok=false; }
+    if(CONFIG.FLOOR.badCrowd){ var anyBad=false, anyCrowd=false; for(var j2=0;j2<nights.length;j2++){ if(nights[j2].T>=nights[j2].K){ anyCrowd=true; if(nights[j2].state===0) anyBad=true; } } if(anyCrowd && !anyBad) ok=false; }
     if(ok || tries>200) return { seed:seed, tries:tries, nights:nights, rand:rand };
     tries++;
   }
 }
+function tipWords(q){ for(var i=0;i<CONFIG.TIPS.length;i++) if(CONFIG.TIPS[i].q===q) return CONFIG.TIPS[i].words; return 'right '+Math.round(100*q)+' times in 100'; }
 
 // ---------- ways of playing (the paper's tourist, and the ways the paper warns against) ----------
 var POLICIES = {
@@ -166,7 +198,7 @@ var POLICIES = {
 };
 // Exact expected probability of a correct decision for a policy, averaged over the state, the position, the street and the tip.
 function expectedCorrect(policy, n, q, r, K){
-  q=q===undefined?CONFIG.Q:q; r=r===undefined?CONFIG.R:r; K=K===undefined?threshold(n,q,r):K;
+  q=q===undefined?Q_DEFAULT:q; r=r===undefined?CONFIG.R:r; K=K===undefined?threshold(n,q,r):K;
   var total=0;
   for(var state=0; state<=1; state++){
     var pr = state===1?r:1-r, f=forward(n,state,q,K);
@@ -208,4 +240,4 @@ function aggMistake(n, q, r, sims, rand){
   return mistakes/decisions;
 }
 
-if(typeof module!=='undefined') module.exports={ CONFIG:CONFIG, threshold:threshold, posterior:posterior, likelihood:likelihood, forward:forward, paperSays:paperSays, rng:rng, sampleNight:sampleNight, runAfter:runAfter, fate:fate, correct:correct, makeGame:makeGame, POLICIES:POLICIES, expectedCorrect:expectedCorrect, bhwMistake:bhwMistake, aggMistake:aggMistake, others:others, logC:logC };
+if(typeof module!=='undefined') module.exports={ CONFIG:CONFIG, Q_DEFAULT:Q_DEFAULT, drawWindow:drawWindow, tipWords:tipWords, threshold:threshold, posterior:posterior, likelihood:likelihood, forward:forward, paperSays:paperSays, rng:rng, sampleNight:sampleNight, runAfter:runAfter, fate:fate, correct:correct, makeGame:makeGame, POLICIES:POLICIES, expectedCorrect:expectedCorrect, bhwMistake:bhwMistake, aggMistake:aggMistake, others:others, logC:logC };
