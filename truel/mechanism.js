@@ -14,11 +14,11 @@
     // The five towns. pros[0] is the better shot (the paper's X), pros[1] the other (Y); the player is Z. proWhisky is beta_X = beta_Y.
     // Precisions are the game's own, chosen from the numbers table (memo section 9); none is a paper treatment (Table 2 uses 0.5/0.3/0.6).
     TOWNS: [
-      { name: 'Dry Gulch',     you: 0.40, pros: [{ name: 'Hank',  hit: 0.70 }, { name: 'Doc',   hit: 0.60 }], proWhisky: 0,    blurb: 'Two pros, one stranger: you.' },
+      { name: 'Dry Gulch',     you: 0.40, pros: [{ name: 'Hank',  hit: 0.70 }, { name: 'Doc',   hit: 0.60 }], proWhisky: 0,    blurb: 'Two pros, one stranger: you. Your hand is ordinary: you hit 40%.' },
       { name: 'Deadeye Flats', you: 0.30, pros: [{ name: 'Ike',   hit: 0.90 }, { name: 'Cole',  hit: 0.85 }], proWhisky: 0,    blurb: 'The two best shots in the territory. Your hand is shaky today.' },   // Corollary 2: pros better than the buffoon's implosion rate
       { name: 'Sleepy Creek',  you: 0.40, pros: [{ name: 'Pete',  hit: 0.20 }, { name: 'Lou',   hit: 0.15 }], proWhisky: 0,    blurb: 'The Sleepy Creek boys can’t hit a barn.' },                 // Corollary 2 fails: poor shots
       { name: 'Fort Grace',    you: 0.75, pros: [{ name: 'Vance', hit: 0.60 }, { name: 'Boone', hit: 0.50 }], proWhisky: 0,    blurb: 'Your hand is steady today.' },                                    // Prop. 1: the threshold is your own precision
-      { name: 'Bottle Hill',   you: 0.40, pros: [{ name: 'Jesse', hit: 0.70 }, { name: 'Amos',  hit: 0.60 }], proWhisky: 0.30, blurb: 'The pros have been at the bottle too.' }                           // Section 4.4, condition (4): beta_X = beta_Y > 0
+      { name: 'Bottle Hill',   you: 0.40, pros: [{ name: 'Jesse', hit: 0.70 }, { name: 'Amos',  hit: 0.60 }], proWhisky: 0.30, blurb: 'The pros have been at the bottle too. Your hand is ordinary.' }                           // Section 4.4, condition (4): beta_X = beta_Y > 0
     ]
   };
 
