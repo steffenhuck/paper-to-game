@@ -1,225 +1,166 @@
-# Seed on Credit — design memo
+# Court Days — design memo
 
-Second build of this paper. The first, *Court Days* (a magistrate setting how many days the court sits, a town of builders evolving under it), is in `previous/`. This build was designed from the paper, not from that memo, and sits in a different seat: the player is now the paper's first mover, the one who has to decide whom to trust, and the law is the weather.
+A game built from Bohnet, Frey & Huck (2001), *More Order with Less Law: On Contract Enforcement, Trust, and Crowding*.
 
 ## 0. Given
 
-SH. Mine: the game carries Steffen's signature and the counter. Title: substance. Nothing else added; every other choice is the engine's.
+Mine: Steffen's signature and counter in the footer. Substance title: the title names a thing from the game and no author. Nothing else added; every design choice left to the engine.
 
 ## 1. Paper
 
-Bohnet, Iris, Bruno S. Frey and Steffen Huck (2001). More Order with Less Law: On Contract Enforcement, Trust, and Crowding. *American Political Science Review* 95(1): 131–144. doi:10.1017/S0003055401000211. Read online at Cambridge Core: https://doi.org/10.1017/S0003055401000211. Available to the build: the PDF only (publisher's typeset text, legible throughout; no code, no data beyond the tables). Every number used is from typeset text or a table; nothing is read off a figure except the shape of Figure 2, which is not used.
+Iris Bohnet, Bruno S. Frey and Steffen Huck, "More Order with Less Law: On Contract Enforcement, Trust, and Crowding", *American Political Science Review* 95(1), March 2001, 131–144. DOI 10.1017/S0003055401000211. Read from the typeset PDF (14 pages: theory, crowding, discussion, experiment, three appendices). No code or data beyond the tables in the paper. Everything used is typeset text, not read off a figure, except Figure 2's efficiency lines, which are mentioned on the About screen only in words. Can be read at https://doi.org/10.1017/S0003055401000211.
 
 ## 2. What the paper hands over
 
-A **model**, primary (pp. 133–136): the contract game. Player 1 trusts or not; if she trusts, player 2 performs or breaches; if he breaches, a chance move holds him liable with probability *p*. Payoffs relative to no contract: (1, 1) on performance; (1, 1−c) when a breach is punished; (−a, 1+b) when it is not. Two types of player 2: *M* (money only, breaches whenever p < b/(b+c)) and *H* (honest, never breaches). Three regimes of *p*: high (everyone performs), medium (M breaches, trusting still pays), low (M breaches, trusting an M does not pay). Then a crowding dynamic: the type whose average earnings are higher grows (Appendix B shows this behaves like replicator dynamics). Proposition 2: no crowding in the high regime, honesty crowded out in the medium one, crowded in in the low one. Appendix A extends the first mover to an imperfect signal of the partner's type: she enters iff the signal is good enough.
+**A model (primary, ported).** The contract game: a first mover trusts or not; a second mover performs or breaches; after a breach, chance holds the breacher liable with probability *p* (the enforcement level). Payoffs normalised: no contract 0/0; performed 1/1; breach held liable 1/(1−c); breach not held liable −a/(1+b), with a ≥ c, ac < b, b < 1+a. Two types of second mover: money types (M) who breach when it pays, and honest types (H) who never breach. First movers see the type. Proposition 1 gives three regimes: high p > b/(b+c), everyone enters and performs; medium a/(1+a) < p < b/(b+c), M breaches and first movers enter anyway; low p < a/(1+a), M breaches and first movers refuse M. Proposition 2 adds the crowding dynamic: the type whose average earnings are higher grows (Appendix B shows this follows from a stochastic model of preference adaptation). Medium p crowds honesty out; low p crowds it in; high p does nothing.
 
-An **estimate**, secondary (pp. 137–141): a laboratory experiment with a = .3, b = 1, c = .3 and p ∈ {.1, .5, .9}, nine rounds, random matching, the first three rounds varied across sessions and the last six at p = .1. Performance under the weak court rose from .41 to .77 (Table 5); 33 of 69 second movers switched from breach to performance under the weak court and none switched back (Table 7); fixed pairs showed the usual end-game collapse (Table 4, session 4).
-
-The design varied *p* at three points and the history before the low-p phase; it held the payoffs, the group size and the information fixed; and it explains its result by crowding: under the medium court first movers enter with anyone, so honesty does not pay and withers; under the weak court they enter only with partners who look honest, so honesty pays and spreads. That explanation is the map of the larger world the game plays in: what happens when the first mover is one person who can be as careful or as careless as she likes, under any court, with a town that answers.
+**An estimate (secondary, shown as a record).** Six lab sessions, 154 subjects, nine rounds; the first three under low, medium or high enforcement, the last six under low. Payoffs in cents: no trust 50/50; performed 150/150; breach caught 150/120; breach free 20/250; so a = .3, b = 1, c = .3; p = .1, .5, .9. Table 5: under low enforcement with random matching, the performance rate across rounds 4–9 was .41, .61, .63, .69, .67, .77. Table 7: of 69 second movers who met the low regime, 33 switched from breaching to performing and none switched back. Result 2: in the short run high enforcement is most efficient; in the medium term the low-p environment is; in the long run the differences fade.
 
 ## 3. The discovery, and its kind
 
-**A counterintuitive result**: more law is not more order. A court that enforces half the time is the worst of the three, because it makes trusting cheap, and cheap trust makes honesty unprofitable. A court that hardly enforces at all forces people to be careful about whom they trust, and that care makes honesty pay, so it spreads. Behind it, **a mechanism made intelligible**: the first mover's carefulness is the channel; the law works on behaviour by working on preferences through it. And **history dependence**: the same court produces different towns depending on what came before.
+**A counterintuitive result.** The folk belief: more law, more order. The paper: the relation is not monotone. A court that catches breachers *sometimes* is the worst of all, because first movers still find it worth hiring a cheat, cheats prosper, and honesty is bred out. A court that hardly ever catches anyone makes first movers refuse the cheats, so the cheats earn nothing and honesty is bred in — more order with less law. A strong court orders everything at once and changes nobody.
+
+Secondary: a mechanism made intelligible (the crowding dynamic: who earns more becomes more common) and a trade-off the paper names but does not rank: more law is instant and costs resources; less law is free and takes time.
 
 ## 4. The core narrative
 
-A merchant gives out seed in spring and is paid at harvest, if the farmer pays. Some farmers always pay. Some run with the harvest money when running pays. The town has a court; when it sits, a runner is caught and made to pay. One year the court sits every day, and everybody pays, because running would be caught. Then the court is cut to half its days. Now the runners run, and are caught only half the time, but giving seed to anyone still pays the merchant more often than not, so the merchant stops looking at who she lends to. The runners do better than the honest farmers, and over the winters the town copies them: more farms run. Then the court is cut again, to almost nothing. Now the merchant has to look hard at every name before she lends. Only the farms with a good name get seed; running farms get nothing. The honest farms do better, and over the winters the town copies them. With almost no court, the town turns honest.
+A town has ten builders. Some are honest and build the house they are paid for; some are knaves who take the money and run if they think they can get away with it. The town's magistrate decides how many days in ten the court sits. The more it sits, the more runaways get caught; every day costs a coin, and the purse is small. The magistrate expects: more court, more houses. What nobody expected: a court that sits half the days is worse than no court at all. With half a court, the house-owners still gamble on the knaves, the knaves run and come out ahead, and the honest builders start copying them. With no court, nobody hires a knave, the knaves earn nothing, and one by one they turn honest — for free.
 
 ## 5. Who lives in the paper, and who could stand outside it
 
-- **The first mover** (house owner, lender, voter, principal): decides whether to trust, knowing the partner's type or a noisy signal of it. Controls: enter or not; with signals, a threshold (Appendix A's s̄). Could anticipate: who will perform, and what her own trust habit does to the town.
-- **The second mover** (contractor, borrower, politician): performs or breaches. Controls: that. A type, not a choice, in the long run.
-- **The court / the state**: sets *p*. Controls: enforcement and its cost ("increasing p costs resources"). Anticipates: how trust and trustworthiness answer.
-- **The population**: nobody's seat; it copies success.
-- **The experimenter**: chose the schedule of regimes to create histories.
-- **Outside the paper**: a seed merchant in a farming town (the paper's own examples are microfinance, house owners and contractors, voters and politicians); a mafia boss selling protection where the court does not (p. 133); a quartermaster; a bazaar trader selling on credit.
+- **The first mover** (the owner): decides whether to enter a contract, seeing the partner's type and the law. In the model the decision is a sum; under imperfect signals (Appendix A) it is a judgement.
+- **The second mover** (the builder): performs or breaches; the M type by a sum, the H type never.
+- **The law** (p): exogenous in the model, varied by the experimenter, and the thing the title is about. Whoever sets it is the controller.
+- **The population**: types drift toward whichever earns more. Nobody chooses this (footnote 18).
+- **The experimenter**: sets regime histories and reads performance rates.
+- **Outside the paper**: anyone who sets how closely others are watched and pays for the watching — a headmaster, a kitchen's chef, a microfinance lender, a magistrate in a small town. The paper's own examples (Grameen, firms with low-enforcement cultures, the Sicilian mafia, Wintrobe's trust-based relationships in the former Soviet block) all have this shape.
 
 ## 6. The aim and the verdict
 
-Aim, as the player reads it: **End nine seasons with the fullest purse you can.**
+**Aim (the sentence the player reads):** *Get as many houses built as you can in six seasons.*
 
-Verdict, as the end screen carries it: the purse against the most a merchant could expect from the best fixed bar for each court; then what became of the town in words (how many farms keep their word at the end, and when it turned); then, side by side, what the player did and what the paper found: when the court was cut to half, did the player keep lending to everyone, and did the town rot; when it was cut to nothing, did the town turn honest; and the paper's own sentence: in the lab, under the weakest court, performance rose from about four in ten to nearly eight in ten, and a third of the second movers switched from breach to performance with none switching back.
+**Verdict:** houses built against the best possible in six seasons (found by search), in words; the town the player leaves (how many builders are honest, how many coins are left); then what the player did, named in the paper's terms (how many seasons of full court, of half-court, of no court, and what each did to the town), set against what the paper found; and the lab's own record in one line.
 
 ## 7. Three concepts
 
-**A. The merchant (agent, first mover; strategic).** You give seed on credit to twelve farms. Each spring every farm comes with a reference, a position on a line from bad name to good name, which is noisy. You slide one bar along that line: every farm above it gets seed. At harvest keepers pay, runners run if the court is weak enough, and the court catches runners on the days it sits. Over winter the kind that earned more per head wins a farm or two. The court is cut twice during the game and you are told when. Deliberation: where to put the bar this spring, given this court and this town; whether to take easy money under the half court and feed the runners, or turn farms away now and keep the town honest; and under the shut court, how strict is too strict. Discovery: the town turns on your own carefulness; the half court made you careless and the town rotted; the shut court made you careful and the town turned honest. Fun: anticipation (harvest), agency (the bar decides), discovery (the winter line), mastery (a second game screens earlier). Replay: screen from the first spring, or play the lazy merchant to the end and watch the purse go negative; a different history each time.
+**A. The Magistrate** (Controller; Challenge). The player sets how many days in ten the court sits, each season, from a purse that refills a little. Ten builders are on screen with their kind visible (owners know who is who, as the paper's first movers do). Owners hire by the paper's first-mover sum; knaves run by the paper's second-mover sum; each runaway draws a card from a deck the player filled (the lab's own procedure, footnote 20); at season's end one builder copies the kind that earned more. *Deliberation:* how much court to buy this season, given the purse, the town, and what last season taught. *After:* owners hiring or refusing, builders building or running, cards turning, one tile changing colour. *Discovery moment:* the first half-court: the knaves get hired anyway, come out ahead, and an honest builder turns knave; or the first dark season: the knaves sit idle and one turns honest. *Fun:* anticipation (the cards), agency (the court setting is felt at once), discovery (the middle is poison), mastery (a second game alternates full and dark and never touches the middle). *Replay:* a different road: all-dark (the paper's "less law") against alternating (the paper's "more law" when it can be afforded).
 
-**B. The treasurer (controller; challenge).** You set how many days the court sits each season, from a purse, and the town plays the paper's game under it and evolves. This is the seat of the previous build, and the obvious one: the player's lever is the paper's *p*. Deliberation: pay for days or not. Discovery: the middle setting is the worst. Its weakness: the control that matters (whether lenders screen) is not in the player's hand; the player buys a regime and watches a table; the nonmonotonicity is found by trying all three settings, which is the paper's comparison as a menu.
+**B. The Careful Owner** (Agent; Discovery) — runner-up. The player is the town's owners. Each season a builder comes with a reference (a noisy signal of type, Appendix A) and the player hires or refuses; the capital sets the law and changes it over the rounds as the experiment did. The player's own carefulness is the crowding mechanism: when the court is middling, hiring everyone pays, nobody looks at references, the knaves prosper; when the court is weak, only the well-referenced are hired, and honesty pays. *Deliberation:* is this reference good enough, given the law? *Discovery:* that the player stopped looking when the court got better, and the town went bad. *Fun:* perception and discovery. *Replay:* a different regime history.
 
-**C. The runner (agent, second mover; strategic) — the reckless one.** You are one farm that will run whenever running pays. Each season a merchant offers seed or not, by the town's trust habit, which depends on the court; you run or pay; the court catches or not; honest neighbours get the work you lose. The finding from the villain's seat: your best world is the half court, and the shut court starves you. Written out in full below (section 8); it loses because after the second season there is nothing left to decide: under the half court you run, under the shut court you are never offered seed, and the game becomes a watching.
+**C. The Dial** (Controller; real time) — the reckless one. No seasons. The court is a dial from 0 to 10; the town runs continuously; the purse drains at the dial's rate and refills at a trickle; builders change colour as they copy; houses pile up. The player turns the dial while watching and finds the two thresholds by sweeping. *Deliberation:* when to turn up, when to let go. *Discovery:* sweeping through the middle and watching the town go brown. *Fun:* agency and discovery, strongly; anticipation weakly, since nothing is committed before it is seen.
 
 ## 8. The first five minutes
 
-**A, the merchant, by its advocate.** Minute one: a seed packet. "Give seed in spring. Be paid at harvest, or not." Three lines of what the hands do; the aim on its own line; Begin. Spring 1: a card says the court sits nine days in ten, so running does not pay and every farm pays. Twelve seeds on a line from bad name to good name; a bar at the bottom end; "everyone above the bar gets seed". I slide the bar to see seeds fade out and back; I leave it at the bottom. Give out seed. Harvest: every seed turns green, +120, and I grin: easy. Winter: keepers earned 10 a head, runners 10 a head, nobody switches. Minute two: Spring 2, a red card: the court is cut, five days in ten; runners will run and be caught half the time. I look at the line: six seeds on the right, four on the left, two in the middle. I wonder what a runner costs me (the card says: caught, I get my 10; not caught, I lose 3). I think: lend to everyone, it still pays. Harvest: four red seeds, two with a court stamp; +84. Winter: runners earned 13 a head, keepers 10; one keeper farm turns runner. I frown at that line. Minute three: Spring 3. Five keepers, seven runners. Now the decision: everyone again (more coins now, more runners next year), or the bar at the middle (fewer coins now, the keepers win the winter). I put the bar just under the middle. Harvest +70; winter: keepers 9 a head, runners 6, one runner turns keeper. Minute four: Spring 5, a black card: the court is shut, one day in ten; a runner now costs me money. The town is five and seven. I have to turn away most of the line, and I agonise over the two seeds in the middle. Harvest: +28, one red seed; winter: keepers 8 a head, runners 2, two runner farms turn keeper. Minute five: the town is turning in front of me, with no court at all, and my purse is growing again. Spring 8: nine keepers; I lend to almost everyone and almost everyone pays.
+**A, The Magistrate (the pick), as its advocate.** Minute one: a white page of blue tiles. Ten builders, six in brown, four in blue; a line says the blue ones build and the brown ones run with the money if it pays. A purse of eight coins. A row of ten day-tiles with a court on each, all unlit, and a label: "the court is shut: 0 coins, catches nobody." I tap tiles: five light up, "5 days in 10: 5 coins, catches a runaway 5 times in 10." I think: half a court for half the money, sensible. I press Open the season. Minute two: the owners hire everyone (a line says why: with the court sitting half the days, gambling on a knave pays about +4 on average). The blue ones build; the brown ones run, and six cards turn one by one: red, caught, the owner gets paid, the knave keeps 7; black, got away, the owner loses 3, the knave keeps 20. Then the reckoning: blue earned 10 each, brown about 13 on average; one blue tile is refired brown. Four houses. I frown: the court made things worse? Minute three: season two, purse 3 + 4 = 7. I can't afford much. I try 0 to see. Owners refuse the brown ones ("hiring a knave would lose 3 every time"); they sit idle; blue earned 10, brown 0; a brown tile turns blue. Three houses, but the town is healing, for free. I grin. Minute four: purse 11. Eight days? "8 days: catches 8 in 10." Owners hire everyone; the brown ones *build* (running would pay about 10 on average, building pays 10 for sure... wait, 9.6: they build). Ten houses! Nobody changes colour. Minute five: purse 3 + 4 = 7. Seven days? I now suspect anything under eight is poison. I choose 0 and watch a knave turn honest, and plan to buy a full court next season. The thought before the last press: can I afford eight, and if not, is a smaller court worth anything? No: it is worse than nothing. That is the paper, found by hand.
 
-**B, the treasurer, by its advocate.** Minute one: a purse of coins and a court with ten day-boxes; tap days on. "Builders who got work are copied." I buy five days, the paper's middle, a sensible compromise. The season runs: contracts, breaches, a few caught; the town shifts. Minute two: I buy five again; it shifts again, the wrong way; I buy nine, it stops shifting but the purse is empty. Minute three: I try zero days, expecting ruin, and the town recovers. The discovery lands at minute three, but only because I tried all three; a player who buys nine every season learns nothing and ends rich. And at every press I am thinking "which of three settings", never "whom do I trust".
+**B, The Careful Owner, as its advocate.** Minute one: a builder stands at the door with a reference, a line of writing with a smudge on it. A line says the court sits 5 days in 10 this year. Hire him? I read the reference: so-so. I think: if he runs, I'll get my money back half the time. I hire. He runs; a card: black; I lose 3. Minute two: another, a better reference; I hire; he builds. Minute three: the capital announces the court will now sit 1 day in 10. A so-so reference. Now a runaway costs me nearly every time; I refuse. Over the next minutes I refuse the smudged references and hire the clean ones; the town's builders drift blue; by minute five the references are mostly clean. The discovery: my caution bred the honesty. But what did I think about before the middle press? Only "is this reference above my line", the same thought every time, and the line was set for me by the law. The crowding is produced by my hand, but the hand has one thing to do, and after the law changes once, nothing new.
 
-**The pick's dullest minute.** Spring 1 under the full court: the card says everyone pays, and the bar stays at the bottom; a press without a thought. That is why there is one such season, not two: it teaches the loop and the control at no risk and sets the belief (more court, more order) that the rest of the game tests. By Spring 2 every press has a question in it, and the question changes with the court and the town.
-
-**The hybrid.** B's decision (how much law) is not the player's in the paper's story; A's hands (the bar) carry A's own decision (how careful). No hybrid needed.
+**The pick's dullest minute.** Season six for a player who has learned "eight or nothing" and has eight coins: the press is made without a thought. Season five for the same player, with four coins: also without a thought (nothing). So the last two actions may be mechanical for the player who has fully learned the game, and that player has, by then, done what the paper did. For a first-time player the middle presses still carry the question "is a small court better than none" and the purse question "spend or save", and the cards are drawn live. Acceptable; a game six actions long with four decisions in it.
 
 ## 9. Playing it in numbers
 
-Mechanism written as plain functions (`mechanism.js`), run headless with `numbers.js` over 400 seeds per way of playing; full log in `numbers-log.txt`. Town of twelve, six keepers at start; schedule full, half ×3, shut ×5; references at .68 (keepers) and .32 (runners) with noise .16; the kind that earns more per head over the whole town wins one farm, two if it earned twice as much.
+Town of 10 builders, 4 honest at the start; 6 seasons; purse 8, income 4 a season; a court day costs 1 coin; payoffs in coins = (lab cents − 50)/10, so a house pays 10/10, a caught runaway 10/7, a free runaway −3/20, no job 0/0. Owners hire a knave iff the expected gain is positive (days ≥ 3); knaves run iff the expected take beats 10 (days ≤ 7); one builder a season copies the kind with the higher average. 300 seeds per row; houses over six seasons.
 
-| Way of lending (bar under full, half, shut court) | Purse | Keepers at end | Income by season |
+| Way of playing | Houses (mean) | min–max | Honest at the end |
 |---|---|---|---|
-| Lazy: bar at bottom all game (0, 0, 0) | 321 | 0 of 12 | 120 81 76 70 20 3 −11 −19 −19 |
-| Physics: lend whenever a loan pays now (0, 0, .5) | 635 | 11.1 | 120 81 76 70 28 43 58 72 86 |
-| Lazy, then panic (0, 0, .7) | 503 | 11.5 | 120 81 76 70 16 23 31 38 48 |
-| Lazy, then very strict (0, 0, .9) | 368 | 6.7 | 120 81 76 70 4 3 4 4 5 |
-| Careful under the half court (0, .5, .5) | 840 | 12 | 120 56 70 84 98 101 103 104 103 |
-| Careful, strict when shut (0, .5, .6) | 736 | 12 | 120 56 70 84 78 80 82 83 82 |
-| Cautious: only the surest, all game (.7, .7, .7) | 430 | 12 | 28 35 44 53 54 54 54 54 53 |
-| Middle bar never moved (.5, .5, .5) | 835 | 12 | 61 72 86 98 103 103 104 105 103 |
-| Nobody (1, 1, 1) | 15 | 8.6 | — |
-| **Best fixed bars, lend to all under the full court (0, .5, .3)** | **891** | 11.2 | 120 56 70 84 111 110 110 110 110 |
+| Never open the court | 39 | 39–39 | 10 |
+| Spend everything every season | 21 | 20–36 | 0 |
+| Spend the season's income (4 days) | 12 | 10–31 | 0 |
+| A bit more (7 days when affordable) | 29 | 21–39 | 5 |
+| Full court (8) when affordable, else nothing | **45** | 45–45 | 7 |
+| Full court bought as 10, else nothing | 42 | 42–42 | 8 |
+| Full court when affordable, else spend the rest | 21 | 20–36 | 0 |
+| Save, then three full courts at the end | 45 | 45–45 | 7 |
+| Full court only while knaves are the majority | 42 | 42–42 | 8 |
 
-What it says. The lazy merchant, the paper's medium-court first mover, earns most in the first two half-court seasons (81 and 76 against 56 and 70) and loses the town: by the time the court is shut every farm runs and the purse shrinks every season. So laziness is tempting for exactly two seasons and the cost arrives inside the half-court phase (season 4: 70 against 84) and then crushingly. The strict merchant under the shut court (bar .7 or .9) turns away keepers, so honesty pays less and the purse starves: the paper's Appendix A point, that the signal has to be good enough and the bar not too high. Between them, the careful merchant screens under both weaker courts and ends with an honest town and a purse near the best. The ways of playing spread over a factor of sixty, and each wrong way is wrong for a reason the paper names.
-
-What it changed. (1) A constant middle bar scored near the best, so the bar does not keep its setting: it starts at the bottom every spring, where leaving it alone is the lazy merchant. (2) The best fixed policy with a free bar under the full court screened even there (bar .3, 910 coins): turning away bad names while every farm pays still breeds keepers for later. The paper's first movers never do that (Proposition 1: everyone enters), and lending to all under a full court is the sensible press, so the yardstick fixes the full-court bar at the bottom and searches the other two; a player who screens from the first spring can beat the yardstick by about twenty coins, and the verdict says so if they do. (3) The full court was two seasons; the second taught nothing, so it is one.
-
-Robustness, from the second half of the log. The order lazy < strict < physics < careful < best holds at noise .12, .16, .20 and .24, with eight or four keepers at the start instead of six, and with a one-farm copying rule. The town rots under lazy lending at the half court and turns under careful lending at the shut court in all of them; only the size of the purse moves. The direction of crowding under each court is the paper's (checked in `calibration.js`); its speed, the references and the twelve-farm town are the game's.
+Best possible by exhaustive search: 45 (three full courts of eight days and three shut seasons, in any order the purse allows: 8,0,8,0,8,0 or 0,0,0,8,8,8, not 8,8,8,0,0,0). What the table changed: the first draft had a single purse and no income, and the player who bought the biggest court every season tied with the best; the dark seasons at the end were forced and dull. With a refilling purse every season is live, and "spend what you have" (the cautious, natural move) buys a half-court and fails for the paper's reason. The never-open road reaches 87% of the best with nothing spent: the paper's "less law" road stays open. The middle options (3–7 days) are taken by the spreader and the bit-more player and lose, so the choice is not a quiz with one answer. The sensible-looking compromise is exactly what the paper says is worst.
 
 ## 10. The pick, and why
 
-**A, the merchant.** It puts the player in the seat where the paper's mechanism actually runs: the first mover's carefulness is what crowds honesty in or out, and the game makes the player be careful or careless with their own hand and shows the town answer. Every spring after the first has a decision whose two branches the paper describes (lend to all and feed the runners; screen and feed the keepers; screen too hard and starve the keepers). The nonmonotonicity is produced, not announced: the player sees the town rot under the half court and turn honest under the shut one, both from their own bar.
+**A. The Magistrate.** The player's move is the paper's variable (p), the owners and builders answer by the paper's own sums, and the deck is the lab's own instrument. The discovery lands inside the five minutes on every road: the spreader sees the half-court breed knaves; the law-and-order player hits it when the purse runs low; the thrifty player sees the knaves idle and turn honest. The author test: the author built this mechanism and would enjoy driving it, and would grin at the player who spends the leftover four coins.
 
-Runner-up: B, the treasurer. Switch condition: if the cold reader cannot name a press they had to think about at the bar (if the bar reads as "obviously the middle" every season), the decision is not alive and the lever should be the law.
+**Runner-up: B, the Careful Owner.** Switch condition: if the magistrate's first move turns out to be a press without a decision (the numbers say otherwise). B holds the mechanism's heart, the first mover's caution, but its middle presses repeat the first; the hybrid (a magistrate who also sees the owners' refusals) is A as built: the owners' sums are shown every season.
 
-What the reckless concept would have given: the finding from the villain's seat, and a play screen with almost no words (offer, run, caught). It was given up because its walkthrough has no third decision: after one season under each court, the runner's move is read off the court card.
+**What C, the Dial, would have given:** the two thresholds found by sweeping, and the sight of a town going brown under one's thumb. Given up: commitment before the outcome, the cards turning one by one, and a verdict against a best path. Not picked because the thresholds found by sweeping are read off the screen, not thought about.
 
 ## 11. The shape
 
-Shape of play in a sentence: nine springs, one bar each, with the court cut twice between them, so that the player lends under all three courts in turn and carries each court's town into the next. What in the paper asked for it: the experiment's design (a regime history, then the low court for the rest; nine rounds), and the discussion's claim that the total crowding history matters.
-
-Nine seasons (the paper's nine rounds). Season 1 under the full court: the loop and the control, no risk. Seasons 2–4 under the half court: the temptation and the rot. Seasons 5–9 under the shut court: the forced care and the turn. Order chosen so the belief "more court, more order" is confirmed first and then undone twice. No presets; one path per game; the seed is shown and replayable. Three steps per season (set the bar and give out seed; harvest; winter), each at rest, with a press between, because the harvest is the merchant's outcome and the winter is the paper's, and run together the player misses the second. Score: the purse, in coins, which is the aim's unit.
+Six seasons, each one commitment: the paper's discussion asks for it ("the total crowding history matters": history is a sequence of regimes, so the game is a sequence of settings with a town that remembers). Six because there are four things to find out (a full court works at once; a half-court is poison; no court heals for free; eight days is as good as ten) plus two to practise. Screens: start; six season screens, each with a set phase and a play-out phase; end; help; about. No presets: the paper's regimes are the player's settings. A score: houses built against the best possible, since the paper's efficiency measure is performed contracts.
 
 ## 12. Controls, mechanism, feedback, moment
 
-**Control:** one bar on the reference line, a slider from bad name to good name, starting at the bottom every spring. Touching it previews, on the line, which seeds are in (solid) and out (hollow), and the count: "9 of 12 get seed". Nothing about how they will behave. Then one button: Give out seed.
+**Control:** one, the court days, 0–10, set by tapping day-tiles or − and +, with a preview of the cost and the odds of a catch. Commitment: *Open the season*.
 
-**Mechanism:** the paper's contract game at a = .3, b = 1, c = .3, in coins ×10: a farm that pays gives +10 to the merchant and keeps +10; a runner caught gives the merchant +10 and keeps +7 (he pays the costs); a runner not caught costs the merchant 3 and keeps 20. Runners run when the court sits fewer than eight days in ten (p < b/(b+c) = .77), so under nine days they pay. The court catches a runner on the days it sits (p = .9, .5, .1). Over winter, per-head earnings of each kind across all twelve farms (a farm turned away earned nothing) are compared; the kind that earned more wins one farm, two if it earned at least twice as much per head.
+**Mechanism:** per season: owners hire honest builders always and knaves iff days/10·10 + (1−days/10)·(−3) > 0; hired knaves run iff days/10·7 + (1−days/10)·20 > 10; each runaway draws a card from a deck of ten with `days` red cards (seeded); earnings per kind are averaged; one builder copies the kind with the higher average (none if equal or if a kind is absent). Houses = contracts performed.
 
-**Feedback:** the fill and the reveal. At harvest the seeds the player included turn, one by one: green (paid), red (ran), red with a court stamp (caught); the income sum is shown in the rule's words. At winter, two per-head sums and the farms that switch, drawn as the town line changing colour. The purse is the counter.
+**Feedback:** the fill (houses on tiles) and the reveal (a tile refired in the other colour). The cards turning are the only random thing and the screen says so where it happens.
 
-**Moment:** winter after the first half-court season: "runners earned 13 a head, keepers 10; one keeper farm turns runner", with the town line changing under the player's eye, from the player's own lend-to-all. And its mirror in the first shut-court winter: "keepers 8 a head, runners 2; two runner farms turn keeper".
+**Moment:** the first half-court's reckoning: "Brown earned about 13, blue 10. One blue builder turns brown."
 
 ## 13. The look
 
-**Register:** Clean, a seed packet. Where from: the game's world; a seed merchant's packet is cream paper printed in two inks, with a condensed capital for the variety name, a ruled line, a stamp, a tear line. The paper's own object (a game tree) has no picture; the data have a lab; the translated world supplies the picture.
+**Register: Delft tiles** (Worldly family). From the game's world: a small town of builders and burghers in the Dutch Golden Age, drawn the way Delftware drew them, a figure in a few brush strokes on a white tile. The paper's own picture is a tree and a payoff table; the setting of the data is a lab; the town supplies the picture.
 
-**Palette:** packet cream (#F2E8CF), ink (a brown-black, #2B211A), seed green (#2E6B3B), poppy red (#C9412B), coin ochre (#D9A441). Nothing else.
+**Palette:** tile white `#F4F1E8` (tin glaze, slightly warm), cobalt `#1F4E9A` for honest builders, houses, the court and all text, a lighter cobalt wash `#8FB0DC` for shading, **manganese** `#6B3A4E` (the other authentic Delft pigment) for knaves, and one accent, red `#B8322A`, used for one thing only: the red card that means caught. Background a pale greige mortar line between tiles.
 
-**Type:** Oswald 500 and 700 (variety name, headings, buttons, the court card), Spectral 400, 400 italic and 600 (text, sums, the signature). Both embedded as data from the repository's font folders.
+**Type:** Alegreya (SIL OFL), variable weight, and Alegreya SC for the title, headings and buttons; embedded as data.
 
-**Buttons:** a packet label: cream, a 2 px ink border, condensed capitals, a hard ink underline when pressed; the main button of each screen is ink-filled with cream capitals. No shadow, no rounding beyond 2 px.
+**Buttons:** a tile: square-cornered, white, a cobalt rule, text in small capitals; the primary button is cobalt with white text. No shadows.
 
-**The one visual rule:** one printed line. Every farm is a seed on a single ruled line from bad name to good name, and the bar is the only thing on that line the player can move; everything the game says about a farm (included, paid, ran, caught, turned away) is said by what its seed looks like on that line, and nothing is said about a farm anywhere else.
+**The one visual rule:** everything is a tile. Builders, houses, purse, court days, buttons, the verdict: square white cells with a thin cobalt border and a corner motif; nothing floats.
 
-**What the player looks at on the play screen:** the court card (ten day-boxes, the sitting ones filled; answers "how strong is the law now?"); the line with twelve seeds and the bar (answers "who gets seed?"; then "who paid?"); the town line, twelve small farm marks in green and red (answers "which way is the town going?"); the purse (answers "how am I doing?"). Four things, large.
+**The play screen:** ten builder tiles in two rows of five (the big thing; what are these? who is honest?); below, the row of ten court-day tiles (what am I setting?); the purse as a tile with coins (what can I afford?); and the houses-so-far strip (how am I doing, in the aim's units). After the move the builder tiles show what each did (a house, a running figure, a card), and the reckoning is written under the town in two short lines with the sums.
 
 ## 14. What is cut
 
-The fixed-pair session and its end-game effect (Table 4, session 4). The regressions (Table 6). Appendix B's stochastic preference model beyond its direction. The cost of running a court (p. 137): the court is not the player's to pay for. The paper's many first movers: here there is one, the player, whose bar is the town's whole trust habit. Perfect type recognition: the player sees references, Appendix A's imperfect signal, because a perfect signal leaves nothing to decide.
+- The first movers' earnings and their role in the dynamic: the paper's population plays both roles; first movers of both types earn the same, so the ranking of types is the second movers' ranking. The game's owners are not part of the population.
+- Imperfect signals (Appendix A): owners see types, as in the main text.
+- The stochastic adaptation model (Appendix B): replaced by a one-switch-a-season rule in the same (growth-monotone) direction.
+- The fixed-pair session, the university dummy, the regressions of Table 6: on the About screen only.
+- Efficiency rates of the lab over nine rounds (Figure 2): one line on the end screen from Table 5.
 
-## 15. Divergences and inventions
+## 15. Divergences
 
-- **Clock.** Nine seasons = nine rounds; one full-court season (the paper's sessions ran three varied rounds) because a second taught nothing.
-- **The town of twelve** and its **copying rule** (one farm, or two) are invented: the paper's population is large and its dynamic is a growth-monotone process; the direction is the paper's, the pace and the discreteness are ours.
-- **References** on a 0–1 line, keepers at .68 and runners at .32 with noise .16, are invented in the shape of Appendix A's signal (type + normal noise).
-- **The merchant as the only first mover.** In the paper many first movers each decide; here one bar is the whole trust habit of the town. This is what makes the player's carefulness the crowding channel.
-- **Per-head earnings over the whole town**, realised rather than expected, decide the winter: one set of books, what the player watched is what counts; the paper compares expected averages.
-- **The yardstick** (best fixed bar per court, lending to all under the full court) is ours.
-- **The schedule** of cuts is ours; the paper's subjects were not told the regime would change, and the player is told only when it happens.
-- **Coins ×10** so that −3 and +7 are whole numbers.
-- **Names:** keepers and runners for H and M types; the court's days in ten for p; seed on credit for the contract.
+- **Clock:** six seasons for the paper's long run (nine rounds; "we were surprised that the dynamics unfolded so quickly").
+- **Units:** coins = (cents − 50)/10, so the no-contract outcome is 0 and the paper's normalisation is kept: a = .3, b = 1, c = .3 become −3, 20 and 7 coins.
+- **The court costs a coin a day and the purse refills by four:** our choice; the paper says only that raising p costs resources and lowering it saves them. The best path is searched under these numbers and the verdict uses it.
+- **Town of ten, four honest at the start:** our choice; the lab's first-round performance rates under trust were around 40%.
+- **One switch a season:** our discretisation of Proposition 2; the lab saw half the second movers switch within six rounds.
+- **Thresholds at 3 and 8 days:** these are the paper's a/(1+a) = .23 and b/(b+c) = .77 with p in tenths; the lab's .1, .5, .9 fall one in each regime.
 
-## 16. Mechanism kind and claim boundaries
+---
 
-**Extended, on a ported core.** The contract game, its payoffs, the two types and their thresholds, the three courts and the direction of crowding under each are ported from the paper (Figure 1, equations 2–3, Propositions 1–2). The town of twelve, the references, the winter rule, the schedule, the single merchant and the yardstick are the game's.
+## Appendix A. Mechanism kind and claim boundaries
 
-- The game **demonstrates** that under the paper's payoffs a lender who lends to everyone when the court is middling feeds the runners and a lender who screens when the court is weak feeds the keepers, and that the town answers either way.
-- The game **assumes or invents** the pace of copying, the noise of references, twelve farms, nine seasons in this order, and one lender whose bar is the whole town's trust habit.
-- The paper **establishes** Propositions 1 and 2 for its model, and in the laboratory, at p = .1 after varied histories, a rise in performance from .41 to .77 over six rounds and 33 of 69 second movers switching from breach to performance with none switching back. It does not establish how fast a real town turns, nor what a single lender's screening does.
+**Kind: ported.** The owners' and knaves' rules are the paper's inequalities (1)–(3) with the lab's payoffs; the regimes are Proposition 1's; the crowding step is Proposition 2's direction, discretised to one builder a season; the card is the lab's own chance move.
 
-Discoveries the game stages: the rot under the half court and the turn under the shut court are the paper's (direction); that screening even under the full court breeds keepers is the game's, and the About screen says so; that too strict a bar starves the purse is the paper's Appendix A in the game's numbers.
+- **Demonstrates:** how the model behaves when the enforcement level is chosen season by season by someone who pays for it: a half-court crowds honesty out, a shut court crowds it in, a full court orders at once and changes nobody.
+- **Assumes:** the paper's forms and the lab's payoffs; ten builders with four honest; one switch a season; only second movers change kind; a coin a day and a purse that refills by four; six seasons.
+- **The paper establishes:** Propositions 1 and 2; Results 1–3 of the experiment (performance rising under low p; short-run efficiency of high p and medium-term efficiency of low p; 33 of 69 switchers in the predicted direction). Not that any real court or purse behaves like the game's, and not which extreme is the better policy.
 
-## 17. Calibration plan
+**The discovery comes from the paper, not from the rules.** The non-monotonicity (half-court worse than shut) follows from the paper's inequalities and the crowding direction, and holds under every switching rule and income the calibration tries. The best road (three full courts and three shut seasons) depends on the purse and the price of a day, which are ours; the verdict says so.
 
-`calibration.js` checks, in Node, against the paper:
+## Appendix B. Calibration plan and result
 
-1. Thresholds: b/(b+c) = .769 and a/(1+a) = .231 (equations 2 and 3) to ±.001; runners run at p = .5 and .1 and pay at p = .9 (Proposition 1).
-2. Payoffs: paid (10, 10), caught (10, 7), ran (−3, 20) equal Figure 1 × 10, and equal the experimental cents of Appendix C less the 50-cent outside option, divided by 10 (150/150, 150/120, 20/250 against 50/50).
-3. Expected earnings per contract: a lent runner under the half court earns 13.5 against a keeper's 10 (Table 1's column-2 logic); the merchant's expected gain from lending to a runner is +3.5 under the half court and −1.7 under the shut one (equation 3's sign).
-4. Tables 1 and 2 recomputed from the mechanism's payoffs and thresholds with the paper's perfect-signal entry rule: 1.7, 2.35, 1.35, 2 and 0, 1, 1, 2, to ±.001.
-5. Crowding direction (Proposition 2), Monte Carlo over 300 seeds with the schedule replaced by nine seasons of one court: full court, lend to all, keepers unchanged; half court, lend to all, keepers fall; shut court, perfect screening (noise set to 0, bar at .5), keepers rise to twelve.
-6. The draw's shape over 2,000 springs: keeper references mean .68 ± .01 and runner .32 ± .01, sd .155 ± .01 (clamping shrinks it a little); about one farm in eight on the wrong side of the middle; the court catches at p ± .02 over 5,000 draws per court.
-7. Replay: the same seed and bars give the same history; different seeds differ.
-8. Extended sense checks, not against the paper: under the physics policy the mean repaid share rises every season of the shut court; under lazy lending the mean keepers fall every season of the half court; the paper's Table 5 rise (.41 to .77) has the same sign.
+Checked in `calibration.js` against the typeset paper: the lab payoff table recovered in coins; a, b, c and the two thresholds; Proposition 1's regimes at every setting and the lab's three p; equations (2) and (3) at every setting; Tables 1 and 2 (second-mover earnings by type) in the three regimes; Proposition 2's crowding direction over 500 seeds per regime, including the weak boundary at seven days; houses as performed contracts; the card draw's shape (Binomial over 2000 seeds) and replayability by seed; the best path by search; the memo's table of ways of playing (300 seeds); Result 2's time pattern; robustness of the ordering under three switching rules and five incomes. Result: all checks pass (`calibration-result.txt`). The clock is reported, not checked: the lab turned 33 of 69 in six rounds, the game turns six of six.
 
-## 18. Calibration result
+## Appendix C. Build log
 
-43 of 43 checks passed (`calibration-result.txt`):
+1. Mechanism headless (`mechanism.js`), calibration written and run; one check corrected (an ordering of full courts the purse cannot afford was listed as reaching the best; now only affordable orders are tested).
+2. Loop on placeholders (`loop.js`, `loop-log.txt`): each season prints the owners' sum, the knaves' sum, the tiles, the cards, the earnings, the switch and where the player stands. Read as the stranger: every action changes something visible and says why.
+3. Skin: Delft tiles, cobalt and manganese on tin white, red for the caught card only; Alegreya and Alegreya SC embedded. Figures drawn in SVG: flat cap and trowel for the honest, wide hat and sack for the knave; a house replaces a builder who built; a runaway runs half off the tile and a card turns on it; a builder who changes kind is refired.
+4. Text: start screen carries the three acts and the aim; the play screen's top line says where the player is and what to do; every sum is written after the move in the rule's own words; the verdict comes first on the end screen, in words, with a six-tile strip of the player's seasons; How to play written last from the finished screens.
+5. Screenshots at 380 px: lit day-tiles had lost their glyph (fixed); the Open button sat below the fold (the court's paragraph shortened, the rates moved under the button); the ledger appeared far from the town during play-out (the set-phase controls now hide while the season plays and the ledger sits under the town); runaways left an empty tile (they now stop half off it, with a bigger card); the house count now rises as houses appear.
+6. Browser session (`shots.js`, `session-log.txt`): a full game with the strategy 5, 0, 8, 4, 0, 8 on seed 7; help opened mid-play and returned with the setting kept; the verdict; a retry; the tile-tapping and the two buttons. No page errors; no horizontal scroll on any screen. (The counter script's request is refused by the sandbox proxy and logs one console error; it is unrelated to play.)
+7. Cold reads: see `cold-read.txt` and the end of this log.
 
-```
-Seed on Credit — calibration against the paper
+**Cold read 1** (seed 79903, strategy 8, 0, 8, 4, 0, 8, verdict 43 of 45): found the discovery in the paper's sense and named the press it had to think about (season 2 with four coins: a four-day court against a shut one). Surprises about the rules, all fixed on their screens: the random draw was not announced before it happened; "owners" and "per head" undefined; the +4 unsourced; a caught runaway building nothing unstated; the lab section in the paper's words. See `cold-read.txt`.
 
-ok   eq. 2: runner breaches if p < b/(b+c) = .769  [0.7692]
-ok   eq. 3: trusting an M pays if p > a/(1+a) = .231  [0.2308]
-ok   Prop. 1: at p = .9 runners pay
-ok   Prop. 1: at p = .5 runners run
-ok   Prop. 1: at p = .1 runners run
-ok   regimes carry the experiment's p = .9, .5, .1 (p.137)
-ok   Figure 1 (T,P): (1, 1) × coin  [10,10]
-ok   Figure 1 (T,P̄,L): (1, 1−c) × coin  [10,7]
-ok   Figure 1 (T,P̄,L̄): (−a, 1+b) × coin  [-3,20]
-ok   Figure 1 (T̄): (0, 0)
-ok   Appendix C: TP 150/150 → (+100, +100)/10
-ok   Appendix C: caught 150/120 → (+100, +70)/10
-ok   Appendix C: not caught 20/250 → (−30, +200)/10
-ok   experiment's a = .3, b = 1, c = .3 (p.137)
-ok   half court: a lent runner expects 13.5 (p(1−c)+(1−p)(1+b) = 1.35, p.135) vs keeper 10  [13.50]
-ok   half court: lending to a runner expects +3.5 for the merchant (p − a(1−p) > 0)  [3.50]
-ok   shut court: lending to a runner expects −1.7 for the merchant (< 0, eq. 3)  [-1.70]
-ok   full court: a lent runner pays, expects 10 = keeper (no crowding, Prop. 2)
-ok   Table 1 (medium p): M vs M = 1.7  [1.700]
-ok   Table 1 (medium p): M vs H = 2.35  [2.350]
-ok   Table 1 (medium p): H vs M = 1.35  [1.350]
-ok   Table 1 (medium p): H vs H = 2  [2.000]
-ok   Table 1: M strictly dominates (ESS M)
-ok   Table 2 (low p): M vs M = 0
-ok   Table 2 (low p): M vs H = 1
-ok   Table 2 (low p): H vs M = 1
-ok   Table 2 (low p): H vs H = 2
-ok   Table 2: H strictly dominates (ESS H)
-ok   Prop. 2, high p, lend to all: keepers unchanged at 6 after nine seasons  [6.00]
-ok   Prop. 2, medium p, lend to all: honesty crowded out (keepers fall well below 6)  [0.07]
-ok   Prop. 2, low p, perfect screening: honesty crowded in (keepers rise to 12)  [12.00]
-ok   references: keepers mean .68 ± .01  [0.681]
-ok   references: runners mean .32 ± .01  [0.321]
-ok   references: sd about .16 (clamped, ±.01)  [0.156, 0.156]
-ok   about one farm in eight on the wrong side of the middle (10–16%)  [12.9%]
-ok   court catches at p = 0.5 (± .02) over 5000 draws  [0.496]
-ok   court catches at p = 0.1 (± .02) over 5000 draws  [0.103]
-ok   same seed, same bars: same history
-ok   different seed: different history
-ok   nine seasons, full then half ×3 then shut ×5
-ok   physics merchant: mean repaid share rises every shut-court season (paper Table 5: .41 → .77)  [0.77 0.87 0.92 0.95 0.98]
-ok   lazy merchant: mean keepers fall every half-court season  [6.00 5.21 4.31 3.48]
-ok   yardstick: best fixed bars lend to all under the full court and screen under the others  [{"full":0,"half":0.5,"shut":0.3} → 888]
+**Cold read 2** (seed 83418, strategy 5, 7, 0, 8, 0, 8, verdict 32 of 45): found the discovery, named the press it had to think about (season 3 with four coins: a four-day court against a shut one) and traced every gain and loss to its rule. Fixes: the court paragraph says a caught runaway repays the owner and pays the court's fee, keeping 7; the court line says it starts shut each season; the verdict calls 0–2 days "shut or nearly shut" and the strip shows the days as a number. Left open, in the author-note: the density of the payoff key; whether one switch a season wants motivating on the play screen.
 
-43 of 43 checks passed
-```
+8. **Revision (3 December 2026), after the author read the two cold reads.** (a) Renamed *Court Days*: both cold readers had set five days in the first season because the old title named a number; nothing on screen suggests one now; the built file is `court-days.html`. (b) The chance draw is a day in court. The set screen says, in separate short sentences, that a runaway's case lands on one of the ten days by chance, caught if the court sits that day, got away if it is shut, and what each outcome pays. In the play-out a marker drops onto a day-tile for every case (red on a lit day: caught; brown on an unlit day: got away) and the result is written on the builder's tile. The outcome of each case is still the mechanism's own draw (`mechanism.js` untouched); which particular day shows it is fixed by the tile and the season, so a seed replays alike. The words card, red and black are gone from every screen, the verdict and the About page included, and the session script now checks for them. (c) The season plays out in two steps. Step one stops with the houses and the day markers on screen and the ledger's first lines under them, at *See who earned more*. Step two, on that press, writes the averages, refires the one tile after a second, says who turned which colour (or that nobody did), and closes the season; nothing of it starts before the press. Checked at 380 × 700 on seed 7: the set screen's Open button now sits one scroll below the fold (the court's rule in its longer wording pushes it there; the sentence cut at the fold shows there is more); the day markers were enlarged from 10 to 12 px after a first look; help, verdict and About re-read. Markers landed on the right kind of tile in every season; step two never started before the press; no page errors; no horizontal scroll. Entries 2, 3 and 5 above, and sections 12 and 13, describe the draw as first built, with cards.
 
-## 19. Build log
 
-- **Mechanism, headless.** `mechanism.js` written as plain functions; `numbers.js` run over 400 seeds per way of playing (section 9). Two changes from the table: the bar starts at the bottom every spring (a constant middle bar had scored near the best), and the yardstick lends to all under the full court (a free bar there screened, which the paper's first movers never do). The full court cut from two seasons to one.
-- **Calibration.** 43 checks: equations 2 and 3, Proposition 1 at the experiment's p, Figure 1 and Appendix C payoffs, the expected earnings per contract, Tables 1 and 2 recomputed from the mechanism's payoffs with the paper's entry rule, Proposition 2 by Monte Carlo under each court, the draw's shape over 2,000 springs, the court's catch rate over 5,000 draws per court, replay by seed, and the extended sense checks. All pass.
-- **Loop on placeholder graphics.** `loop.js` prints a session screen by screen (`loop-log.txt`). Read as the stranger: the court's draw needed naming as chance on the court card (season 2 of seed 7 saw six runners and none caught); the verdict misjudged a merchant whose town was already honest when the court shut; both fixed in `screens.js`, the pure-text file of the screens' words that the page and the loop share.
-- **Skin.** Seed packet: cream, ink, green, red, ochre; Oswald and Spectral embedded; packet-label buttons; one printed line with every farm a seed on a stem and the bar the only thing that moves. Screenshots at 380 px (`shots.js`, `session-log.txt`): the BAR label collided with "bad name" (moved to a flag at the top), the COURT tag was clipped (widened), the town row wrapped (marks shrunk), the paper's chart was empty (a duplicate id), the spring screen ran past 700 px (cards merged and tightened until the button sits on screen without a banner).
-- **Text.** Every rule that moves a number is shown as a sum: the harvest line, and after the first cold read, each kind's winter sum. No decimals except the per-head coins, which are the rule's own quantity. How to play written last from the finished screens.
-- **Self-review from screenshots.** The aim is one line on the start screen; the end screen opens with the purse, the yardstick and the town's fate; every play screen's top line says what to do and, after a move, what happened and its sum.
-- **Full session in a browser.** `shots.js` drives a nine-season game through the built page at 380 × 700 with the help page opened and closed mid-play and a replay of the same town: no errors, no horizontal scroll, the discovery reached.
-- **Cold reads.** Two fresh agents, each with the HTML only (`cold-read.txt`). Reader 1 named springs 2 and 4 as presses to think about and the paper's finding correctly; its screen defects (above/right, the split stack, unexplained averages, the runner's 20 and 7, "stamp", "the second seat", "contracts") were fixed on the screens. Reader 2 named the winter press after the first shut-court harvest and spring 2, and the finding; three small defects fixed (word order of runner and head, the turned-away rule said on the spring screen, a larger tag); what remains is in the author-note. No third read.
+## Revision, 3 Dec 2026: wording sweep
+
+By hand, after the author's read ("10 each" does not say ten what). Screens rewritten against the understanding test; mechanism untouched; calibration passes unchanged. Details in `author-note.md`.

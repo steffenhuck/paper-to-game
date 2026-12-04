@@ -1,211 +1,236 @@
-// Seed on Credit — the mechanism. The only copy: build.py inlines this file verbatim into the HTML
-// and refuses to build if the embedded copy differs. Runs unchanged in Node and in the browser.
-//
-// Paper: Bohnet, Frey & Huck (2001), "More Order with Less Law: On Contract Enforcement, Trust, and
-// Crowding", American Political Science Review 95(1): 131–144. doi:10.1017/S0003055401000211.
-//
-// The merchant is the paper's first mover (trust T / not T̄); each farm is a second mover (perform P /
-// breach P̄); the court is the enforcement probability p. Keepers are the paper's H types (a preference
-// for honesty, never breach); runners are M types (money only, breach whenever p < b/(b+c)).
+/* Five Days in Ten — mechanism. The single source of truth.
+   Built from Bohnet, Frey & Huck (2001), "More Order with Less Law: On Contract Enforcement, Trust, and Crowding",
+   American Political Science Review 95(1): 131–144. Runs unchanged in Node (calibration.js) and in the browser
+   (inlined verbatim by build.py). No DOM in here. All rules that move anything on screen live in this file. */
 
 var CONFIG = {
-  // --- the contract game (paper p.133–134, Figure 1; experimental normalization p.137: a=.3, b=1, c=.3)
-  a: 0.3,              // first mover's loss when breach goes unpunished (payoff −a)          // p.137
-  b: 1.0,              // second mover's gain from an unpunished breach (payoff 1+b)         // p.137
-  c: 0.3,              // legal costs the loser pays when held liable (payoffs 1, 1−c)        // p.137
-  coin: 10,            // our choice: screen coins per unit of normalized payoff (1 = 10 coins)
-  // --- the three courts (paper p.137: p = .9, .5, .1)
-  regimes: {
-    full: { p: 0.9, days: 9 },   // high-probability regime: p > b/(b+c), everyone performs   // Prop. 1
-    half: { p: 0.5, days: 5 },   // medium: a/(1+a) < p < b/(b+c), M breaches, entering pays  // Prop. 1
-    shut: { p: 0.1, days: 1 },   // low: p < a/(1+a), M breaches, entering vs M does not pay  // Prop. 1
-  },
-  // --- the schedule: nine seasons like the paper's nine rounds (p.137); the court is cut twice.
-  // Our choice of order: the paper varied rounds 1–3 and ran low p in rounds 4–9; we run high, then
-  // medium, then low, so the player meets the three regimes and the history they leave behind.
-  schedule: ['full', 'half', 'half', 'half', 'shut', 'shut', 'shut', 'shut', 'shut'],
-  // --- the town (invented: the paper's population is large and anonymous; ours is twelve farms)
-  farms: 12,           // our choice: few enough to draw large on a phone
-  keepersAtStart: 6,   // our choice: half the town keeps its word to begin with
-  // --- references (Appendix A: a signal s = type + noise; perfect signals in the main model).
-  // A farm's reference this spring is drawn fresh from its kind's distribution, on a 0–1 ruler.
-  refKeeper: 0.68,     // invented: where keepers' references sit on the ruler
-  refRunner: 0.32,     // invented: where runners' references sit on the ruler
-  refSd: 0.16,         // invented: the noise; 0.16 puts about 1 farm in 8 on the wrong side of the middle
-  // --- winter copying (Appendix B / p.135: shares grow with relative economic success; our discrete rule)
-  copyOne: 1,          // the kind that earned more per head this season wins one farm over winter
-  copyTwoRatio: 2.0,   // ...two farms if it earned at least this many times as much per head
-  minGap: 0.5,         // in coins: a gap smaller than this is a tie, nobody switches
-  // --- the paper's own numbers, carried for the end screen (Table 5, rounds 4–9, random matching, low p)
-  paperPerformance: [0.41, 0.61, 0.63, 0.69, 0.67, 0.77],  // Table 5, last row
-  paperSwitchers: { toPerform: 33, back: 0, of: 69 },        // Table 7, totals
+  // --- Payoffs, in coins. coins = (lab cents - 50) / 10, which is the paper's normalisation x10 (Fig. 1; Appendix C payoff table).
+  PAY_BUILD_OWNER: 10,      // (T,P): 1 for player 1           — lab: 150 cents
+  PAY_BUILD_BUILDER: 10,    // (T,P): 1 for player 2           — lab: 150 cents
+  PAY_CAUGHT_OWNER: 10,     // (T,P̄,L): 1 for player 1         — lab: 150 cents (perfect expectation damages)
+  PAY_CAUGHT_BUILDER: 7,    // (T,P̄,L): 1 - c, c = .3          — lab: 120 cents
+  PAY_FREE_OWNER: -3,       // (T,P̄,L̄): -a, a = .3            — lab: 20 cents
+  PAY_FREE_BUILDER: 20,     // (T,P̄,L̄): 1 + b, b = 1          — lab: 250 cents
+  PAY_IDLE: 0,              // (T̄): 0 for both                 — lab: 50 cents
+  // --- The court.
+  DAYS: 10,                 // p in tenths: the court sits `days` of 10; a runaway is caught iff the court sits that day.
+                            // The lab drew a card from a pile of red and black cards (footnote 20); p in {.1, .5, .9}.
+  COST_PER_DAY: 1,          // our choice: "increasing p costs resources; decreasing p saves resources" (Discussion), priced at a coin a day
+  // --- The town.
+  N_BUILDERS: 10,           // our choice: ten tiles fit a phone; types are visible, as the paper's first movers see them (perfect signal, fn. 15)
+  H0: 4,                    // our choice: the lab's first-round performance among trusted was around 40% (Table 4, rounds 1-3)
+  SEASONS: 6,               // our choice: the lab's long run was six rounds under low p (rounds 4-9, Table 3)
+  PURSE0: 8,                // our choice: one full court is affordable at once
+  INCOME: 4,                // our choice: 8 + 5x4 = 28 coins buys three full courts of eight days; four coins are left over and tempt a half-court
+  SWITCH_PER_SEASON: 1,     // our discretisation of Proposition 2 / Appendix B: the type with the higher average earnings grows, one builder a season
+  // --- The lab's record, for the end screen (typeset tables, not read off a figure).
+  LAB_PERFORMANCE_ROUNDS_4_9: [0.41, 0.61, 0.63, 0.69, 0.67, 0.77],   // Table 5, performance rate, random matching, all low-p rounds
+  LAB_SWITCHERS: { breachToPerform: 33, unpredicted: 4, fixed: 32, n: 69 }, // Table 7
+  LAB_P: [0.1, 0.5, 0.9]    // Table 3
 };
 
-// ---------- thresholds (eqs. 2 and 3)
-function breachThreshold() { return CONFIG.b / (CONFIG.b + CONFIG.c); }   // runner breaches if p < this
-function trustThreshold() { return CONFIG.a / (1 + CONFIG.a); }           // trusting an M pays if p > this
-function runnerRuns(regime) { return CONFIG.regimes[regime].p < breachThreshold(); }
+/* ---------- The paper's sums (Proposition 1) ---------- */
 
-// ---------- payoffs in coins, relative to no contract (Figure 1 × coin)
-function payoffs(outcome) {
-  var k = CONFIG.coin;
-  if (outcome === 'paid')   return { merchant: 1 * k,            farm: 1 * k };
-  if (outcome === 'caught') return { merchant: 1 * k,            farm: (1 - CONFIG.c) * k };
-  if (outcome === 'ran')    return { merchant: -CONFIG.a * k,    farm: (1 + CONFIG.b) * k };
-  return { merchant: 0, farm: 0 };                                // not lent to
+// What a hired knave expects from running, with the court sitting `days` of DAYS. Eq. (1) with delta = 0, in coins.
+function runTake(days) {
+  var p = days / CONFIG.DAYS;
+  return p * CONFIG.PAY_CAUGHT_BUILDER + (1 - p) * CONFIG.PAY_FREE_BUILDER;
+}
+// A knave runs iff running beats building: p(1-c) + (1-p)(1+b) > 1, i.e. p < b/(b+c). Eq. (2).
+function knaveRuns(days) { return runTake(days) > CONFIG.PAY_BUILD_BUILDER; }
+
+// What an owner expects from hiring a knave who will run. Eq. (3): p - a(1-p) > 0, i.e. p > a/(1+a).
+function hireGain(days) {
+  var p = days / CONFIG.DAYS;
+  return p * CONFIG.PAY_CAUGHT_OWNER + (1 - p) * CONFIG.PAY_FREE_OWNER;
+}
+// An owner hires a knave iff the knave would build (high p) or the gamble on a runaway pays on average.
+function ownerHiresKnave(days) {
+  if (!knaveRuns(days)) return CONFIG.PAY_BUILD_OWNER > CONFIG.PAY_IDLE;
+  return hireGain(days) > CONFIG.PAY_IDLE;
+}
+// The three regimes of Proposition 1.
+function regime(days) {
+  if (!knaveRuns(days)) return 'high';
+  if (ownerHiresKnave(days)) return 'medium';
+  return 'low';
+}
+// The paper's thresholds in p, for the calibration check: a/(1+a) and b/(b+c).
+function paperThresholds() {
+  var a = -CONFIG.PAY_FREE_OWNER / 10, b = (CONFIG.PAY_FREE_BUILDER - 10) / 10, c = (10 - CONFIG.PAY_CAUGHT_BUILDER) / 10;
+  return { a: a, b: b, c: c, low: a / (1 + a), high: b / (b + c) };
 }
 
-// ---------- seeded randomness (mulberry32), so a seed replays the same game
+/* ---------- Random draws: one seeded generator, the only randomness in the game ---------- */
+
 function makeRng(seed) {
-  var s = seed >>> 0;
-  var rng = function () {
+  var s = (seed >>> 0) || 1;
+  return function () { // mulberry32
     s = (s + 0x6D2B79F5) >>> 0;
     var t = s;
     t = Math.imul(t ^ (t >>> 15), t | 1);
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  rng.state = function () { return s; };
-  return rng;
 }
-function normal(rng) {
-  var u = 0, v = 0;
-  while (u === 0) u = rng();
-  while (v === 0) v = rng();
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-}
-function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
 
-// ---------- a game
+/* ---------- The game state ---------- */
+
 function newGame(seed) {
-  var rng = makeRng(seed);
-  var town = [];
-  for (var i = 0; i < CONFIG.farms; i++) town.push(i < CONFIG.keepersAtStart ? 'K' : 'R');
-  var g = { seed: seed, rng: rng, season: 0, town: town, purse: 0, history: [], spring: null };
-  g.spring = drawSpring(g);
-  return g;
-}
-function regimeFor(season) { return CONFIG.schedule[season]; }
-function seasons() { return CONFIG.schedule.length; }
-function countKeepers(town) { var n = 0; for (var i = 0; i < town.length; i++) if (town[i] === 'K') n++; return n; }
-
-// Spring: every farm comes to the desk with this year's reference. Order is shuffled so nothing is tracked.
-function drawSpring(g) {
-  var farms = [];
-  for (var i = 0; i < g.town.length; i++) {
-    var type = g.town[i];
-    var mean = type === 'K' ? CONFIG.refKeeper : CONFIG.refRunner;
-    farms.push({ type: type, ref: clamp01(mean + CONFIG.refSd * normal(g.rng)) });
-  }
-  for (var j = farms.length - 1; j > 0; j--) {          // shuffle
-    var k = Math.floor(g.rng() * (j + 1));
-    var t = farms[j]; farms[j] = farms[k]; farms[k] = t;
-  }
-  return { regime: regimeFor(g.season), farms: farms };
-}
-
-// Which farms get seed at a given bar: everyone whose reference is at or above it.
-function lentAt(spring, bar) {
-  return spring.farms.map(function (f) { return f.ref >= bar; });
-}
-
-// Harvest: lent keepers pay; lent runners run if the court is weak enough, and the court catches them p of the time.
-function harvest(g, bar) {
-  var spring = g.spring, regime = spring.regime, p = CONFIG.regimes[regime].p;
-  var runs = runnerRuns(regime);
-  var results = [], income = 0;
-  for (var i = 0; i < spring.farms.length; i++) {
-    var f = spring.farms[i], lent = f.ref >= bar, outcome = 'none', courtDraw = null;
-    if (lent) {
-      if (f.type === 'K' || !runs) outcome = 'paid';
-      else { courtDraw = g.rng(); outcome = courtDraw < p ? 'caught' : 'ran'; }
-    }
-    var pay = payoffs(outcome);
-    income += pay.merchant;
-    results.push({ type: f.type, ref: f.ref, lent: lent, outcome: outcome, merchant: pay.merchant, farm: pay.farm });
-  }
-  return { regime: regime, bar: bar, results: results, income: income };
-}
-
-// Winter: per-head earnings of each kind over the whole town (farms turned away earned nothing);
-// the kind that earned more per head wins one farm, two if it earned at least twice as much.
-function winter(g, h) {
-  var sumK = 0, nK = 0, sumR = 0, nR = 0;
-  for (var i = 0; i < h.results.length; i++) {
-    var r = h.results[i];
-    if (r.type === 'K') { sumK += r.farm; nK++; } else { sumR += r.farm; nR++; }
-  }
-  var avgK = nK ? sumK / nK : null, avgR = nR ? sumR / nR : null;
-  var w = { nK: nK, nR: nR, avgK: avgK, avgR: avgR, winner: null, switches: 0 };
-  if (avgK === null || avgR === null) return w;      // one kind is gone: nothing to copy
-  var hi = Math.max(avgK, avgR), lo = Math.min(avgK, avgR);
-  if (hi - lo < CONFIG.minGap) return w;             // a tie: nobody switches
-  w.winner = avgK > avgR ? 'K' : 'R';
-  var n = CONFIG.copyOne;
-  if (lo <= 0 ? hi > 0 : hi / lo >= CONFIG.copyTwoRatio) n = CONFIG.copyOne + 1;
-  var loserCount = w.winner === 'K' ? nR : nK;
-  w.switches = Math.min(n, loserCount);
-  return w;
-}
-
-// Apply the winter: switch that many farms of the losing kind, then draw next spring.
-function applyWinter(g, w) {
-  var loser = w.winner === 'K' ? 'R' : 'K';
-  var left = w.switches;
-  for (var i = 0; i < g.town.length && left > 0; i++) if (g.town[i] === loser) { g.town[i] = w.winner; left--; }
-}
-
-// One whole season from a bar: harvest, winter, next spring. Returns the season's record.
-function playSeason(g, bar) {
-  if (g.season >= seasons()) return null;
-  var h = harvest(g, bar);
-  var w = winter(g, h);
-  var keepersBefore = countKeepers(g.town);
-  applyWinter(g, w);
-  g.purse += h.income;
-  var lentN = 0, paidN = 0;
-  for (var i = 0; i < h.results.length; i++) { if (h.results[i].lent) lentN++; if (h.results[i].outcome !== 'ran') { if (h.results[i].lent) paidN++; } }
-  var rec = {
-    season: g.season, regime: h.regime, bar: bar, results: h.results, income: h.income,
-    lent: lentN, repaid: paidN, keepersBefore: keepersBefore, keepersAfter: countKeepers(g.town),
-    winter: w, purse: g.purse,
+  var kinds = [];
+  for (var i = 0; i < CONFIG.N_BUILDERS; i++) kinds.push(i < CONFIG.H0 ? 'honest' : 'knave');
+  // honest builders start in the middle of the two rows, knaves around them (layout only; counts are what matter)
+  var order = [2, 3, 6, 7, 1, 4, 5, 8, 0, 9];
+  var placed = new Array(CONFIG.N_BUILDERS);
+  for (var j = 0; j < CONFIG.N_BUILDERS; j++) placed[order[j]] = kinds[j];
+  return {
+    seed: seed >>> 0,
+    rand: makeRng(seed),
+    season: 0,                 // seasons played so far
+    kinds: placed,             // 'honest' | 'knave' per tile
+    purse: CONFIG.PURSE0,
+    houses: 0,                 // the aim's unit: contracts performed
+    log: []                    // one entry per season played
   };
-  g.history.push(rec);
-  g.season++;
-  g.spring = g.season < seasons() ? drawSpring(g) : null;
-  return rec;
 }
-function isOver(g) { return g.season >= seasons(); }
 
-// ---------- a whole game by a policy (bar per regime), for the numbers table and the verdict's yardstick
-function runPolicy(seed, bars) {
-  var g = newGame(seed);
-  while (!isOver(g)) playSeason(g, bars[regimeFor(g.season)]);
-  return g;
+function honestCount(state) { var n = 0; for (var i = 0; i < state.kinds.length; i++) if (state.kinds[i] === 'honest') n++; return n; }
+function isOver(state) { return state.season >= CONFIG.SEASONS; }
+
+// What the control sets, before commitment: the cost and the odds. Nothing about how the town will answer.
+function preview(state, days) {
+  var cost = days * CONFIG.COST_PER_DAY;
+  return { days: days, cost: cost, affordable: cost <= state.purse, catchIn10: days, purseAfter: state.purse - cost };
 }
-function meanPurse(bars, seeds) {
-  var s = 0;
-  for (var i = 0; i < seeds; i++) s += runPolicy(1000 + i, bars).purse;
-  return s / seeds;
-}
-// The best fixed bar per regime, found by grid search; the verdict's "most a merchant could expect".
-// Under the full court the yardstick lends to everyone, as the paper's first movers do (Prop. 1: every
-// farm pays, so nobody is turned away); the search is over the half and shut bars.
-function bestPolicy(seeds, step) {
-  seeds = seeds || 200; step = step || 0.1;
-  var grid = []; for (var x = 0; x <= 1.0001; x += step) grid.push(Math.round(x * 100) / 100);
-  var best = null;
-  for (var j = 0; j < grid.length; j++) for (var k = 0; k < grid.length; k++) {
-    var bars = { full: 0, half: grid[j], shut: grid[k] };
-    var m = meanPurse(bars, seeds);
-    if (!best || m > best.mean) best = { bars: bars, mean: m };
+
+/* ---------- One season ---------- */
+
+function playSeason(state, days) {
+  if (isOver(state)) throw new Error('the game is over');
+  days = Math.max(0, Math.min(CONFIG.DAYS, Math.floor(days)));
+  var cost = days * CONFIG.COST_PER_DAY;
+  if (cost > state.purse) throw new Error('cannot afford ' + days + ' days');
+  var hires = ownerHiresKnave(days), runs = knaveRuns(days);
+  var builders = [], houses = 0, runaways = 0, caught = 0, free = 0;
+  var honestTotal = 0, knaveTotal = 0, nH = 0, nK = 0;
+  for (var i = 0; i < state.kinds.length; i++) {
+    var kind = state.kinds[i], b = { i: i, kind: kind, hired: false, built: false, ran: false, card: null, earned: 0, ownerGot: 0 };
+    if (kind === 'honest') {
+      b.hired = true; b.built = true; b.earned = CONFIG.PAY_BUILD_BUILDER; b.ownerGot = CONFIG.PAY_BUILD_OWNER; houses++;
+      honestTotal += b.earned; nH++;
+    } else {
+      nK++;
+      if (!hires) { b.earned = CONFIG.PAY_IDLE; b.ownerGot = CONFIG.PAY_IDLE; }
+      else if (!runs) { b.hired = true; b.built = true; b.earned = CONFIG.PAY_BUILD_BUILDER; b.ownerGot = CONFIG.PAY_BUILD_OWNER; houses++; }
+      else {
+        b.hired = true; b.ran = true; runaways++;
+        var r = state.rand();                       // the draw: a card from a deck of DAYS with `days` red cards
+        if (r < days / CONFIG.DAYS) { b.card = 'red'; caught++; b.earned = CONFIG.PAY_CAUGHT_BUILDER; b.ownerGot = CONFIG.PAY_CAUGHT_OWNER; }
+        else { b.card = 'black'; free++; b.earned = CONFIG.PAY_FREE_BUILDER; b.ownerGot = CONFIG.PAY_FREE_OWNER; }
+      }
+      knaveTotal += b.earned;
+    }
+    builders.push(b);
   }
-  return best;
+  var honestAvg = nH ? honestTotal / nH : null, knaveAvg = nK ? knaveTotal / nK : null;
+  // Crowding: one builder copies the kind that earned more per head (Proposition 2; no change if equal or a kind is absent).
+  var switchFrom = null, switchTile = -1;
+  if (nH && nK && honestAvg !== knaveAvg) {
+    switchFrom = honestAvg > knaveAvg ? 'knave' : 'honest';
+    var candidates = [];
+    for (var k = 0; k < builders.length; k++) if (builders[k].kind === switchFrom) candidates.push(k);
+    // the poorest of the losing kind; ties broken by the seeded draw (which tile changes is layout, not outcome)
+    var minEarn = Infinity; for (var c1 = 0; c1 < candidates.length; c1++) minEarn = Math.min(minEarn, builders[candidates[c1]].earned);
+    var poorest = []; for (var c2 = 0; c2 < candidates.length; c2++) if (builders[candidates[c2]].earned === minEarn) poorest.push(candidates[c2]);
+    switchTile = poorest[Math.floor(state.rand() * poorest.length)];
+  }
+  var newKinds = state.kinds.slice();
+  if (switchTile >= 0) newKinds[switchTile] = switchFrom === 'knave' ? 'honest' : 'knave';
+  var entry = {
+    season: state.season + 1, days: days, cost: cost, regime: regime(days),
+    hires: hires, runs: runs, runTake: runTake(days), hireGain: hireGain(days),
+    builders: builders, houses: houses, runaways: runaways, caught: caught, free: free,
+    honestBefore: nH, knavesBefore: nK, honestAvg: honestAvg, knaveAvg: knaveAvg,
+    switchFrom: switchFrom, switchTile: switchTile, honestAfter: honestCount({ kinds: newKinds }),
+    purseBefore: state.purse, purseAfterCourt: state.purse - cost, purseAfterIncome: state.purse - cost + CONFIG.INCOME,
+    housesBefore: state.houses, housesAfter: state.houses + houses
+  };
+  var next = {
+    seed: state.seed, rand: state.rand, season: state.season + 1, kinds: newKinds,
+    purse: state.purse - cost + CONFIG.INCOME, houses: state.houses + houses, log: state.log.concat([entry])
+  };
+  return { entry: entry, state: next };
 }
 
-if (typeof module !== 'undefined') module.exports = {
-  CONFIG: CONFIG, breachThreshold: breachThreshold, trustThreshold: trustThreshold, runnerRuns: runnerRuns,
-  payoffs: payoffs, makeRng: makeRng, newGame: newGame, regimeFor: regimeFor, seasons: seasons, countKeepers: countKeepers,
-  drawSpring: drawSpring, lentAt: lentAt, harvest: harvest, winter: winter, applyWinter: applyWinter,
-  playSeason: playSeason, isOver: isOver, runPolicy: runPolicy, meanPurse: meanPurse, bestPolicy: bestPolicy,
+/* ---------- The best possible, by search over every schedule (expected switching, no draws needed on the best road) ---------- */
+
+function expectedSwitch(days, h) {
+  var k = CONFIG.N_BUILDERS - h;
+  if (!h || !k) return 0;
+  var reg = regime(days);
+  if (reg === 'high') return 0;
+  if (reg === 'low') return +1;
+  var kAvg = runTake(days);
+  return kAvg > CONFIG.PAY_BUILD_BUILDER ? -1 : (kAvg < CONFIG.PAY_BUILD_BUILDER ? +1 : 0);
+}
+function expectedHouses(days, h) { return regime(days) === 'high' ? CONFIG.N_BUILDERS : h; }
+
+function bestPossible() {
+  var memo = {};
+  function go(t, h, purse) {
+    if (t === CONFIG.SEASONS) return { houses: 0, path: [] };
+    var key = t + ',' + h + ',' + purse;
+    if (memo[key]) return memo[key];
+    var best = null;
+    for (var d = 0; d <= Math.min(CONFIG.DAYS, Math.floor(purse / CONFIG.COST_PER_DAY)); d++) {
+      var nh = Math.max(0, Math.min(CONFIG.N_BUILDERS, h + expectedSwitch(d, h)));
+      var rest = go(t + 1, nh, purse - d * CONFIG.COST_PER_DAY + CONFIG.INCOME);
+      var v = expectedHouses(d, h) + rest.houses;
+      if (!best || v > best.houses) best = { houses: v, path: [d].concat(rest.path) };
+    }
+    memo[key] = best; return best;
+  }
+  return go(0, CONFIG.H0, CONFIG.PURSE0);
+}
+
+// The road with the court shut every season, for the verdict's comparison ("less law").
+function darkRoad() {
+  var h = CONFIG.H0, houses = 0;
+  for (var t = 0; t < CONFIG.SEASONS; t++) { houses += h; h = Math.min(CONFIG.N_BUILDERS, h + expectedSwitch(0, h)); }
+  return { houses: houses, honestEnd: h };
+}
+
+/* ---------- Facts for the verdict ---------- */
+
+function verdictFacts(state) {
+  var seasons = { high: 0, medium: 0, low: 0 }, lostToKnaves = 0, wonFromKnaves = 0, coinsOnMiddle = 0, coinsOnFull = 0, housesByRegime = { high: 0, medium: 0, low: 0 };
+  var wastedOnTen = 0, idleLow = 0;
+  for (var i = 0; i < state.log.length; i++) {
+    var e = state.log[i];
+    seasons[e.regime]++;
+    housesByRegime[e.regime] += e.houses;
+    if (e.switchFrom === 'honest') lostToKnaves++;
+    if (e.switchFrom === 'knave') wonFromKnaves++;
+    if (e.regime === 'medium') coinsOnMiddle += e.cost;
+    if (e.regime === 'high') { coinsOnFull += e.cost; wastedOnTen += e.cost - 8 * CONFIG.COST_PER_DAY; }
+    if (e.regime === 'low') idleLow += e.cost;
+  }
+  var best = bestPossible();
+  return {
+    houses: state.houses, best: best.houses, bestPath: best.path, dark: darkRoad(),
+    honestEnd: honestCount(state), knavesEnd: CONFIG.N_BUILDERS - honestCount(state), purse: state.purse - CONFIG.INCOME,
+    seasons: seasons, housesByRegime: housesByRegime, lostToKnaves: lostToKnaves, wonFromKnaves: wonFromKnaves,
+    coinsOnMiddle: coinsOnMiddle, coinsOnFull: coinsOnFull, wastedOnTen: wastedOnTen, coinsOnShutDays: idleLow,
+    seed: state.seed
+  };
+}
+
+/* ---------- Exports ---------- */
+
+var MECHANISM = {
+  CONFIG: CONFIG, runTake: runTake, knaveRuns: knaveRuns, hireGain: hireGain, ownerHiresKnave: ownerHiresKnave, regime: regime,
+  paperThresholds: paperThresholds, makeRng: makeRng, newGame: newGame, honestCount: honestCount, isOver: isOver, preview: preview,
+  playSeason: playSeason, expectedSwitch: expectedSwitch, expectedHouses: expectedHouses, bestPossible: bestPossible, darkRoad: darkRoad,
+  verdictFacts: verdictFacts
 };
+if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
