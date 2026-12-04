@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Court Days</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<meta name="description" content="A game built from Bohnet, Frey & Huck (2001), More Order with Less Law. Set how many days the court sits; watch who builds, who runs, and who copies whom.">
+<style>
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:400 900;src:url(data:font/woff2;base64,/*__F_ALEG__*/) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:italic;font-weight:400;src:url(data:font/woff2;base64,/*__F_ALEGI__*/) format('woff2')}
+@font-face{font-family:'Alegreya SC';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,/*__F_SC400__*/) format('woff2')}
+@font-face{font-family:'Alegreya SC';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,/*__F_SC700__*/) format('woff2')}
+:root{
+  --mortar:#DCD5C3; --tile:#F7F3E9; --glaze:#FBF9F2; --cobalt:#1E4B96; --cobalt-deep:#153A78; --wash:#A8BFE3; --wash-light:#D9E3F3;
+  --mang:#6E3B4F; --mang-light:#D9C3CC; --red:#B9332B; --ink:#1E4B96; --mute:#5C6E8F;
+  --sc:'Alegreya SC','Alegreya',Georgia,serif; --body:'Alegreya',Georgia,serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--mortar);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.32}
+body{min-height:100vh;overflow-x:hidden}
+.screen{display:none;max-width:460px;margin:0 auto;padding:8px 8px 28px}
+.screen.on{display:block}
+/* ---- the one visual rule: everything is a tile ---- */
+.tile{background:var(--tile);border:1.5px solid var(--cobalt);position:relative;padding:12px 14px;
+  background-image:radial-gradient(circle at 0 0,var(--wash) 0 3px,transparent 3.5px),radial-gradient(circle at 100% 0,var(--wash) 0 3px,transparent 3.5px),radial-gradient(circle at 0 100%,var(--wash) 0 3px,transparent 3.5px),radial-gradient(circle at 100% 100%,var(--wash) 0 3px,transparent 3.5px)}
+.tile.plain{background-image:none}
+.stack>*+*{margin-top:5px}
+h1{font-family:var(--sc);font-weight:700;font-size:40px;line-height:1.02;margin:0;letter-spacing:.01em;text-align:center}
+h2{font-family:var(--sc);font-weight:700;font-size:21px;line-height:1.1;margin:0 0 4px}
+h3{font-family:var(--sc);font-weight:400;font-size:17px;margin:0 0 2px;letter-spacing:.02em}
+p{margin:0}
+.aim{font-family:var(--sc);font-weight:700;font-size:19px;text-align:center;padding:10px 12px}
+.muted{color:var(--mute)}
+.small{font-size:14.5px;line-height:1.3}
+em{font-style:italic}
+b,strong{font-weight:700}
+.brown{color:var(--mang)}
+.redt{color:var(--red)}
+button{font-family:var(--sc);font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--cobalt);background:var(--tile);border:1.5px solid var(--cobalt);padding:12px 16px;cursor:pointer;width:100%;border-radius:0;min-height:48px}
+button.primary{background:var(--cobalt);color:var(--glaze)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+/* top line of play */
+.topline{font-family:var(--sc);font-weight:700;font-size:18px;line-height:1.15;text-align:center;padding:6px 12px}
+.topline .where{font-weight:400;font-size:15px;display:block;color:var(--mute);letter-spacing:.03em}
+/* the play screen is a column whose order changes between setting the court and the season playing out */
+#play.on{display:flex;flex-direction:column}
+#play>*{order:10}
+#play #topline{order:0} #play #town{order:1}
+#play #pocket{order:2} #play #legend{order:3} #play #court{order:4} #play #btn-open{order:5} #play #rates{order:6}
+#play.playing #court{order:2} #play.playing #ledger{order:3} #play.playing #btn-earn{order:4} #play.playing #btn-next{order:4} #play.playing #pocket{order:5}
+#play.playing #courtline,#play.playing #courtbtns,#play.playing #courtrule{display:none}
+#play.playing #legend,#play.playing #rates,#play.playing #btn-open{display:none}
+/* the town */
+.town{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bt{aspect-ratio:1/1;background:var(--glaze);border:1.5px solid var(--cobalt);position:relative;overflow:hidden;transition:transform .55s}
+.bt svg{width:100%;height:100%;display:block}
+.bt .tag{position:absolute;left:0;right:0;bottom:0;font-family:var(--sc);font-weight:700;font-size:13px;text-align:center;line-height:1;padding:2px 0;background:rgba(247,243,233,.92);opacity:0;transition:opacity .3s}
+.bt .tag.show{opacity:1}
+.bt.flip{animation:refire 1.1s ease}
+@keyframes refire{0%{transform:rotateY(0)}45%{transform:rotateY(90deg);filter:brightness(1.6)}55%{transform:rotateY(90deg);filter:brightness(1.6)}100%{transform:rotateY(0)}}
+.bt .runner{transition:transform .9s cubic-bezier(.4,0,1,1)}
+.bt.ran .runner{transform:translateX(48%)}
+.bt.idle svg{opacity:.38}
+.legend{font-size:15.5px;line-height:1.3;padding:8px 10px}
+.legend p{margin:0 0 5px}
+.legend p:last-child{margin:0}
+.legend .k{display:inline-block;width:11px;height:11px;border:1px solid var(--cobalt);vertical-align:-1px;margin-right:3px}
+.legend .k.b{background:var(--cobalt)} .legend .k.m{background:var(--mang);border-color:var(--mang)}
+/* the court */
+.court{padding:7px 10px 7px}
+.courthead{font-family:var(--sc);font-size:15px;letter-spacing:.04em;color:var(--mute);text-align:center;line-height:1.1;margin-bottom:3px}
+.days{display:flex;gap:3px;margin:2px 0 6px}
+.day{flex:1;height:48px;border:1.5px solid var(--cobalt);background:var(--glaze);position:relative;cursor:pointer;padding:0;min-width:0;color:var(--cobalt)}
+.day.lit{background:var(--cobalt);color:var(--glaze)}
+.day svg{width:100%;height:100%;display:block}
+.day .n{position:absolute;left:0;right:0;bottom:1px;font-size:10.5px;text-align:center;font-family:var(--sc);color:var(--cobalt);line-height:1}
+.day.lit .n{color:var(--glaze)}
+.day .mks{position:absolute;left:1px;right:1px;top:2px;display:flex;flex-wrap:wrap;gap:1px 2px;justify-content:center;pointer-events:none}
+.mk{width:12px;height:12px;border-radius:50%;background:var(--mang);border:1.5px solid var(--glaze);box-shadow:0 0 0 1px var(--mang);transform:translateY(-26px);opacity:0;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.mk.in{transform:none;opacity:1}
+.mk.caught{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.courtline{font-family:var(--sc);font-weight:700;font-size:17px;text-align:center;line-height:1.2;min-height:38px}
+.courtline .sub{display:block;font-family:var(--body);font-weight:400;font-size:15px;color:var(--mute)}
+.shut{font-size:14px;padding:6px 8px;min-height:40px;letter-spacing:0}
+.courtrule{font-size:15.5px;line-height:1.3;margin-top:7px}
+.courtrule p{margin:0 0 5px}
+.courtrule p:last-child{margin:0}
+/* purse and houses */
+.pocket{display:flex;gap:8px}
+.pocket .tile{flex:1;padding:5px 8px;text-align:center}
+.big{font-family:var(--sc);font-weight:700;font-size:26px;line-height:1}
+.lbl{font-family:var(--sc);font-size:14.5px;letter-spacing:.03em;color:var(--mute);display:block;margin-top:2px}
+.lbl2{font-size:14px;line-height:1.25;color:var(--mute);display:block;margin-top:3px}
+.houses{display:flex;gap:3px;margin-top:4px;justify-content:center}
+.hs{width:17px;height:17px;border:1px solid var(--cobalt);background:var(--glaze)}
+.hs.on{background:var(--cobalt)}
+.rates{font-size:15.5px;line-height:1.3;padding:8px 10px}
+.rates b{color:var(--cobalt)}
+.rates p{margin:0 0 6px}
+.rates p:last-child{margin:0}
+/* the ledger of a season */
+.ledger{padding:10px 12px}
+.ledger p{margin:0 0 7px;opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.ledger p.in{opacity:1;transform:none}
+.ledger p:last-child{margin-bottom:0}
+.stand{font-family:var(--sc);font-weight:700;font-size:17px}
+.turn{font-family:var(--sc);font-weight:700;font-size:18px}
+/* end */
+.verdict{text-align:center;padding:14px 12px}
+.verdict .big{font-size:34px}
+.verdict .fate{font-size:17px;margin-top:6px}
+.strip{display:flex;gap:5px;margin-top:10px}
+.st{flex:1;border:1.5px solid var(--cobalt);background:var(--glaze);padding:3px 3px 3px}
+.stdn{font-family:var(--sc);font-size:12.5px;color:var(--mute);line-height:1.1;margin-bottom:2px}
+.stdays{height:30px;border:1px solid var(--wash);background:var(--glaze);display:flex;align-items:flex-end}
+.stdays div{width:100%;background:var(--cobalt)}
+.st.medium .stdays div{background:var(--mang)}
+.sth{font-family:var(--sc);font-weight:700;font-size:18px;line-height:1.2;margin-top:3px}
+.stmix{height:10px;background:var(--mang-light);margin-top:3px;border:1px solid var(--cobalt)}
+.stmix div{height:100%;background:var(--cobalt)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:64px;margin:24px 0 2px}
+.bar{flex:1;background:var(--cobalt);position:relative}
+.bar span{position:absolute;left:0;right:0;top:-19px;font-size:13.5px;text-align:center;font-family:var(--sc);color:var(--cobalt)}
+.barlbl{display:flex;gap:5px;font-size:13px;font-family:var(--sc);color:var(--mute);text-align:center}
+.barlbl span{flex:1}
+/* help & about */
+.help p,.about p{margin:0 0 9px}
+.about h3{margin-top:12px}
+.about ul{margin:0 0 9px;padding-left:18px}
+.about li{margin-bottom:4px}
+#yourroad p,#paper p,#lab p{margin:0 0 8px}
+#yourroad p:last-child,#paper p:last-child{margin:0}
+.sig{text-align:center;font-style:italic;color:var(--mute);font-size:15px;margin-top:18px}
+.sig a{color:var(--mute);text-decoration:none}
+.qmark{position:absolute;right:8px;top:8px;width:34px;height:34px;padding:0;min-height:34px;font-size:18px;line-height:1}
+.hdr{position:relative;padding-right:46px}
+.seed{font-size:14px;color:var(--mute);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+
+<!-- ============ START ============ -->
+<section id="start" class="screen stack">
+  <div class="tile" style="padding:18px 14px 14px">
+    <h1>Court<br>Days</h1>
+    <div class="town" style="margin:14px 0 0" id="start-town"></div>
+  </div>
+  <div class="tile">
+    <p>You are the magistrate of a town of ten builders. Before each season you decide <b>how many days in ten the court sits</b>. Then the season plays out, and you watch who builds a house, who runs off with the money, and who copies whom.</p>
+  </div>
+  <div class="tile aim">Get as many houses built as you can in six seasons.</div>
+  <button class="primary" id="btn-start">Go to the town</button>
+  <div class="row"><button id="btn-help-start">How to play</button><button id="btn-about-start">About</button></div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section id="play" class="screen stack">
+  <div class="tile topline hdr" id="topline"><span class="where" id="where">Season 1 of 6</span><span id="todo">Set the court, then open the season</span><button class="qmark" id="btn-help-play" aria-label="How to play">?</button></div>
+  <div class="town" id="town"></div>
+  <div class="tile ledger" id="ledger" style="display:none"></div>
+  <button class="primary" id="btn-earn" style="display:none">See who changes colour</button>
+  <button class="primary" id="btn-next" style="display:none">Next season</button>
+  <div class="pocket" id="pocket">
+    <div class="tile plain"><span class="big" id="purse">8</span><span class="lbl">coins in your purse</span><span class="lbl2">The town pays you 4 more after each season.</span></div>
+    <div class="tile plain"><span class="big" id="housecount">0</span><span class="lbl">houses built so far</span><div class="houses" id="houserow"></div><span class="lbl2">The squares show this season’s houses.</span></div>
+  </div>
+  <div class="tile legend" id="legend">
+    <p>Ten builders live in the town. For each builder there is an <b>owner</b> who wants a house built. The owner can see whether his builder is blue or brown, and then decides whether to hire him.</p>
+    <p><span class="k b"></span><b>Blue builders</b> always build the house.</p>
+    <p><span class="k m"></span><b class="brown">Brown builders</b> take the owner’s money and run off, whenever running off earns them more than building.</p>
+  </div>
+  <div class="tile court" id="court">
+    <div class="courthead" id="courthead">The ten days of the season. Tap a day to set how many days the court sits.</div>
+    <div class="days" id="days"></div>
+    <div class="courtline" id="courtline"></div>
+    <div class="row" id="courtbtns" style="margin-top:6px"><button class="shut" id="btn-shut">Shut the court</button><button class="shut" id="btn-full">All I can pay for</button></div>
+    <div class="courtrule" id="courtrule">
+      <p>When a builder runs off, his owner takes him to court. The case comes up on one of the ten days, and chance picks the day.</p>
+      <p>If the court sits that day, the builder is <b>caught</b>. If the court is shut that day, he <b>gets away</b>.</p>
+    </div>
+  </div>
+  <button class="primary" id="btn-open">Open the season</button>
+  <div class="tile rates" id="rates">
+    <p><b>What everybody earns in a season, in coins.</b></p>
+    <p><b>House built:</b> the builder earns 10. The owner ends 10 better off.</p>
+    <p><b>Ran off and got away:</b> the builder earns 20. The owner ends 3 worse off.</p>
+    <p><b>Ran off and caught:</b> no house is built. The court makes the builder pay the owner what the house would have been worth to him. So the owner still ends 10 better off. The builder is left with 7.</p>
+    <p><b>Not hired:</b> nothing for the builder, nothing for the owner.</p>
+    <p><b>After each season one builder changes colour.</b> The builders compare what the blue builders earned on average with what the brown builders earned on average. One builder of the colour that earned less copies the colour that earned more.</p>
+  </div>
+</section>
+
+<!-- ============ END ============ -->
+<section id="end" class="screen stack">
+  <div class="tile verdict" id="verdict"></div>
+  <div class="tile" id="yourroad"></div>
+  <div class="tile" id="paper"></div>
+  <div class="tile" id="lab"></div>
+  <button class="primary" id="btn-again">Play again</button>
+  <div class="row"><button id="btn-help-end">How to play</button><button id="btn-about-end">About</button></div>
+  <div class="seed" id="seedline"></div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- ============ HELP ============ -->
+<section id="help" class="screen stack help">
+  <div class="tile">
+    <h2>How to play</h2>
+    <p><b>Get as many houses built as you can in six seasons.</b></p>
+    <p><b>The town.</b> Ten builders live in the town. For each builder there is an owner who wants a house built. The owner can see whether his builder is blue or brown, and then decides whether to hire him. Blue builders always build the house. Brown builders take the owner’s money and run off, whenever running off earns them more than building.</p>
+    <p><b>Your move.</b> Before each season you set how many of the season’s ten days the court sits. Tap a day to light the court up to that day. Tap the last lit day to put it out again. Or use the two buttons under the row. Every day the court sits costs you one coin. You start with 8 coins, and the town pays you 4 more after each season. Coins you do not spend stay in your purse. The court starts shut every season.</p>
+    <p><b>The court.</b> When a builder runs off, his owner takes him to court. The case comes up on one of the ten days, and chance picks the day. If the court sits that day, the builder is caught. If the court is shut that day, he gets away.</p>
+    <p><b>What everybody earns in a season, in coins.</b> House built: the builder earns 10, and the owner ends 10 better off. Ran off and got away: the builder earns 20, and the owner ends 3 worse off. Ran off and caught: no house is built; the court makes the builder pay the owner what the house would have been worth to him, so the owner still ends 10 better off, and the builder is left with 7. Not hired: nothing for either.</p>
+    <p><b>How they decide.</b> Owners always hire blue builders. They hire a brown builder only if that earns them more than not hiring him. Brown builders run off only if that earns them more than building. Both depend on how many days the court sits. After you open the season, the game writes out both sums under the town.</p>
+    <p><b>The colour change.</b> After each season the builders compare what the blue builders earned on average with what the brown builders earned on average. One builder of the colour that earned less copies the colour that earned more, and changes colour. If both colours earned the same, nobody changes.</p>
+    <p><b>The buttons.</b> Press <b>Open the season</b> when the court is set. The season plays out on the tiles: who was hired, who built, who ran off, which day each case came up, and what each colour earned on average. Then press <b>See who changes colour</b>. After six seasons you see how many houses you got built, and the most that could have been built.</p>
+  </div>
+  <button class="primary" id="btn-help-back">Back</button>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="screen stack about">
+  <div class="tile" id="about-body">/*__ABOUT__*/</div>
+  <button class="primary" id="btn-about-back">Back</button>
+</section>
+
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function(){
+'use strict';
+var M = MECHANISM, C = M.CONFIG;
+var $ = function(id){ return document.getElementById(id); };
+var state, days = 0, returnTo = 'start', playing = false, timers = [], pending = null;
+
+/* ---------- drawings: Delft figures ---------- */
+function figure(kind, mode){
+  // mode: 'stand' | 'house'
+  var col = kind === 'honest' ? '#1E4B96' : '#6E3B4F';
+  var s = '<svg viewBox="0 0 64 64" aria-hidden="true">';
+  if (mode === 'house'){
+    s += '<g fill="none" stroke="'+col+'" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">'
+      + '<path d="M12 34 L32 14 L52 34"/><path d="M17 31 V54 H47 V31"/><path d="M27 54 V40 H37 V54"/><path d="M40 20 V12 H45 V26"/><path d="M22 38 h6 v6 h-6z M38 38 h6 v6 h-6z"/></g>'
+      + '<g fill="'+col+'"><circle cx="32" cy="23" r="2"/></g>';
+  } else {
+    var hat = kind === 'honest'
+      ? '<path d="M23 15 h18 v-3 h-18z M26 12 v-5 h12 v5" fill="'+col+'"/>'
+      : '<path d="M17 17 h30 l-4 -3 h-7 l-2 -7 h-8 l-2 7 h-7z" fill="'+col+'"/>';
+    var body = '<circle cx="32" cy="21" r="5.5" fill="none" stroke="'+col+'" stroke-width="2.8"/>'
+      + '<path d="M22 56 V36 q0 -8 10 -8 q10 0 10 8 V56" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"/>'
+      + '<path d="M27 56 V44 M37 56 V44" stroke="'+col+'" stroke-width="3"/>';
+    var tool = kind === 'honest'
+      ? '<path d="M44 40 l6 -14 M50 26 l5 2" fill="none" stroke="'+col+'" stroke-width="2.8" stroke-linecap="round"/><path d="M11 56 v-7 h11 v7z" fill="'+col+'"/>'
+      : '<path d="M42 38 l8 -10" stroke="'+col+'" stroke-width="2.8" stroke-linecap="round"/><circle cx="52" cy="24" r="7" fill="'+col+'"/>';
+    s += '<g class="runner">' + hat + body + tool + '</g>';
+  }
+  s += '</svg>';
+  return s;
+}
+function dayGlyph(){
+  return '<svg viewBox="0 0 32 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'
+    + '<path d="M16 12 v20"/><path d="M7 18 h18"/><path d="M7 18 l-3 8 h6z"/><path d="M25 18 l-3 8 h6z"/><path d="M10 34 h12"/></g></svg>';
+}
+
+/* ---------- screens ---------- */
+function show(id){
+  var all = document.querySelectorAll('.screen');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('on');
+  $(id).classList.add('on');
+  window.scrollTo(0, 0);
+}
+function openHelp(from){ returnTo = from; show('help'); }
+function openAbout(from){ returnTo = from; show('about'); }
+
+/* ---------- the town ---------- */
+function drawTown(el, kinds){
+  el.innerHTML = '';
+  for (var i = 0; i < kinds.length; i++){
+    var d = document.createElement('div');
+    d.className = 'bt';
+    d.id = el.id + '-t' + i;
+    d.innerHTML = figure(kinds[i], 'stand') + '<div class="tag"></div>';
+    el.appendChild(d);
+  }
+}
+
+/* ---------- the court control ---------- */
+function drawDays(){
+  var el = $('days'); el.innerHTML = '';
+  for (var i = 1; i <= C.DAYS; i++){
+    var b = document.createElement('button');
+    b.className = 'day'; b.setAttribute('data-d', i); b.setAttribute('aria-label', 'day ' + i);
+    b.innerHTML = dayGlyph() + '<span class="n">' + i + '</span><div class="mks"></div>';
+    b.addEventListener('click', onDay);
+    el.appendChild(b);
+  }
+}
+function onDay(ev){
+  if (playing) return;
+  var d = parseInt(ev.currentTarget.getAttribute('data-d'), 10);
+  setDays(d === days ? d - 1 : d);
+}
+function coins(n){ return n + ' coin' + (n === 1 ? '' : 's'); }
+function nDays(n){ return n + ' day' + (n === 1 ? '' : 's'); }
+function nOf(n, colour){ return (n === 0 ? 'no' : n) + ' ' + colour + ' builder' + (n === 1 ? '' : 's'); }
+function setDays(d){
+  d = Math.max(0, Math.min(C.DAYS, d));
+  var cap = Math.floor(state.purse / C.COST_PER_DAY);
+  if (d > cap) d = cap;
+  days = d;
+  var tiles = document.querySelectorAll('#days .day');
+  for (var i = 0; i < tiles.length; i++) tiles[i].classList.toggle('lit', i < d);
+  var pv = M.preview(state, d), cl = $('courtline');
+  if (d === 0) cl.innerHTML = 'The court is shut on all ten days.<span class="sub">This costs you nothing. A builder who runs off cannot be caught. You keep your ' + coins(state.purse) + '.' + (state.season === 0 ? '' : ' The court starts shut every season.') + '</span>';
+  else cl.innerHTML = (d === C.DAYS ? 'The court sits on all ten days.' : 'The court sits ' + nDays(d) + ' in ten.') + '<span class="sub">Every day the court sits costs you one coin. ' + nDays(d) + ' cost' + (d === 1 ? 's' : '') + ' you ' + coins(pv.cost) + '. You have ' + state.purse + ' and will have ' + pv.purseAfter + ' left.' + (d === cap && cap < C.DAYS ? ' You cannot pay for more days than this.' : '') + '</span>';
+  $('btn-full').textContent = cap >= C.DAYS ? 'All ten days' : 'All I can pay for (' + nDays(cap) + ')';
+}
+
+/* ---------- play ---------- */
+function startGame(seed){
+  state = M.newGame(seed);
+  playing = false;
+  beginSeason();
+  show('play');
+}
+function beginSeason(){
+  clearTimers();
+  playing = false; pending = null;
+  $('play').classList.remove('playing');
+  $('where').textContent = 'Season ' + (state.season + 1) + ' of ' + C.SEASONS;
+  $('todo').textContent = 'Set the court, then open the season';
+  drawTown($('town'), state.kinds);
+  drawDays();
+  $('courthead').textContent = 'The ten days of the season. Tap a day to set how many days the court sits.';
+  $('purse').textContent = state.purse;
+  $('housecount').textContent = state.houses;
+  drawHouseRow(0);
+  $('ledger').style.display = 'none'; $('ledger').innerHTML = '';
+  $('btn-next').style.display = 'none'; $('btn-earn').style.display = 'none';
+  $('btn-open').style.display = '';
+  setDays(0);
+  window.scrollTo(0, 0);
+}
+function drawHouseRow(n){
+  var el = $('houserow'); el.innerHTML = '';
+  for (var i = 0; i < C.N_BUILDERS; i++){ var s = document.createElement('div'); s.className = 'hs' + (i < n ? ' on' : ''); el.appendChild(s); }
+}
+function clearTimers(){ for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+function later(ms, fn){ timers.push(setTimeout(fn, ms)); }
+function line(html, cls){
+  var p = document.createElement('p'); if (cls) p.className = cls; p.innerHTML = html;
+  $('ledger').appendChild(p); void p.offsetWidth; p.classList.add('in');
+  return p;
+}
+function fmt(x){ return (Math.round(x * 10) / 10).toString().replace(/\.0$/, ''); }
+function tileEl(i){ return $('town-t' + i); }
+function tag(i, text){ var t = tileEl(i).querySelector('.tag'); t.innerHTML = text; t.classList.add('show'); }
+// Which of the ten days a case lands on, for the picture: a sitting day if the mechanism says caught, a shut day if it says got away.
+// The outcome is the mechanism's draw; which particular day shows it is layout, fixed by the tile and the season so a seed replays alike.
+function caseDay(e, i){
+  var pick = (i * 7 + e.season * 3);
+  if (e.builders[i].card === 'red') return 1 + (pick % e.days);
+  return e.days + 1 + (pick % (C.DAYS - e.days));
+}
+
+/* The two sums, written out as ten cases so that nobody has to work anything out. */
+function ownersSum(d){
+  var away = C.DAYS - d, total = d * C.PAY_CAUGHT_OWNER + away * C.PAY_FREE_OWNER, lose = -C.PAY_FREE_OWNER;
+  return 'Take ten such gambles. In ' + d + ' of them the builder is caught, and the owner ends ' + C.PAY_CAUGHT_OWNER + ' coins better off. In the other ' + away + ' he gets away, and the owner ends ' + lose + ' coins worse off. Over all ten gambles that is <b>' + coins(Math.abs(total)) + ' ' + (total < 0 ? 'lost' : 'gained') + '</b>, or ' + fmt(Math.abs(total) / C.DAYS) + ' ' + (total < 0 ? 'lost' : 'gained') + ' on each gamble.';
+}
+function runSum(d){
+  var away = C.DAYS - d, total = away * C.PAY_FREE_BUILDER + d * C.PAY_CAUGHT_BUILDER;
+  if (away === 0) return 'Take ten builders who run off. With the court sitting all ten days, all ten are caught and left with ' + C.PAY_CAUGHT_BUILDER + ' coins each.';
+  return 'Take ten builders who run off. ' + away + ' get' + (away === 1 ? 's' : '') + ' away with ' + C.PAY_FREE_BUILDER + ' coins. ' + d + ' are caught and left with ' + C.PAY_CAUGHT_BUILDER + '. Over all ten that is ' + total + ' coins, or <b>' + fmt(total / C.DAYS) + ' coins each</b>.';
+}
+
+/* Step one: the owners hire, the builders build or run, each case comes up on a day, and what each colour earned. Stops at "See who changes colour". */
+function openSeason(){
+  if (playing) return;
+  playing = true;
+  var r = M.playSeason(state, days), e = r.entry;
+  pending = r;
+  var nH = e.honestBefore, nK = e.knavesBefore, strong = e.hires && !e.runs;
+  var sits = e.days === C.DAYS ? 'The court sits on all ten days.' : 'The court sits ' + nDays(e.days) + ' in ten.';
+  $('play').classList.add('playing');
+  $('btn-open').style.display = 'none';
+  $('courthead').textContent = days === 0 ? 'The ten days of the season. The court is shut on all of them.' : 'The ten days of the season. The court sits on the lit ones.';
+  window.scrollTo(0, 0);
+  $('todo').textContent = 'The season is playing out. Watch the town';
+  $('purse').textContent = e.purseAfterCourt;
+  var led = $('ledger'); led.style.display = ''; led.innerHTML = '';
+  var t = 0, step = 1300;
+  // 1. who decides first: the owners, or (under a court that stops the running) the brown builders
+  later(t, function(){
+    var first;
+    if (!nK) first = '<b>Every builder in town is blue.</b> The owners hire them all.';
+    else if (strong) first = '<b>The brown builders decide.</b> ' + sits + ' Building a house earns 10 coins for sure. ' + runSum(e.days) + ' That is less than the 10 for building. So this season the brown builders do not run off.';
+    else if (!e.hires && e.days === 0) first = '<b>The owners decide.</b> The court is shut. A brown builder would run off and could not be caught, and his owner would end 3 coins worse off. Not hiring him costs the owner nothing. So the owners hire ' + (nH ? 'the blue builders only.' : 'nobody.');
+    else if (!e.hires) first = '<b>The owners decide.</b> ' + sits + ' A brown builder would run off, so hiring him is a gamble. ' + ownersSum(e.days) + ' Not hiring him costs the owner nothing. So the owners hire ' + (nH ? 'the blue builders only.' : 'nobody.');
+    else first = '<b>The owners decide.</b> ' + sits + ' A brown builder will run off, so hiring him is a gamble. ' + ownersSum(e.days) + ' Not hiring him gains the owner nothing. So the owners take the gamble and hire everyone.';
+    line(first);
+    if (!strong || !nK) for (var i = 0; i < e.builders.length; i++){ var b = e.builders[i]; if (!b.hired){ tileEl(i).classList.add('idle'); tag(i, 'not hired'); } else tag(i, 'hired'); }
+  });
+  t += step;
+  // 2. the builders
+  later(t, function(){
+    var bl, blue = nH === 1 ? ' <b>The one blue builder</b> builds his house and earns 10 coins.' : nH ? ' <b>The blue builders</b> build their houses and earn 10 coins each.' : '';
+    if (!nK) bl = 'Every builder builds a house and earns 10 coins.';
+    else if (strong) bl = '<b>The owners</b> see that nobody will run off, and hire everyone. Every builder builds a house and earns 10 coins.';
+    else if (!e.hires) bl = '<b>The brown builders</b> were not hired. They earn nothing this season.' + (nH ? blue : ' No house is built.');
+    else bl = '<b>The brown builders decide.</b> Building a house earns 10 coins for sure. ' + runSum(e.days) + ' That is more than the 10 for building. So the brown builders run off.' + blue;
+    line(bl);
+    for (var i = 0; i < e.builders.length; i++){
+      var b = e.builders[i], el = tileEl(i);
+      if (b.built){ el.innerHTML = figure(b.kind, 'house') + '<div class="tag show">built · +10</div>'; }
+      else if (b.ran){ el.classList.add('ran'); tag(i, 'runs off…'); }
+      else tag(i, 'not hired · 0');
+    }
+    drawHouseRow(e.houses);
+    $('housecount').textContent = state.houses + e.houses;
+  });
+  t += step;
+  // 3. the cases come up on days
+  if (e.runaways){
+    later(t, function(){
+      line('<b>' + (e.runaways === 1 ? 'One owner takes his builder' : e.runaways + ' owners take their builders') + ' to court.</b> Chance picks a day for each case. Watch the markers drop onto the ten days. A red marker on a lit day: that builder is caught, and is left with 7 coins. A brown marker on an unlit day: he got away with 20.');
+    });
+    var k = 0;
+    for (var i = 0; i < e.builders.length; i++){
+      if (!e.builders[i].ran) continue;
+      (function(i, k){
+        later(t + 700 + k * 450, function(){
+          var b = e.builders[i], day = caseDay(e, i), caught = b.card === 'red';
+          var mks = document.querySelector('#days .day[data-d="' + day + '"] .mks');
+          var m = document.createElement('div'); m.className = 'mk' + (caught ? ' caught' : ''); mks.appendChild(m);
+          void m.offsetWidth; m.classList.add('in');
+          tag(i, caught ? '<span class="redt">caught</span> · +7' : 'got away · +20');
+        });
+      })(i, k); k++;
+    }
+    t += 900 + k * 450 + 500;
+    later(t, function(){ line('<b class="redt">' + e.caught + ' caught</b>, ' + e.free + ' got away. ' + (nH === 1 ? 'Only the one blue builder built a house this season.' : nH ? 'Only the blue builders built a house this season.' : 'No house was built this season.')); });
+    t += step;
+  }
+  // 4. what each colour earned: the last thing on the first screen
+  later(t, function(){
+    var s = '<b>What each colour earned this season, on average.</b>';
+    if (nH) s += ' Blue builders: 10 coins each.';
+    if (nK){
+      if (!e.hires) s += ' Brown builders: they were not hired, so 0 coins each.';
+      else if (strong) s += ' Brown builders: 10 coins each.';
+      else if (nK === 1) s += ' The one brown builder ' + (e.caught ? 'was caught and left with 7 coins.' : 'got away with 20 coins.');
+      else if (!e.free) s += ' Brown builders: all ' + nK + ' were caught and left with 7 coins each.';
+      else if (!e.caught) s += ' Brown builders: all ' + nK + ' got away with 20 coins each.';
+      else s += ' Brown builders: ' + e.caught + ' ' + (e.caught === 1 ? 'was' : 'were') + ' caught and left with 7, ' + e.free + ' got away with 20. Shared among the ' + nK + ' of them, that is ' + fmt(e.knaveAvg) + ' coins each.';
+    }
+    line(s);
+  });
+  t += step;
+  // stop: the season has played out
+  later(t, function(){
+    $('todo').textContent = 'The season has played out. Now see who changes colour';
+    $('btn-earn').style.display = '';
+  });
+}
+
+/* Step two: the one colour change and where you stand. Nothing here starts before the press. */
+function seeEarnings(){
+  if (!pending) return;
+  var r = pending, e = r.entry; pending = null;
+  var nH = e.honestBefore, nK = e.knavesBefore, strong = e.hires && !e.runs;
+  $('btn-earn').style.display = 'none';
+  $('todo').textContent = 'One builder looks at what the others earned';
+  var t = 0;
+  t += 300;
+  later(t, function(){
+    if (e.switchTile >= 0){
+      var el = tileEl(e.switchTile), newKind = e.switchFrom === 'honest' ? 'knave' : 'honest';
+      el.classList.add('flip');
+      later(500, function(){ el.classList.remove('idle', 'ran'); el.innerHTML = figure(newKind, 'stand') + '<div class="tag show">now ' + (newKind === 'honest' ? 'blue' : 'brown') + '</div>'; });
+    }
+  });
+  t += 1000;
+  later(t, function(){
+    if (e.switchFrom === 'honest') line('<span class="brown">Brown earned more. One blue builder copies the brown ones and turns brown.</span>', 'turn');
+    else if (e.switchFrom === 'knave') line('Blue earned more. One brown builder copies the blue ones and turns blue.' + (e.regime === 'medium' ? ' The runaways had bad luck with the days this season.' : ''), 'turn');
+    else if (!nK) line('Every builder is blue. There is no other colour to copy, so nobody changes colour.', 'turn');
+    else if (!nH) line('Every builder is brown. There is no other colour to copy, so nobody changes colour.', 'turn');
+    else line('Both colours earned the same. So nobody changes colour.', 'turn');
+  });
+  t += 900;
+  later(t, function(){
+    state = r.state;
+    var last = state.season >= C.SEASONS;
+    $('purse').textContent = last ? e.purseAfterCourt : state.purse;
+    $('housecount').textContent = state.houses;
+    var nB = e.honestAfter, nBr = C.N_BUILDERS - e.honestAfter;
+    line('Season ' + e.season + ' is over. <b>' + (e.houses === 1 ? '1 house was' : e.houses + ' houses were') + ' built this season</b>, which makes ' + state.houses + ' so far. The town now has ' + nOf(nB, 'blue') + ' and ' + nOf(nBr, 'brown') + '. ' + (last ? 'You have ' + coins(e.purseAfterCourt) + ' left.' : 'You have ' + coins(e.purseAfterCourt) + ' left, and the town pays you 4 more: ' + state.purse + '.'), 'stand');
+    $('todo').textContent = last ? 'The sixth season is over. See how you did' : 'Go on to the next season';
+    $('btn-next').textContent = last ? 'See how you did' : 'Next season';
+    $('btn-next').style.display = '';
+    playing = false;
+  });
+}
+
+/* ---------- the verdict ---------- */
+function endGame(){
+  var f = M.verdictFacts(state);
+  // what each kind of court did in this game, counted from the log
+  var K = { low: { n: 0, cost: 0, lost: 0, won: 0 }, medium: { n: 0, cost: 0, lost: 0, won: 0 }, high: { n: 0, cost: 0, lost: 0, won: 0, waste: 0 } };
+  state.log.forEach(function(e){
+    var k = K[e.regime]; k.n++; k.cost += e.cost;
+    if (e.switchFrom === 'honest') k.lost++;
+    if (e.switchFrom === 'knave') k.won++;
+    if (e.regime === 'high') k.waste += e.cost - 8 * C.COST_PER_DAY;
+  });
+  var v = $('verdict');
+  var gap = f.best - f.houses;
+  var head = '<span class="big">' + f.houses + ' house' + (f.houses === 1 ? '' : 's') + '</span><p class="fate">The most that can be built in six seasons is <b>' + f.best + '</b>. ' + (gap === 0 ? 'You built every one of them.' : 'You were ' + gap + ' short.') + '</p>';
+  head += '<p class="fate">You leave a town of <b>' + nOf(f.honestEnd, 'blue') + '</b> and <b class="brown">' + nOf(f.knavesEnd, 'brown') + '</b>. It began with 4 blue and 6 brown.</p>';
+  if (K.medium.n) head += '<p class="fate"><b>A court that sits 3 to 7 days in ten is worse than no court at all.</b> You ran such a court in ' + nSeasons(K.medium.n) + '. It caught some of the runaways, but too few. The owners still hired brown builders, and running off still earned more than building.</p>';
+  else head += '<p class="fate"><b>You never ran a court that sits 3 to 7 days in ten.</b> Good. That is the one court that is worse than no court at all. It catches some of the runaways, but too few. Owners still hire brown builders, running off still earns more than building, and blue builders start to copy the brown ones.</p>';
+  head += '<div class="strip">' + state.log.map(function(e){ return '<div class="st ' + e.regime + '"><div class="stdn">' + nDays(e.days) + '</div><div class="stdays"><div style="height:' + (e.days * 10) + '%"></div></div><div class="sth">' + e.houses + '</div><div class="stmix"><div style="width:' + (e.honestAfter * 10) + '%"></div></div></div>'; }).join('') + '</div>';
+  head += '<p class="small muted" style="margin-top:6px">Your six seasons, from left to right. At the top: how many days the court sat. The big number: the houses built that season. The bar at the bottom: the town after that season, blue builders against brown.</p>';
+  v.innerHTML = head;
+  // what you did, one paragraph for each kind of court the player ran
+  var road = '<h2>What your courts did</h2>';
+  if (K.low.n){
+    road += '<p><b>A court that sits 0, 1 or 2 days in ten: ' + nSeasons(K.low.n) + '.</b> So few runaways are caught that the owners refused to hire brown builders at all. The brown builders earned nothing' + (K.low.won ? ', and <b>' + K.low.won + ' of them turned blue</b>' : '') + '. Only the blue builders built houses' + (K.low.won ? ', but there were more of them each season' : '') + '.' + (K.low.cost ? ' The ' + coins(K.low.cost) + ' you spent on 1 or 2 court days bought nothing: so few days work just like a shut court, which is free.' : ' A shut court costs nothing.') + '</p>';
+  }
+  if (K.medium.n){
+    road += '<p><b>A court that sits 3 to 7 days in ten: ' + nSeasons(K.medium.n) + ', for ' + coins(K.medium.cost) + '.</b> The owners took the gamble and hired the brown builders. The brown builders ran off, and not one of them built a house.';
+    if (K.medium.lost) road += ' On average they earned more than the blue builders, and <b class="brown">' + (K.medium.lost === 1 ? '1 blue builder' : K.medium.lost + ' blue builders') + ' turned brown</b>.';
+    if (K.medium.won) road += (K.medium.lost ? ' In ' + nSeasons(K.medium.won) + ' ' : ' This time ') + 'the runaways had bad luck with the days, more of them were caught than usual, and a brown builder turned blue. That was luck: most of the time such a court turns blue builders brown.';
+    road += ' You paid for a court and got no more houses than with the court shut.</p>';
+  }
+  if (K.high.n){
+    road += '<p><b>A court that sits 8, 9 or 10 days in ten: ' + nSeasons(K.high.n) + ', for ' + coins(K.high.cost) + '.</b> So many runaways are caught that running off no longer earned more than building. Every builder built: ten houses a season. Nobody changed colour, because both colours earned the same.' + (K.high.waste > 0 ? ' Eight days are enough for this. The ' + coins(K.high.waste) + ' you spent on a ninth or tenth day bought nothing.' : '') + '</p>';
+  }
+  road += '<p><b>How ' + f.best + ' houses get built.</b> The court sits exactly 8 days in three of the six seasons, and is shut in the other three. Your purse cannot pay for 8 days more often than that. The three shut seasons cost nothing, and in each of them one brown builder turns blue.</p>';
+  road += '<p><b>With the court shut in all six seasons</b> ' + f.dark.houses + ' houses get built, the town ends with ' + nOf(f.dark.honestEnd, 'blue') + ', and nothing is spent.</p>';
+  $('yourroad').innerHTML = road;
+  $('paper').innerHTML = '<h2>What the paper found</h2>'
+    + '<p>This game is built from a research paper. The paper speaks of honest people and cheats: in the game, the blue builders and the brown builders.</p>'
+    + '<p><b>More law does not always mean more order.</b> A court that catches cheats only some of the time is the worst court of all. People still do business with cheats, cheating still pays, and the cheats earn more than the honest. So honest people turn into cheats.</p>'
+    + '<p>A court that catches almost nobody does better. Nobody does business with a cheat any more. The cheats earn nothing, and one by one they turn honest. This is the paper’s title: <em>More Order with Less Law</em>.</p>'
+    + '<p>A court that catches almost everybody works too, and at once. But it costs the most, and it changes nobody: the cheats stay cheats, and keep their word only while the court is watching.</p>'
+    + '<p>The paper does not say which of these two is better. It says only that the court in the middle is the worst.</p>';
+  var lab = '<h2>What real people did</h2><p>The authors tried this out with 154 students, who played for real money, for nine rounds. In the first three rounds the court caught a runaway 1 time in ten, 5 times in ten or 9 times in ten, depending on the group. In the last six rounds it caught a runaway only 1 time in ten, for every group. In those six rounds, more and more of the hired builders built the house:</p>';
+  lab += '<div class="bars">' + C.LAB_PERFORMANCE_ROUNDS_4_9.map(function(x){ return '<div class="bar" style="height:' + Math.round(x * 100) + '%"><span>' + Math.round(x * 10) + ' in 10</span></div>'; }).join('') + '</div><div class="barlbl">' + C.LAB_PERFORMANCE_ROUNDS_4_9.map(function(x, i){ return '<span>round ' + (i + 4) + '</span>'; }).join('') + '</div>';
+  lab += '<p style="margin-top:10px">Of ' + C.LAB_SWITCHERS.n + ' students in the builder’s place, ' + C.LAB_SWITCHERS.breachToPerform + ' changed from running off to building in those six rounds.</p>';
+  $('lab').innerHTML = lab;
+  $('seedline').textContent = 'Chance picked the day for every case in this game. To play against the same luck again, add ?seed=' + f.seed + ' to the address of this page.';
+  show('end');
+}
+function nSeasons(n){ return n === 1 ? 'one season' : n + ' seasons'; }
+
+/* ---------- wiring ---------- */
+function seedFromUrl(){
+  var m = /[?&]seed=(\d+)/.exec(location.search);
+  return m ? parseInt(m[1], 10) : ((Date.now() % 100000) + 1);
+}
+$('btn-start').addEventListener('click', function(){ startGame(seedFromUrl()); });
+$('btn-again').addEventListener('click', function(){ startGame(((Date.now() % 100000) + 1)); });
+$('btn-open').addEventListener('click', openSeason);
+$('btn-earn').addEventListener('click', seeEarnings);
+$('btn-next').addEventListener('click', function(){ if (state.season >= C.SEASONS) endGame(); else beginSeason(); });
+$('btn-shut').addEventListener('click', function(){ if (!playing) setDays(0); });
+$('btn-full').addEventListener('click', function(){ if (!playing) setDays(Math.floor(state.purse / C.COST_PER_DAY)); });
+$('btn-help-start').addEventListener('click', function(){ openHelp('start'); });
+$('btn-help-play').addEventListener('click', function(){ openHelp('play'); });
+$('btn-help-end').addEventListener('click', function(){ openHelp('end'); });
+$('btn-about-start').addEventListener('click', function(){ openAbout('start'); });
+$('btn-about-end').addEventListener('click', function(){ openAbout('end'); });
+$('btn-help-back').addEventListener('click', function(){ show(returnTo); });
+$('btn-about-back').addEventListener('click', function(){ show(returnTo); });
+drawTown($('start-town'), ['honest', 'knave', 'honest', 'knave', 'honest']);
+show('start');
+window.__game = { get state(){ return state; }, setDays: setDays, open: openSeason, earn: seeEarnings, next: function(){ $('btn-next').click(); } };
+})();
+</script>
+</body>
+</html>
