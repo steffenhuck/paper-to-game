@@ -33,29 +33,26 @@ check('year two (cooks + star): naive plan is 5 and up, the Externality threshol
 check('year two guide is rosier than year one at every street 2..10 (Fig. 17 in the online appendix, as described in Sec. III.B)', [2,3,4,5,6,7,8,9,10].every(function (v) { return g2[v].rate > g1[v].rate; }), '');
 check('year three (club, same lens): rates equal the truth wherever covered', [5,6,7,8,9,10].every(function (v) { return near(g3[v].rate, M.pSuccess(v), 1e-12); }) && !g3[4].has, '');
 check('year three naive plan is 9 and up, the Correlated threshold', M.naiveThreshold(g3) === 9, M.naiveThreshold(g3));
-var h1 = M.printed(M.guide('cooks', 'chef')), h2 = M.printed(M.guide('star', 'chef')), h3 = M.printed(M.guide('club', 'chef'));
-check('handover: the cooks\' guide read through the chef lens is honest for chef 6..10 and empty below', [6,7,8,9,10].every(function (v) { return near(h1[v].rate, M.pSuccess(v), 1e-12); }) && !h1[5].has, '');
-check('handover: the cooks\' guide sends the niece to 9 and up', M.naiveThreshold(h1) === 9, M.naiveThreshold(h1));
-check('handover: the star guide through the chef lens shows 100% at chefs 2..5 and sends the niece to 2 and up', [2,3,4,5].every(function (v) { return near(h2[v].rate, 1, 1e-12); }) && M.naiveThreshold(h2) === 2, M.naiveThreshold(h2));
-check('handover: the club\'s book through the chef lens overstates and sends the niece to 7 and up', [5,6,7,8,9,10].every(function (v) { return h3[v].rate > M.pSuccess(v); }) && M.naiveThreshold(h3) === 7, M.naiveThreshold(h3));
-
-console.log('\n-- the player\'s year and the draw (our construction; checked for sense and shape) --');
-var y = M.runYear(7, 1, 'street');
-check('plan 7 opens 8 sites on each of streets 7..10 = 32', y.opened === 4 * C.SITES_PER_STREET && y.streets[6].open && !y.streets[5].open, y.opened);
-check('money: paid = opened leases, back = 3.4 per lasting', near(y.paid, y.opened, 1e-12) && near(y.back, 3.4 * y.lasted, 1e-12), '');
-check('each site lasts iff its three dice sum to 22+', y.streets.every(function (st) { return st.sites.every(function (x) { return x.lasted === (x.street + x.chef + x.concept >= 22); }); }), '');
-check('expected net per year peaks at plan 9 (the Bayesian plan)', [1,2,3,4,5,6,7,8,10,11].every(function (t) { return M.expectedYear(9) > M.expectedYear(t); }), M.expectedYear(9).toFixed(2));
-var seeds = 2000, floorOk = 0, redraws = 0, meanL = 0, honestRedraw = 0, meanL3 = 0, chefLow = 0;
+console.log('\n-- the hunt (our construction; checked for sense and shape) --');
+check('worth of opening is positive on 9 and 10 only (eq. 1)', [1,2,3,4,5,6,7,8].every(function (s) { return M.evOpen(s) < 0; }) && M.evOpen(9) > 0 && M.evOpen(10) > 0, M.evOpen(8).toFixed(1) + ' / ' + M.evOpen(9).toFixed(1));
+var ks = []; for (var k = 0; k < C.SITES_PER_YEAR; k++) ks.push(M.bestThreshold(k));
+check('with ' + C.SITES_PER_YEAR + ' sites a year the best rule is "9 or 10, else nothing" at every site (optimal stopping)', ks.every(function (t) { return t === 9; }), ks.join(','));
+check('one site in five is a 9 or a 10, as with a fair die', near(M.siteProb(9) + M.siteProb(10), 0.2, 1e-12), '');
+check('the right rule beats every other threshold rule over a year', [1,2,3,4,5,6,7,8,10,11].every(function (t) { return M.ruleValue(9, C.SITES_PER_YEAR) > M.ruleValue(t, C.SITES_PER_YEAR); }), M.ruleValue(9, C.SITES_PER_YEAR).toFixed(1));
+var seeds = 20000, cnt = {}, lastN = {}, drawnNet = 0, moneyOk = true, cap = true;
 for (var seed = 1; seed <= seeds; seed++) {
-  var g = M.newGame(seed); var y1 = M.playYear(g, 7); if (y1.lasted <= y1.promised - C.FLOOR_GAP) floorOk++; if (y1.redraws) redraws++; meanL += y1.lasted;
-  if (y1.chefs.some(function (c) { return c < C.WRITER_T; })) chefLow++;
-  M.playYear(g, 5); var y3 = M.playYear(g, 9); if (y3.redraws) honestRedraw++; meanL3 += y3.lasted;
+  var g = M.newGame(seed);
+  for (var i = 0; i < C.YEARS; i++) { var y = M.startYear(g); while (!y.done) { if (y.sites[y.at] >= 9) M.openSite(g); else M.passSite(g); }
+    y.sites.forEach(function (s) { cnt[s] = (cnt[s] || 0) + 1; });
+    if (y.opened) { var o = y.opened; lastN[o.street] = lastN[o.street] || [0, 0]; lastN[o.street][0]++; if (o.lasted) lastN[o.street][1]++; if (o.lasted !== (o.sum >= 22)) moneyOk = false; }
+    if (g.savings < 0) cap = false; }
+  drawnNet += g.savings - C.SAVINGS_EUR;
 }
-check('floor holds: at plan 7 in year one, lasted falls at least ' + C.FLOOR_GAP + ' short of the promise in every seed', floorOk === seeds, floorOk + '/' + seeds);
-check('floor is rare: redraws in under 5% of seeds', redraws / seeds < 0.05, (100 * redraws / seeds).toFixed(1) + '%');
-check('mean lasted at plan 7 in year one is near the truth (10.4), not the promise (17.6)', near(meanL / seeds, M.expectedLasted(7), 0.5), (meanL / seeds).toFixed(2));
-check('the honest year is never redrawn and its mean lasted matches the truth at plan 9', honestRedraw === 0 && near(meanL3 / seeds, M.expectedLasted(9), 0.4), (meanL3 / seeds).toFixed(2));
-check('the reveal always has something to show: the player\'s chefs include one under 6 in every seed', chefLow === seeds, chefLow + '/' + seeds);
+var tot = 0; for (var kk in cnt) tot += cnt[kk];
+check('sites are drawn by the stated weights (5 to 8 at 0.2 each, 9 and 10 at 0.1 each, none below 5)', [5,6,7,8].every(function (s) { return near(cnt[s] / tot, 0.2, 0.01); }) && near(cnt[9] / tot, 0.1, 0.01) && !cnt[4], (cnt[9] / tot).toFixed(3));
+check('a restaurant lasts iff its three scores reach 22, and savings never go below zero', moneyOk && cap, '');
+check('drawn lasting share on 9 and on 10 is near the truth (0.36, 0.45)', near(lastN[9][1] / lastN[9][0], 0.36, 0.02) && near(lastN[10][1] / lastN[10][0], 0.45, 0.02), (lastN[9][1] / lastN[9][0]).toFixed(3) + ', ' + (lastN[10][1] / lastN[10][0]).toFixed(3));
+check('mean drawn net of the right rule is near its expectation', near(drawnNet / seeds, M.ruleValue(9, C.SITES_PER_YEAR) * C.YEARS, 6), (drawnNet / seeds).toFixed(1) + ' vs ' + (M.ruleValue(9, C.SITES_PER_YEAR) * C.YEARS).toFixed(1));
 var r = M.rng(5), u = 0; for (var i = 0; i < 1000; i++) u += r(); check('rng is uniform-ish (mean of 1000 draws within 0.45..0.55)', u / 1000 > 0.45 && u / 1000 < 0.55, (u / 1000).toFixed(3));
 
 console.log('\n-- the study numbers carried to the verdict (read off Fig. 3) --');

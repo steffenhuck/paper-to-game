@@ -1,17 +1,12 @@
-# The Ones That Opened: note to the author
+# The Ones That Opened: note to the author (second build)
 
-**Look at this first.** Play one game end to end on a phone (`the-ones-that-opened.html`, about four minutes): tap 7 in year one, 5 in year two, 9 in year three, hand the niece the cooks' guide. That is the naive line through the game, and it is what the paper's median subject would do. Then play a second game and give the niece the star's guide: she opens on chefs 2 to 10 and loses most of it, which is the handover the paper never ran, worked out by its own logic. `?seed=17` in the URL fixes the dice so a run can be repeated.
+**Look at this first.** Play once taking the first site whose bar is above the line, and once opening only on a 9 or a 10. `?seed=17` fixes the sites and the dice.
 
-**Where the numbers are.** Every number is in the config block at the top of `mechanism.js`, each tagged with its source in the paper (Section II, Table 1) or marked *invented* or *our choice*. The built page embeds that file verbatim: change a number, run `python3 build.py`, and the calibration (`calibration.js`, 44 checks against Table 1 and the closed form) runs first and refuses the build if the paper's part breaks. The ones most worth a hand: `WRITER_T` (the cooks' threshold; 6 is the Selected equilibrium, 7 the paper's own loosening), `STAR_PROJECTS` (Madame Perrin's weight in the second guide), `CLUB_FLOOR` (how far down the club's book reaches; 5 leaves the honest book with its one hole), `SITES_PER_STREET` (8; fewer makes the draw noisier and the shortfall less visible), `FLOOR_GAP` (the floor on an inflated draw; 0 turns it off).
-
-**What this game claims and what it does not.** The three guides reproduce the paper's Selected, Externality and Correlated scenarios in that order, and the naive reading of each gives the paper's thresholds (6 and 5 and 9; the player's tap of 7 rather than 6 comes from the bar at 6 sitting a hair above the line). The sequence, the Paris world, the money, the floor on the draw, the niece and the verdict sentences are the game's. The About screen says so. The paper's Result A.2 (the Externality guide makes naive readers open more) survives into the game as the second year; its Result B (the naivety index, two dice reducing it, cues not) is in the end screen's paper paragraph only.
+**Where the numbers are.** The config block at the top of `mechanism.js`: `SITES_PER_YEAR` (5; with more than five the best rule at the first site becomes "10 only" and calibration fails), `SITE_WEIGHTS` (how often each street comes up), `SAVINGS_EUR`, `LEASE_EUR`, `PAYBACK`, `WRITER_T`, `STAR_PROJECTS`, `CLUB_FLOOR`. `python3 build.py` runs the calibration and rebuilds.
 
 **Least sure about.**
-- The floor on the draw (`FLOOR_GAP`). Where a guide's promise is inflated, a year is redrawn until it falls at least two restaurants short of the promise, so that the shortfall the paper predicts is visible in every game and not only in expectation. It fires in about 3 percent of seeds, the honest year is never redrawn, and the About screen declares it. It is still a hand on the dice.
-- The money. In the paper the naive agent loses a little; here plan 7/5/9 still comes out about 3.6 leases ahead over three years, because a sensible street still pays. The verdict therefore leads with the plan (rosy, right, careful) and puts money second. If you would rather the naive line lose money, `PAYBACK` at 3.0 does it (about 8 leases down over the three years) and leaves the Bayesian threshold at 9, but the stakes are then not the paper's.
-- Year three for a burned player. The second cold reader, fooled twice, refused the honest book and opened on 10 only, and read column 9 of the honest book as below the line though it is drawn above it. That is the paper's over-caution branch, and the verdict names it, but the screen could do more to keep a burned reader honest with the picture.
-- Small things no screen says: the first restaurant shown with dice is simply the first in street order; the chef dots on the reveal strips are small at phone width; the start screen uses "lease" and "pays back" one screen before they are defined.
-
-**Replay.** `?seed=N` fixes a game; Play again draws a new one. The verdict's "played over and over" money numbers are plan expectations, not draws, so they do not change with the seed.
-
-The game has had the builder's review and two cold reads by fresh agents who had not seen the paper; it has not been played by people.
+- Money is mostly luck. At the paper's stakes the naive line is about even on average and the right line makes about €76,000, against a spread of about ±€250,000. The verdict splits judgement from luck; the score itself cannot tell a good player from a lucky one.
+- A third of right-play years end with no restaurant. A player who plays it right can go three years without opening.
+- The first site screen is long: three rule boxes above the guide, the buttons below the fold on a phone.
+- The verdict is one long screen.
+- No cold read and no human play on this build.

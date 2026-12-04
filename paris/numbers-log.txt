@@ -1,25 +1,15 @@
-line (lease/payback): 0.294   Bayes threshold: 9
-truth Pr(lasts | street):      1:0.00 2:0.01 3:0.03 4:0.06 5:0.10 6:0.15 7:0.21 8:0.28 9:0.36 10:0.45
-guide "cooks" via street lens:  1:0.00 2:0.02 3:0.06 4:0.12 5:0.20 6:0.30 7:0.40 8:0.50 9:0.60 10:0.70   naive plan: 6 and up
-guide "star" via street lens:  1:0.00 2:0.04 3:0.11 4:0.21 5:0.33 6:0.46 7:0.58 8:0.68 9:0.77 10:0.84   naive plan: 5 and up
-guide "club" via street lens:  1:-- 2:-- 3:-- 4:-- 5:0.10 6:0.15 7:0.21 8:0.28 9:0.36 10:0.45   naive plan: 9 and up
-guide "cooks" via chef lens:    1:-- 2:-- 3:-- 4:-- 5:-- 6:0.15 7:0.21 8:0.28 9:0.36 10:0.45   niece opens: 9 and up
-guide "star" via chef lens:    1:-- 2:1.00 3:1.00 4:1.00 5:1.00 6:0.26 7:0.35 8:0.44 9:0.53 10:0.62   niece opens: 2 and up
-guide "club" via chef lens:    1:0.00 2:0.02 3:0.05 4:0.10 5:0.17 6:0.25 7:0.35 8:0.45 9:0.55 10:0.65   niece opens: 7 and up
-
-expected net per year (leases) by plan t:  1:-35.1  2:-27.1  3:-19.4  4:-12.2  5:-5.8  6:-0.6  7:3.4  8:5.6  9:6.0  10:4.2  11:0.0
-
-ways of playing (expected net over three years, then drawn net: mean and sd over 400 seeds; niece expected net)
-  Naive: open wherever the bar is above the line                                           plan 7/5/9  expected    3.6  drawn    3.3 ± 14.8   niece<-club: opens 7+, expected 3.4
-  Loose naive: 6 counts as above the line                                                  plan 6/5/9  expected   -0.4  drawn   -0.6 ± 15.5   niece<-club: opens 7+, expected 3.4
-  Bayesian: 9 and up, ignore every guide                                                   plan 9/9/9  expected   18.1  drawn   16.6 ± 10.5   niece<-cooks: opens 9+, expected 6.0
-  Burned: fooled once, then trusts nothing                                                 plan 7/10/10  expected   11.8  drawn    9.3 ± 9.7   niece<-club: opens 7+, expected 3.4
-  Discounter: knocks a street or two off each guide                                        plan 7/8/9  expected   15.0  drawn   14.5 ± 13.0   niece<-cooks: opens 9+, expected 6.0
-  Always careful: 10 only                                                                  plan 10/10/10  expected   12.7  drawn   10.9 ± 8.1   niece<-cooks: opens 9+, expected 6.0
-  Spreader: opens everywhere                                                               plan 1/1/1  expected -105.4  drawn -105.6 ± 16.4   niece<-star: opens 2+, expected -23.2
-  Thinker: fooled once, reads the star right, trusts the club, gives the niece the cooks   plan 7/9/9  expected   15.4  drawn   15.1 ± 11.8   niece<-cooks: opens 9+, expected 6.0
-  Thinker who gives the niece the star guide                                               plan 7/9/9  expected   15.4  drawn   15.1 ± 11.8   niece<-star: opens 2+, expected -23.2
-
-seeds: year one at plan 7 (the naive read of the cooks' guide): lasted vs promised, and money
-  promised 17.6 of 32; expected lasted 10.4; seeds with lasted at least 3 under the promise: 96%; seeds where the year still made money: 62%
-  year two at plan 5 (the naive read with the star in the guide): promised 29.3 of 48; short by 3+: 100%; lost money: 75%
+worth of opening on a street, thousand euros: 5:-66.0  6:-49.0  7:-28.6  8:-4.8  9:22.4  10:53.0
+value of a year with k sites to come: 1:7.5  2:13.6  3:18.4  4:22.3  5:25.3  6:28.1
+best threshold with k sites still to come after this one: 0:9  1:9  2:9  3:9  4:9
+guide cooks: 1:0.00 2:0.02 3:0.06 4:0.12 5:0.20 6:0.30 7:0.40 8:0.50 9:0.60 10:0.70  naive: 6+
+guide star: 1:0.00 2:0.04 3:0.11 4:0.21 5:0.33 6:0.46 7:0.58 8:0.68 9:0.77 10:0.84  naive: 5+
+guide club: 1:-- 2:-- 3:-- 4:-- 5:0.10 6:0.15 7:0.21 8:0.28 9:0.36 10:0.45  naive: 9+
+Naive: first site whose bar is above the line 7/5/9  expected     5  drawn    -2 ±  250  ahead 60%  behind 40%  opened 2.7
+Loose naive 6/5/9                                    expected    -8  drawn   -15 ±  245  ahead 58%  behind 42%  opened 2.7
+Right: 9 or 10, else nothing 9/9/9                   expected    76  drawn    65 ±  236  ahead 60%  behind 37%  opened 2.0
+Burned: fooled once, then 10 only 7/10/10            expected    45  drawn    38 ±  219  ahead 52%  behind 48%  opened 1.8
+Discounter 7/8/9                                     expected    42  drawn    31 ±  256  ahead 63%  behind 37%  opened 2.6
+10 only 10/10/10                                     expected    65  drawn    57 ±  189  ahead 44%  behind 36%  opened 1.2
+Always opens the first site 1/1/1                    expected   -66  drawn   -75 ±  244  ahead 53%  behind 47%  opened 3.0
+Thinker 7/9/9                                        expected    52  drawn    43 ±  248  ahead 61%  behind 39%  opened 2.3
+Never opens 11/11/11                                 expected     0  drawn     0 ±    0  ahead 0%  behind 0%  opened 0.0

@@ -3,12 +3,12 @@
 // Built from Barron, Huck & Jehiel (2024), "Everyday Econometricians: Selection Neglect and Overoptimism When
 // Learning from Others", AEJ: Microeconomics 16(3), 162-198. https://doi.org/10.1257/mic.20200030
 // Kind: extended. The dice, the threshold rule, the stakes and the feedback scenarios are the paper's (Sec. II, III.A, Table 1);
-// the Paris world, the player's own fates, the sequence of three guides and the handover are the game's.
+// the Paris world, the hunt for one site a year, the player's own restaurant and the sequence of three guides are the game's.
 (function (root) {
   'use strict';
   var CONFIG = {
     // --- the paper's data-generating process (Sec. II, III.A) ---
-    SIDES: 10,            // Sec. II: three fair ten-sided dice; the game calls them street, chef, concept
+    SIDES: 10,            // Sec. II: three fair ten-sided dice; the game calls them street, chef, menu
     SUCCESS_SUM: 22,      // Sec. II: a project succeeds if the three dice sum to 22 or more
     LEASE: 1,             // Fig. 1, high stakes: investing costs €1 (the game's unit: one lease)
     PAYBACK: 3.4,         // Fig. 1, high stakes: a successful project pays €3.40 (3.4 leases)
@@ -19,11 +19,12 @@
     CLUB_FLOOR: 5,        // invented: the street-watchers' club tried streets down to 5 in its early years (Scenario 2 gives honest data wherever covered)
     GUIDE_N: 50,          // Fig. 2: about 50-66 listed projects per attribute value; the guide prints 50 per street
     // --- the game's own world (our choice) ---
-    SITES_PER_STREET: 8,  // our choice: eight sites of each kind of street come up each year (paper: 50 projects per round = 5 per value)
-    FLOOR_GAP: 2,         // our choice, a floor on the draw: where a guide's promise is inflated, the year is redrawn until it falls at least this far short of the promise
+    SITES_PER_YEAR: 5,    // our choice: the agent shows five sites a year, one at a time; with five, "open on 9 or 10, else nothing" is the best rule at every site (checked in calibration.js)
+    SITE_WEIGHTS: [0, 0, 0, 0, 0, 2, 2, 2, 2, 1, 1], // our choice (index = street score): the agent shows streets of 5 to 8 twice as often as a 9 or a 10; one site in five is a 9 or a 10, as with a fair die
+    LEASE_EUR: 100,       // our choice of unit: the paper's cost of 1 is a lease of 100 (thousand euros); a lasting restaurant pays PAYBACK x that
+    SAVINGS_EUR: 300,     // our choice: savings of three leases, so that three tries are always affordable
     YEARS: 3,             // our choice: one year per guide: the cooks' guide, the guide with the star in it, the club's book
     SOURCES: ['cooks', 'star', 'club'],   // Scenario 1, Scenario 3, Scenario 2, in the order the player meets them
-    NIECE_SOURCES: ['cooks', 'star', 'club'], // the handover: the same three guides read through the chef lens
     // --- what the paper found, for the verdict (read off Fig. 3, last five rounds; Table 2 constants) ---
     STUDY: { control: 0.28, selected: 0.36, externality: 0.43, correlated: 0.29 }, // Fig. 3, read off the figure
     STUDY_NAIVE_INDEX: -0.09 // Experiment 2, 3-Dice PastData: mu^n = -0.09 (0 = fully naive, 1 = Bayesian)
@@ -75,70 +76,54 @@
   function naivePlan(g) { var p = [false]; for (var v = 1; v <= N; v++) p.push(!!(g[v].has && g[v].rate > line())); return p; }
   function thresholdPlan(t) { var p = [false]; for (var v = 1; v <= N; v++) p.push(v >= t); return p; }
 
-  // ---------- a year of the player's own restaurants ----------
+  // ---------- the player's hunt: one restaurant a year, one site at a time (the game's own; extended) ----------
   function rng(seed) { // mulberry32
     var a = seed >>> 0;
     return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   }
   function die(r) { return 1 + Math.floor(r() * N); }
-  // Plan: a threshold t (open on every street of score t and up: the paper's threshold strategy, elicited by the strategy method)
-  // or a boolean array by score. lens 'street': the player's dice are (street known, chef drawn, concept drawn); 'chef': the niece's.
-  function runYear(plan, seed, lens) {
-    lens = lens || 'street';
-    var open = typeof plan === 'number' ? thresholdPlan(plan) : plan, t = typeof plan === 'number' ? plan : null;
-    var r = rng(seed), streets = [], opened = 0, lasted = 0, first = null, chefs = [];
-    for (var v = 1; v <= N; v++) {
-      var sites = [];
-      if (open[v]) for (var i = 0; i < CONFIG.SITES_PER_STREET; i++) {
-        var x = die(r), y = die(r), a, b, c;
-        if (lens === 'street') { a = v; b = x; c = y; } else { a = x; b = v; c = y; }
-        var ok = success(a, b, c);
-        var site = { street: a, chef: b, concept: c, sum: a + b + c, lasted: ok };
-        sites.push(site); opened++; if (ok) lasted++; chefs.push(b);
-        if (!first) first = site;
-      }
-      streets.push({ v: v, open: !!open[v], sites: sites, lasted: sites.filter(function (s) { return s.lasted; }).length });
-    }
-    var paid = opened * CONFIG.LEASE, back = lasted * CONFIG.PAYBACK;
-    return { t: t, plan: open, lens: lens, streets: streets, opened: opened, lasted: lasted, closed: opened - lasted, first: first, chefs: chefs,
-      paid: paid, back: back, net: back - paid };
-  }
-  function promised(g, plan) { var open = typeof plan === 'number' ? thresholdPlan(plan) : plan, s = 0; for (var v = 1; v <= N; v++) if (open[v]) s += CONFIG.SITES_PER_STREET * g[v].rate; return s; }
-  function expectedYear(t) { var s = 0; for (var v = t; v <= N; v++) s += CONFIG.SITES_PER_STREET * (CONFIG.PAYBACK * pSuccess(v) - CONFIG.LEASE); return s; }
-  function expectedPlan(plan) { var open = typeof plan === 'number' ? thresholdPlan(plan) : plan, s = 0; for (var v = 1; v <= N; v++) if (open[v]) s += CONFIG.SITES_PER_STREET * (CONFIG.PAYBACK * pSuccess(v) - CONFIG.LEASE); return s; }
-  function expectedLasted(t) { var s = 0; for (var v = t; v <= N; v++) s += CONFIG.SITES_PER_STREET * pSuccess(v); return s; }
-
-  // ---------- the whole game ----------
-  function newGame(seed) { return { seed: seed, years: [], niece: null }; }
+  // What opening on a street of score s is worth on average, in thousand euros (eq. 1 at the paper's stakes, times LEASE_EUR)
+  function evOpen(s) { return CONFIG.LEASE_EUR * (CONFIG.PAYBACK * pSuccess(s) - CONFIG.LEASE); }
+  // The hunt as an optimal-stopping problem: value of a year with k sites still to come, opening at most one, none allowed.
+  function siteProb(v) { var w = CONFIG.SITE_WEIGHTS, t = 0; for (var i = 1; i <= N; i++) t += w[i]; return w[v] / t; }
+  function contValue(k) { var V = 0; for (var j = 0; j < k; j++) { var s = 0; for (var v = 1; v <= N; v++) s += siteProb(v) * Math.max(evOpen(v), V); V = s; } return V; }
+  // The lowest street worth taking when k sites are still to come after this one
+  function bestThreshold(kAfter) { var V = contValue(kAfter); for (var v = 1; v <= N; v++) if (evOpen(v) > V && evOpen(v) > 0) return v; return N + 1; }
+  // Value of the rule "open on the first site of score t or more" over a year of n sites
+  function ruleValue(t, n) { var q = 0, m = 0; for (var v = t; v <= N; v++) { q += siteProb(v); m += siteProb(v) * evOpen(v); } return q ? (1 - Math.pow(1 - q, n)) * m / q : 0; }
+  function yearSites(seed, i) { var r = rng(seed * 7919 + i * 104729 + 3), out = []; for (var k = 0; k < CONFIG.SITES_PER_YEAR; k++) { var u = r(), c = 0, pick = N; for (var v = 1; v <= N; v++) { c += siteProb(v); if (u < c) { pick = v; break; } } out.push(pick); } return out; }
+  function siteDice(seed, i, k) { var r = rng(seed * 7919 + i * 104729 + (k + 1) * 1009 + 17); return { chef: die(r), concept: die(r) }; }
+  function newGame(seed) { return { seed: seed, years: [], savings: CONFIG.SAVINGS_EUR }; }
   function yearGuide(i) { return printed(guide(CONFIG.SOURCES[i], 'street')); }
-  function playYear(game, t) {
-    var i = game.years.length, g = yearGuide(i), prom = promised(g, t), inflated = prom > expectedLasted(t) + CONFIG.FLOOR_GAP, y, k = 0;
-    do { y = runYear(t, game.seed * 7919 + i * 104729 + k * 31, 'street'); k++; } // the floor: a redraw only where the guide overpromises, never where it is honest
-    while (inflated && y.lasted > prom - CONFIG.FLOOR_GAP && k < 40);
-    y.source = CONFIG.SOURCES[i]; y.guide = g; y.promised = prom; y.naiveT = naiveThreshold(g); y.redraws = k - 1;
+  function startYear(game) {
+    var i = game.years.length, y = { i: i, source: CONFIG.SOURCES[i], guide: yearGuide(i), sites: yearSites(game.seed, i), at: 0, passed: [], opened: null, done: false, before: game.savings };
     game.years.push(y); return y;
   }
-  function nieceGuide(source) { return printed(guide(source, 'chef')); }
-  function playNiece(game, source) {
-    var g = nieceGuide(source), p = naivePlan(g);
-    var y = runYear(p, game.seed * 7919 + 999983, 'chef');
-    y.source = source; y.guide = g; y.promised = promised(g, p); y.naiveT = naiveThreshold(g);
-    game.niece = y; return y;
+  function passSite(game) {
+    var y = game.years[game.years.length - 1]; if (y.done) return y;
+    y.passed.push(y.sites[y.at]); y.at++; if (y.at >= y.sites.length) { y.done = true; y.after = game.savings; }
+    return y;
+  }
+  function openSite(game) {
+    var y = game.years[game.years.length - 1]; if (y.done) return y;
+    var s = y.sites[y.at], d = siteDice(game.seed, y.i, y.at), ok = success(s, d.chef, d.concept);
+    game.savings -= CONFIG.LEASE_EUR; if (ok) game.savings += CONFIG.LEASE_EUR * CONFIG.PAYBACK;
+    y.opened = { street: s, chef: d.chef, concept: d.concept, sum: s + d.chef + d.concept, lasted: ok, siteNo: y.at + 1 };
+    y.done = true; y.after = game.savings; return y;
   }
   // The verdict's facts. Words are the interface's, from these codes.
   function verdict(game) {
-    var bt = bayesThreshold(), ys = game.years, codes = ys.map(function (y) {
-      if (y.t < bt) return 'rosy'; if (y.t === bt) return 'right'; return 'careful';
+    var bt = bayesThreshold(), ys = game.years;
+    var codes = ys.map(function (y) {
+      if (y.opened) return y.opened.street < bt ? 'rosy' : 'right';
+      return y.sites.some(function (s) { return s >= bt; }) ? 'careful' : 'none';
     });
-    var paid = 0, back = 0, lasted = 0, opened = 0;
-    ys.forEach(function (y) { paid += y.paid; back += y.back; lasted += y.lasted; opened += y.opened; });
-    var best = expectedYear(bt) * ys.length, mine = ys.reduce(function (s, y) { return s + expectedYear(y.t); }, 0);
-    var truth = []; for (var v = 1; v <= N; v++) truth.push({ v: v, rate: pSuccess(v), above: pSuccess(v) * CONFIG.PAYBACK > CONFIG.LEASE });
-    var nieceBest = 'cooks', nieceCode = game.niece ? (game.niece.source === nieceBest ? 'right' : (game.niece.source === 'star' ? 'star' : 'club')) : null;
+    var mine = 0, opened = 0, lasted = 0;
+    ys.forEach(function (y) { if (y.opened) { mine += evOpen(y.opened.street); opened++; if (y.opened.lasted) lasted++; } });
+    var net = game.savings - CONFIG.SAVINGS_EUR;
     var naiveT = CONFIG.SOURCES.map(function (s) { return naiveThreshold(printed(guide(s, 'street'))); });
-    return { codes: codes, bayesT: bt, naiveT: naiveT, paid: paid, back: back, net: back - paid, lasted: lasted, opened: opened,
-      expectedMine: mine, expectedBest: best, truth: truth, niece: nieceCode, nieceBest: nieceBest,
-      likeStudy: codes[0] === 'rosy' }; // the study's average participant was fooled in year one's scenario (Result A.1, B.1)
+    return { codes: codes, bayesT: bt, naiveT: naiveT, net: net, opened: opened, lasted: lasted, expectedMine: mine,
+      expectedBest: ruleValue(bt, CONFIG.SITES_PER_YEAR) * ys.length, luck: net - mine };
   }
 
   // ---------- the paper's equilibria, for calibration (Sec. II.C, Table 1, online Appendix A) ----------
@@ -162,9 +147,9 @@
   }
 
   var M = { CONFIG: CONFIG, success: success, pSuccess: pSuccess, line: line, bayesThreshold: bayesThreshold, propensity: propensity,
-    guide: guide, printed: printed, naiveThreshold: naiveThreshold, naivePlan: naivePlan, thresholdPlan: thresholdPlan, rng: rng, runYear: runYear, promised: promised,
-    expectedYear: expectedYear, expectedPlan: expectedPlan, expectedLasted: expectedLasted, newGame: newGame, yearGuide: yearGuide, playYear: playYear,
-    nieceGuide: nieceGuide, playNiece: playNiece, verdict: verdict, scenarioRates: scenarioRates, bestResponse: bestResponse,
+    guide: guide, printed: printed, naiveThreshold: naiveThreshold, naivePlan: naivePlan, thresholdPlan: thresholdPlan, rng: rng,
+    siteProb: siteProb, evOpen: evOpen, contValue: contValue, bestThreshold: bestThreshold, ruleValue: ruleValue, yearSites: yearSites, siteDice: siteDice,
+    newGame: newGame, yearGuide: yearGuide, startYear: startYear, passSite: passSite, openSite: openSite, verdict: verdict, scenarioRates: scenarioRates, bestResponse: bestResponse,
     fixedPoints: fixedPoints, mixedIndifference: mixedIndifference };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.MECH = M;
 })(typeof window !== 'undefined' ? window : this);
