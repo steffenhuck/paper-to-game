@@ -45,40 +45,40 @@ a { color: var(--red); }
 /* play screen */
 .strip { display: flex; justify-content: space-between; font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 14px; color: var(--cream); padding: 10px 14px 0; }
 .strip .count { color: var(--gold); }
-.todo { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 1px; text-transform: uppercase; color: var(--cream); text-align: center; padding: 6px 14px 4px; }
+.todo { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--cream); text-align: center; padding: 6px 14px 4px; }
 .todo small { display: block; font-family: 'Spectral', serif; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 15px; color: #e8d9bd; margin-top: 2px; }
-.stage { position: relative; margin: 6px 10px 0; height: 206px; background: radial-gradient(ellipse 60% 70% at 50% 100%, #5a2a3e 0%, var(--plum2) 55%, var(--plum) 100%); border: 3px solid var(--gold); overflow: hidden; }
+.stage { position: relative; margin: 4px 10px 0; height: 176px; background: radial-gradient(ellipse 60% 70% at 50% 100%, #5a2a3e 0%, var(--plum2) 55%, var(--plum) 100%); border: 3px solid var(--gold); overflow: hidden; }
 .curtain { position: absolute; top: 0; bottom: 0; width: 26px; background: repeating-linear-gradient(90deg, #8e0f17 0 6px, #b5121b 6px 13px); }
 .curtain.l { left: 0; } .curtain.r { right: 0; }
 .spot { position: absolute; left: 92px; bottom: -10px; width: 190px; height: 70px; margin-left: -95px; background: radial-gradient(ellipse at center, rgba(244,232,201,0.55), rgba(244,232,201,0) 70%); }
 .beam { position: absolute; left: 92px; top: -40px; width: 160px; height: 300px; margin-left: -80px; background: linear-gradient(180deg, rgba(244,232,201,0.22), rgba(244,232,201,0.02)); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); }
-.figure { position: absolute; left: 34px; bottom: 0; width: 116px; height: 158px; }
+.figure { position: absolute; left: 34px; bottom: 0; width: 116px; height: 140px; }
 .tag { position: absolute; left: 50%; top: 7px; transform: translateX(-50%); font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); white-space: nowrap; background: rgba(26,18,16,0.55); padding: 2px 8px; }
-.bubbles { position: absolute; left: 158px; right: 32px; top: 14px; }
-.bubble { background: var(--cream); color: var(--ink); border: 2px solid var(--ink); padding: 5px 9px; margin: 0 0 6px; font-size: 15px; line-height: 1.25; position: relative; animation: pop .28s ease-out; box-shadow: 2px 2px 0 var(--ink); }
+.bubbles { position: absolute; left: 158px; right: 32px; top: 8px; }
+.bubble { background: var(--cream); color: var(--ink); border: 2px solid var(--ink); padding: 4px 9px; margin: 0 0 5px; font-size: 15px; line-height: 1.25; position: relative; animation: pop .28s ease-out; box-shadow: 2px 2px 0 var(--ink); }
 .bubble:not(.empty):before { content: ''; position: absolute; left: -12px; top: 10px; border: 7px solid transparent; border-right: 12px solid var(--ink); border-left: 0; }
 .bubble:not(.empty):after { content: ''; position: absolute; left: -7px; top: 12px; border: 5px solid transparent; border-right: 9px solid var(--cream); border-left: 0; }
 .bubble b { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; font-size: 14px; color: var(--red); display: block; }
 .bubble.empty { background: transparent; border: 2px dashed rgba(244,232,201,0.4); color: rgba(244,232,201,0.6); box-shadow: none; animation: none; font-style: italic; }
 @keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .deck { margin: 8px 10px 0; background: var(--cream); border: 3px solid var(--ink); padding: 8px 8px 10px; }
-.deck .why { font-size: 14px; margin: 0 0 6px; color: var(--ink); }
-.tabrow { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
-.tabrow .lbl { font-family: 'Spectral', serif; font-style: italic; font-size: 15px; white-space: nowrap; }
-.tabs { display: flex; gap: 2px; flex: 1; }
-.tabs button { font-size: 13px; letter-spacing: 0.5px; padding: 6px 2px; min-height: 40px; box-shadow: none; border: 0; background: transparent; color: var(--dim); font-weight: 500; }
-.tabs button.on { color: var(--red); font-weight: 700; border-bottom: 3px solid var(--red); }
-.tabs button.banned { text-decoration: line-through; opacity: 0.5; }
-.tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.task { text-align: left; padding: 7px 8px; font-size: 15px; letter-spacing: 0.5px; min-height: 48px; box-shadow: none; border-width: 2px; display: flex; flex-direction: column; justify-content: center; }
+.deck .head { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 2px; color: var(--red); }
+.deck .why { font-size: 14.5px; margin: 0 0 7px; color: var(--ink); }
+.tabrow { margin-bottom: 7px; }
+.tabrow .lbl { display: block; font-family: 'Spectral', serif; font-style: italic; font-size: 14.5px; margin-bottom: 3px; }
+.tabs { display: flex; gap: 5px; }
+.tabs button { flex: 1 1 0; font-size: 13px; letter-spacing: 0.5px; padding: 6px 3px; min-height: 40px; box-shadow: none; border: 2px solid var(--ink); background: var(--cream); color: var(--ink); font-weight: 500; line-height: 1.1; }
+.tabs button.on { background: var(--red); color: var(--cream); font-weight: 700; }
+.tasks { display: flex; flex-direction: column; gap: 5px; }
+.task { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; padding: 5px 9px; min-height: 40px; box-shadow: none; border-width: 2px; font-family: 'Spectral', serif; font-weight: 600; font-size: 16px; letter-spacing: 0; text-transform: none; line-height: 1.2; }
 .task.asked { background: #e2d4b2; color: var(--dim); opacity: 1 !important; }
-.task .mini { display: block; margin-top: 4px; }
-.mini .row { display: flex; height: 9px; margin-top: 2px; }
+.task .askedtag { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+.task .mini { display: block; flex: 0 0 84px; }
+.mini .row { display: flex; height: 8px; margin: 2px 0; outline: 1px solid rgba(26,18,16,0.25); }
 .mini .row span { display: block; height: 100%; }
-.mini .row.h { outline: 1px solid rgba(26,18,16,0.25); } .mini .row.w { outline: 1px solid rgba(26,18,16,0.25); }
 .seg-me { background: var(--me); } .seg-both { background: var(--both); } .seg-partner { background: var(--partner); }
-.key { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; display: flex; gap: 10px; align-items: center; margin: 6px 0 0; color: var(--ink); flex-wrap: wrap; }
-.key i { display: inline-block; width: 12px; height: 12px; margin-right: 3px; vertical-align: -1px; }
+.key { font-family: 'Spectral', serif; font-size: 13.5px; line-height: 1.3; display: block; align-items: center; margin: 6px 0 0; color: var(--ink); flex-wrap: wrap; }
+.key i { display: inline-block; width: 12px; height: 12px; margin: 0 3px 0 0; vertical-align: -1px; }
 .declare { display: flex; gap: 8px; margin-top: 6px; }
 .declare button { font-family: 'Rye', serif; font-weight: 400; font-size: 24px; letter-spacing: 1px; padding: 14px 6px; min-height: 64px; }
 .banline { font-size: 14px; color: var(--red); margin: 6px 0 0; font-style: italic; }
@@ -97,7 +97,9 @@ a { color: var(--red); }
 .pointed { text-align: center; font-style: italic; margin: 0 0 8px; }
 .qrow { border-top: 2px solid var(--ink); padding: 8px 0 6px; }
 .qrow .qh { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; }
-.qrow .qh span { color: var(--red); }
+.qrow .qh { text-transform: none; letter-spacing: 0; font-family: 'Spectral', serif; font-weight: 600; font-size: 16px; }
+.qrow .qs { font-size: 15px; margin: 1px 0 0; }
+.qrow .qs b { color: var(--red); }
 .bars { margin-top: 4px; }
 .barline { display: grid; grid-template-columns: 64px 1fr 74px; align-items: center; gap: 6px; margin: 3px 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; }
 .bar { display: flex; height: 22px; outline: 2px solid var(--ink); }
@@ -118,7 +120,7 @@ a { color: var(--red); }
 .help p, .help li, .about p, .about li { font-size: 16px; }
 .qbtn { position: absolute; right: 12px; top: 10px; width: 34px; height: 34px; min-height: 34px; padding: 0; font-size: 20px; border-width: 2px; box-shadow: none; background: var(--gold); border-radius: 50%; }
 .strip { position: relative; padding-right: 56px; }
-@media (max-height: 640px) { .stage { height: 190px; } .figure { height: 140px; } }
+
 </style>
 </head>
 <body>
@@ -130,7 +132,7 @@ a { color: var(--red); }
     <h1>The Mind Reader</h1>
     <div class="ornament">From a survey of German homes</div>
     <hr class="rule">
-    <p class="acts"><b>One.</b> A stranger steps into the light and hands you a sealed card: how the planning is split in their home.<br><b>Two.</b> You ask three questions. Who plans the meals? Who picks the gifts? They answer: me, both of us, or my partner.<br><b>Three.</b> You say: husband, or wife. The card turns.</p>
+    <p class="acts"><b>One.</b> A stranger steps into the light and hands you a sealed card: how the planning is split in their home.<br><b>Two.</b> You ask the stranger three questions. Who plans the meals? Who picks the gifts? The stranger answers each one: “I do”, “both of us”, or “my partner does”.<br><b>Three.</b> You say what the stranger is: a husband, or a wife. The card turns.</p>
     <p class="aim">Tell the husband from the wife by asking who plans what at home.</p>
     <p style="text-align:center;font-size:15px">Eight cards. Every card is dealt from what real husbands and wives in Germany told a survey in 2023. The crowd is watching.</p>
     <button class="big" id="begin">Begin the act</button>
@@ -155,14 +157,15 @@ a { color: var(--red); }
     <div class="bubbles" id="bubbles"></div>
   </div>
   <div class="deck" id="deck">
-    <p class="why" id="why">You get three answers and nothing else. Pick the questions you think split husbands from wives.</p>
-    <div class="tabrow"><span class="lbl">Kinds:</span><div class="tabs" id="tabs"></div></div>
+    <p class="head" id="deckhead">Questions you can ask the stranger</p>
+    <p class="why" id="why"></p>
+    <div class="tabrow"><span class="lbl" id="kindslbl">Kinds of question. Tap a kind to see its questions:</span><div class="tabs" id="tabs"></div></div>
     <div class="tasks" id="tasks"></div>
-    <div class="key" id="key"><span><i class="seg-me"></i>me</span><span><i class="seg-both"></i>both of us</span><span><i class="seg-partner"></i>my partner</span></div>
+    <div class="key" id="key">The small bars: how husbands (upper bar) and wives (lower bar) answered that question in the survey. <span style="white-space:nowrap"><i class="seg-me"></i>“I do”</span> &nbsp;<span style="white-space:nowrap"><i class="seg-both"></i>“both of us”</span> &nbsp;<span style="white-space:nowrap"><i class="seg-partner"></i>“my partner does”</span></div>
     <p class="banline" id="banline" style="display:none"></p>
   </div>
   <div class="deck" id="declarebox" style="display:none">
-    <p class="why">Three answers are in. Who is in the light? Say it, and the card turns.</p>
+    <p class="why" style="font-size:16px">The stranger has given three answers. Is the stranger a husband or a wife? Tap one, and the card turns.</p>
     <div class="declare"><button id="sayHusband">Husband</button><button id="sayWife">Wife</button></div>
   </div>
 </section>
@@ -201,17 +204,17 @@ a { color: var(--red); }
     <p style="text-align:center;font-size:17px"><b>The trick:</b> about the same kind of home, a wife says the planning is hers, and a husband says it is shared.</p>
     <p id="against" style="text-align:center;font-size:15px"></p>
     <hr class="rule">
-    <h3>What gave them away</h3>
+    <h3>What gave the strangers away</h3>
     <p class="dim" style="margin-top:0">The questions you asked, how many times, and what each is worth alone: out of 10 cards, how many one answer to it reads right. 9 or 8 in 10 cuts clean; 7 helps; 6 helps a little; 5 tells nothing, the same as a coin.</p>
     <ul class="lean" id="lean"></ul>
     <p id="neverasked"></p>
     <hr class="rule">
     <h3>What the survey found</h3>
     <div class="found" id="found">
-      <p><b>Ask a wife</b> who plans things at home and she mostly says: <b>me</b>. <b>Ask a husband</b> about the same kind of home and he mostly says: <b>both of us</b>. That is the trick. It works because the two halves of German couples describe the planning differently.</p>
-      <p><b>Gifts, birthdays and everything about the children</b> are hers by both accounts: husbands say "my partner", wives say "me". Those questions cut cleanest.</p>
-      <p><b>Bills, repairs and big purchases</b> tell nothing, because each side says "me" about as often as the other. <b>Tradespeople</b> flip: there, "me" is the husband's line.</p>
-      <p><b>And the trick does not get easier when she works more.</b> Wives who work more hours than their husbands still say the planning is theirs. Children push a wife's "me" up and leave a husband's answers where they were. Only one thing moves both: people who believe in sharing report more of it.</p>
+      <p><b>Ask a wife</b> who plans things at home and she mostly says: <b>“I do”</b>. <b>Ask a husband</b> about the same kind of home and he mostly says: <b>“both of us”</b>. That is the trick. It works because the two halves of German couples describe the planning differently.</p>
+      <p><b>Gifts, birthdays and everything about the children</b> are hers by both accounts: a husband says “my partner does”, a wife says “I do”. Those questions cut cleanest.</p>
+      <p><b>Bills, repairs and big purchases</b> tell nothing, because husbands and wives say “I do” about equally often. <b>Tradespeople</b> flip: there, “I do” is what a husband says.</p>
+      <p><b>And the trick does not get easier when she works more.</b> Wives who work more hours than their husbands still say the planning is theirs. Children at home push a wife's “I do” up and leave a husband's answers where they were. Only one thing moves both: people who believe in sharing report more of it.</p>
     </div>
     <hr class="rule">
     <div class="two"><button id="again">Another deck</button><button id="replay">Replay this deck</button></div>
@@ -227,9 +230,9 @@ a { color: var(--red); }
     <h2>How to play</h2>
     <p class="aim">Tell the husband from the wife by asking who plans what at home.</p>
     <p><b>The card.</b> A stranger steps into the light. You know nothing about them. You do not know whether it is a husband or a wife; that is what you have to find out.</p>
-    <p><b>Ask.</b> The questions come in kinds: Every day, Leisure, Now and then. If the stranger has children at home, the game says so, and there is a fourth kind, The children. Children at home change nothing else in this game. Tap a kind to see its questions, then tap a question: who plans the meals, who picks the gifts, and so on. The stranger answers in a bubble: <b>Me</b>, <b>Both of us</b>, or <b>My partner</b>. You get three questions per card, no more.</p>
-    <p><b>Say.</b> After three answers, tap <b>Husband</b> or <b>Wife</b>. The card turns and shows who it was.</p>
-    <p><b>Learn.</b> The turned card shows, for each question you asked, how husbands and wives in the survey answered it: two bars, husbands above, wives below, red for "me", gold for "both of us", grey for "my partner". The deck keeps those bars on every question you have already seen, so you can read them before your next pick.</p>
+    <p><b>Ask.</b> Under the stage is the list of questions you can ask the stranger, such as “Who plans the meals?”. The questions come in kinds: Every day, Leisure, Now and then. Tap a kind to see its questions, then tap a question to ask it. If the stranger has children at home, the game says so, and there is a fourth kind, The children. Children at home change nothing else in this game. The stranger answers in a speech bubble: <b>“I do.”</b>, <b>“Both of us.”</b>, or <b>“My partner does.”</b> You may ask three questions per card, no more.</p>
+    <p><b>Say.</b> After three answers, tap <b>Husband</b> or <b>Wife</b>. The card turns and shows what the stranger was.</p>
+    <p><b>Learn.</b> The turned card shows, for each question you asked, how husbands and wives in the survey answered it: two bars, husbands in the upper bar, wives in the lower bar. Red is the share who said “I do”, gold the share who said “both of us”, grey the share who said “my partner does”. The list of questions keeps those two bars beside every question you have already asked, so you can read them before you pick your next question.</p>
     <p><b>Two acts.</b> Four cards with any question. Then a heckler bans the kinds Leisure and The children. For the last four cards you may ask only from Every day and Now and then.</p>
     <p><b>The verdict.</b> How many cards you read right, against what the sharpest three questions would read and what a coin would.</p>
     <button id="helpback">Back</button>
@@ -468,7 +471,8 @@ a { color: var(--red); }
   var g = null, tab = 'daily', from = 'start';
   function $(id) { return document.getElementById(id); }
   function show(id) { document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); }); window.scrollTo(0, 0); }
-  function say(a) { return a === 'me' ? 'Me.' : a === 'both' ? 'Both of us.' : 'My partner.'; }
+  function say(a) { return a === 'me' ? 'I do.' : a === 'both' ? 'Both of us.' : 'My partner does.'; }
+  function sayq(a) { return a === 'me' ? '“I do”' : a === 'both' ? '“both of us”' : '“my partner does”'; }
   function tenths(p) { var n = Math.round(p * 100); return n === 0 ? 'almost none' : n + ' in 100'; }
   function seedFromHash() { var m = /deck=(\d+)/.exec(location.hash); return m ? parseInt(m[1], 10) : 0; }
   var revealed = {};   // task id -> true once its bars have been shown on a turned card
@@ -492,15 +496,15 @@ a { color: var(--red); }
     $('count').textContent = countLine();
     // bubbles
     var b = '';
-    g.asked.forEach(function (qa) { var t = M.taskById(qa.task); b += '<div class="bubble"><b>' + t.label + '?</b>' + say(qa.answer) + '</div>'; });
+    g.asked.forEach(function (qa) { var t = M.taskById(qa.task); b += '<div class="bubble"><b>' + t.label + '?</b>“' + say(qa.answer) + '”</div>'; });
     for (var i = g.asked.length; i < a.questions; i++) b += '<div class="bubble empty">answer ' + (i + 1) + '</div>';
     $('bubbles').innerHTML = b;
     if (left > 0) {
-      $('todo').innerHTML = 'Ask a question (' + (g.asked.length + 1) + ' of ' + a.questions + ')<small id="todosmall">' + (g.asked.length === 0 ? 'Tap a question below. The stranger answers in the light.' : left === 1 ? 'One more. Then you say who it is.' : 'The answer is in the bubble. Ask again.') + '</small>';
+      $('todo').innerHTML = 'Ask the stranger: question ' + (g.asked.length + 1) + ' of ' + a.questions + '<small id="todosmall">' + (g.asked.length === 0 ? 'Tap a question in the list below the stage.' : left === 1 ? 'The answers are in the speech bubbles. Tap one more question.' : 'The answer is in the speech bubble. Tap another question.') + '</small>';
       $('deck').style.display = ''; $('declarebox').style.display = 'none';
       renderDeck();
     } else {
-      $('todo').innerHTML = 'Say who it is<small id="todosmall">Three answers. Read them, then tap Husband or Wife.</small>';
+      $('todo').innerHTML = 'Husband or wife?<small id="todosmall">Read the stranger\'s three answers in the speech bubbles. Then tap Husband or Wife below.</small>';
       $('deck').style.display = 'none'; $('declarebox').style.display = '';
     }
   }
@@ -515,28 +519,28 @@ a { color: var(--red); }
     $('tasks').innerHTML = tasks.map(function (t) {
       var asked = g.asked.some(function (qa) { return qa.task === t.id; });
       var can = allowed.indexOf(t.id) >= 0;
-      return '<button class="task' + (asked ? ' asked' : '') + '" data-task="' + t.id + '"' + (can ? '' : ' disabled') + '>' + t.label + (asked ? ' · asked' : '') + (revealed[t.id] ? miniBars(t) : '') + '</button>';
+      return '<button class="task' + (asked ? ' asked' : '') + '" data-task="' + t.id + '"' + (can ? '' : ' disabled') + '><span>' + t.q + '</span>' + (asked ? '<span class="askedtag">asked</span>' : revealed[t.id] ? miniBars(t) : '') + '</button>';
     }).join('');
     var anyRevealed = Object.keys(revealed).length > 0;
-    $('key').style.display = anyRevealed ? '' : 'none';
+    $('key').style.display = anyRevealed && tasks.some(function (t) { return revealed[t.id]; }) ? '' : 'none';
     $('banline').style.display = 'none';
-    var banned = a.groups.indexOf('children') < 0, kinds;
-    if (banned) kinds = 'In this act the heckler allows only two kinds of question: ' + a.groups.map(function (k) { return C.groups[k]; }).join(', and ') + '.';
-    else if (c.parent) kinds = 'This stranger has children at home. So on this card there is a fourth kind of question: The children.';
-    else kinds = 'This stranger has no children at home. So on this card there are no questions about children.';
-    $('why').textContent = 'You may ask three questions. ' + kinds + (anyRevealed ? ' A question you have asked before carries two small bars: how husbands (above) and wives (below) in the survey answered it.' : ' Pick the questions you think split husbands from wives.');
+    var left = M.questionsLeft(g), banned = a.groups.indexOf('children') < 0, note;
+    if (banned) note = ' In this act the heckler allows only two kinds of question.';
+    else if (c.parent) note = ' This stranger has children at home, so there is a fourth kind of question: The children.';
+    else note = ' This stranger has no children at home, so there are no questions about children.';
+    $('why').textContent = 'You may ask ' + (left === 3 ? 'three questions' : left === 2 ? 'two more questions' : 'one more question') + '.' + note;
   }
   $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; tab = b.getAttribute('data-tab'); renderDeck(); });
   $('tasks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; if (M.ask(g, b.getAttribute('data-task'))) renderPlay(); });
 
   function pointed(odds) {
-    if (odds >= 9) return 'Your three answers pointed hard at a wife.';
-    if (odds >= 3) return 'Your three answers pointed to a wife.';
-    if (odds > 1.2) return 'Your three answers leaned to a wife, no more.';
-    if (odds <= 1 / 9) return 'Your three answers pointed hard at a husband.';
-    if (odds <= 1 / 3) return 'Your three answers pointed to a husband.';
-    if (odds < 1 / 1.2) return 'Your three answers leaned to a husband, no more.';
-    return 'Your three answers pointed nowhere.';
+    if (odds >= 9) return 'The stranger\'s three answers pointed hard at a wife.';
+    if (odds >= 3) return 'The stranger\'s three answers pointed to a wife.';
+    if (odds > 1.2) return 'The stranger\'s three answers leaned to a wife, no more.';
+    if (odds <= 1 / 9) return 'The stranger\'s three answers pointed hard at a husband.';
+    if (odds <= 1 / 3) return 'The stranger\'s three answers pointed to a husband.';
+    if (odds < 1 / 1.2) return 'The stranger\'s three answers leaned to a husband, no more.';
+    return 'The stranger\'s three answers pointed nowhere.';
   }
   function barPair(t, answer) {
     var k = M.ANSWERS.indexOf(answer);
@@ -549,31 +553,31 @@ a { color: var(--red); }
     return '<div class="bars">' + bar('husband', 'Husbands') + bar('wife', 'Wives') + '</div>';
   }
   function readLine(t, answer) {
-    var r = M.ratio(t, answer);
+    var r = M.ratio(t, answer), a = sayq(answer);
     var who = r > 1 ? 'wife' : 'husband', s = r > 1 ? r : 1 / r;
     var pl = who === 'wife' ? 'Wives' : 'Husbands', other = who === 'wife' ? 'husbands' : 'wives';
-    if (s < 1.25) return 'Husbands and wives say this about equally. This answer pointed nowhere.';
-    if (s < 2) return pl + ' say this a bit more often than ' + other + '. It leaned to a ' + who + '.';
-    if (s < 5) return pl + ' say this clearly more often than ' + other + '. It pointed to a ' + who + '.';
-    return pl + ' say this far more often than ' + other + '. It pointed hard at a ' + who + '.';
+    if (s < 1.25) return 'To this question, husbands and wives say ' + a + ' about equally often. So this answer pointed nowhere.';
+    if (s < 2) return 'To this question, ' + pl.toLowerCase() + ' say ' + a + ' a bit more often than ' + other + '. So this answer leaned to a ' + who + '.';
+    if (s < 5) return 'To this question, ' + pl.toLowerCase() + ' say ' + a + ' clearly more often than ' + other + '. So this answer pointed to a ' + who + '.';
+    return 'To this question, ' + pl.toLowerCase() + ' say ' + a + ' far more often than ' + other + '. So this answer pointed hard at a ' + who + '.';
   }
   function declare(call) {
     var r = M.declare(g, call); if (!r) return;
     var c = M.card(g);
     $('where2').textContent = where(c); $('count2').textContent = countLine();
     var h = '<div class="stamp">A ' + r.truth + '</div>';
-    h += '<p class="said' + (r.right ? '' : ' wrong') + '">You said ' + call + '. ' + (r.right ? 'Right.' : 'Wrong.') + '</p>';
+    h += '<p class="said' + (r.right ? '' : ' wrong') + '">The stranger was a ' + r.truth + '. You said ' + call + '. ' + (r.right ? 'You were right.' : 'You were wrong.') + '</p>';
     var dir = r.odds > 1.2 ? 'wife' : r.odds < 1 / 1.2 ? 'husband' : null;
-    h += '<p class="pointed">' + pointed(r.odds) + (dir && dir !== r.truth ? ' But the stranger was a ' + r.truth + '. This ' + r.truth + ' answered the way ' + (r.truth === 'wife' ? 'husbands' : 'wives') + ' more often do. That can happen: three answers make one side more likely, never certain.' : '') + '</p>';
-    h += '<p class="dim" style="margin:0 0 4px">Below, for each question you asked: how the survey answered it. Red is me, gold is both of us, grey is my partner. The bright piece is the answer you heard. The number beside it says how many out of 100 husbands, or out of 100 wives, gave that answer.</p>';
+    h += '<p class="pointed">' + pointed(r.odds) + (dir && dir !== r.truth ? ' But the stranger was a ' + r.truth + ', and this ' + r.truth + ' answered the way ' + (r.truth === 'wife' ? 'husbands' : 'wives') + ' more often do. That can happen. Three answers make a husband or a wife more likely. They never make it certain.' : '') + '</p>';
+    h += '<p class="dim" style="margin:0 0 4px">Below, for each question you asked the stranger: how husbands and how wives in the survey answered that question. Red is the share who said “I do”. Gold is the share who said “both of us”. Grey is the share who said “my partner does”. The bright piece is the answer the stranger gave you. The number beside it says how many out of 100 husbands, or out of 100 wives, gave that same answer.</p>';
     r.asked.forEach(function (qa) {
       var t = M.taskById(qa.task); revealed[t.id] = true;
-      h += '<div class="qrow"><div class="qh">' + t.label + '? <span>' + say(qa.answer) + '</span></div>' + barPair(t, qa.answer) + '<p class="read">' + readLine(t, qa.answer) + '</p></div>';
+      h += '<div class="qrow"><div class="qh">' + t.q + '</div><p class="qs">The stranger said: <b>“' + say(qa.answer) + '”</b></p>' + barPair(t, qa.answer) + '<p class="read">' + readLine(t, qa.answer) + '</p></div>';
     });
     $('front').innerHTML = h;
     var last = c.index === g.cards.length - 1, actEnd = c.index === C.acts[0].cards - 1;
     $('nextbtn').textContent = last ? 'The verdict' : actEnd ? 'End of Act 1' : 'Next card';
-    $('todo2').textContent = r.right ? 'Read right' : 'Read wrong';
+    $('todo2').textContent = r.right ? 'You read this card right' : 'You read this card wrong';
     $('cardinner').classList.remove('flipped');
     show('reveal');
     setTimeout(function () { $('cardinner').classList.add('flipped'); }, 60);

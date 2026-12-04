@@ -163,3 +163,13 @@ He reached a card labelled "No children at home" and could not tell what the lab
 - The verdict's comparison with the sharpest act is three short paragraphs instead of one sentence with two brackets.
 - The stage is thirty pixels lower so that the deck fits the screen.
 - The mechanism is unchanged; all calibration checks pass. The screenshots in this folder are from before this revision. Not read again by a cold reader.
+
+### Second pass, the same day
+
+He still could not find the questions on the second card ("it says you may ask three questions but where are they?"), and found many places where it was unclear who "you" was.
+
+- The questions were one-word buttons ("Meals", "Bills") under a row of kinds that did not read as buttons. The list now has a heading, "Questions you can ask the stranger"; each button is the whole question ("Who plans the meals?"), one per line; the kinds are drawn as buttons with the chosen one filled. The stage is lower so that the list sits higher on the screen.
+- "You" and "your" now always mean the player. The person in the light is "the stranger" until the card turns, and "a husband" or "a wife" after. "Your three answers pointed to a wife" became "The stranger's three answers pointed to a wife".
+- The three answers are said in the stranger's own words and in quotation marks wherever they appear: "I do", "both of us", "my partner does" (before: "me", "both of us", "my partner", which left open whose "me" it was). The colour key and the reading under each bar use the same three phrases.
+- The turned card states first what the stranger was, then what the player said, then whether the player was right.
+- Mechanism unchanged; all calibration checks pass. Not read by a cold reader.
