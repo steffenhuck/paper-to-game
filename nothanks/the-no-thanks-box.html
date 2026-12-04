@@ -22,7 +22,6 @@ p{margin:6px 0}
 .small{font-size:16px}
 .aim{font-family:'Marker',cursive;font-size:19px;line-height:1.2;color:var(--ink);margin:12px 0;padding:10px 8px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);text-align:center;border-radius:4px 60px 4px 60px/40px 4px 40px 4px}
 .acts{font-family:'Marker',cursive;font-size:19px;text-align:center;margin:10px 0 4px;color:var(--blue)}
-/* hand-drawn buttons */
 .btn{display:block;width:100%;font-family:'Marker',cursive;font-size:20px;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:12px 10px;margin:10px 0 0;cursor:pointer;line-height:1.1;min-height:54px;box-shadow:3px 3px 0 var(--ink)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .btn.red{background:var(--red);color:var(--paper)}
@@ -33,21 +32,20 @@ p{margin:6px 0}
 footer.sig{text-align:center;margin:16px 0 0;font-style:italic;font-size:15px;opacity:.65;font-family:'Hand',cursive}
 footer.sig a{color:var(--ink);text-decoration:none}
 .q{position:absolute;right:10px;top:8px;width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);font-family:'Marker',cursive;font-size:19px;color:var(--ink);cursor:pointer;line-height:1;z-index:3;box-shadow:2px 2px 0 var(--ink)}
-/* chips */
 .row{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
 .lab{font-family:'Marker',cursive;font-size:16px;margin:8px 0 2px}
 .chip{flex:1 1 0;min-width:48px;height:48px;border:3px solid var(--ink);border-radius:40px 12px 36px 10px/12px 30px 10px 36px;background:var(--paper);font-family:'Marker',cursive;font-size:18px;color:var(--ink);cursor:pointer;padding:0 4px;line-height:1}
 .chip.on{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}
 .chip.wide{flex:1 1 45%;font-size:16px;height:56px}
 .chip.box.on{background:var(--red);color:var(--paper)}
-/* the drawn tablet */
 .tablet{background:var(--paper);border:4px solid var(--ink);border-radius:14px;padding:8px 10px 10px;margin:6px 0;position:relative;box-shadow:4px 4px 0 var(--ink)}
 .tablet:before{content:'';position:absolute;left:50%;top:-4px;width:40px;height:4px;margin-left:-20px;background:var(--ink)}
+.tablet .cap{font-family:'Marker',cursive;font-size:13px;color:var(--grey);text-align:center;margin:-2px 0 4px;letter-spacing:1px}
 .tablet .ask{font-family:'Marker',cursive;font-size:15px;color:var(--blue);margin:0 0 6px}
 .amts{display:flex;gap:5px}
 .amt{flex:1;border:2.5px solid var(--ink);border-radius:8px;background:#fff;font-family:'Marker',cursive;font-size:17px;text-align:center;padding:9px 2px;line-height:1;transition:background .12s}
 .amt.lit{background:var(--yellow)}
-.amt.q{position:static;width:auto;height:auto;box-shadow:none;border-radius:8px;font-size:17px;color:var(--grey)}
+.amt.q{color:var(--grey)}
 .cont{display:flex;gap:8px;align-items:center;margin-top:8px}
 .cont .go{flex:0 0 auto;border:2.5px solid var(--ink);border-radius:8px;background:var(--blue);color:#fff;font-family:'Marker',cursive;font-size:15px;padding:8px 12px;line-height:1;transition:background .12s}
 .cont .go.lit{background:var(--yellow);color:var(--ink)}
@@ -57,42 +55,34 @@ footer.sig a{color:var(--ink);text-decoration:none}
 .bx i.tick:after{content:'';position:absolute;left:3px;top:-6px;width:8px;height:16px;border:solid var(--red);border-width:0 4px 4px 0;transform:rotate(40deg)}
 .bx.lit i{background:var(--yellow)}
 .must{font-size:13px;color:var(--red);font-family:'Marker',cursive}
-.hand{position:absolute;font-size:30px;pointer-events:none;transition:left .15s,top .15s;display:none;z-index:2;filter:drop-shadow(1px 1px 0 var(--ink))}
-/* terrace */
 .stage{display:flex;gap:8px;align-items:flex-start;margin:6px 0 2px}
 .terrace{flex:1 1 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px 2px;border:3px dashed var(--ink);border-radius:10px;padding:6px 4px 4px;background:rgba(255,255,255,.12);min-height:150px}
-.terrace .cap,.side .cap{grid-column:1/-1;font-family:'Marker',cursive;font-size:13px;color:var(--ink);text-align:center;margin:-2px 0 0}
+.terrace .cap{grid-column:1/-1;font-family:'Marker',cursive;font-size:13px;color:var(--ink);text-align:center;margin:-2px 0 0}
 .fig{width:100%;aspect-ratio:1/1.3;display:block;--coat:var(--grey);--skin:var(--paper);--coin:none;--x:none;--mark:none}
 .fig.gave{--coat:var(--yellow);--coin:block}
 .fig.rather{--coat:var(--yellow);--coin:block;--mark:block}
 .fig.ticked{--coat:var(--red);--x:block}
 .fig.now{--skin:var(--yellow)}
-.fig.gone{opacity:.18}
 .side{flex:0 0 96px;display:flex;flex-direction:column;gap:6px}
-.jar{border:3px solid var(--ink);border-radius:8px 8px 20px 20px;background:var(--paper);height:164px;position:relative;overflow:hidden}
+.jar{border:3px solid var(--ink);border-radius:8px 8px 20px 20px;background:var(--paper);height:200px;position:relative;overflow:hidden}
 .jar .fill{position:absolute;left:0;right:0;bottom:0;background:var(--green);transition:height .4s}
 .jar .goal{position:absolute;left:0;right:0;bottom:72%;height:0;border-top:3px dashed var(--red)}
 .jar .goal-l{position:absolute;left:0;right:0;bottom:calc(72% + 3px);font-family:'Marker',cursive;font-size:11px;color:var(--red);text-align:right;padding-right:4px;line-height:1}
 .jar .amt2{position:absolute;left:0;right:0;top:4px;text-align:center;font-family:'Marker',cursive;font-size:16px;color:var(--ink);text-shadow:0 0 4px var(--paper),0 0 4px var(--paper)}
 .jar .t{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-family:'Marker',cursive;font-size:12px;color:var(--ink);text-shadow:0 0 3px var(--paper)}
-.till{border:3px solid var(--ink);border-radius:8px;background:var(--paper);font-family:'Marker',cursive;font-size:14px;text-align:center;padding:4px 2px;line-height:1.15}
-.till b{display:block;font-size:17px}
-.gone-row{display:flex;gap:8px;margin:4px 0 0;font-size:15px}
-.gone-row .g{flex:1;border:3px dashed var(--ink);border-radius:8px;padding:4px 6px;min-height:44px;font-family:'Marker',cursive;font-size:14px;line-height:1.15}
-.gone-row .g span{display:block;font-family:'Hand',cursive;font-size:15px}
-.gone-row .g.van{border-color:var(--red)}
 .legend{font-size:13px;line-height:1.2;margin:4px 2px 0;opacity:.85}
 .tally{font-family:'Marker',cursive;font-size:15px;margin:6px 0 0;text-align:center;min-height:20px}
 .rest{background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:18px;box-shadow:3px 3px 0 var(--ink)}
 .rest .big{font-family:'Marker',cursive;font-size:21px;line-height:1.15;margin:0 0 6px;color:var(--ink)}
+.rest .mutter{color:var(--red);margin-top:6px}
 .rest .opera{font-size:16px;color:var(--blue);border-top:2px dashed var(--ink);margin-top:8px;padding-top:6px}
-.news{background:rgba(215,38,61,.12);border:3px solid var(--red);border-radius:10px;padding:8px 10px;margin:4px 0 8px;font-size:17px}
-.news b{font-family:'Marker',cursive;font-weight:normal;color:var(--red)}
-/* end */
 .verdict{font-family:'Marker',cursive;font-size:30px;line-height:1.05;text-align:center;margin:10px 0 8px;color:var(--green);transform:rotate(-1.5deg)}
 .verdict.no{color:var(--red)}
 .end-box{background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:10px 12px;margin:10px 0;box-shadow:3px 3px 0 var(--ink);font-size:18px}
 .end-box h3{font-family:'Marker',cursive;font-weight:normal;font-size:18px;margin:0 0 4px;color:var(--blue)}
+.end-box.august{border-color:var(--red)}
+.end-box.august h3{color:var(--red)}
+.end-box .big{font-family:'Marker',cursive;font-size:20px;line-height:1.15;margin:0 0 6px}
 .page{font-size:18px}
 .page h2{font-family:'Marker',cursive;font-weight:normal;font-size:24px;margin:10px 0 6px;color:var(--red)}
 .page h3{font-family:'Marker',cursive;font-weight:normal;font-size:19px;margin:12px 0 4px;color:var(--blue)}
@@ -118,59 +108,51 @@ footer.sig a{color:var(--ink);text-decoration:none}
 
 <section id="s-start">
   <h1 class="title">The No-Thanks Box<small>a game from a paper about asking</small></h1>
-  <p>You run the tea hut at the girls' Saturday games. Every regular buys a season card for their teas at the hut's screen, nobody watching. The screen can ask for a gift on top: a sign with four amounts, and under it a button. The girls need £700 for a summer tour.</p>
-  <p class="acts">Paint the sign. Choose the button. Open the hut.</p>
-  <div class="aim">Pay for the girls' tour in five seasons without losing the hut's regulars.</div>
+  <p>You run the tea hut at the girls' Sunday games. Last year the club put an iPad on the hut's counter. Every regular has a season ticket for the hut: they tap it on the iPad and take their tea. Nobody stands at the iPad; you are at the urn.</p>
+  <p>This year the iPad can ask for a gift on top of the tea: four amounts to choose from, and under them a button. The girls need £700 for their summer tour, and there are five Sundays left in the season.</p>
+  <p class="acts">Set the amounts. Choose the button. Open the hut.</p>
+  <div class="aim">Fill the tour jar in five Sundays. In August the regulars decide whether to renew their season tickets.</div>
   <button class="btn red" id="b-start">Open the hut</button>
   <div class="links"><button id="b-help0">How to play</button> · <button id="b-about0">About</button></div>
   <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
 </section>
 
-<section id="s-season" class="hidden">
+<section id="s-sunday" class="hidden">
   <button class="q" id="b-help1">?</button>
   <div class="top" id="top"></div>
-  <div id="news" class="news hidden"></div>
   <div id="controls">
-    <div class="lab">The sign: pick its smallest amount. The three bigger amounts follow from it.</div>
+    <div class="lab">The amounts: pick the smallest. The three bigger ones follow from it.</div>
     <div class="row" id="signs"></div>
-    <div class="lab">The button under the sign, for a regular who gives nothing: plain Continue, or a box to tick ("I've already given" / "No, thank you") before they can continue.</div>
+    <div class="lab">The button under the amounts, for a regular who gives nothing:</div>
     <div class="row" id="buttons">
-      <button class="chip wide" data-box="0">Continue</button>
-      <button class="chip wide box" data-box="1">Must tick a box</button>
+      <button class="chip wide" data-box="0">Plain Continue</button>
+      <button class="chip wide box" data-box="1">A box before Continue</button>
     </div>
-    <p class="small" id="ctl-note">Pick a sign and a button for this season; the screen below shows what a regular will see. Each season starts unpainted.</p>
+    <p class="small" id="ctl-note"></p>
   </div>
   <div class="tablet" id="tablet">
-    <div class="ask">Help send the girls on tour: add a gift to your season card?</div>
+    <div class="cap">THE HUT'S iPAD</div>
+    <div class="ask">Ticket tapped. Help send the girls on tour: add a gift?</div>
     <div class="amts" id="amts"></div>
     <div class="cont" id="cont"></div>
-    <div class="hand" id="hand">☝️</div>
   </div>
   <button class="btn green" id="b-open" disabled>Open the hut</button>
   <div class="stage">
     <div class="terrace" id="terrace"></div>
     <div class="side">
       <div class="jar" id="jar"><div class="fill" id="jarfill"></div><div class="goal" id="goal"></div><div class="goal-l" id="goal-l"></div><div class="amt2" id="jaramt">£0</div><div class="t">the tour jar</div></div>
-      <div class="till" id="till"><span>cards this season</span><b id="tillamt">£0</b></div>
     </div>
   </div>
-  <div class="gone-row" id="gone-row"><div class="g">At the hatch, paying cash (no sign reaches them): <span id="hatch">nobody</span></div><div class="g van">At the van across the road (lost to the hut): <span id="van">nobody</span></div></div>
-  <div class="legend">yellow coat with a coin: gave · red coat with an X: gave nothing and ticked a box · grey: gave nothing and pressed Continue, or not yet at the screen · yellow coat with a red tick: gave the smallest amount only to avoid the box · faded: no longer comes to the screen</div>
+  <div class="legend">yellow coat with a coin: gave · red coat with an X: gave nothing and ticked a box · grey: gave nothing and pressed Continue, or not yet at the iPad · yellow coat with a red tick: gave the smallest amount rather than tick a box</div>
   <div class="tally" id="tally"></div>
-  <div class="rest hidden" id="rest"><div class="big" id="rest-big"></div><div id="rest-text"></div><div class="opera" id="rest-opera"></div></div>
-  <button class="btn red hidden" id="b-next">Next season</button>
-</section>
-
-<section id="s-after" class="hidden">
-  <div class="top">The year after<span class="where">no sign and no box this time: the hut as you left it</span></div>
-  <div class="rest" id="after-text"></div>
-  <button class="btn red" id="b-verdict">See how it ended</button>
+  <div class="rest hidden" id="rest"><div class="big" id="rest-big"></div><div id="rest-text"></div><div class="mutter" id="rest-mutter"></div><div class="opera" id="rest-opera"></div></div>
+  <button class="btn red hidden" id="b-next">Next Sunday</button>
 </section>
 
 <section id="s-end" class="hidden">
   <div class="verdict" id="verdict"></div>
   <div class="end-box" id="end-jar"></div>
-  <div class="end-box" id="end-regs"></div>
+  <div class="end-box august" id="end-august"></div>
   <div class="end-box" id="end-plan"></div>
   <div class="end-box" id="end-paper"></div>
   <button class="btn red" id="b-again">Play again with new regulars</button>
@@ -182,57 +164,54 @@ footer.sig a{color:var(--ink);text-decoration:none}
 
 <section id="s-help" class="hidden page">
   <h2>How to play</h2>
-  <p><b>Pay for the girls' tour in five seasons without losing the hut's regulars.</b></p>
-  <p>You run the tea hut at the girls' Saturday games. Twenty-four regulars each buy a season card at the hut's screen, £150 a season. The girls need £700 for the summer tour. The jar is empty.</p>
-  <h3>Each season</h3>
+  <p><b>Fill the tour jar in five Sundays. In August the regulars decide whether to renew their season tickets.</b></p>
+  <p>You run the tea hut at the girls' Sunday games. Twenty-four regulars come every Sunday. Each of them has a season ticket for the hut: they tap it on the iPad on the counter and take their tea. Nobody stands at the iPad; you are at the urn. The girls need £700 for their summer tour. The jar is empty.</p>
+  <h3>Each Sunday</h3>
   <ul>
-    <li><b>Paint the sign.</b> Tap the smallest amount, from £1 to £50. The other three amounts follow. The screen shows what a regular will see.</li>
-    <li><b>Choose the button.</b> <b>Continue</b>: a regular who gives nothing presses Continue and goes on. <b>Must tick a box</b>: a regular who gives nothing must first tick <i>No, thank you</i> or <i>I've already given</i>.</li>
-    <li><b>Open the hut.</b> The regulars come to the screen one by one. Yellow: gave an amount from the sign. Grey: pressed Continue. Red: ticked a box. A yellow coat with a red tick: gave the smallest amount rather than tick.</li>
-    <li>After the season the game says what happened and what the jar holds. Then the next season.</li>
+    <li><b>Set the amounts.</b> Tap the smallest: £10, £20 or £50. The other three follow. The iPad in the middle of the screen shows what a regular will see.</li>
+    <li><b>Choose the button.</b> <b>Plain Continue</b>: a regular who gives nothing presses Continue and gets their tea. <b>A box before Continue</b>: a regular who gives nothing must first tick <i>No, thank you</i> or <i>I've already given</i>. Only then does Continue work.</li>
+    <li><b>Open the hut.</b> The regulars come to the iPad one by one. Yellow coat with a coin: gave one of the amounts. Grey: pressed Continue. Red coat with an X: ticked a box. Yellow coat with a red tick: gave the smallest amount rather than tick a box.</li>
+    <li>After the Sunday the game says who gave what and what the jar holds. Then the next Sunday.</li>
   </ul>
   <h3>What regulars do</h3>
   <ul>
-    <li>Nobody watches what a regular presses. The hut sees it and tells nobody.</li>
-    <li>Regulars who ticked a box may not come to the screen next season. Some pay cash at the hatch instead: the hut keeps their £150, but the sign never reaches them again. Some get their teas from the van across the road: the hut does not see them or their money again.</li>
-    <li>The same regulars come every season. The same sign draws the same givers.</li>
+    <li>Nobody watches what a regular presses. The iPad records it and tells nobody.</li>
+    <li>Some regulars do not like being made to tick a box. They say nothing on the day. In August, when the hut sells next season's tickets, some of them do not renew.</li>
+    <li>The same regulars come every Sunday. The same amounts draw the same givers.</li>
   </ul>
   <h3>The end</h3>
-  <p>After five seasons comes the year after, with no sign, and then the verdict: whether the girls go on tour, how many regulars still come, and what the cheapest way to send the girls would have been with these regulars.</p>
+  <p>After five Sundays comes the verdict: whether the girls go on tour, how many regulars renew in August, and which plan would have filled the jar while losing the fewest regulars.</p>
   <button class="btn" id="b-help-back">Back</button>
 </section>
 
 <section id="s-about" class="hidden page">
   <h2>About</h2>
-  <p><b>The paper.</b> Maja Adena and Steffen Huck, <i>Online fundraising, self-image, and the long-term impact of ask avoidance</i>. WZB Discussion Paper SP II 2016-306r2, Berlin, 2018 (<a href="http://hdl.handle.net/10419/183146">read it at EconStor</a>); published in <i>Management Science</i> 66(2), 2020, 722–743, <a href="https://doi.org/10.1287/mnsc.2018.3232">doi 10.1287/mnsc.2018.3232</a>. Game built from this paper; the paper is the authority where the two disagree.</p>
+  <p><b>The paper.</b> Maja Adena and Steffen Huck, <i>Online fundraising, self-image, and the long-term impact of ask avoidance</i>. WZB Discussion Paper SP II 2016-306r2, Berlin, 2018 (<a href="http://hdl.handle.net/10419/183146">read it at EconStor</a>); published in <i>Management Science</i> 66(2), 2020, 722–743, <a href="https://doi.org/10.1287/mnsc.2018.3232">doi 10.1287/mnsc.2018.3232</a>. The game was built from this paper; the paper is the authority where the two disagree.</p>
   <h3>What the paper did</h3>
-  <p>An opera house asked its online ticket buyers, at checkout, for a gift to a project that brings schoolchildren to the opera. For a month the suggested amounts were €10, €20, €50 and €100 and a buyer could press "proceed" without touching the ask. Then the amounts were doubled: the givers halved and the gifts stayed the same size, so the money fell. Then one more thing changed: to proceed without giving, a buyer had to tick "I have donated already" or "No, thank you". Nobody was watching in any of the three months. The box multiplied the givers by four and the money by six. The next season, the buyers who had met the box bought a third fewer tickets on the website, and bought them at the box office or by phone instead; through all channels together the opera lost little. The authors' reading: people would rather give than tell themselves they are not giving, and people avoid an ask that made them say it.</p>
+  <p>An opera house asked its online ticket buyers, at checkout, for a gift to a project that brings schoolchildren to the opera. For a month the suggested amounts were €10, €20, €50 and €100, and a buyer could press "proceed" without touching the ask. Then the amounts were doubled: the givers halved and the gifts stayed the same size, so the money fell. Then one more thing changed: to proceed without giving, a buyer had to tick "I have donated already" or "No, thank you". Nobody was watching in any of the three months. The box multiplied the givers by four and the money by six. The next season, the buyers who had met the box bought a third fewer tickets on the website. They bought them at the box office or by phone instead, so the opera lost little. The authors' reading: people would rather give than tell themselves that they are not giving, and afterwards they avoid the place that made them say it.</p>
   <h3>What the game is</h3>
-  <p>The paper's problem moved to a village tea hut: a main business (season cards at the hut's screen), a side ask on the same screen (the sign and the jar), a button the fundraiser chooses, and regulars who come back next season or do not. You are the fundraiser. The paper's two signs are the £10 and £20 notches; its box is the two boxes; its next season is the gaps on the terrace. Everything else is this game's.</p>
+  <p>The paper's problem moved to a village tea hut: a main business (the hut's season tickets), a side ask on the same iPad (the amounts and the jar), a button the fundraiser chooses, and regulars who renew next season or do not. You are the fundraiser. The paper's two sets of amounts are the £10 and £20 notches; its box is the two boxes; its next season is August. Everything else is this game's.</p>
   <h3>What the game made up, and what it stands for</h3>
   <ul>
-    <li><b>The hut, the season card at £150, the tour at £700, twenty-four regulars:</b> ours. The card is the opera's ticket; the hut's takings are the main business the ask sits on.</li>
-    <li><b>The hatch:</b> the opera's box office and phone line. The club keeps the money; the sign never reaches those regulars again.</li>
-    <li><b>The van:</b> the loss the paper warns of for a business with no box office to catch the avoiders. At the opera nearly everyone substituted; here four in ten leavers go to the van. That number is ours.</li>
-    <li><b>How readily the village gives:</b> about thirty times as readily as opera-goers, so that one season of 24 regulars shows the pattern. The ratios between the signs, and between box and no box, are the paper's.</li>
-    <li><b>Signs below £10 and above £20:</b> the paper ran two. That a low sign shrinks the gift people have in mind, and that a high sign puts off the people whose gift would be its smallest amount, are the paper's explanations made into rules; how strong they are is ours.</li>
+    <li><b>The hut, the season ticket at £40, the tour at £700, twenty-four regulars, five Sundays:</b> ours. The season ticket is the opera's ticket; the hut's ticket sales are the main business the ask sits on.</li>
+    <li><b>August:</b> the opera's next season. At the opera, the people who had met the box still bought tickets, just not on the website. The hut has no box office: a regular who stops renewing is gone. That is the loss the paper warns of for a business with nowhere else for the avoiders to go.</li>
+    <li><b>How readily the village gives:</b> about thirty times as readily as opera-goers, so that one Sunday of 24 regulars shows the pattern. The ratios between the amounts, and between box and no box, are the paper's.</li>
+    <li><b>The £50 amounts:</b> the paper ran only £10 and £20. That high amounts put off the people whose gift would be the smallest of them is the paper's explanation made into a rule; how strong it is is ours.</li>
     <li><b>Who ticks and who gives rather than tick:</b> the paper's model, two kinds of people, one of whom pays a cost to admit not giving. Most regulars here do not mind ticking; of those who do, the ones whose cost is above the smallest amount pay it instead. The paper's data put the extra gifts at the smallest amount; so does the game.</li>
-    <li><b>Who leaves:</b> three in ten of the regulars who tick leave the screen for good, and every tick is a fresh chance. The paper measured one season of the box and one next season; that a second box season drives more away is ours.</li>
-    <li><b>The year after you</b> is counted, so that a box in the last season is not free. The same regulars come every season; the same sign draws the same givers. A village is re-drawn until the sign alone cannot pay for the tour and the box for the last three seasons can.</li>
+    <li><b>Who does not renew:</b> each time a regular ticks a box there is a three-in-ten chance that they have had enough; a regular who has had enough does not renew in August. The paper measured one month of the box and one next season; that a second and third box Sunday drive more people away is ours.</li>
+    <li><b>The same regulars come every Sunday</b>, and the same amounts draw the same givers. A village is re-drawn until the amounts alone cannot fill the jar and the box on the last three Sundays can.</li>
   </ul>
   <h3>What is the paper's and what is the game's</h3>
-  <p>The paper's: doubling the amounts halved the givers; the box multiplied them; the box's people avoided the website the next season and mostly bought elsewhere. The game's: that the box late is cheaper than the box early, that the box with a £10 sign costs fewer regulars per pound than with a £20 sign, and that the tour is bought at the hut's expense. In this game's world those follow from the paper's explanation; the paper did not test them.</p>
+  <p>The paper's: doubling the amounts halved the givers; the box multiplied them; the box's people avoided the website the next season and mostly bought elsewhere. The game's: that the box late is cheaper than the box early, and that the tour is paid for with the hut's season tickets. In this game's world those follow from the paper's explanation; the paper did not test them.</p>
   <h3>Mechanism</h3>
   <p><b>Extended.</b> The game runs a reconstruction of the paper's three measured points and carries it into a world the paper never visited. It demonstrates what the paper's explanation produces out there; it invents every rule the paper does not give; the paper establishes its three findings at one opera house and nothing about village huts.</p>
-  <p class="mute">A regular's gift in mind is drawn from a long-tailed distribution; they give if the sign's smallest amount is within reach of it and pick the nearest amount. A regular's cost of ticking is nothing for most and long-tailed for the rest. All numbers and their sources are in the config block at the top of the mechanism, in the game's folder.</p>
-
+  <p class="mute">A regular's gift in mind is drawn from a long-tailed distribution; they give if the smallest amount is within reach of it and pick the nearest amount. A regular's cost of ticking is nothing for most and long-tailed for the rest. All numbers and their sources are in the config block at the top of the mechanism, in the game's folder.</p>
   <button class="btn" id="b-about-back">Back</button>
 </section>
 
 </div>
 <script>
 // The No-Thanks Box — mechanism. The single source of truth: every rule that moves a number in the game lives here.
-// Runs unchanged in Node (calibration.js, numbers.js, loop.js) and in the browser (inlined verbatim by build.py).
 // Built from Adena & Huck (2018), WZB Discussion Paper SP II 2016-306r2, "Online fundraising, self-image, and the long-term
 // impact of ask avoidance". The paper is the authority where the two disagree.
 
@@ -242,34 +221,31 @@ var CONFIG = {
   RUNGS: 4,                 // amounts on a sign: Section 4, four price categories
   SIGN_T1: 10,              // the paper's lower grid starts at 10 (10/20/50/100), Section 4
   SIGN_T2: 20,              // the paper's higher grid starts at 20 (20/50/100/200), Section 4
-  SIGNS: [1, 2, 5, 10, 20, 50], // the smallest amounts the player may paint: the paper's two, and four it never ran (ours)
-  // ---- the regulars: a reconstruction of the paper's two types (Section 3), see the memo ----
+  SIGNS: [10, 20, 50],      // the smallest amounts the player may paint: the paper's two, and a greedy one above (ours)
+  // ---- the regulars: a reconstruction of the paper's two types (Section 3) ----
   // Every regular has a gift in mind (w): they give whenever the sign's smallest amount is within reach of it, box or no box (the altruist of Section 3).
   // Every regular also has a cost of saying no (a): the ego cost of ticking "No, thank you". For most it is nothing (they tick and go). For the rest,
   // when the box is forced and their gift in mind is below the sign, they give the smallest amount rather than tick, if that costs less than the admission
-  // (the egoist's strategic donation of Section 3: pooling at the cheapest gift; Figure A3, T3: the extra gifts sit at the grid's minimum).
+  // (the egoist's strategic donation of Section 3; Figure A3, T3: the extra gifts sit at the grid's minimum).
   N: 24,                    // regulars at the hut: ours, few enough to draw big on a phone
   W_MED: 5.0,               // median gift in mind, £: ours, set so that about one regular in five gives at the paper's lower sign (the paper: one in 125; the village is keener, the ratios between signs are the paper's)
-  W_SIG: 0.9,              // spread of the gift in mind (log scale): set so that doubling the sign from 10 to 20 divides the givers by about 2.7 (Table A1: 0.8% against 0.3%)
-  THETA: 0.7,               // a regular gives if the gift in mind is at least this fraction of the smallest amount, and gives the nearest amount on the sign (Table A1: median gift 20 at both signs; Figure A3: at the 10 sign, 13 of 29 gave 10, the rest 20 or more)
-  PFIRST: 0.55,              // a regular whose gift in mind lands on the sign's smallest amount gives with this probability, the rest skip: the paper's discussion ("grids set too high will deter small donors"); the value is ours, set so that the gift barely moves when the sign doubles (Table A1: 25 against 27)
-  ALPHA: 0.35,               // anchoring below the paper's lower sign: the gift in mind shrinks by (s1/10)^ALPHA for signs under 10: the paper's discussion ("grids set too low will lower the perceived expectation and induce lower donations"); the strength is ours, the paper never ran a sign below 10
+  W_SIG: 0.9,               // spread of the gift in mind (log scale): set so that doubling the sign from 10 to 20 divides the givers by about 2.7 (Table A1: 0.8% against 0.3%)
+  THETA: 0.7,               // a regular gives if the gift in mind is at least this fraction of the smallest amount, and gives the nearest amount on the sign (Table A1: median gift 20 at both signs)
+  PFIRST: 0.55,             // a regular whose gift in mind lands on the sign's smallest amount gives with this probability, the rest skip: the paper's discussion ("grids set too high will deter small donors"); ours
+  ALPHA: 0.35,              // anchoring below the paper's lower sign: the gift in mind shrinks by (s1/10)^ALPHA for signs under 10: the paper's discussion ("grids set too low will lower the perceived expectation"); ours
   P0: 0.60,                 // share of regulars who do not mind ticking the box at all: ours, set with A_MED so that the box multiplies the givers by about 4.3 at the paper's higher sign (Table A1: 1.3% against 0.3%)
   A_MED: 25,                // median cost of ticking, £, among those who mind: ours, see P0
   A_SIG: 0.5,               // spread of that cost (log scale): ours
-  MOOD_SIG: 0,              // season-to-season wobble of the gift in mind (log scale): ours, set to none so that the same sign draws the same regulars every season and the best plan on these regulars is exact; the author may add wobble here
   LIE_SHARE: 0.09,          // of those who tick a box, the share who tick "I've already given": Figure A4 Panel B, about 45 against 500 a day at the jump
   // ---- the long run ----
-  LAMBDA: 0.30,             // share of box-tickers who avoid the screen from the next season on: Table 4, 0.43 to 1.1 fewer online tickets of about 2.7 (Table A1, t1): a third of online buying moved; we take three in ten
-  NU: 0.40,                 // of the avoiders, the share who leave the hut for the van (lost to the club): ours. At the opera nearly all of them bought at the box office instead (Tables 6 and 7: no significant loss in total); the paper warns that elsewhere "more severe consequences could have materialized"
-  // ---- the game's world: invented, see the memo ----
-  CARD: 150,                // £ a regular pays for a season card at the screen (or in cash at the hatch): ours, a season of Saturday teas for a family; still far kinder to the box than the paper's proportions (46 cents gained against 17 to 53 euros of ticket buying moved, per head)
-  SEASONS: 5,               // seasons the player paints the sign: the number of things there are to find out, plus practice
-  TARGET: 700,              // £ the tour costs: ours, set from the numbers table so that the plain sign alone falls short and one or two seasons with the box can reach it
+  LAMBDA: 0.30,             // each tick of the box is a fresh chance, of this size, that the regular has had enough and does not renew: Table 4, 0.43 to 1.1 fewer online tickets of about 2.7: a third of online buying moved; we take three in ten
+  // ---- the game's world: invented ----
+  TICKET: 40,               // £ a regular pays for a hut season ticket in August: ours
+  SUNDAYS: 5,               // Sundays the player paints the sign: one to practise, one to meet the sign's effect, one for the box, two to use what was learned
+  TARGET: 700,              // £ the tour costs: ours, set so that the plain sign alone falls short and the box on the last three Sundays can reach it
   SEED_MOD: 100000
 };
 
-// ---- random numbers: mulberry32, one stream per use so a plan never changes another plan's draws ----
 function rng(seed) {
   var a = seed >>> 0;
   return function () {
@@ -280,13 +256,9 @@ function rng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-function normal(r) { // Box-Muller
-  var u = 1 - r(), v = r();
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-}
+function normal(r) { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 function lognormal(r, med, sig) { return med * Math.exp(sig * normal(r)); }
 
-// the four amounts on a sign whose smallest amount is s1
 function rungs(s1) {
   var i = CONFIG.LADDER.indexOf(s1);
   if (i < 0) throw new Error('not on the ladder: ' + s1);
@@ -299,92 +271,75 @@ function makeRegulars(seed) {
   var regs = [];
   for (var i = 0; i < CONFIG.N; i++) {
     var minds = r() >= CONFIG.P0;
-    var reg = { id: i, w: lognormal(r, CONFIG.W_MED, CONFIG.W_SIG), a: minds ? lognormal(r, CONFIG.A_MED, CONFIG.A_SIG) : 0, mood: [], lie: [], shy: r() < CONFIG.PFIRST, ticksBorne: 1 + Math.floor(Math.log(1 - r()) / Math.log(1 - CONFIG.LAMBDA)), goesTo: r() < CONFIG.NU ? 'van' : 'hatch', ticks: 0 };
-    // shy: gives even when the gift lands on the smallest amount (the rest skip then: PFIRST); ticksBorne: how many ticks of the box this regular bears before leaving the screen (geometric: each tick is a fresh LAMBDA chance); goesTo: where they go then
-    for (var t = 0; t < CONFIG.SEASONS; t++) { reg.mood.push(Math.exp(CONFIG.MOOD_SIG * normal(r))); reg.lie.push(r()); }
+    var reg = { id: i, w: lognormal(r, CONFIG.W_MED, CONFIG.W_SIG), a: minds ? lognormal(r, CONFIG.A_MED, CONFIG.A_SIG) : 0, lie: [], shy: r() < CONFIG.PFIRST,
+      ticksBorne: 1 + Math.floor(Math.log(1 - r()) / Math.log(1 - CONFIG.LAMBDA)), ticks: 0 };
+    // shy: gives even when the gift lands on the smallest amount (the rest skip then: PFIRST); ticksBorne: how many ticks of the box this regular bears before having had enough (geometric: each tick is a fresh LAMBDA chance)
+    for (var t = 0; t < CONFIG.SUNDAYS; t++) reg.lie.push(r());
     regs.push(reg);
   }
   return regs;
 }
 
-// a fresh game: everyone comes to the screen
-function newGame(seed) {
-  return { seed: seed, regs: makeRegulars(seed), where: new Array(CONFIG.N).fill('screen'), seasons: [], jar: 0, hut: 0 };
-}
+function newGame(seed) { return { seed: seed, regs: makeRegulars(seed), sundays: [], jar: 0 }; }
 
-// one regular at the screen in season t (0-based), facing a sign starting at s1, with the box forced or not
 function nearestRung(rs, x) {
   var g = rs[0], d = Math.abs(Math.log(x / rs[0]));
   for (var i = 1; i < rs.length; i++) { var di = Math.abs(Math.log(x / rs[i])); if (di < d) { d = di; g = rs[i]; } }
   return g;
 }
+// one regular at the till on Sunday t (0-based), facing a sign starting at s1, with the box forced or not
 function decide(reg, t, s1, box) {
   var rs = rungs(s1);
-  var w = reg.w * reg.mood[t] * Math.pow(Math.min(1, s1 / CONFIG.SIGN_T1), CONFIG.ALPHA); // a sign below the paper's lower one pulls the gift in mind down; above it, the sign deters instead (THETA, PFIRST)
+  var w = reg.w * Math.pow(Math.min(1, s1 / CONFIG.SIGN_T1), CONFIG.ALPHA);
   if (w >= CONFIG.THETA * s1) {
     var g = nearestRung(rs, w);
-    if (g > s1 || reg.shy) return { kind: 'gave', gift: g }; // shy here means: not put off by being a smallest-amount giver
+    if (g > s1 || reg.shy) return { kind: 'gave', gift: g };
   }
   if (!box) return { kind: 'continued', gift: 0 };
   if (reg.a >= s1) return { kind: 'ratherGave', gift: s1 };
   return { kind: 'ticked', gift: 0, lie: reg.lie[t] < CONFIG.LIE_SHARE };
 }
 
-// play one season: the player's sign and box; returns what happened and advances the game
-function playSeason(g, s1, box) {
-  var t = g.seasons.length;
-  if (t >= CONFIG.SEASONS) throw new Error('the seasons are over');
+// play one Sunday: the player's sign and box; returns what happened and advances the game
+function playSunday(g, s1, box) {
+  var t = g.sundays.length;
+  if (t >= CONFIG.SUNDAYS) throw new Error('the Sundays are over');
   var rs = rungs(s1);
-  var people = [], gifts = 0, nGave = 0, nRather = 0, nCont = 0, nTick = 0, nLie = 0, atScreen = 0, atHatch = 0, atVan = 0, newAvoid = [];
+  var people = [], gifts = 0, nGave = 0, nRather = 0, nCont = 0, nTick = 0, nLie = 0, nEnough = 0;
   for (var i = 0; i < CONFIG.N; i++) {
-    var reg = g.regs[i], wh = g.where[i];
-    if (wh === 'hatch') { atHatch++; people.push({ id: i, where: wh, kind: 'hatch', gift: 0 }); continue; }
-    if (wh === 'van') { atVan++; people.push({ id: i, where: wh, kind: 'van', gift: 0 }); continue; }
-    atScreen++;
+    var reg = g.regs[i];
     var d = decide(reg, t, s1, box);
     gifts += d.gift;
     if (d.kind === 'gave') nGave++;
     else if (d.kind === 'ratherGave') nRather++;
     else if (d.kind === 'continued') nCont++;
     else { nTick++; if (d.lie) nLie++; }
-    var p = { id: i, where: 'screen', kind: d.kind, gift: d.gift, lie: !!d.lie, leaves: null };
-    if (d.kind === 'ticked') { reg.ticks++; if (reg.ticks >= reg.ticksBorne) { p.leaves = reg.goesTo; newAvoid.push(p); } } // every tick is a fresh chance to drive them off: the paper measured one season of the box; a second is ours
+    var p = { id: i, kind: d.kind, gift: d.gift, lie: !!d.lie, enough: false };
+    if (d.kind === 'ticked') { reg.ticks++; if (reg.ticks === reg.ticksBorne) { p.enough = true; nEnough++; } } // this tick was one too many: they will not renew
     people.push(p);
   }
-  var hut = CONFIG.CARD * (CONFIG.N - atVan);
-  var season = { t: t, s1: s1, rungs: rs, box: box, people: people, gifts: gifts, nGave: nGave, nRather: nRather, nGivers: nGave + nRather, nCont: nCont, nTick: nTick, nLie: nLie,
-    atScreen: atScreen, atHatch: atHatch, atVan: atVan, hut: hut, newHatch: newAvoid.filter(function (p) { return p.leaves === 'hatch'; }).length, newVan: newAvoid.filter(function (p) { return p.leaves === 'van'; }).length };
-  // the avoiders leave the screen from next season on
-  for (var k = 0; k < newAvoid.length; k++) g.where[newAvoid[k].id] = newAvoid[k].leaves;
-  g.jar += gifts; g.hut += hut; g.seasons.push(season);
-  return season;
+  var sunday = { t: t, s1: s1, rungs: rs, box: box, people: people, gifts: gifts, nGave: nGave, nRather: nRather, nGivers: nGave + nRather, nCont: nCont, nTick: nTick, nLie: nLie, nEnough: nEnough };
+  g.jar += gifts; g.sundays.push(sunday);
+  return sunday;
 }
 
-// the year after the player hands over: no sign, the hut as it was left
-function yearAfter(g) {
-  var atVan = 0, atHatch = 0;
-  for (var i = 0; i < CONFIG.N; i++) { if (g.where[i] === 'van') atVan++; else if (g.where[i] === 'hatch') atHatch++; }
-  return { hut: CONFIG.CARD * (CONFIG.N - atVan), atVan: atVan, atHatch: atHatch, atScreen: CONFIG.N - atVan - atHatch };
-}
-
-// the club's money over the five seasons and the year after
+// August: who renews, and what the five Sundays cost the hut
 function ledger(g) {
-  var ya = yearAfter(g);
-  return { jar: g.jar, hut: g.hut, after: ya.hut, total: g.jar + g.hut + ya.hut, tour: g.jar >= CONFIG.TARGET, atScreen: ya.atScreen, atHatch: ya.atHatch, atVan: ya.atVan };
+  var lost = 0, everTicked = 0;
+  for (var i = 0; i < CONFIG.N; i++) { if (g.regs[i].ticks > 0) everTicked++; if (g.regs[i].ticks >= g.regs[i].ticksBorne) lost++; }
+  return { jar: g.jar, tour: g.jar >= CONFIG.TARGET, lost: lost, everTicked: everTicked, loss: lost * CONFIG.TICKET, renew: CONFIG.N - lost };
 }
 
-// run a whole plan on a seed: plan = [{s1, box}, ...] of length SEASONS
 function runPlan(seed, plan) {
   var g = newGame(seed);
-  for (var t = 0; t < CONFIG.SEASONS; t++) playSeason(g, plan[t].s1, plan[t].box);
+  for (var t = 0; t < CONFIG.SUNDAYS; t++) playSunday(g, plan[t].s1, plan[t].box);
   return { game: g, ledger: ledger(g) };
 }
 
-// the best plan on these regulars, among plans of the sensible shape: one sign while the box is off, then the box on for the last k seasons
-// (0 to all of them) at one sign. Boxing later is never dearer (a leaver costs the hut every season after the tick), so this shape holds the best plans.
-// Returns the plan with the most money that still sends the girls on tour (null if none does), and the most money regardless.
+// the best plan on these regulars, among plans of the sensible shape: one sign while the box is off, then the box on for the last k Sundays at one sign.
+// Best: fills the jar and loses the fewest regulars; among those, the fuller jar.
 function bestPlans(seed) {
-  var signs = CONFIG.SIGNS, S = CONFIG.SEASONS, bestTour = null, bestAny = null;
+  var signs = CONFIG.SIGNS, S = CONFIG.SUNDAYS, best = null;
   for (var k = 0; k <= S; k++) {
     for (var pi = 0; pi < signs.length; pi++) {
       for (var bi = 0; bi < signs.length; bi++) {
@@ -393,16 +348,16 @@ function bestPlans(seed) {
         var plan = [];
         for (var t = 0; t < S; t++) { var b = t >= S - k; plan.push({ s1: b ? signs[bi] : signs[pi], box: b }); }
         var L = runPlan(seed, plan).ledger;
-        if (!bestAny || L.total > bestAny.ledger.total) bestAny = { plan: plan, ledger: L, k: k };
-        if (L.tour && (!bestTour || L.total > bestTour.ledger.total)) bestTour = { plan: plan, ledger: L, k: k };
+        if (!L.tour) continue;
+        if (!best || L.lost < best.ledger.lost || (L.lost === best.ledger.lost && L.jar > best.ledger.jar)) best = { plan: plan, ledger: L, k: k };
       }
     }
   }
-  return { tour: bestTour, any: bestAny };
+  return best;
 }
 
-// a fair village: the sign alone cannot pay for the tour (else the box is never needed and its lesson never comes),
-// and the box for the last three seasons at some sign can (else the aim cannot be met by sensible play). Steps the seed until both hold.
+// a fair village: the sign alone cannot fill the jar (else the box is never needed and its lesson never comes),
+// and the box on the last three Sundays at some sign can (else the aim cannot be met by sensible play). Steps the seed until both hold.
 function fairSeed(seed) {
   for (var tries = 0; tries < 200; tries++) {
     var s = ((seed + tries - 1) % CONFIG.SEED_MOD) + 1;
@@ -411,7 +366,7 @@ function fairSeed(seed) {
   return seed;
 }
 function isFair(seed) {
-  var signs = CONFIG.SIGNS, S = CONFIG.SEASONS, plainBest = 0, lateBest = 0;
+  var signs = CONFIG.SIGNS, S = CONFIG.SUNDAYS, plainBest = 0, lateBest = 0;
   for (var pi = 0; pi < signs.length; pi++) {
     var plain = []; for (var t = 0; t < S; t++) plain.push({ s1: signs[pi], box: false });
     plainBest = Math.max(plainBest, runPlan(seed, plain).ledger.jar);
@@ -423,38 +378,32 @@ function isFair(seed) {
   return plainBest < CONFIG.TARGET && lateBest >= CONFIG.TARGET;
 }
 
-// words for a plan, for the verdict and the tables
-function planWords(plan) {
-  return plan.map(function (p) { return '£' + p.s1 + (p.box ? '+box' : ''); }).join(', ');
-}
-
-var MECH = { CONFIG: CONFIG, rng: rng, rungs: rungs, nearestRung: nearestRung, makeRegulars: makeRegulars, newGame: newGame, decide: decide, playSeason: playSeason, yearAfter: yearAfter, ledger: ledger, runPlan: runPlan, bestPlans: bestPlans, fairSeed: fairSeed, isFair: isFair, planWords: planWords };
+var MECH = { CONFIG: CONFIG, rng: rng, rungs: rungs, nearestRung: nearestRung, makeRegulars: makeRegulars, newGame: newGame, decide: decide, playSunday: playSunday, ledger: ledger, runPlan: runPlan, bestPlans: bestPlans, fairSeed: fairSeed, isFair: isFair };
 if (typeof module !== 'undefined') module.exports = MECH;
-
 </script>
 <script>
 (function () {
   var C = MECH.CONFIG;
   var $ = function (id) { return document.getElementById(id); };
-  var seed, game, season, s1 = null, box = null, running = false, lastSeason = null, returnTo = null;
+  var seed, game, sunday, s1 = null, box = null, running = false, lastSunday = null, returnTo = null;
   var MONEY = function (x) { return '£' + Math.round(x).toLocaleString('en-GB'); };
+  var SCREENS = ['s-start', 's-sunday', 's-end', 's-help', 's-about'];
   function seedFromUrl() { var m = location.hash.match(/v=(\d+)/); return m ? parseInt(m[1], 10) : 0; }
-  function show(id) { ['s-start', 's-season', 's-after', 's-end', 's-help', 's-about'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0, 0); }
-  function current() { return ['s-start', 's-season', 's-after', 's-end', 's-help', 's-about'].filter(function (s) { return !$(s).classList.contains('hidden'); })[0]; }
+  function show(id) { SCREENS.forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0, 0); }
+  function current() { return SCREENS.filter(function (s) { return !$(s).classList.contains('hidden'); })[0]; }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function ordinal(n) { return ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'][n - 1] || (n + 'th'); }
 
-  // ----- start -----
   function start(sameSeed) {
     if (!sameSeed) { seed = seedFromUrl() || (1 + Math.floor(Math.random() * C.SEED_MOD)); seed = MECH.fairSeed(seed); }
     location.hash = 'v=' + seed;
-    game = MECH.newGame(seed); season = 0; lastSeason = null;
-    buildTerrace(); drawJar(); drawTill(0);
-    nextSeason();
+    game = MECH.newGame(seed); sunday = 0; lastSunday = null;
+    buildTerrace(); drawJar();
+    nextSunday();
   }
 
-  // ----- terrace -----
   function buildTerrace() {
-    var t = $('terrace'); t.innerHTML = '<div class="cap">the terrace: the regulars at the screen</div>';
+    var t = $('terrace'); t.innerHTML = '<div class="cap">the regulars</div>';
     for (var i = 0; i < C.N; i++) {
       var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       s.setAttribute('class', 'fig'); s.setAttribute('id', 'fig' + i); s.setAttribute('viewBox', '0 0 40 52');
@@ -462,76 +411,62 @@ if (typeof module !== 'undefined') module.exports = MECH;
       s.appendChild(u); t.appendChild(s);
     }
   }
-  function resetTerrace() {
-    for (var i = 0; i < C.N; i++) { var f = $('fig' + i); f.setAttribute('class', 'fig' + (game.where[i] !== 'screen' ? ' gone' : '')); }
-    var h = game.where.filter(function (w) { return w === 'hatch'; }).length, v = game.where.filter(function (w) { return w === 'van'; }).length;
-    $('hatch').textContent = h ? plural(h, 'regular') : 'nobody';
-    $('van').textContent = v ? plural(v, 'regular') : 'nobody';
-  }
+  function resetTerrace() { for (var i = 0; i < C.N; i++) $('fig' + i).setAttribute('class', 'fig'); }
   function drawJar() {
     $('jarfill').style.height = jarH(game.jar);
     $('goal-l').textContent = MONEY(C.TARGET) + ' = tour';
     $('jaramt').textContent = MONEY(game.jar);
   }
   function jarH(x) { return Math.min(100, 72 * x / C.TARGET) + '%'; }
-  function drawTill(x) { $('tillamt').textContent = MONEY(x); }
 
-  // ----- the tablet preview -----
   function drawTablet(lit) {
     var a = $('amts'); a.innerHTML = '';
     var rs = s1 ? MECH.rungs(s1) : null;
-    for (var i = 0; i < C.RUNGS; i++) { var d = document.createElement('div'); d.className = 'amt' + (rs ? '' : ' q') + (lit && rs && lit.amt === rs[i] ? ' lit' : ''); d.textContent = rs ? '£' + rs[i] : '?'; d.id = 'amt' + i; a.appendChild(d); }
+    for (var i = 0; i < C.RUNGS; i++) { var d = document.createElement('div'); d.className = 'amt' + (rs ? '' : ' q') + (lit && rs && lit.amt === rs[i] ? ' lit' : ''); d.textContent = rs ? '£' + rs[i] : '?'; a.appendChild(d); }
     var c = $('cont');
     if (box === null) c.innerHTML = '<div class="boxes mute">(the button you choose goes here)</div>';
-    else if (!box) c.innerHTML = '<div class="go' + (lit && lit.go ? ' lit' : '') + '" id="go">Continue</div><div class="boxes small">a regular who gives nothing presses this and goes on</div>';
-    else c.innerHTML = '<div class="boxes"><div class="bx' + (lit && lit.bx === 1 ? ' lit' : '') + '" id="bx1"><i' + (lit && lit.bx === 1 ? ' class="tick"' : '') + '></i> I\'ve already given</div><div class="bx' + (lit && lit.bx === 2 ? ' lit' : '') + '" id="bx2"><i' + (lit && lit.bx === 2 ? ' class="tick"' : '') + '></i> No, thank you</div><div class="must">tick one to continue without a gift</div></div><div class="go" id="go">Continue</div>';
+    else if (!box) c.innerHTML = '<div class="go' + (lit && lit.go ? ' lit' : '') + '">Continue</div><div class="boxes small">a regular who gives nothing presses this and gets their tea</div>';
+    else c.innerHTML = '<div class="boxes"><div class="bx' + (lit && lit.bx === 1 ? ' lit' : '') + '"><i' + (lit && lit.bx === 1 ? ' class="tick"' : '') + '></i> I\'ve already given</div><div class="bx' + (lit && lit.bx === 2 ? ' lit' : '') + '"><i' + (lit && lit.bx === 2 ? ' class="tick"' : '') + '></i> No, thank you</div><div class="must">tick one to continue without a gift</div></div><div class="go">Continue</div>';
   }
   function pickSign(v) { s1 = v; [].forEach.call($('signs').children, function (ch) { ch.classList.toggle('on', parseInt(ch.dataset.s1, 10) === v); }); drawTablet(); readyCheck(); }
   function pickBox(v) { box = v; [].forEach.call($('buttons').children, function (ch) { ch.classList.toggle('on', parseInt(ch.dataset.box, 10) === v); }); drawTablet(); readyCheck(); }
   function readyCheck() {
     var ok = s1 !== null && box !== null;
     $('b-open').disabled = !ok;
-    $('ctl-note').textContent = !ok ? 'Pick a sign and a button for this season; the screen below shows what a regular will see. Each season starts unpainted.' :
-      (box ? 'With a box to tick, a regular who gives nothing must tick "I\'ve already given" or "No, thank you" to get past. No other regular sees it; only the hut\'s screen records it.' : 'With Continue, a regular who gives nothing can press past without saying anything.');
+    var note;
+    if (box === null) note = 'Pick the amounts and the button for this Sunday. The iPad below shows what a regular will see.';
+    else if (box) note = 'With the box: a regular who gives nothing must first tick "I\'ve already given" or "No, thank you". Only then does Continue work. Nobody else sees what they tick.';
+    else note = 'With plain Continue: a regular who gives nothing presses Continue and gets their tea. Nothing is asked of them.';
+    if (box !== null && s1 === null) note += ' Now pick the amounts.';
+    if (box === null && s1 !== null) note = 'Now pick the button. ' + note;
+    $('ctl-note').textContent = note;
   }
 
-  // ----- a season -----
-  function nextSeason() {
-    season = game.seasons.length + 1;
+  function nextSunday() {
+    sunday = game.sundays.length + 1;
     s1 = null; box = null;
     [].forEach.call($('signs').children, function (ch) { ch.classList.remove('on'); });
     [].forEach.call($('buttons').children, function (ch) { ch.classList.remove('on'); });
     $('controls').classList.remove('hidden'); $('b-open').classList.remove('hidden');
     $('rest').classList.add('hidden'); $('b-next').classList.add('hidden'); $('tally').textContent = '';
-    $('top').innerHTML = 'Season ' + season + ' of ' + C.SEASONS + ': paint the sign, choose the button.<span class="where">' + (season === 1 ? 'Last season: ' + C.N + ' regulars, ' + MONEY(C.N * C.CARD) + ' at the screen, no sign, the jar empty.' : 'The jar holds ' + MONEY(game.jar) + ' of ' + MONEY(C.TARGET) + '.') + '</span>';
-    // the news: who left after last season's box
-    var n = $('news');
-    if (lastSeason && lastSeason.box) {
-      var left = lastSeason.newHatch + lastSeason.newVan;
-      if (left) n.innerHTML = '<b>Gaps on the terrace.</b> Of the ' + lastSeason.nTick + ' who ticked a box last season, ' + left + ' ' + (left === 1 ? 'does' : 'do') + ' not come to the screen now: ' + (lastSeason.newHatch ? lastSeason.newHatch + (lastSeason.newHatch === 1 ? ' pays' : ' pay') + ' cash at the hatch, where no sign reaches them' : '') + (lastSeason.newHatch && lastSeason.newVan ? '; ' : '') + (lastSeason.newVan ? lastSeason.newVan + (lastSeason.newVan === 1 ? ' gets' : ' get') + ' teas from the van across the road, and the £150 season card each of them used to buy is money the hut will not see' : '') + '. Every box ticked is a chance that regular stops coming to the screen.<br><span class="small">In the paper behind this game, an opera house put the same box on its ticket website. The next season, the people made to tick bought a third fewer tickets on the website. Nearly all of them bought at the box office instead.</span>';
-      else n.innerHTML = '<b>No gaps.</b> Everyone who ticked a box last season is back at the screen. That is luck: every box ticked is a chance that regular stops coming to the screen.';
-      n.classList.remove('hidden');
-    } else n.classList.add('hidden');
-    resetTerrace(); drawTablet(); drawJar(); drawTill(0); readyCheck();
-    show('s-season');
+    $('top').innerHTML = 'Sunday ' + sunday + ' of ' + C.SUNDAYS + ': set the amounts, choose the button.<span class="where">' + (sunday === 1 ? 'The jar is empty. ' + C.N + ' regulars are on their way.' : 'The jar holds ' + MONEY(game.jar) + ' of ' + MONEY(C.TARGET) + '.') + '</span>';
+    resetTerrace(); drawTablet(); drawJar(); readyCheck();
+    show('s-sunday');
   }
 
   function openHut() {
     if (running || s1 === null || box === null) return;
     running = true;
-    $('controls').classList.add('hidden'); $('b-open').classList.add('hidden'); $('news').classList.add('hidden');
-    $('top').innerHTML = 'Season ' + season + ' of ' + C.SEASONS + ': the regulars come to the screen.<span class="where">Sign ' + MECH.rungs(s1).map(function (x) { return '£' + x; }).join(' / ') + ' · ' + (box ? 'must tick a box' : 'Continue') + '</span>';
-    var res = MECH.playSeason(game, s1, box);
-    var jarBefore = game.jar - res.gifts, till = 0, i = 0, nG = 0, nC = 0, nT = 0;
-    var atScreen = res.people.filter(function (p) { return p.where === 'screen'; });
-    var hatchPay = res.people.filter(function (p) { return p.where === 'hatch'; }).length * C.CARD;
+    $('controls').classList.add('hidden'); $('b-open').classList.add('hidden');
+    $('top').innerHTML = 'Sunday ' + sunday + ' of ' + C.SUNDAYS + ': the regulars come to the iPad.<span class="where">Amounts ' + MECH.rungs(s1).map(function (x) { return '£' + x; }).join(' / ') + ' · ' + (box ? 'a box before Continue' : 'plain Continue') + '</span>';
+    var res = MECH.playSunday(game, s1, box);
+    var jarBefore = game.jar - res.gifts, i = 0, nG = 0, nC = 0, nT = 0;
     $('jarfill').style.height = jarH(jarBefore); $('jaramt').textContent = MONEY(jarBefore);
     var shown = jarBefore;
     function step() {
-      if (i >= atScreen.length) { finish(); return; }
-      var p = atScreen[i], f = $('fig' + p.id);
+      if (i >= res.people.length) { finish(); return; }
+      var p = res.people[i], f = $('fig' + p.id);
       f.setAttribute('class', 'fig now');
-      till += C.CARD; drawTill(till);
       var delay = 230;
       if (p.kind === 'gave') { drawTablet({ amt: p.gift }); shown += p.gift; nG++; }
       else if (p.kind === 'continued') { drawTablet({ go: true }); nC++; }
@@ -546,29 +481,30 @@ if (typeof module !== 'undefined') module.exports = MECH;
       }, delay);
     }
     function finish() {
-      drawTill(till + hatchPay); drawTablet(); game.jar = jarBefore + res.gifts; drawJar();
-      var big, text, opera;
-      big = res.nGivers + ' of ' + res.atScreen + ' gave: ' + MONEY(res.gifts) + ' into the jar.';
-      text = '';
+      drawTablet(); drawJar();
+      var big = res.nGivers + ' of ' + C.N + ' gave: ' + MONEY(res.gifts) + ' into the jar.';
+      var text = '';
       var willing = res.nGivers - res.nRather;
-      if (willing) text += (willing === res.nGivers ? 'They' : willing + ' of them') + ' gave because they wanted to: ' + giftWords(res) + '. ';
-      if (res.nRather) text += res.nRather + ' gave the smallest amount, £' + res.s1 + ', only to avoid ticking a box (the yellow coats with a red tick). ';
+      if (willing) text += (willing === res.nGivers ? 'They' : willing + ' of them') + ' gave of their own accord: ' + giftWords(res) + '. ';
+      if (res.nRather) text += res.nRather + ' gave the smallest amount, £' + res.s1 + ', rather than tick a box (the yellow coats with a red tick). ';
       if (box) text += res.nTick + ' gave nothing and ticked a box' + (res.nLie ? '; ' + res.nLie + ' of them ticked "I\'ve already given", which was not true' : '') + '. ';
       else text += res.nCont + ' gave nothing and pressed Continue. ';
-      text += 'Season cards this season: ' + MONEY(res.hut) + ', from ' + res.atScreen + ' at the screen' + (res.atHatch ? ' and ' + res.atHatch + ' paying cash at the hatch' : '') + (res.atVan ? '; ' + plural(res.atVan, 'regular') + ' at the van bought none' : '') + '.';
-      text += game.jar >= C.TARGET ? ' The jar holds ' + MONEY(game.jar) + ': the £' + C.TARGET + ' the tour costs is in it.' : ' The jar carries over: it holds ' + MONEY(game.jar) + ' of the £' + C.TARGET + ' the tour costs.';
-      if (box) text += ' Whether everyone who ticked comes back, the next screen shows.';
-      if (season === C.SEASONS) text += ' That was the last season. One more year of season cards is counted, then the verdict.';
+      text += game.jar >= C.TARGET ? 'The jar now holds ' + MONEY(game.jar) + ': the £' + C.TARGET + ' the tour costs is in it.' : 'The jar now holds ' + MONEY(game.jar) + ' of the £' + C.TARGET + ' the tour costs.';
+      if (sunday === C.SUNDAYS) text += ' That was the last Sunday.';
+      var mutter = '';
+      if (box && res.nTick) mutter = res.nEnough ? 'Some of the ' + res.nTick + ' who ticked a box went off muttering.' : 'The ' + res.nTick + ' who ticked a box went off without a word.';
       var opened = 'In the paper behind this game, an opera house asked the same way on its ticket website. ';
-      if (box) opera = opened + (season % 2 ? 'There, making non-givers tick a box multiplied the givers by four and the money by six, compared with a plain Continue button.' : 'There, nearly everyone who gave nothing ticked "No, thank you"; nobody was watching, so all the box changed was what people had to say to themselves.');
-      else if (lastSeason && !lastSeason.box && lastSeason.s1 !== res.s1) opera = opened + 'There, doubling the amounts on the sign lost more than half the givers, and the average gift stayed the same.';
-      else opera = opened + 'There, with a sign and a Continue button, fewer than one in a hundred gave. This village gives far more readily, so that one season of it shows the pattern.';
-      $('rest-big').textContent = big; $('rest-text').textContent = text; $('rest-opera').textContent = opera;
+      var opera;
+      if (box) opera = opened + (sunday % 2 ? 'There, making non-givers tick a box multiplied the givers by four and the money by six, compared with a plain Continue button.' : 'There, nearly everyone who gave nothing ticked "No, thank you". Nobody was watching, so all the box changed was what people had to say to themselves.');
+      else if (lastSunday && !lastSunday.box && lastSunday.s1 !== res.s1) opera = opened + 'There, doubling the amounts lost more than half the givers, and the average gift stayed the same.';
+      else opera = opened + 'There, with the amounts and a plain Continue button, fewer than one in a hundred gave. This village gives far more readily, so that one Sunday of it shows the pattern.';
+      $('rest-big').textContent = big; $('rest-text').textContent = text; $('rest-mutter').textContent = mutter; $('rest-opera').textContent = opera;
+      $('rest-mutter').classList.toggle('hidden', !mutter);
       $('rest').classList.remove('hidden');
-      $('top').innerHTML = 'Season ' + season + ' of ' + C.SEASONS + ' is over.<span class="where">Read the terrace, then press ' + (season < C.SEASONS ? 'Next season' : 'The year after') + '.</span>';
-      $('b-next').textContent = season < C.SEASONS ? 'Next season' : 'The year after';
+      $('top').innerHTML = 'Sunday ' + sunday + ' of ' + C.SUNDAYS + ' is over.<span class="where">' + (sunday < C.SUNDAYS ? 'Read the terrace, then press Next Sunday.' : 'Read the terrace, then see how it ended.') + '</span>';
+      $('b-next').textContent = sunday < C.SUNDAYS ? 'Next Sunday' : 'See how it ended';
       $('b-next').classList.remove('hidden');
-      lastSeason = res; running = false;
+      lastSunday = res; running = false;
       setTimeout(function () { $('rest').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
     }
     step();
@@ -581,54 +517,49 @@ if (typeof module !== 'undefined') module.exports = MECH;
     return parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0];
   }
 
-  // ----- the year after and the verdict -----
-  function yearAfter() {
-    var ya = MECH.yearAfter(game);
-    var ls = lastSeason, moved = ls && ls.box ? ls.newHatch + ls.newVan : 0;
-    var gaps = ls && ls.box ? (moved ? 'Of the ' + ls.nTick + ' who ticked a box in season ' + C.SEASONS + ', ' + moved + ' ' + (moved === 1 ? 'does' : 'do') + ' not come to the screen this year: ' + (ls.newHatch ? ls.newHatch + ' to the hatch' : '') + (ls.newHatch && ls.newVan ? ', ' : '') + (ls.newVan ? ls.newVan + ' to the van' : '') + '. ' : 'Everyone who ticked a box in season ' + C.SEASONS + ' is back. ') : '';
-    $('after-text').innerHTML = '<div class="big">Season cards this year: ' + MONEY(ya.hut) + '.</div>' + gaps + ya.atScreen + ' regulars at the screen' + (ya.atHatch ? ', ' + ya.atHatch + ' paying cash at the hatch' : '') + '. ' + (ya.atVan ? plural(ya.atVan, 'regular') + ' get their teas from the van; their £150 season cards are money the hut does not see any more.' : 'Nobody has gone to the van.') + ' The jar is closed at ' + MONEY(game.jar) + '.';
-    show('s-after');
-  }
   function verdict() {
-    var L = MECH.ledger(game), b = MECH.bestPlans(seed), best = b.tour;
+    var L = MECH.ledger(game), best = MECH.bestPlans(seed);
     $('verdict').textContent = L.tour ? 'The girls go on tour!' : 'The girls stay home.';
     $('verdict').className = 'verdict' + (L.tour ? '' : ' no');
     $('end-jar').innerHTML = '<h3>The jar</h3>' + MONEY(L.jar) + ' of the ' + MONEY(C.TARGET) + ' the tour costs' + (L.tour ? '.' : ': ' + MONEY(C.TARGET - L.jar) + ' short.') + ' ' + boxWords();
-    $('end-regs').innerHTML = '<h3>The regulars</h3>' + L.atScreen + ' of ' + C.N + ' still come to the screen. ' + (L.atHatch ? L.atHatch + ' pay cash at the hatch now, where no sign reaches them. ' : '') + (L.atVan ? plural(L.atVan, 'regular') + ' get their teas from the van; their £150 season cards are money the hut will not see again.' : 'Nobody has gone to the van.');
-    var planText;
-    if (!best) planText = 'With these regulars no sensible plan sends the girls.';
+    var aug = '<h3>August: the season tickets</h3>';
+    if (!L.everTicked) aug += '<div class="big">All ' + C.N + ' regulars renew.</div>Nobody was ever made to tick a box. The hut sells ' + C.N + ' season tickets at £' + C.TICKET + ', as every year.';
+    else if (!L.lost) aug += '<div class="big">All ' + C.N + ' regulars renew.</div>' + plural(L.everTicked, 'regular') + ' had ticked a box at least once. They muttered, but they are back. The hut sells ' + C.N + ' season tickets at £' + C.TICKET + ', as every year.';
+    else aug += '<div class="big">' + plural(L.lost, 'regular') + ' of ' + C.N + ' ' + (L.lost === 1 ? 'does' : 'do') + ' not renew.</div>Over the five Sundays, ' + L.everTicked + ' regulars were made to tick a box at least once. ' + (L.lost === L.everTicked ? 'All of them' : L.lost + ' of them') + ' had enough. They will get their tea from the van across the road next season. The hut sells ' + L.renew + ' season tickets instead of ' + C.N + ': ' + MONEY(L.loss) + ' it will not see.';
+    $('end-august').innerHTML = aug;
+    var planText = '<h3>Your plan against the best</h3>';
+    if (!best) planText += 'With these regulars, no plan of the simple kind (one set of amounts without the box, then one with it) fills the jar.';
     else {
-      var same = L.total >= best.ledger.total && L.tour;
-      planText = 'Cheapest means: the plan that fills the jar and loses the hut the least money in season cards. With these regulars that is ' + bestWords(best) + ' It fills the jar and costs the hut ' + (best.ledger.atVan ? plural(best.ledger.atVan, 'regular') + ' to the van' : 'no regulars') + '. ';
-      if (best.ledger.atVan) planText += 'No plan that fills this jar keeps every regular. ';
-      planText += 'Jar and season cards together, over the five seasons and the year after: your plan brought in ' + MONEY(L.total) + ', that plan ' + MONEY(best.ledger.total) + '. ';
-      planText += same ? 'Your plan was that one, or as good.' : 'Yours brought in ' + MONEY(Math.abs(L.total - best.ledger.total)) + (L.total < best.ledger.total ? ' less' : ' more') + (L.tour ? '.' : ', and the girls stayed home.');
+      var bl = best.ledger;
+      planText += 'The best plan is the one that fills the jar and loses the fewest regulars in August. With these regulars that is ' + bestWords(best) + ' It fills the jar' + (bl.lost ? ' and loses ' + plural(bl.lost, 'regular') + '.' : ' and loses nobody.') + ' ';
+      if (bl.lost) planText += 'No plan that fills this jar keeps all ' + C.N + '. ';
+      if (L.tour && L.lost <= bl.lost) planText += 'Yours filled the jar and lost ' + (L.lost ? plural(L.lost, 'regular') : 'nobody') + ': as good as it gets with these regulars.';
+      else if (L.tour) planText += 'Yours filled the jar too, but lost ' + plural(L.lost, 'regular') + '.';
+      else planText += 'Yours left the jar ' + MONEY(C.TARGET - L.jar) + ' short' + (L.lost ? ' and lost ' + plural(L.lost, 'regular') + ' as well' : ', and lost nobody') + '.';
     }
-    $('end-plan').innerHTML = '<h3>Your plan against the cheapest</h3>' + planText;
-    $('end-paper').innerHTML = '<h3>What the paper found</h3>At an opera house\'s ticket website, doubling the suggested amounts halved the givers, while the average gift stayed the same. Making non-givers tick "No, thank you" instead of clicking past multiplied the money six times: nobody was watching, so the only thing the box changed was what people had to say to themselves. The next season, the people who had been made to tick bought a third fewer tickets on the website. Nearly all of them bought at the box office instead, so the opera lost little; the authors warn that a business without a box office would not be so lucky. In this game, the van is that warning.';
+    $('end-plan').innerHTML = planText;
+    $('end-paper').innerHTML = '<h3>What the paper found</h3>At an opera house\'s ticket website, doubling the suggested amounts halved the givers, while the average gift stayed the same. Making non-givers tick "No, thank you" instead of clicking past multiplied the money six times: nobody was watching, so the only thing the box changed was what people had to say to themselves. The next season, the people who had been made to tick bought a third fewer tickets on the website. Nearly all of them bought at the box office instead, so the opera lost little; the authors warn that a business without a box office would not be so lucky. The tea hut has no box office. The regulars who do not renew are that warning.';
     $('seedline').textContent = 'Village #' + seed + ' (the same number brings back the same regulars)';
     show('s-end');
   }
   function boxWords() {
-    var bs = game.seasons.map(function (s, i) { return s.box ? i + 1 : 0; }).filter(Boolean);
+    var bs = game.sundays.map(function (s, i) { return s.box ? i + 1 : 0; }).filter(Boolean);
     if (!bs.length) return 'You never put the box on.';
-    if (bs.length === C.SEASONS) return 'You had the box on every season.';
-    return 'You put the box on in season' + (bs.length > 1 ? 's ' : ' ') + bs.join(', ').replace(/, (\d)$/, ' and $1') + '.';
+    if (bs.length === C.SUNDAYS) return 'You had the box on every Sunday.';
+    return 'You used the box on Sunday' + (bs.length > 1 ? 's ' : ' ') + bs.join(', ').replace(/, (\d)$/, ' and $1') + '.';
   }
   function bestWords(best) {
-    var k = best.k, S = C.SEASONS, plain = best.plan[0], bx = best.plan[S - 1];
-    if (k === 0) return 'a sign starting at £' + plain.s1 + ' and never the box.';
-    if (k === S) return 'the box every season, with a sign starting at £' + bx.s1 + '.';
-    return 'a sign starting at £' + plain.s1 + ' with Continue for ' + (S - k) + ' season' + (S - k > 1 ? 's' : '') + ', then the box for the last ' + (k > 1 ? k + ' seasons' : 'season') + ' with a sign starting at £' + bx.s1 + '.';
+    var k = best.k, S = C.SUNDAYS, plain = best.plan[0], bx = best.plan[S - 1];
+    if (k === 0) return 'amounts starting at £' + plain.s1 + ', and never the box.';
+    if (k === S) return 'the box every Sunday, with amounts starting at £' + bx.s1 + '.';
+    return 'amounts starting at £' + plain.s1 + ' with plain Continue on the first ' + (S - k > 1 ? S - k + ' Sundays' : 'Sunday') + ', then the box on the last ' + (k > 1 ? k + ' Sundays' : 'Sunday') + ' with amounts starting at £' + bx.s1 + '.';
   }
 
-  // ----- wiring -----
   C.SIGNS.forEach(function (v) { var b = document.createElement('button'); b.className = 'chip'; b.dataset.s1 = v; b.textContent = '£' + v; b.onclick = function () { if (!running) pickSign(v); }; $('signs').appendChild(b); });
   [].forEach.call($('buttons').children, function (ch) { ch.onclick = function () { if (!running) pickBox(parseInt(ch.dataset.box, 10)); }; });
   $('b-start').onclick = function () { start(false); };
   $('b-open').onclick = openHut;
-  $('b-next').onclick = function () { if (season < C.SEASONS) nextSeason(); else yearAfter(); };
-  $('b-verdict').onclick = verdict;
+  $('b-next').onclick = function () { if (sunday < C.SUNDAYS) nextSunday(); else verdict(); };
   $('b-again').onclick = function () { location.hash = ''; start(false); };
   $('b-same').onclick = function () { start(true); };
   function help() { returnTo = current(); show('s-help'); }
@@ -636,7 +567,7 @@ if (typeof module !== 'undefined') module.exports = MECH;
   $('b-help0').onclick = help; $('b-help1').onclick = help; $('b-about0').onclick = about; $('b-about1').onclick = about;
   $('b-help-back').onclick = function () { show(returnTo || 's-start'); };
   $('b-about-back').onclick = function () { show(returnTo || 's-start'); };
-  window.NTB = { start: start, state: function () { return { seed: seed, game: game, season: season }; } };
+  window.NTB = { start: start, state: function () { return { seed: seed, game: game, sunday: sunday }; } };
 })();
 </script>
 </body>
