@@ -162,7 +162,7 @@ button:disabled{opacity:.45;cursor:default}
   <div class="tile topline hdr" id="topline"><span class="where" id="where">Season 1 of 6</span><span id="todo">Set the court, then open the season</span><button class="qmark" id="btn-help-play" aria-label="How to play">?</button></div>
   <div class="town" id="town"></div>
   <div class="tile ledger" id="ledger" style="display:none"></div>
-  <button class="primary" id="btn-earn" style="display:none">See who earned more</button>
+  <button class="primary" id="btn-earn" style="display:none">See who changes colour</button>
   <button class="primary" id="btn-next" style="display:none">Next season</button>
   <div class="pocket" id="pocket">
     <div class="tile plain"><span class="big" id="purse">8</span><span class="lbl">coins in your purse</span><span class="lbl2">The town pays you 4 more after each season.</span></div>
@@ -217,7 +217,7 @@ button:disabled{opacity:.45;cursor:default}
     <p><b>What everybody earns in a season, in coins.</b> House built: the builder earns 10, and the owner ends 10 better off. Ran off and got away: the builder earns 20, and the owner ends 3 worse off. Ran off and caught: no house is built; the court makes the builder pay the owner what the house would have been worth to him, so the owner still ends 10 better off, and the builder is left with 7. Not hired: nothing for either.</p>
     <p><b>How they decide.</b> Owners always hire blue builders. They hire a brown builder only if that earns them more than not hiring him. Brown builders run off only if that earns them more than building. Both depend on how many days the court sits. After you open the season, the game writes out both sums under the town.</p>
     <p><b>The colour change.</b> After each season the builders compare what the blue builders earned on average with what the brown builders earned on average. One builder of the colour that earned less copies the colour that earned more, and changes colour. If both colours earned the same, nobody changes.</p>
-    <p><b>The buttons.</b> Press <b>Open the season</b> when the court is set. The season plays out on the tiles: who was hired, who built, who ran off, and which day each case came up. Then press <b>See who earned more</b> for the earnings and the colour change. After six seasons you see how many houses you got built, and the most that could have been built.</p>
+    <p><b>The buttons.</b> Press <b>Open the season</b> when the court is set. The season plays out on the tiles: who was hired, who built, who ran off, which day each case came up, and what each colour earned on average. Then press <b>See who changes colour</b>. After six seasons you see how many houses you got built, and the most that could have been built.</p>
   </div>
   <button class="primary" id="btn-help-back">Back</button>
 </section>
@@ -632,7 +632,7 @@ function runSum(d){
   return 'Take ten builders who run off. ' + away + ' get' + (away === 1 ? 's' : '') + ' away with ' + C.PAY_FREE_BUILDER + ' coins. ' + d + ' are caught and left with ' + C.PAY_CAUGHT_BUILDER + '. Over all ten that is ' + total + ' coins, or <b>' + fmt(total / C.DAYS) + ' coins each</b>.';
 }
 
-/* Step one: the owners hire, the builders build or run, each case comes up on a day. Stops at "See who earned more". */
+/* Step one: the owners hire, the builders build or run, each case comes up on a day, and what each colour earned. Stops at "See who changes colour". */
 function openSeason(){
   if (playing) return;
   playing = true;
@@ -700,21 +700,7 @@ function openSeason(){
     later(t, function(){ line('<b class="redt">' + e.caught + ' caught</b>, ' + e.free + ' got away. ' + (nH === 1 ? 'Only the one blue builder built a house this season.' : nH ? 'Only the blue builders built a house this season.' : 'No house was built this season.')); });
     t += step;
   }
-  // stop: the season has played out
-  later(t, function(){
-    $('todo').textContent = 'The season has played out. Now see who earned more';
-    $('btn-earn').style.display = '';
-  });
-}
-
-/* Step two: what each colour earned, the one colour change, where you stand. Nothing here starts before the press. */
-function seeEarnings(){
-  if (!pending) return;
-  var r = pending, e = r.entry; pending = null;
-  var nH = e.honestBefore, nK = e.knavesBefore, strong = e.hires && !e.runs;
-  $('btn-earn').style.display = 'none';
-  $('todo').textContent = 'Which colour earned more?';
-  var t = 0;
+  // 4. what each colour earned: the last thing on the first screen
   later(t, function(){
     var s = '<b>What each colour earned this season, on average.</b>';
     if (nH) s += ' Blue builders: 10 coins each.';
@@ -728,7 +714,23 @@ function seeEarnings(){
     }
     line(s);
   });
-  t += 1300;
+  t += step;
+  // stop: the season has played out
+  later(t, function(){
+    $('todo').textContent = 'The season has played out. Now see who changes colour';
+    $('btn-earn').style.display = '';
+  });
+}
+
+/* Step two: the one colour change and where you stand. Nothing here starts before the press. */
+function seeEarnings(){
+  if (!pending) return;
+  var r = pending, e = r.entry; pending = null;
+  var nH = e.honestBefore, nK = e.knavesBefore, strong = e.hires && !e.runs;
+  $('btn-earn').style.display = 'none';
+  $('todo').textContent = 'One builder looks at what the others earned';
+  var t = 0;
+  t += 300;
   later(t, function(){
     if (e.switchTile >= 0){
       var el = tileEl(e.switchTile), newKind = e.switchFrom === 'honest' ? 'knave' : 'honest';
