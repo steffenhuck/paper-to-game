@@ -115,7 +115,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
   <div class="acts">
     <p>You are tonight's guest on a late show. The host asks you questions, one at a time.</p>
     <p>Some questions ask what is <b class="amber">true</b>. Some ask what is <b class="pink">right</b>. You tap your answer.</p>
-    <p>Some questions come back later in the evening. Then you can keep your answer, or change it.</p>
+    <p>Some questions come back later in the evening. Then you answer them a second time. The host does not tell you what you said the first time.</p>
   </div>
   <p class="aim">Say what you really think. At the end, see what the questions did to your answers.</p>
   <button class="slab" id="begin">Take your seat</button>
@@ -180,7 +180,7 @@ footer.sig a{color:var(--dim);text-decoration:none}
   <p>A card headed <b class="amber">What is true?</b> shows a statement about the world. You say how likely you think it is that the statement is true, from "very unlikely" to "very likely". Nobody knows these answers for sure, so say what you believe.</p>
   <p>A card headed <b class="pink">What is right?</b> shows a statement about right and wrong. You say how much you agree, from "strongly disagree" to "strongly agree".</p>
   <h3>The questions that come back</h3>
-  <p>Each of the six questions about what is true comes back once, later in the evening, on a card headed <b class="amber">This one again</b>. The card tells you what you answered the first time. You can tap the same answer again, or a different one. Both are fine.</p>
+  <p>Each of the six questions about what is true comes back once, later in the evening, on a card headed <b class="amber">This one again</b>. The card does not tell you what you answered the first time. Say what you think now. It may be the same answer as before, or a different one. Both are fine.</p>
   <p>Sometimes the card also shows what you answered when the host asked you what is right. Sometimes it does not.</p>
   <h3>The end</h3>
   <p>After the last question the game shows you, for each of the six questions that came back, your first answer and your second answer. Then it tells you what a real experiment with 1,863 people found.</p>
@@ -515,7 +515,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
       scale = C.MORAL_SCALE;
     } else {
       tag.textContent = 'This one again'; tag.className = 'b true';
-      was = game.fact[c.topic];
       var rem = M.reminder(game, c.topic);
       if (rem.length) {
         above = '<div class="rem"><div class="h">Earlier the host asked you what is right. This is what you said:</div>' +
@@ -523,7 +522,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
           '<p class="lead">The host also asked you before whether this is true:</p>';
       } else above = '<p class="lead">The host asked you before whether this is true:</p>';
       $('#qcard').textContent = t.fact; $('#qcard').className = 'qcard';
-      below = '<p class="earlier">Earlier you said: <b>' + C.FACT_SCALE[was - 1].toUpperCase() + '</b>.</p><p class="ask">Same answer, or a different one? Tap what you think now.</p>';
+      below = '<p class="ask">How likely is it that this is true? Tap what you think now.</p>';
       scale = C.FACT_SCALE;
     }
     $('#above').innerHTML = above; $('#below').innerHTML = below;
@@ -555,7 +554,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
     restless: 'You changed some answers, but the reminder made no difference.'
   };
   var MEANS = {
-    still: 'Six questions about what is true came back, and you gave each one the answer you had given before. Most people do, one by one.',
+    still: 'Six questions about what is true came back, and you gave each one the answer you had given before, although the host did not tell you what that answer was.',
     pulled: 'When a question about what is true came back with your own answers about right and wrong above it, your second answers moved toward what you had called right more often than away from it. And they moved that way more often than when a question came back plain.',
     against: 'When a question about what is true came back with your own answers about right and wrong above it, your second answers moved away from what you had called right more often than toward it.',
     both: 'Your second answers moved toward what you had called right. They did so when your answers about right and wrong were shown above the question, and just as much when they were not.',

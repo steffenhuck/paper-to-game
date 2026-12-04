@@ -18,7 +18,7 @@ fs.mkdirSync(out,{recursive:true});
     if(i===10){await p.click('#play .q');await p.waitForTimeout(150);await p.screenshot({path:out+'/help.png',fullPage:true});await p.click('#help [data-close]');console.log('help returned:',await p.isVisible('#play'),await p.textContent('#where'));}
     let v;
     if(kind==='fact') v=3; else if(kind==='moral') v=(i%3===0)?5:(i%3===1?4:2);
-    else { const was=+s.was; v=was; if(mode==='pulled'&&kind==='again-rem'){ v = was + (await p.evaluate(()=>{const g=null;return 0;})); const dir=await p.evaluate(()=>window.__dir?window.__dir():0); v=was; } if(mode==='move'&&kind==='again-rem') v=Math.min(5,was+1); if(mode==='moveall') v=Math.max(1,was-1); }
+    else { const was=3; v=was; if(s.txt.indexOf('Earlier you said')>=0||s.was)errs.push('earlier answer shown '+i); if(mode==='pulled'&&kind==='again-rem'){ v = was + (await p.evaluate(()=>{const g=null;return 0;})); const dir=await p.evaluate(()=>window.__dir?window.__dir():0); v=was; } if(mode==='move'&&kind==='again-rem') v=Math.min(5,was+1); if(mode==='moveall') v=Math.max(1,was-1); }
     await p.click('.ans[data-v="'+v+'"]');
   }
   await p.waitForSelector('#end.on'); await p.waitForTimeout(300); await p.screenshot({path:out+'/end-'+mode+'.png',fullPage:true});
