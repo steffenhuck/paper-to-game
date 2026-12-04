@@ -81,6 +81,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
 .gone-row .g{flex:1;border:3px dashed var(--ink);border-radius:8px;padding:4px 6px;min-height:44px;font-family:'Marker',cursive;font-size:14px;line-height:1.15}
 .gone-row .g span{display:block;font-family:'Hand',cursive;font-size:15px}
 .gone-row .g.van{border-color:var(--red)}
+.legend{font-size:13px;line-height:1.2;margin:4px 2px 0;opacity:.85}
 .tally{font-family:'Marker',cursive;font-size:15px;margin:6px 0 0;text-align:center;min-height:20px}
 .rest{background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:18px;box-shadow:3px 3px 0 var(--ink)}
 .rest .big{font-family:'Marker',cursive;font-size:21px;line-height:1.15;margin:0 0 6px;color:var(--ink)}
@@ -117,7 +118,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
 
 <section id="s-start">
   <h1 class="title">The No-Thanks Box<small>a game from a paper about asking</small></h1>
-  <p>You run the tea hut at the girls' Saturday games. Every regular buys a season card for their teas at the hut's screen, nobody watching. The girls need money for a summer tour.</p>
+  <p>You run the tea hut at the girls' Saturday games. Every regular buys a season card for their teas at the hut's screen, nobody watching. The screen can ask for a gift on top: a sign with four amounts, and under it a button. The girls need £700 for a summer tour.</p>
   <p class="acts">Paint the sign. Choose the button. Open the hut.</p>
   <div class="aim">Pay for the girls' tour in five seasons without losing the hut's regulars.</div>
   <button class="btn red" id="b-start">Open the hut</button>
@@ -130,14 +131,14 @@ footer.sig a{color:var(--ink);text-decoration:none}
   <div class="top" id="top"></div>
   <div id="news" class="news hidden"></div>
   <div id="controls">
-    <div class="lab">The sign: pick the smallest amount. The other three follow.</div>
+    <div class="lab">The sign: pick its smallest amount. The three bigger amounts follow from it.</div>
     <div class="row" id="signs"></div>
-    <div class="lab">The button under the sign:</div>
+    <div class="lab">The button under the sign, for a regular who gives nothing:</div>
     <div class="row" id="buttons">
       <button class="chip wide" data-box="0">Continue</button>
-      <button class="chip wide box" data-box="1">Two boxes to tick</button>
+      <button class="chip wide box" data-box="1">Must tick a box</button>
     </div>
-    <p class="small" id="ctl-note">Pick a sign and a button. The screen below shows what a regular will see.</p>
+    <p class="small" id="ctl-note">Pick a sign and a button for this season; the screen below shows what a regular will see. Each season starts unpainted.</p>
   </div>
   <div class="tablet" id="tablet">
     <div class="ask">Help send the girls on tour: add a gift to your season card?</div>
@@ -150,17 +151,18 @@ footer.sig a{color:var(--ink);text-decoration:none}
     <div class="terrace" id="terrace"></div>
     <div class="side">
       <div class="jar" id="jar"><div class="fill" id="jarfill"></div><div class="goal" id="goal"></div><div class="goal-l" id="goal-l"></div><div class="amt2" id="jaramt">£0</div><div class="t">the tour jar</div></div>
-      <div class="till" id="till"><span>hut took</span><b id="tillamt">£0</b></div>
+      <div class="till" id="till"><span>cards this season</span><b id="tillamt">£0</b></div>
     </div>
   </div>
-  <div class="gone-row" id="gone-row"><div class="g">At the hatch, paying cash: <span id="hatch">nobody</span></div><div class="g van">At the van across the road: <span id="van">nobody</span></div></div>
+  <div class="gone-row" id="gone-row"><div class="g">At the hatch, paying cash (no sign reaches them): <span id="hatch">nobody</span></div><div class="g van">At the van across the road (lost to the hut): <span id="van">nobody</span></div></div>
+  <div class="legend">yellow coat: gave · red coat: ticked a box · grey: pressed Continue, or not yet up · red tick on a yellow coat: gave the smallest amount only to avoid the box · faded: gone</div>
   <div class="tally" id="tally"></div>
   <div class="rest hidden" id="rest"><div class="big" id="rest-big"></div><div id="rest-text"></div><div class="opera" id="rest-opera"></div></div>
   <button class="btn red hidden" id="b-next">Next season</button>
 </section>
 
 <section id="s-after" class="hidden">
-  <div class="top">The year after you<span class="where">no sign, no box: the hut as you left it</span></div>
+  <div class="top">The year after<span class="where">no sign and no box this time: the hut as you left it</span></div>
   <div class="rest" id="after-text"></div>
   <button class="btn red" id="b-verdict">See how it ended</button>
 </section>
@@ -185,14 +187,14 @@ footer.sig a{color:var(--ink);text-decoration:none}
   <h3>Each season</h3>
   <ul>
     <li><b>Paint the sign.</b> Tap the smallest amount, from £1 to £50. The other three amounts follow. The screen shows what a regular will see.</li>
-    <li><b>Choose the button.</b> <b>Continue</b>: a regular who gives nothing presses Continue and goes on. <b>Two boxes</b>: a regular who gives nothing must first tick <i>No, thank you</i> or <i>I've already given</i>.</li>
+    <li><b>Choose the button.</b> <b>Continue</b>: a regular who gives nothing presses Continue and goes on. <b>Must tick a box</b>: a regular who gives nothing must first tick <i>No, thank you</i> or <i>I've already given</i>.</li>
     <li><b>Open the hut.</b> The regulars come to the screen one by one. Yellow: gave an amount from the sign. Grey: pressed Continue. Red: ticked a box. A yellow coat with a red tick: gave the smallest amount rather than tick.</li>
     <li>After the season the game says what happened and what the jar holds. Then the next season.</li>
   </ul>
   <h3>What regulars do</h3>
   <ul>
     <li>Nobody watches what a regular presses. The hut sees it and tells nobody.</li>
-    <li>Regulars who ticked a box may not come to the screen next season. Some pay cash at the hatch instead: the club keeps their £150, but the sign never reaches them again. Some get their teas from the van across the road: the hut does not see them or their money again.</li>
+    <li>Regulars who ticked a box may not come to the screen next season. Some pay cash at the hatch instead: the hut keeps their £150, but the sign never reaches them again. Some get their teas from the van across the road: the hut does not see them or their money again.</li>
     <li>The same regulars come every season. The same sign draws the same givers.</li>
   </ul>
   <h3>The end</h3>
@@ -268,8 +270,8 @@ footer.sig a{color:var(--ink);text-decoration:none}
   function readyCheck() {
     var ok = s1 !== null && box !== null;
     $('b-open').disabled = !ok;
-    $('ctl-note').textContent = !ok ? 'Pick a sign and a button. The screen below shows what a regular will see.' :
-      (box ? 'With two boxes, a regular who gives nothing must tick one to get past. Nobody sees which; the hut does, and the hut tells nobody.' : 'With Continue, a regular who gives nothing can press past without saying anything.');
+    $('ctl-note').textContent = !ok ? 'Pick a sign and a button for this season; the screen below shows what a regular will see. Each season starts unpainted.' :
+      (box ? 'With a box to tick, a regular who gives nothing must tick "I\'ve already given" or "No, thank you" to get past. No other regular sees it; only the hut\'s screen records it.' : 'With Continue, a regular who gives nothing can press past without saying anything.');
   }
 
   // ----- a season -----
@@ -280,13 +282,13 @@ footer.sig a{color:var(--ink);text-decoration:none}
     [].forEach.call($('buttons').children, function (ch) { ch.classList.remove('on'); });
     $('controls').classList.remove('hidden'); $('b-open').classList.remove('hidden');
     $('rest').classList.add('hidden'); $('b-next').classList.add('hidden'); $('tally').textContent = '';
-    $('top').innerHTML = 'Season ' + season + ' of ' + C.SEASONS + ': paint the sign, choose the button.<span class="where">' + (season === 1 ? 'Last season: ' + C.N + ' regulars, ' + MONEY(C.N * C.CARD) + ' at the screen, no sign, no jar.' : 'The jar holds ' + MONEY(game.jar) + ' of ' + MONEY(C.TARGET) + '.') + '</span>';
+    $('top').innerHTML = 'Season ' + season + ' of ' + C.SEASONS + ': paint the sign, choose the button.<span class="where">' + (season === 1 ? 'Last season: ' + C.N + ' regulars, ' + MONEY(C.N * C.CARD) + ' at the screen, no sign, the jar empty.' : 'The jar holds ' + MONEY(game.jar) + ' of ' + MONEY(C.TARGET) + '.') + '</span>';
     // the news: who left after last season's box
     var n = $('news');
     if (lastSeason && lastSeason.box) {
       var left = lastSeason.newHatch + lastSeason.newVan;
-      if (left) n.innerHTML = '<b>Gaps on the terrace.</b> Of the ' + lastSeason.nTick + ' who ticked a box last season, ' + left + ' ' + (left === 1 ? 'does' : 'do') + ' not come to the screen now: ' + (lastSeason.newHatch ? lastSeason.newHatch + (lastSeason.newHatch === 1 ? ' pays' : ' pay') + ' cash at the hatch, where no sign reaches them' : '') + (lastSeason.newHatch && lastSeason.newVan ? '; ' : '') + (lastSeason.newVan ? lastSeason.newVan + (lastSeason.newVan === 1 ? ' gets' : ' get') + ' teas from the van across the road, ' + MONEY(lastSeason.newVan * C.CARD) + ' a season the hut will not see' : '') + '.<br><span class="small">At the opera: the people made to tick bought a third fewer tickets on the website the next season. Nearly all of them bought at the box office instead.</span>';
-      else n.innerHTML = '<b>No gaps.</b> Everyone who ticked a box last season is back at the screen. That is luck; each tick is a chance they leave.';
+      if (left) n.innerHTML = '<b>Gaps on the terrace.</b> Of the ' + lastSeason.nTick + ' who ticked a box last season, ' + left + ' ' + (left === 1 ? 'does' : 'do') + ' not come to the screen now: ' + (lastSeason.newHatch ? lastSeason.newHatch + (lastSeason.newHatch === 1 ? ' pays' : ' pay') + ' cash at the hatch, where no sign reaches them' : '') + (lastSeason.newHatch && lastSeason.newVan ? '; ' : '') + (lastSeason.newVan ? lastSeason.newVan + (lastSeason.newVan === 1 ? ' gets' : ' get') + ' teas from the van across the road, and the £150 season card each of them used to buy is money the hut will not see' : '') + '. Every box ticked is a chance that regular stops coming to the screen.<br><span class="small">In the paper behind this game, an opera house put the same box on its ticket website. The next season, the people made to tick bought a third fewer tickets on the website. Nearly all of them bought at the box office instead.</span>';
+      else n.innerHTML = '<b>No gaps.</b> Everyone who ticked a box last season is back at the screen. That is luck: every box ticked is a chance that regular stops coming to the screen.';
       n.classList.remove('hidden');
     } else n.classList.add('hidden');
     resetTerrace(); drawTablet(); drawJar(); drawTill(0); readyCheck();
@@ -297,7 +299,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     if (running || s1 === null || box === null) return;
     running = true;
     $('controls').classList.add('hidden'); $('b-open').classList.add('hidden'); $('news').classList.add('hidden');
-    $('top').innerHTML = 'Season ' + season + ' of ' + C.SEASONS + ': the regulars come to the screen.<span class="where">Sign ' + MECH.rungs(s1).map(function (x) { return '£' + x; }).join(' / ') + ' · ' + (box ? 'two boxes to tick' : 'Continue') + '</span>';
+    $('top').innerHTML = 'Season ' + season + ' of ' + C.SEASONS + ': the regulars come to the screen.<span class="where">Sign ' + MECH.rungs(s1).map(function (x) { return '£' + x; }).join(' / ') + ' · ' + (box ? 'must tick a box' : 'Continue') + '</span>';
     var res = MECH.playSeason(game, s1, box);
     var jarBefore = game.jar - res.gifts, till = 0, i = 0, nG = 0, nC = 0, nT = 0;
     var atScreen = res.people.filter(function (p) { return p.where === 'screen'; });
@@ -318,7 +320,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
         if (p.kind === 'ratherGave') { drawTablet({ amt: p.gift }); shown += p.gift; nG++; }
         f.setAttribute('class', 'fig ' + (p.kind === 'gave' ? 'gave' : p.kind === 'ratherGave' ? 'rather' : p.kind === 'ticked' ? 'ticked' : ''));
         $('jarfill').style.height = jarH(shown); $('jaramt').textContent = MONEY(shown);
-        $('tally').textContent = 'gave ' + nG + ' · pressed Continue ' + nC + ' · ticked ' + nT;
+        $('tally').textContent = 'gave ' + nG + (box ? ' · ticked a box ' + nT : ' · pressed Continue ' + nC);
         i++; setTimeout(step, p.kind === 'ratherGave' ? 260 : 60);
       }, delay);
     }
@@ -327,21 +329,24 @@ footer.sig a{color:var(--ink);text-decoration:none}
       var big, text, opera;
       big = res.nGivers + ' of ' + res.atScreen + ' gave: ' + MONEY(res.gifts) + ' into the jar.';
       text = '';
-      if (res.nRather) text += res.nRather + ' of them gave the smallest amount, £' + res.s1 + ', rather than tick a box. ';
-      if (res.nGivers - res.nRather) text += 'The ' + (res.nRather ? 'other ' : '') + (res.nGivers - res.nRather) + ' gave ' + giftWords(res) + '. ';
-      if (box) text += res.nTick + ' ticked a box' + (res.nLie ? ' (' + res.nLie + ' of them "I\'ve already given", which was not true)' : '') + '. ';
-      else text += res.nCont + ' pressed Continue. ';
-      text += 'The hut took ' + MONEY(res.hut) + ': ' + res.atScreen + ' cards at the screen' + (res.atHatch ? ', ' + res.atHatch + ' in cash at the hatch' : '') + (res.atVan ? '; ' + plural(res.atVan, 'regular') + ' at the van' : '') + '.';
-      text += ' The jar holds ' + MONEY(game.jar) + ' of ' + MONEY(C.TARGET) + '.';
-      if (box) opera = 'At the opera, the same box multiplied the givers by four and the money by six. Nearly everyone who gave nothing ticked "No, thank you".';
-      else if (lastSeason && !lastSeason.box && lastSeason.s1 !== res.s1) opera = 'At the opera, doubling the amounts on the sign lost more than half the givers, and the gifts stayed the same size.';
-      else opera = 'At the opera, with a sign and a Continue button, fewer than one in a hundred gave.';
+      var willing = res.nGivers - res.nRather;
+      if (willing) text += (willing === res.nGivers ? 'They' : willing + ' of them') + ' gave because they wanted to: ' + giftWords(res) + '. ';
+      if (res.nRather) text += res.nRather + ' gave the smallest amount, £' + res.s1 + ', only to avoid ticking a box (the yellow coats with a red tick). ';
+      if (box) text += res.nTick + ' gave nothing and ticked a box' + (res.nLie ? '; ' + res.nLie + ' of them ticked "I\'ve already given", which was not true' : '') + '. ';
+      else text += res.nCont + ' gave nothing and pressed Continue. ';
+      text += 'Season cards this season: ' + MONEY(res.hut) + ', from ' + res.atScreen + ' at the screen' + (res.atHatch ? ' and ' + res.atHatch + ' paying cash at the hatch' : '') + (res.atVan ? '; ' + plural(res.atVan, 'regular') + ' at the van bought none' : '') + '.';
+      text += ' The jar carries over: it holds ' + MONEY(game.jar) + ' of the £' + C.TARGET + ' the tour costs.';
+      var opened = 'In the paper behind this game, an opera house asked the same way on its ticket website. ';
+      if (box) opera = opened + (season % 2 ? 'There, making non-givers tick a box multiplied the givers by four and the money by six, compared with a plain Continue button.' : 'There, nearly everyone who gave nothing ticked "No, thank you"; nobody was watching, so all the box changed was what people had to say to themselves.');
+      else if (lastSeason && !lastSeason.box && lastSeason.s1 !== res.s1) opera = opened + 'There, doubling the amounts on the sign lost more than half the givers, and the average gift stayed the same.';
+      else opera = opened + 'There, with a sign and a Continue button, fewer than one in a hundred gave. This village gives far more readily, so that one season of 24 shows the pattern.';
       $('rest-big').textContent = big; $('rest-text').textContent = text; $('rest-opera').textContent = opera;
       $('rest').classList.remove('hidden');
-      $('top').innerHTML = 'Season ' + season + ' of ' + C.SEASONS + ' is over.<span class="where">Read the terrace, then press Next season.</span>';
+      $('top').innerHTML = 'Season ' + season + ' of ' + C.SEASONS + ' is over.<span class="where">Read the terrace, then press ' + (season < C.SEASONS ? 'Next season' : 'The year after') + '.</span>';
       $('b-next').textContent = season < C.SEASONS ? 'Next season' : 'The year after';
       $('b-next').classList.remove('hidden');
       lastSeason = res; running = false;
+      setTimeout(function () { $('rest').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
     }
     step();
   }
@@ -349,13 +354,16 @@ footer.sig a{color:var(--ink);text-decoration:none}
     var counts = {}; res.people.forEach(function (p) { if (p.kind === 'gave') counts[p.gift] = (counts[p.gift] || 0) + 1; });
     var ks = Object.keys(counts).map(Number).sort(function (a, b) { return a - b; });
     if (!ks.length) return '';
-    return ks.map(function (k) { return '£' + k + (counts[k] > 1 ? ' (' + counts[k] + ')' : ''); }).join(', ');
+    var parts = ks.map(function (k) { return counts[k] + ' gave £' + k; });
+    return parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0];
   }
 
   // ----- the year after and the verdict -----
   function yearAfter() {
     var ya = MECH.yearAfter(game);
-    $('after-text').innerHTML = '<div class="big">The hut took ' + MONEY(ya.hut) + '.</div>' + ya.atScreen + ' regulars at the screen' + (ya.atHatch ? ', ' + ya.atHatch + ' paying cash at the hatch' : '') + '. ' + (ya.atVan ? plural(ya.atVan, 'regular') + ' get their teas from the van: ' + MONEY(ya.atVan * C.CARD) + ' a season the hut does not see any more.' : 'Nobody has gone to the van.') + ' The jar is closed at ' + MONEY(game.jar) + '.';
+    var ls = lastSeason, moved = ls && ls.box ? ls.newHatch + ls.newVan : 0;
+    var gaps = ls && ls.box ? (moved ? 'Of the ' + ls.nTick + ' who ticked a box in season ' + C.SEASONS + ', ' + moved + ' ' + (moved === 1 ? 'does' : 'do') + ' not come to the screen this year: ' + (ls.newHatch ? ls.newHatch + ' to the hatch' : '') + (ls.newHatch && ls.newVan ? ', ' : '') + (ls.newVan ? ls.newVan + ' to the van' : '') + '. ' : 'Everyone who ticked a box in season ' + C.SEASONS + ' is back. ') : '';
+    $('after-text').innerHTML = '<div class="big">Season cards this year: ' + MONEY(ya.hut) + '.</div>' + gaps + ya.atScreen + ' regulars at the screen' + (ya.atHatch ? ', ' + ya.atHatch + ' paying cash at the hatch' : '') + '. ' + (ya.atVan ? plural(ya.atVan, 'regular') + ' get their teas from the van; their £150 season cards are money the hut does not see any more.' : 'Nobody has gone to the van.') + ' The jar is closed at ' + MONEY(game.jar) + '.';
     show('s-after');
   }
   function verdict() {
@@ -363,17 +371,17 @@ footer.sig a{color:var(--ink);text-decoration:none}
     $('verdict').textContent = L.tour ? 'The girls go on tour!' : 'The girls stay home.';
     $('verdict').className = 'verdict' + (L.tour ? '' : ' no');
     $('end-jar').innerHTML = '<h3>The jar</h3>' + MONEY(L.jar) + ' of the ' + MONEY(C.TARGET) + ' the tour costs' + (L.tour ? '.' : ': ' + MONEY(C.TARGET - L.jar) + ' short.') + ' ' + boxWords();
-    $('end-regs').innerHTML = '<h3>The regulars</h3>' + L.atScreen + ' of ' + C.N + ' still come to the screen. ' + (L.atHatch ? L.atHatch + ' pay cash at the hatch now, where no sign reaches them. ' : '') + (L.atVan ? plural(L.atVan, 'regular') + ' get their teas from the van: ' + MONEY(L.atVan * C.CARD) + ' a season the hut will not see again.' : 'Nobody has gone to the van.');
+    $('end-regs').innerHTML = '<h3>The regulars</h3>' + L.atScreen + ' of ' + C.N + ' still come to the screen. ' + (L.atHatch ? L.atHatch + ' pay cash at the hatch now, where no sign reaches them. ' : '') + (L.atVan ? plural(L.atVan, 'regular') + ' get their teas from the van; their £150 season cards are money the hut will not see again.' : 'Nobody has gone to the van.');
     var planText;
     if (!best) planText = 'With these regulars no sensible plan sends the girls.';
     else {
       var same = L.total >= best.ledger.total && L.tour;
-      planText = 'The cheapest way to send the girls with these regulars: ' + bestWords(best) + ' That sends them and costs the hut ' + (best.ledger.atVan ? plural(best.ledger.atVan, 'regular') + ' to the van' : 'no regulars') + '. ';
-      planText += same ? 'That is what you did, or as good: over the five seasons and the year after, nobody could have made the club more.' : 'Over the five seasons and the year after, the club made ' + MONEY(Math.abs(L.total - best.ledger.total)) + (L.total < best.ledger.total ? ' less' : ' more') + ' your way' + (L.tour ? '.' : ', and the girls stayed home.');
+      planText = 'Cheapest means: the plan that fills the jar and loses the hut the least money in season cards. With these regulars that is ' + bestWords(best) + ' It fills the jar and costs the hut ' + (best.ledger.atVan ? plural(best.ledger.atVan, 'regular') + ' to the van' : 'no regulars') + '. ';
+      planText += same ? 'Your plan was that one, or as good: counting the jar and the season cards together over the five seasons and the year after, nobody could have brought in more.' : 'Counting the jar and the season cards together over the five seasons and the year after, your plan brought in ' + MONEY(Math.abs(L.total - best.ledger.total)) + (L.total < best.ledger.total ? ' less' : ' more') + ' than that one' + (L.tour ? '.' : ', and the girls stayed home.');
     }
     $('end-plan').innerHTML = '<h3>Your plan against the cheapest</h3>' + planText;
-    $('end-paper').innerHTML = '<h3>What the paper found</h3>At an opera house\'s ticket website, doubling the suggested amounts halved the givers and left the gifts the same size. Making non-givers tick "No, thank you" instead of clicking past multiplied the money six times: nobody was watching, so the only thing the box changed was what people had to say to themselves. The next season, the people who had been made to tick bought a third fewer tickets on the website. Nearly all of them bought at the box office instead, so the opera lost little; the authors warn that a business without a box office would not be so lucky. In this game, the van is that warning.';
-    $('seedline').textContent = 'Village #' + seed;
+    $('end-paper').innerHTML = '<h3>What the paper found</h3>At an opera house\'s ticket website, doubling the suggested amounts halved the givers, while the average gift stayed the same. Making non-givers tick "No, thank you" instead of clicking past multiplied the money six times: nobody was watching, so the only thing the box changed was what people had to say to themselves. The next season, the people who had been made to tick bought a third fewer tickets on the website. Nearly all of them bought at the box office instead, so the opera lost little; the authors warn that a business without a box office would not be so lucky. In this game, the van is that warning.';
+    $('seedline').textContent = 'Village #' + seed + ' (the same number brings back the same regulars)';
     show('s-end');
   }
   function boxWords() {
