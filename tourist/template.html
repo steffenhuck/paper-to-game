@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hungry Tourist</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:'Baloo';src:url(data:font/woff2;base64,/*__F_BALOO__*/) format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:'Nunito';src:url(data:font/woff2;base64,/*__F_NUNITO__*/) format('woff2');font-weight:300 900;font-display:block}
+:root{--night:#13204a;--ink:#0b0d1f;--amber:#ffc247;--cream:#fff2cc;--pink:#ff5c8a;--pave:#2b3f7a;--slate:#9fb0d6;--text:#f3f0ff;--card:#1c2a5c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ink);color:var(--text);font-family:'Nunito',sans-serif;font-size:16px;line-height:1.35;min-height:100vh}
+#app{max-width:400px;margin:0 auto;padding:6px 8px 24px;background:var(--night);min-height:100vh}
+.hidden{display:none!important}
+h1.title{font-family:'Baloo',sans-serif;font-weight:800;font-size:46px;line-height:.95;margin:14px 0 6px;color:var(--cream);text-align:center;text-shadow:3px 3px 0 var(--pink)}
+.sub{font-size:15px;text-align:center;color:var(--slate);margin:0 0 10px}
+.head{font-family:'Baloo',sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--amber);margin:6px 0 0}
+.head small{font-family:'Nunito';font-weight:700;font-size:14px;color:var(--slate);margin-left:8px;white-space:nowrap}
+.do{font-family:'Baloo',sans-serif;font-weight:800;font-size:22px;line-height:1.1;color:var(--cream);margin:4px 0 6px}
+p{margin:6px 0}
+.aim{font-family:'Baloo',sans-serif;font-weight:800;font-size:21px;line-height:1.15;color:var(--amber);text-align:center;margin:12px 0;padding:10px 8px;border-top:2px solid var(--amber);border-bottom:2px solid var(--amber)}
+.acts{font-size:18px;font-weight:800;text-align:center;margin:8px 0;color:var(--cream)}
+.rules{font-size:15.5px;color:var(--text);margin:8px 2px}
+.big{display:block;width:100%;font-family:'Baloo',sans-serif;font-weight:800;font-size:21px;color:var(--ink);background:var(--amber);border:0;border-radius:14px;padding:14px 10px;margin:12px 0 0;cursor:pointer;box-shadow:0 5px 0 #a8731a;line-height:1.1;min-height:56px}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #a8731a}
+.big.cold{background:var(--pave);color:var(--cream);box-shadow:0 5px 0 #15224a}
+.big.cold:active{box-shadow:0 1px 0 #15224a}
+.doors{display:flex;gap:10px;margin:10px 0 0}
+.door{flex:1;font-family:'Baloo',sans-serif;font-weight:800;font-size:23px;line-height:1;color:var(--ink);background:var(--amber);border:3px solid var(--ink);border-radius:30px 30px 10px 10px;padding:16px 6px 12px;cursor:pointer;min-height:68px;box-shadow:0 5px 0 #a8731a;position:relative}
+.door:active{transform:translateY(4px);box-shadow:0 1px 0 #a8731a}
+.door.walk{background:var(--pave);color:var(--cream);border-radius:10px;box-shadow:0 5px 0 #15224a}
+.door.walk:active{box-shadow:0 1px 0 #15224a}
+.door span{display:block;font-family:'Nunito';font-weight:700;font-size:12.5px;margin-top:4px;opacity:.85}
+.links{text-align:center;margin:14px 0 0;font-size:15px}
+.links a,.links button{font:inherit;font-weight:700;color:var(--slate);background:none;border:0;padding:4px 8px;cursor:pointer;text-decoration:underline}
+footer.sig{text-align:center;margin:16px 0 0;font-style:italic;font-size:14px;opacity:.6}
+footer.sig a{color:var(--text);text-decoration:none}
+.q{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--amber);background:var(--night);font-family:'Baloo',sans-serif;font-weight:800;font-size:20px;color:var(--amber);cursor:pointer;line-height:1;z-index:3}
+.scenewrap{position:relative;margin:4px 0 0}
+svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var(--night)}
+.tag{position:absolute;left:50%;transform:translateX(-50%);top:8px;font-family:'Baloo',sans-serif;font-weight:800;font-size:17px;color:var(--ink);background:var(--cream);border-radius:20px;padding:4px 12px;white-space:nowrap}
+.card{background:var(--card);border-radius:14px;padding:10px 12px;margin:10px 0 0;border:2px solid #2d3f7e}
+.card .lbl{font-family:'Baloo',sans-serif;font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--slate);text-transform:uppercase}
+.card .tip{font-size:19px;font-weight:800;color:var(--cream);margin:2px 0}
+.card .tip .mk{display:inline-block;width:26px;height:26px;vertical-align:-6px;margin-right:4px}
+.card .fine{font-size:14.5px;color:var(--slate);margin:2px 0 0}
+.street{font-size:15px;color:var(--text);margin:8px 2px 0}
+.fate{font-family:'Baloo',sans-serif;font-weight:800;font-size:34px;line-height:1;margin:10px 0 2px;color:var(--amber)}
+.fate.bad{color:var(--pink)}
+.res p{margin:7px 0;font-size:16px}
+.res .ghost{color:var(--slate);font-size:15px;border-left:3px solid var(--slate);padding-left:8px}
+.plates{display:flex;gap:6px;justify-content:space-between;margin:10px 0 0}
+.plate{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--slate)}
+.plate svg{display:block;width:100%;height:auto;max-width:48px;margin:0 auto 2px}
+.platesline{font-size:14.5px;color:var(--slate);margin:4px 0 0;text-align:center}
+.verdict{font-family:'Baloo',sans-serif;font-weight:800;font-size:30px;line-height:1.05;color:var(--amber);margin:10px 0 6px}
+.v2{font-size:17px;font-weight:700;color:var(--cream);margin:4px 0}
+.parted p{margin:6px 0;font-size:15.5px}
+.race{margin:10px 0 0}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14.5px}
+.bar .nm{flex:0 0 118px;color:var(--text);line-height:1.15}
+.bar .trk{flex:1;height:22px;background:#0f1733;border-radius:11px;overflow:hidden}
+.bar .fill{height:100%;border-radius:11px;background:var(--slate);transition:width 1.2s ease-out}
+.bar.paper .fill{background:var(--amber)}
+.bar .num{flex:0 0 34px;text-align:right;font-weight:800;color:var(--cream)}
+.finding{background:var(--card);border-radius:14px;padding:10px 12px;margin:12px 0 0;border:2px solid var(--amber)}
+.finding p{font-size:15.5px;margin:6px 0}
+.finding .t{font-family:'Baloo',sans-serif;font-weight:800;font-size:17px;color:var(--amber);margin:0 0 4px}
+.overlay{position:fixed;inset:0;background:rgba(11,13,31,.97);overflow:auto;z-index:10;padding:10px 8px 30px}
+.overlay section{max-width:400px;margin:0 auto;background:var(--night);border-radius:14px;padding:12px 14px}
+.help h2,.about h2{font-family:'Baloo',sans-serif;font-weight:800;font-size:18px;margin:12px 0 2px;color:var(--amber)}
+.help p,.help li{font-size:15.5px}
+.about p,.about li{font-size:14.5px}
+.help ul,.about ul{padding-left:18px;margin:4px 0}
+.about a{color:var(--amber)}
+.seed{font-size:13.5px;color:var(--slate);text-align:center;margin:10px 0 0}
+/* scene animation */
+.lamp .glow{opacity:0;transition:opacity .8s}
+.lamp .bulb{fill:#3a4a7a;transition:fill .8s}
+.lit .lamp .glow{opacity:1}
+.lit .lamp .bulb{fill:var(--amber)}
+.pave-fig{opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.lit .pave-fig{opacity:1;transform:none}
+.mark{opacity:0;transition:opacity .5s}
+.lit .mark{opacity:1}
+.badge{opacity:0;transform:scale(.4);transform-origin:center;transition:opacity .4s,transform .4s cubic-bezier(.2,1.6,.4,1)}
+.lit .badge{opacity:1;transform:scale(1)}
+.later{opacity:0;transition:opacity .6s}
+.lit.after .later{opacity:1}
+.sky-star{fill:var(--cream);opacity:.7}
+@media (max-width:360px){h1.title{font-size:40px}.door{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="s-start">
+  <h1 class="title">The Hungry Tourist</h1>
+  <p class="sub">A game built from a paper on information cascades</p>
+  <div class="scenewrap" id="start-scene"></div>
+  <p class="acts">Peek through the window. Read your tip.<br>Go in, or walk on.</p>
+  <p class="aim">Six nights, six restaurants. Get each night right: eat where the food is good, walk past where it is bad.</p>
+  <p class="rules">You are hungry in a town you don't know. Half the restaurants here are good and half are bad, and you can't tell from the outside. Each night somebody gives you a tip about one place. <b>Tips are right 3 times in 4.</b></p>
+  <p class="rules">Through the window you can count the people eating. You can't see the people who looked in and walked on, and you don't know how long the place has been open. Every other tourist on the street has a tip too, right 3 times in 4, and faces the same choice as you.</p>
+  <button class="big" id="b-start">Night 1</button>
+  <div class="links"><button id="b-help-start">How to play</button> &middot; <button id="b-about-start">About</button></div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<section id="s-play" class="hidden" style="position:relative">
+  <button class="q" id="b-help-play" aria-label="How to play">?</button>
+  <p class="head" id="h-night">Night 1</p>
+  <p class="sub" style="text-align:left;margin:0" id="h-street"></p>
+  <p class="do" id="h-do">Go in, or walk on?</p>
+  <div class="scenewrap"><div id="scene"></div><div class="tag" id="tag"></div></div>
+  <div class="card" id="tipcard">
+    <div class="lbl">Your tip</div>
+    <div class="tip" id="tiptext"></div>
+    <div class="fine">Tips are right 3 times in 4.</div>
+  </div>
+  <p class="street" id="streetline"></p>
+  <div class="doors" id="doors">
+    <button class="door" id="b-in">GO IN<span>eat here tonight</span></button>
+    <button class="door walk" id="b-walk">WALK ON<span>a sandwich at the kiosk</span></button>
+  </div>
+  <div class="res hidden" id="res">
+    <p class="fate" id="fate"></p>
+    <p id="r1"></p>
+    <p id="r2"></p>
+    <p id="r3"></p>
+    <p class="ghost" id="r4"></p>
+    <button class="big" id="b-next">Next night</button>
+  </div>
+  <div class="plates" id="plates"></div>
+  <p class="platesline" id="platesline"></p>
+</section>
+
+<section id="s-end" class="hidden">
+  <p class="head">Six nights</p>
+  <p class="verdict" id="v-fate"></p>
+  <p class="v2" id="v-right"></p>
+  <div class="plates" id="plates-end"></div>
+  <div class="parted" id="parted"></div>
+  <div class="race" id="race">
+    <p class="v2">A whole summer, ninety nights on the avenue. Nights got right, worked out exactly from the paper's model:</p>
+    <div class="bar"><div class="nm">follows the crowd: in if anyone is inside</div><div class="trk"><div class="fill" id="f-crowd" style="width:0"></div></div><div class="num" id="n-crowd"></div></div>
+    <div class="bar"><div class="nm">never peeks, follows the tip</div><div class="trk"><div class="fill" id="f-tip" style="width:0"></div></div><div class="num" id="n-tip"></div></div>
+    <div class="bar paper"><div class="nm">the paper's tourist</div><div class="trk"><div class="fill" id="f-paper" style="width:0"></div></div><div class="num" id="n-paper"></div></div>
+  </div>
+  <div class="finding">
+    <p class="t">What the paper found</p>
+    <p><b>An empty room is never a reason to walk past a good tip.</b> Somebody has to be first, and nobody can know they are not. So a good restaurant never stays empty just for being empty: the first good tip walks in.</p>
+    <p><b>A crowd is only a crowd against its street.</b> The heads in the window are the good tips. The bad tips walked past, and you cannot see them. Four heads are a third of a quiet lane and almost nothing on a busy avenue.</p>
+    <p><b>Past a certain size, the crowd stops reading its tips.</b> Everyone goes in, whatever they were told, and from then on the crowd tells you nothing new. It can be wrong, and nobody inside knows.</p>
+    <p>The paper also says that in a town of endless streets, the window is worth nothing at all: you eat exactly as well as your tip. On these two streets it is worth a little, as the summer shows.</p>
+  </div>
+  <p class="seed" id="seedline"></p>
+  <button class="big" id="b-again">Play again: new streets</button>
+  <button class="big cold" id="b-same">The same six streets again</button>
+  <div class="links"><button id="b-help-end">How to play</button> &middot; <button id="b-about-end">About</button></div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<div class="overlay hidden" id="o-help">
+  <section class="help">
+    <h2>How to play</h2>
+    <p><b>Six nights, six restaurants. Get each night right: eat where the food is good, walk past where it is bad.</b></p>
+    <h2>Each night</h2>
+    <ul>
+      <li>You stand outside one restaurant. Half the places in town are good, half are bad.</li>
+      <li>Count the heads in the window: that is how many people went in before you. You cannot see who walked past, and you do not know how long the place has been open or how many tourists came before you.</li>
+      <li>Read your tip. A star is a good word, a cross is a bad one. Tips are right 3 times in 4.</li>
+      <li>Every other tourist on the street has a tip of the same quality and faces the same choice.</li>
+      <li>Press <b>GO IN</b> to eat there, or <b>WALK ON</b> to a sandwich at the kiosk.</li>
+    </ul>
+    <h2>Then the lamps come on</h2>
+    <ul>
+      <li>You see whether the food was good or bad, and how your night went: a feast, a disaster, a bad place dodged, or a good place missed.</li>
+      <li>You see the street as it was before you came: who went in and on what tip, who walked past, and which number you were.</li>
+      <li>You see what the tourists after you did.</li>
+      <li>A grey line says what the tourist in the paper would have done here.</li>
+    </ul>
+    <h2>The streets</h2>
+    <p>Three nights on a quiet lane, about a dozen tourists. Three on a busy avenue, about forty. The same number of heads can mean different things on the two.</p>
+    <h2>The end</h2>
+    <p>How your six nights went, where you and the paper's tourist parted, and what a whole summer of each way of playing would bring.</p>
+    <button class="big" id="b-help-close">Back</button>
+  </section>
+</div>
+
+<div class="overlay hidden" id="o-about">
+  <section class="about">
+    /*__ABOUT__*/
+    <button class="big" id="b-about-close">Back</button>
+  </section>
+</div>
+
+</div>
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var NAMES=['Da Lucia','The Blue Pot','Chez Marcel','Osteria Luna','The Copper Fish','Mama Rosa'];
+  var TIPSTERS=['the hotel clerk','a note in your guidebook','the woman at the bus stop','a taxi driver','a waiter from across the street','a kid on a bike'];
+  var GOODWORDS=['"Wonderful."','"The best in town."','"Go there."','"You will love it."','"Superb."','"Don\'t miss it."'];
+  var BADWORDS=['"Avoid it."','"Terrible."','"Don\'t."','"Awful place."','"Stay away."','"No, not that one."'];
+  var ordinal=function(n){ var s=['th','st','nd','rd'], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); };
+  var game, idx, choices, fates, afterRuns, seed, lastSeedUsed;
+
+  // ---------- marks ----------
+  function star(x,y,s,cls){ var pts=[]; for(var i=0;i<10;i++){ var r=i%2?s*0.45:s, a=-Math.PI/2+i*Math.PI/5; pts.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)); } return '<polygon class="'+(cls||'')+'" points="'+pts.join(' ')+'" fill="#ffc247" stroke="#0b0d1f" stroke-width="1"/>'; }
+  function cross(x,y,s,cls){ return '<g class="'+(cls||'')+'" stroke="#9fb0d6" stroke-width="'+(s*0.42).toFixed(1)+'" stroke-linecap="round"><line x1="'+(x-s*0.7)+'" y1="'+(y-s*0.7)+'" x2="'+(x+s*0.7)+'" y2="'+(y+s*0.7)+'"/><line x1="'+(x+s*0.7)+'" y1="'+(y-s*0.7)+'" x2="'+(x-s*0.7)+'" y2="'+(y+s*0.7)+'"/></g>'; }
+  function markSvg(tip){ return '<svg class="mk" viewBox="0 0 26 26">'+(tip?star(13,13,11):cross(13,13,10))+'</svg>'; }
+
+  // ---------- the scene ----------
+  // heads: array of {tip, cascade, later, you}; passers: number of before-you walk-pasts; opts: {lit, state, after, youIn, youTip, choice}
+  function scene(heads, passers, o){
+    o=o||{}; var W=380,H=250, s='';
+    s+='<svg class="scene'+(o.lit?' lit':'')+(o.after?' after':'')+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+    s+='<defs><radialGradient id="g1"><stop offset="0" stop-color="#ffc247" stop-opacity=".55"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><clipPath id="win"><rect x="60" y="92" width="202" height="106" rx="9"/></clipPath><radialGradient id="g2"><stop offset="0" stop-color="#fff2cc" stop-opacity=".35"/><stop offset="1" stop-color="#fff2cc" stop-opacity="0"/></radialGradient></defs>';
+    s+='<rect width="'+W+'" height="'+H+'" fill="#13204a"/>';
+    var stars=[[12,14],[48,30],[90,10],[140,22],[200,8],[250,26],[300,12],[340,30],[366,8],[30,50],[360,52]];
+    stars.forEach(function(p){ s+='<circle class="sky-star" cx="'+p[0]+'" cy="'+p[1]+'" r="1.4"/>'; });
+    // building
+    s+='<rect x="36" y="38" width="310" height="166" rx="6" fill="#1b1f3f" stroke="#0b0d1f" stroke-width="3"/>';
+    s+='<rect x="36" y="38" width="310" height="10" fill="#0b0d1f"/>';
+    // sign
+    s+='<rect x="100" y="52" width="180" height="30" rx="8" fill="#0b0d1f" stroke="#ff5c8a" stroke-width="2.5"/>';
+    s+='<text x="190" y="74" text-anchor="middle" font-family="Baloo,sans-serif" font-weight="800" font-size="19" fill="#ff5c8a">'+(o.name||'')+'</text>';
+    // window glow
+    s+='<ellipse cx="160" cy="142" rx="150" ry="90" fill="url(#g2)"/>';
+    // window
+    s+='<rect x="58" y="90" width="206" height="110" rx="10" fill="#fff2cc" stroke="#0b0d1f" stroke-width="4"/>';
+    // heads
+    s+='<g clip-path="url(#win)">';
+    var n=heads.length, compact=n>24, cols=compact?10:8, dx=compact?19.5:24.5, r=compact?6.5:9.5, x0=compact?69:73, rowsY=compact?[108,130,152,174]:[112,144,176];
+    heads.forEach(function(h,i){ if(i>=cols*rowsY.length) return; var cx=x0+(i%cols)*dx, cy=rowsY[Math.floor(i/cols)], col=h.you?'#ff5c8a':(h.later?'#6b5a8a':'#2a1d3a');
+      s+='<g class="'+(h.later?'later':'')+'"><ellipse cx="'+cx+'" cy="'+(cy+r*1.5)+'" rx="'+(r*1.35)+'" ry="'+(r*0.9)+'" fill="'+col+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+col+'"/>';
+      if(h.you) s+='<text x="'+cx+'" y="'+(cy+3)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="'+(r*0.95)+'" fill="#fff2cc">you</text>';
+      if(h.tip!==undefined){ var my=cy-r-7; s+= h.tip ? star(cx,my,compact?5:7,'mark') : cross(cx,my,compact?4.5:6,'mark'); }
+      s+='</g>'; });
+    s+='</g>';
+    // door
+    s+='<path d="M286 196 V126 a24 24 0 0 1 48 0 V196 Z" fill="#5a3a1a" stroke="#0b0d1f" stroke-width="3"/><circle cx="326" cy="162" r="2.5" fill="#ffc247"/>';
+    // truth badge over the door
+    if(o.state!==undefined){ var good=o.state===1; s+='<g class="badge"><circle cx="310" cy="112" r="34" fill="'+(good?'#ffc247':'#9fb0d6')+'" stroke="#0b0d1f" stroke-width="3"/>';
+      s+='<text x="310" y="106" text-anchor="middle" font-family="Baloo,sans-serif" font-weight="800" font-size="15" fill="#0b0d1f">'+(good?'GOOD':'BAD')+'</text><text x="310" y="124" text-anchor="middle" font-family="Baloo,sans-serif" font-weight="800" font-size="15" fill="#0b0d1f">FOOD</text></g>'; }
+    // pavement
+    s+='<rect x="0" y="204" width="'+W+'" height="46" fill="#2b3f7a"/><line x1="0" y1="204" x2="'+W+'" y2="204" stroke="#0b0d1f" stroke-width="3"/>';
+    // lamps
+    [[18,'l'],[362,'r']].forEach(function(L){ var x=L[0]; s+='<g class="lamp"><circle class="glow" cx="'+x+'" cy="60" r="60" fill="url(#g1)"/><line x1="'+x+'" y1="204" x2="'+x+'" y2="70" stroke="#0b0d1f" stroke-width="4"/><circle class="bulb" cx="'+x+'" cy="60" r="9" stroke="#0b0d1f" stroke-width="3"/></g>'; });
+    // passers on the pavement (before you)
+    var pc=0, px0=34, pdx=14.5, pcols=18, prow=[214,228,242];
+    for(var i=0;i<passers;i++){ if(i>=pcols*prow.length) break; var cx=px0+(i%pcols)*pdx, cy=prow[Math.floor(i/pcols)];
+      s+='<g class="pave-fig" style="transition-delay:'+(Math.min(i,30)*25)+'ms"><circle cx="'+cx+'" cy="'+(cy-6)+'" r="3.2" fill="#9fb0d6"/><line x1="'+cx+'" y1="'+(cy-3)+'" x2="'+cx+'" y2="'+(cy+5)+'" stroke="#9fb0d6" stroke-width="3" stroke-linecap="round"/><line x1="'+(cx-3)+'" y1="'+(cy+7)+'" x2="'+(cx+3)+'" y2="'+(cy+7)+'" stroke="#9fb0d6" stroke-width="2.4" stroke-linecap="round"/></g>'; }
+    // you, at the door (before) or walking off (after walking on)
+    if(!o.youIn){ var yx=o.choice==='walk'?350:304, yy=222;
+      s+='<g'+(o.choice==='walk'?' class="pave-fig" style="transition-delay:0ms"':'')+'><circle cx="'+yx+'" cy="'+(yy-14)+'" r="7" fill="#ff5c8a" stroke="#0b0d1f" stroke-width="2"/><rect x="'+(yx-8)+'" y="'+(yy-22)+'" width="16" height="4" rx="2" fill="#ffc247"/><line x1="'+yx+'" y1="'+(yy-6)+'" x2="'+yx+'" y2="'+(yy+10)+'" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round"/><text x="'+yx+'" y="'+(yy+22)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#fff2cc">you</text></g>'; }
+    s+='</svg>'; return s;
+  }
+
+  // ---------- plates ----------
+  function plateSvg(f){ var ok=f==='feast'||f==='dodged', col=f?(ok?'#ffc247':'#9fb0d6'):'none';
+    var s='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="'+col+'" stroke="'+(f?'#0b0d1f':'#9fb0d6')+'" stroke-width="'+(f?3:2)+'"'+(f?'':' stroke-dasharray="4 4"')+'/>';
+    if(f) s+='<text x="24" y="31" text-anchor="middle" font-family="Baloo,sans-serif" font-weight="800" font-size="22" fill="#0b0d1f">'+(ok?'✓':'✗')+'</text>';
+    return s+'</svg>'; }
+  function renderPlates(el, line){ var h=''; for(var i=0;i<6;i++){ var f=fates[i]; h+='<div class="plate">'+plateSvg(f)+(f?f:'night '+(i+1))+'</div>'; } el.innerHTML=h;
+    if(line){ var r=fates.filter(function(f){return f==='feast'||f==='dodged';}).length, done=fates.length; line.textContent = done? 'Nights got right so far: '+r+' of '+done+'.' : ''; } }
+
+  // ---------- flow ----------
+  function newGame(sd){ seed=sd; game=makeGame(sd); idx=0; choices=[]; fates=[]; afterRuns=[]; lastSeedUsed=sd; }
+  function show(id){ ['s-start','s-play','s-end'].forEach(function(s){ $(s).classList.toggle('hidden', s!==id); }); window.scrollTo(0,0); }
+
+  function renderNight(){
+    var nt=game.nights[idx], i=idx;
+    $('h-night').textContent='Night '+(i+1)+' of 6'; $('h-street').textContent=nt.streetLabel+' · '+nt.streetAbout+' tourists tonight';
+    $('h-do').textContent='Go in, or walk on?';
+    var heads=[]; for(var k=0;k<nt.T;k++) heads.push({});
+    $('scene').innerHTML=scene(heads, 0, {name:NAMES[i]});
+    $('tag').textContent = nt.T===0 ? 'nobody inside' : nt.T+' inside';
+    $('tiptext').innerHTML = markSvg(nt.tip)+(nt.tip?GOODWORDS[i]:BADWORDS[i])+' <span style="font-weight:600;color:#9fb0d6">says '+TIPSTERS[i]+'</span>';
+    $('streetline').innerHTML = 'The heads in the window are the people who went in before you. <b>You cannot see who walked past, or how many tourists came before you.</b> Half the places in town are good.';
+    $('doors').classList.remove('hidden'); $('res').classList.add('hidden'); $('streetline').classList.remove('hidden');
+    renderPlates($('plates'), $('platesline'));
+  }
+
+  function reason(nt, state){ var K=nt.K, T=nt.T;
+    if(nt.tip===1) return T===0 ? 'a good tip goes in, empty room or not. Somebody has to be first, and you cannot know you are not.' : 'a good tip goes in.';
+    if(T<K) return T+' head'+(T===1?'':'s')+' '+(T===1?'is':'are')+' too few for '+nt.streetLabel+'. The heads are the good tips; the bad tips walked past where you could not see them. Follow your tip.';
+    return T+' heads are enough for '+nt.streetLabel+': once '+K+' are inside here, the crowd outweighs one tip. Join it.'+(state===0?' This time the crowd was wrong. It is right more often than not.':'');
+  }
+
+  function reveal(goIn){
+    var nt=game.nights[idx], i=idx, st=nt.state, f=fate(goIn,st); choices.push(goIn); fates.push(f);
+    var after=runAfter(nt, goIn, game.rand); afterRuns.push(after);
+    // heads: before-you ins, then you, then after-you ins
+    var heads=[]; nt.before.forEach(function(b){ if(b.wentIn) heads.push({tip:b.tip}); });
+    if(goIn) heads.push({you:true, tip:nt.tip});
+    after.after.forEach(function(b){ if(b.wentIn) heads.push({tip:b.tip, later:true}); });
+    var passers=nt.before.filter(function(b){return !b.wentIn;}).length;
+    $('scene').innerHTML=scene(heads, passers, {name:NAMES[i], state:st, youIn:goIn, choice:goIn?'in':'walk'});
+    var sv=$('scene').firstChild; requestAnimationFrame(function(){ requestAnimationFrame(function(){ sv.classList.add('lit'); setTimeout(function(){ sv.classList.add('after'); }, 1500); }); });
+    $('tag').textContent = 'the night ended with '+after.finalCount+' inside';
+    $('h-do').textContent = i<5 ? 'The lamps come on.' : 'The lamps come on, for the last time.';
+    $('doors').classList.add('hidden'); $('res').classList.remove('hidden'); $('streetline').classList.add('hidden');
+    var fe=$('fate'); fe.className='fate'+((f==='disaster'||f==='missed')?' bad':'');
+    fe.textContent = {feast:'Feast!', disaster:'Disaster.', dodged:'Dodged.', missed:'Missed.'}[f];
+    $('r1').innerHTML = {feast:'You went in. The food was <b>wonderful</b>.', disaster:'You went in. The food was <b>awful</b>.', dodged:'You walked on and ate a sandwich at the kiosk. The place was <b>bad</b>: good call.', missed:'You walked on and ate a sandwich at the kiosk. The place was <b>good</b>: you missed a feast.'}[f];
+    var inGood=nt.before.filter(function(b){return b.wentIn&&!b.cascade;}).length, inC=nt.before.filter(function(b){return b.cascade;}).length, nb=nt.before.length;
+    var r2;
+    if(nb===0) r2='Before you came: nobody. You were the <b>first</b> tourist at this door tonight.';
+    else { r2='Before you came: '+nb+' tourist'+(nb===1?'':'s')+'. ';
+      if(inGood>0) r2+=inGood+' went in on good tip'+(inGood===1?'':'s')+' (the stars)'+(inC?', and '+inC+' more went in on bad tips (the crosses in the window) because '+nt.K+' were already inside':'')+'. '; else if(inC>0) r2+=inC+' went in on bad tips because '+nt.K+' were already inside. ';
+      if(passers>0) r2+=passers+' walked past on bad tip'+(passers===1?'':'s')+': the small grey figures on the pavement. '; else r2+='Nobody walked past. ';
+      r2+='You were the <b>'+ordinal(nt.pos)+'</b>.'; }
+    $('r2').innerHTML=r2;
+    var na=after.after.length, aIn=after.after.filter(function(b){return b.wentIn;}).length, aC=after.after.filter(function(b){return b.cascade;}).length, aGood=aIn-aC;
+    var r3='After you: ';
+    if(na===0) r3+='nobody else came. The night ended with '+after.finalCount+' inside.';
+    else { r3+=na+' more tourist'+(na===1?'':'s')+' came (the paler heads). ';
+      if(aC>0){ r3+= aGood>0 ? aGood+' went in on good tips, and '+aC+' went in on bad tips' : aC+' went in on bad tips'; r3+=': once '+nt.K+' were inside, nobody on this street read their tip any more. '; }
+      else if(aIn>0) r3+=aIn+' went in on good tips. ';
+      if(na-aIn>0) r3+=(na-aIn)+' walked past on bad tips. ';
+      r3+='The night ended with '+after.finalCount+' inside.'; }
+    $('r3').textContent=r3;
+    var ps=paperSays(nt.n,nt.T,nt.tip,nt.K);
+    $('r4').innerHTML='<b>The tourist in the paper, here: '+(ps?'goes in':'walks on')+'.</b> '+reason(nt,st);
+    $('b-next').textContent = i<5 ? 'Night '+(i+2) : 'See how you did';
+    renderPlates($('plates'), $('platesline'));
+    setTimeout(function(){ $('res').scrollIntoView({behavior:'smooth', block:'nearest'}); }, 400);
+  }
+
+  function renderEnd(){
+    var right=0, feasts=0, dis=0, dod=0, mis=0, pr=0; fates.forEach(function(f){ if(f==='feast'){feasts++;right++;} if(f==='dodged'){dod++;right++;} if(f==='disaster')dis++; if(f==='missed')mis++; });
+    game.nights.forEach(function(nt){ if(correct(paperSays(nt.n,nt.T,nt.tip,nt.K), nt.state)) pr++; });
+    var parts=[]; if(feasts) parts.push(feasts+' feast'+(feasts>1?'s':'')); if(dis) parts.push(dis+' disaster'+(dis>1?'s':'')); if(dod) parts.push(dod+' bad place'+(dod>1?'s':'')+' dodged'); if(mis) parts.push(mis+' good place'+(mis>1?'s':'')+' missed');
+    $('v-fate').textContent = parts.join(', ')+'.';
+    $('v-right').textContent = 'You got '+right+' of your six nights right. The tourist in the paper, at the same six windows: '+pr+'.';
+    renderPlates($('plates-end'));
+    var ph='', any=false;
+    game.nights.forEach(function(nt,i){ var ps=paperSays(nt.n,nt.T,nt.tip,nt.K); if(ps!==choices[i]){ any=true; ph+='<p><b>Night '+(i+1)+':</b> you '+(choices[i]?'went in':'walked on')+' with '+(nt.T===0?'nobody':nt.T)+' inside and a '+(nt.tip?'good':'bad')+' tip. The paper\'s tourist '+(ps?'goes in':'walks on')+': '+reason(nt,nt.state)+'</p>'; } });
+    $('parted').innerHTML = any ? '<p class="v2">Where you and the paper\'s tourist parted:</p>'+ph : '<p class="v2">You and the paper\'s tourist made the same call at every window.</p>';
+    var n=CONFIG.STREETS.avenue.n, S=CONFIG.SUMMER, c=expectedCorrect(POLICIES.crowd.f,n)*S, t=expectedCorrect(POLICIES.tipOnly.f,n)*S, p=expectedCorrect(POLICIES.paper.f,n)*S;
+    $('n-crowd').textContent='~'+Math.round(c); $('n-tip').textContent='~'+Math.round(t); $('n-paper').textContent='~'+Math.round(p);
+    setTimeout(function(){ $('f-crowd').style.width=(100*c/S)+'%'; $('f-tip').style.width=(100*t/S)+'%'; $('f-paper').style.width=(100*p/S)+'%'; }, 100);
+    $('seedline').textContent='These six streets were drawn from seed '+seed+'.';
+  }
+
+  // ---------- wiring ----------
+  $('start-scene').innerHTML=scene([], 0, {name:'Da Lucia'});
+  $('b-start').onclick=function(){ newGame(seed||CONFIG.DEFAULT_SEED); show('s-play'); renderNight(); };
+  $('b-in').onclick=function(){ reveal(true); };
+  $('b-walk').onclick=function(){ reveal(false); };
+  $('b-next').onclick=function(){ idx++; if(idx<6){ renderNight(); window.scrollTo(0,0); } else { show('s-end'); renderEnd(); } };
+  $('b-again').onclick=function(){ newGame(Math.floor(Math.random()*100000)+1); show('s-play'); renderNight(); };
+  $('b-same').onclick=function(){ newGame(seed); show('s-play'); renderNight(); };
+  function openOverlay(id){ $(id).classList.remove('hidden'); $(id).scrollTop=0; }
+  function closeOverlay(id){ $(id).classList.add('hidden'); }
+  $('b-help-start').onclick=$('b-help-play').onclick=$('b-help-end').onclick=function(){ openOverlay('o-help'); };
+  $('b-about-start').onclick=$('b-about-end').onclick=function(){ openOverlay('o-about'); };
+  $('b-help-close').onclick=function(){ closeOverlay('o-help'); };
+  $('b-about-close').onclick=function(){ closeOverlay('o-about'); };
+  var m=location.hash.match(/seed=(\d+)/); seed = m ? parseInt(m[1],10) : CONFIG.DEFAULT_SEED;
+})();
+</script>
+</body>
+</html>

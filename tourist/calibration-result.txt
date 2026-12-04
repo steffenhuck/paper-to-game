@@ -1,0 +1,31 @@
+The Hungry Tourist — calibration against Guarino, Harmgart & Huck (2011), q=0.75, r=0.5
+
+ok   Section 4.1: n=3 threshold is 2 (both types)  [2/2]
+ok   Fig. 1, n=50: first-type threshold 16  [16]
+ok   Fig. 1, n=50: second-type threshold 14  [14]
+ok   Text, n=10: thresholds in {4,5}, second <= first  [4/4 (paper text says 4 and 5)]
+ok   Lemma 5: thresholds weakly increasing in n, n=3..60
+ok   Prop. 3 (note): T/n falls monotonically, toward 1-q=0.25 rather than the stated q(1-q)=0.1875 (n=50..2000)  [0.2800 > 0.2650 > 0.2575 > 0.2545]
+ok   Prop. 3 (note): at the stated limit threshold K=375 (n=2000) a bad-tip agent would not go in (posterior < 1/2), so the finite model does not reach it  [25.0%]
+ok   Lemma 3: empty room, posterior > 1/2 on a good tip and < 1/2 on a bad one (n=3,12,40; 400 at float precision)  [n=3 63.0%, n=12 50.8%, n=40 50.0%]
+ok   Lemma 4 and Prop. 2: posterior weakly rising in T for both tips, through the cascade (n=12, 40)
+ok   Prop. 1: bad tip posterior < 1/2 at K-1 and >= 1/2 at K  [n=12 K=4: 24.0% -> 53.7%; n=40 K=12: 28.1% -> 56.8%; n=50 K=14: 23.4% -> 50.1%]
+ok   Prop. 4: mistake rate at the limit threshold, n=2000, is 1-q=0.25 (±0.015)  [24.4%]
+ok   Prop. 5, n=5: full history (own-signal tie) < aggregate < full history (predecessor tie)  [18.7% < 22.7% < 24.7%]
+ok   Prop. 5, n=12: full history (own-signal tie) < aggregate < full history (predecessor tie)  [14.0% < 21.0% < 24.9%]
+ok   DP expectation = simulation, n=12 (±0.4pt)  [20.9% vs 20.8%]
+ok   Equilibrium: the paper's tourist beats every listed way of playing on both streets
+ok   Draw shape: truth frequency = posterior (±3pt), position = model (±3pt), streets consistent, 3000 seeds per night  [The empty room: good 51.6% vs 50.8%, pos maxdiff 0.011 | Two heads: good 14.7% vs 15.4%, pos maxdiff 0.012 | Four heads: good 53.5% vs 53.7%, pos maxdiff 0.008 | Four heads again: good 9.6% vs 10.1%, pos maxdiff 0.006 | The empty room again: good 50.4% vs 50.0%, pos maxdiff 0.013 | Sixteen heads: good 69.7% vs 70.1%, pos maxdiff 0.005]
+ok   Floor: 60 seeds, every game shows one bad crowd; retries needed at most 4
+
+summer expectations (n=40, 90 nights):
+  the paper's tourist                         73.0
+  never peeks, follows the tip                67.5
+  follows the crowd                           48.0
+  trusts the tip, but never an empty room     67.5
+  joins once a few are in                     62.8
+  the paper's tourist, but never an empty room73.0
+  always goes in                              45.0
+  never goes in                               45.0
+
+17 checks passed, 0 failed.
