@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Question Before</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:"Lime";src:url(data:font/woff2;base64,/*__F_LIME__*/) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Bung";src:url(data:font/woff2;base64,/*__F_BUNG__*/) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Rub";src:url(data:font/woff2;base64,/*__F_RUB__*/) format("woff2");font-weight:300 900;font-display:block}
+:root{--black:#0B0A1F;--board:#15132E;--amber:#FFC94A;--peri:#8A96FF;--pink:#FF4FB0;--chalk:#F4F1FF;--dim:#8E89B0;--line:#2E2A55}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--black);color:var(--chalk);font-family:"Rub","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.32;-webkit-text-size-adjust:100%}
+body{background-image:radial-gradient(ellipse at 50% -10%,#2a2457 0,var(--black) 60%);background-attachment:fixed}
+.wrap{max-width:440px;margin:0 auto;padding:10px 14px 18px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.screen{display:none}.screen.on{display:block}
+#play.on{display:flex;flex-direction:column;flex:1 1 auto}
+.b{font-family:"Bung","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+.cap{font-family:"Bung",sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--dim)}
+p{margin:8px 0}b{font-weight:700}
+.amber{color:var(--amber)}.peri{color:var(--peri)}.pink{color:var(--pink)}.dim{color:var(--dim)}
+button{font-family:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.slab{display:block;width:100%;border:0;border-radius:10px;background:var(--amber);color:var(--black);padding:14px 10px;font-family:"Bung",sans-serif;font-size:20px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 18px rgba(255,201,74,.45)}
+.slab:active{filter:brightness(1.15)}
+.slab:disabled{opacity:.3;box-shadow:none}
+.stud{display:block;width:100%;border:2px solid var(--amber);border-radius:10px;background:transparent;color:var(--amber);padding:11px 10px;font-family:"Bung",sans-serif;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+.stud:active{background:rgba(255,201,74,.15)}
+.stud:disabled{opacity:.3}
+.link{background:none;border:0;color:var(--dim);text-decoration:underline;font-size:15px;padding:10px 8px}
+.q{width:42px;height:42px;border:2px solid var(--amber);border-radius:50%;background:transparent;color:var(--amber);font-family:"Bung";font-size:20px;flex:none;padding:0}
+footer.sig{text-align:center;font-size:14px;font-style:italic;margin-top:22px}
+footer.sig a{color:var(--dim);text-decoration:none}
+/* start */
+.marquee{position:relative;margin:6px 0 0;border:3px solid #3a3470;border-radius:16px;padding:22px 10px 18px;background:var(--board);box-shadow:0 0 0 6px var(--black),0 0 0 8px #3a3470}
+.marquee .bulbs{position:absolute;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}
+.marquee .bulbs.t{top:6px}.marquee .bulbs.bt{bottom:6px}
+.marquee .bulbs i{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);animation:tw 1.6s infinite}
+.marquee .bulbs i:nth-child(2n){animation-delay:.8s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.marquee h1{margin:6px 0 0;font-family:"Lime","Bung",serif;font-weight:400;font-size:52px;line-height:.98;text-align:center;color:var(--amber);text-shadow:0 0 18px rgba(255,201,74,.6)}
+.marquee h1 small{display:block;font-size:30px;color:var(--chalk);text-shadow:0 0 12px rgba(244,241,255,.5)}
+.acts{margin:16px 2px 0;font-size:17px}
+.acts p{margin:6px 0;padding-left:26px;position:relative}
+.acts p::before{content:"";position:absolute;left:4px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.aim{margin:16px 0 14px;font-family:"Bung",sans-serif;font-size:17px;line-height:1.25;color:var(--chalk);text-transform:uppercase;letter-spacing:.02em}
+.row{display:flex;gap:8px;justify-content:center;margin-top:6px}
+/* play */
+.top{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
+.top .t{flex:1 1 auto}
+#where{font-size:12px}
+.dots{display:flex;gap:3px;margin:0 0 10px}
+.dots i{flex:1 1 0;height:6px;border-radius:3px;background:#1c1a3a}
+.dots i.on{background:var(--amber);box-shadow:0 0 5px rgba(255,201,74,.6)}
+.dots i.now{background:var(--chalk)}
+#stage{transition:opacity .35s}
+#stage.out{opacity:0}
+#tag{font-size:23px;margin:0 0 6px}
+.again .qcard{font-size:17px;padding:10px 12px;margin:0 0 6px}
+.again .ask{margin:0 0 6px}
+#tag.true{color:var(--amber)}#tag.right{color:var(--pink)}
+.lead{font-size:14.5px;margin:0 0 5px;color:var(--chalk)}
+.rem{border-left:3px solid var(--pink);padding:1px 0 1px 10px;margin:0 0 7px;font-size:13.5px;line-height:1.26}
+.rem .h{color:var(--chalk);margin-bottom:4px}
+.rem .m{margin:3px 0;color:var(--chalk)}
+.rem .m b{color:var(--pink)}
+.qcard{border:2px solid var(--amber);border-radius:12px;background:var(--board);padding:12px 12px;font-size:18px;line-height:1.28;margin:0 0 8px}
+.qcard.right{border-color:var(--pink)}
+.earlier{font-size:15px;margin:0 0 4px}
+.earlier b{color:var(--amber)}
+.ask{font-size:15px;margin:0 0 8px;color:var(--chalk)}
+.answers{display:flex;flex-direction:column;gap:6px}
+.ans{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--chalk);padding:6px 12px;font-family:"Bung",sans-serif;font-size:14px;letter-spacing:.04em;text-transform:uppercase;text-align:left}
+.ans small{font-family:"Rub",sans-serif;font-size:12px;letter-spacing:0;text-transform:none;color:var(--amber)}
+.ans.was{border-color:#6b6594}
+.ans.picked{border-color:var(--amber);color:var(--amber);box-shadow:0 0 12px rgba(255,201,74,.45)}
+.right .ans.picked{border-color:var(--pink);color:var(--pink);box-shadow:0 0 12px rgba(255,79,176,.45)}
+.ans:disabled{opacity:1}
+/* end */
+#verdict{font-size:26px;color:var(--amber);margin:10px 0 10px;text-shadow:0 0 14px rgba(255,201,74,.45)}
+#means{font-size:16px;margin:0 0 6px}
+.sec{font-family:"Bung";font-weight:400;font-size:17px;color:var(--amber);margin:24px 0 6px;text-transform:uppercase;letter-spacing:.03em}
+.grp{font-family:"Bung";font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--chalk);margin:16px 0 2px}
+.grpline{font-size:15px;margin:0 0 6px}
+.trow{border-top:1px solid var(--line);padding:8px 0 6px}
+.trow .nm{font-size:15px;font-weight:600}
+.trow svg{display:block;width:100%;height:auto;margin:2px 0}
+.trow .say{font-size:14.5px}
+.trow .say b{color:var(--amber)}
+.legend{font-size:14px;line-height:1.5;margin:8px 0 2px}
+.legend span{white-space:nowrap}
+.ex{border-left:3px solid var(--pink);padding:2px 0 2px 10px;margin:8px 0;font-size:15px}
+#end p{font-size:15.5px}
+#paperpic{display:block;width:100%;height:auto;background:var(--board);border:2px solid var(--line);border-radius:12px;margin:8px 0}
+/* help, about */
+.page h2{font-family:"Bung";font-weight:400;font-size:22px;margin:4px 0 8px;color:var(--amber)}
+.page h3{font-family:"Bung";font-weight:400;font-size:15px;margin:16px 0 4px;color:var(--amber)}
+.page p,.page li{font-size:15px}
+.page a{color:var(--peri)}
+.page table{border-collapse:collapse;font-size:13px;width:100%}
+.page td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:top}
+.page ul{padding-left:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===================== START ===================== -->
+<section id="start" class="screen on">
+  <div class="marquee">
+    <div class="bulbs t"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>The Question<small>Before</small></h1>
+    <div class="bulbs bt"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="acts">
+    <p>You are tonight's guest on a late show. The host asks you questions, one at a time.</p>
+    <p>Some questions ask what is <b class="amber">true</b>. Some ask what is <b class="pink">right</b>. You tap your answer.</p>
+    <p>Some questions come back later in the evening. Then you answer them a second time. The host does not tell you what you said the first time.</p>
+  </div>
+  <p class="aim">Say what you really think. At the end, see what the questions did to your answers.</p>
+  <button class="slab" id="begin">Take your seat</button>
+  <div class="row"><button class="link" data-show="help">How to play</button><button class="link" data-show="about">About</button></div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- ===================== PLAY ===================== -->
+<section id="play" class="screen">
+  <div class="top">
+    <div class="t"><div class="cap" id="where"></div></div>
+    <button class="q" data-show="help" aria-label="How to play">?</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div id="stage">
+    <div class="b" id="tag"></div>
+    <div id="above"></div>
+    <div class="qcard" id="qcard"></div>
+    <div id="below"></div>
+    <div class="answers" id="answers"></div>
+  </div>
+</section>
+
+<!-- ===================== END ===================== -->
+<section id="end" class="screen">
+  <div class="cap">The show is over</div>
+  <div class="b" id="verdict"></div>
+  <p id="means"></p>
+
+  <div class="sec">What happened on your evening</div>
+  <p>Six questions about what is true came back to you a second time.</p>
+  <p>Three of them came back with your own answers about right and wrong shown above them. This page calls that <b>the reminder</b>. The other three came back plain, with no reminder. Which three got the reminder was drawn at random.</p>
+  <div class="ex" id="example"></div>
+  <p class="legend"><span><svg width="16" height="14" viewBox="0 0 16 14"><circle cx="8" cy="7" r="5" fill="none" stroke="#F4F1FF" stroke-width="1.6"/></svg> your first answer</span> &nbsp; <span><svg width="16" height="14" viewBox="0 0 16 14"><circle cx="8" cy="7" r="5.5" fill="#FFC94A"/></svg> your second answer</span> &nbsp; <span id="legarrow"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M2 7h10M9 2l6 5-6 5" fill="none" stroke="#FF4FB0" stroke-width="2.2"/></svg> the answer that fits what you called right</span></p>
+  <div id="groups"></div>
+
+  <div class="sec">What the experiment found</div>
+  <p>This game is built from an experiment with 1,863 Americans in 2020. Nobody in it answered twice. One group was asked the six questions about what is true straight away. Another group was first asked what is right, and only then the same six questions about what is true.</p>
+  <svg id="paperpic" viewBox="0 0 352 196" aria-label="the experiment's result"></svg>
+  <p><b>Look at the amber marks first.</b> An amber mark is the average of everybody in a group. It sits in almost the same place in both groups. Asking what is right first did not move the crowd as a whole.</p>
+  <p><b>Now look at the dots.</b> A <b class="peri">blue</b> dot is the people on the political left. A <b class="pink">pink</b> dot is the people on the political right. In the group that was asked what is right first, the two dots are further apart. Each side's answers about what is true moved toward what that side holds right. The gap between left and right grew by about three quarters.</p>
+  <p><b>Each person moved very little.</b> On average it was about a tenth of one step on the five-step scale. That is as if one answer in ten had moved by one step. It is far too small to see in one person. Across many people it pushed the two sides clearly apart.</p>
+  <p><b>Money and an audience did nothing more.</b> The experiment also put $3 for a charity on the same screen as the questions, and in another group it told people that a stranger would read their answers. Neither moved the answers any further. What people hold right pulled at what they hold true. A little money and a stranger watching did not.</p>
+
+  <div class="sec">Your evening and the experiment</div>
+  <p id="differ"></p>
+  <p>The two are not the same thing. The experiment compared different people, and nobody in it was shown their own answers. Here one person, you, was asked twice and shown them. So your evening can show what the pull looks like. It cannot prove the pull, and it cannot disprove it: one evening is very little. Only three questions came back with the reminder, and with so few, luck alone can make it go either way.</p>
+
+  <p class="dim" id="seedline" style="font-size:13px;margin-top:18px"></p>
+  <button class="slab" id="again">Play again</button>
+  <p class="dim" style="font-size:13px;text-align:center;margin:8px 0 0">A new evening has a new order, and the reminder falls on a new three.</p>
+  <div class="row"><button class="link" data-show="help">How to play</button><button class="link" data-show="about">About</button></div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- ===================== HELP ===================== -->
+<section id="help" class="screen page">
+  <h2>How to play</h2>
+  <p><b>Say what you really think. At the end, see what the questions did to your answers.</b></p>
+  <h3>The questions</h3>
+  <p>You are the guest on a late show. The host asks 24 questions, one at a time. There is no clock. Take the time you need.</p>
+  <p>A card headed <b class="amber">What is true?</b> shows a statement about the world. You say how likely you think it is that the statement is true, from "very unlikely" to "very likely". Nobody knows these answers for sure, so say what you believe.</p>
+  <p>A card headed <b class="pink">What is right?</b> shows a statement about right and wrong. You say how much you agree, from "strongly disagree" to "strongly agree".</p>
+  <h3>The questions that come back</h3>
+  <p>Each of the six questions about what is true comes back once, later in the evening, on a card headed <b class="amber">This one again</b>. The card does not tell you what you answered the first time. Say what you think now. It may be the same answer as before, or a different one. Both are fine.</p>
+  <p>Sometimes the card also shows what you answered when the host asked you what is right. Sometimes it does not.</p>
+  <h3>The end</h3>
+  <p>After the last question the game shows you, for each of the six questions that came back, your first answer and your second answer. Then it tells you what a real experiment with 1,863 people found.</p>
+  <button class="slab" data-close>Back</button>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="screen page">
+/*__ABOUT__*/
+  <button class="slab" data-close>Back</button>
+</section>
+
+</div>
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function () {
+  'use strict';
+  var C = M.CONFIG, T = C.TOPICS;
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var SAID_MORAL = ['', 'You strongly disagreed.', 'You disagreed.', 'You said "neither".', 'You agreed.', 'You strongly agreed.'];
+  var DID_MORAL = ['', 'strongly disagreed', 'disagreed', '', 'agreed', 'strongly agreed'];
+  var game, seed, returnTo = 'start', locked = false;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function seedFromHash() { var m = /s=(\d+)/.exec(location.hash); return m ? +m[1] : (Date.now() % 100000); }
+
+  // ---------- screens ----------
+  function showScreen(id) { $$('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); }); window.scrollTo(0, 0); }
+  $$('[data-show]').forEach(function (b) { b.addEventListener('click', function () { var cur = $$('.screen.on')[0]; if (cur && cur.id !== 'help' && cur.id !== 'about') returnTo = cur.id; showScreen(b.getAttribute('data-show')); }); });
+  $$('[data-close]').forEach(function (b) { b.addEventListener('click', function () { showScreen(returnTo); }); });
+  function start() { seed = seedFromHash(); game = M.newGame(seed); history.replaceState(null, '', '#s=' + seed); showScreen('play'); drawCard(true); }
+  $('#begin').addEventListener('click', start);
+  $('#again').addEventListener('click', function () { history.replaceState(null, '', location.pathname + location.search); start(); });
+
+  // ---------- one card ----------
+  function drawCard(first) {
+    var c = M.current(game), n = game.cards.length, t = T[c.topic];
+    $('#where').textContent = 'Question ' + (game.at + 1) + ' of ' + n;
+    var d = ''; for (var i = 0; i < n; i++) d += '<i class="' + (i < game.at ? 'on' : i === game.at ? 'now' : '') + '"></i>';
+    $('#dots').innerHTML = d;
+    var tag = $('#tag'), above = '', below = '', scale, was = null, isRight = c.kind === 'moral';
+    $('#stage').className = isRight ? 'right' : c.kind === 'again' ? 'again' : 'true';
+    if (c.kind === 'fact') {
+      tag.textContent = 'What is true?'; tag.className = 'b true';
+      $('#qcard').textContent = t.fact; $('#qcard').className = 'qcard';
+      below = '<p class="ask">How likely is it that this is true? Tap your answer.</p>';
+      scale = C.FACT_SCALE;
+    } else if (c.kind === 'moral') {
+      tag.textContent = 'What is right?'; tag.className = 'b right';
+      $('#qcard').textContent = t.morals[c.m].text; $('#qcard').className = 'qcard right';
+      below = '<p class="ask">How much do you agree? Tap your answer.</p>';
+      scale = C.MORAL_SCALE;
+    } else {
+      tag.textContent = 'This one again'; tag.className = 'b true';
+      var rem = M.reminder(game, c.topic);
+      if (rem.length) {
+        above = '<div class="rem"><div class="h">Earlier the host asked you what is right. This is what you said:</div>' +
+          rem.map(function (r) { return '<div class="m">"' + esc(r.text) + '" <b>' + SAID_MORAL[r.answer] + '</b></div>'; }).join('') + '</div>' +
+          '<p class="lead">The host also asked you before whether this is true:</p>';
+      } else above = '<p class="lead">The host asked you before whether this is true:</p>';
+      $('#qcard').textContent = t.fact; $('#qcard').className = 'qcard';
+      below = '<p class="ask">How likely is it that this is true? Tap what you think now.</p>';
+      scale = C.FACT_SCALE;
+    }
+    $('#above').innerHTML = above; $('#below').innerHTML = below;
+    $('#answers').innerHTML = scale.map(function (s, i) { return '<button class="ans' + (was === i + 1 ? ' was' : '') + '" data-v="' + (i + 1) + '"><span>' + s + '</span>' + (was === i + 1 ? '<small>your earlier answer</small>' : '') + '</button>'; }).join('');
+    $$('.ans').forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
+    window.scrollTo(0, 0);
+    // a short pause before the buttons take a tap, so that nobody answers a card they have not seen
+    locked = true; setTimeout(function () { locked = false; }, first ? 250 : 650);
+  }
+  function pick(b) {
+    if (locked) return; locked = true;
+    b.classList.add('picked');
+    M.answer(game, +b.getAttribute('data-v'));
+    setTimeout(function () {
+      $('#stage').classList.add('out');
+      setTimeout(function () {
+        if (M.done(game)) { end(); $('#stage').classList.remove('out'); return; }
+        drawCard(false); $('#stage').classList.remove('out');
+      }, 360);
+    }, 420);
+  }
+
+  // ---------- the end ----------
+  var HEAD = {
+    still: 'You held still. Every question got the same answer twice.',
+    pulled: 'With your own values in front of you, your facts moved their way.',
+    against: 'With your own values in front of you, your facts moved the other way.',
+    both: 'Your facts moved toward your values, with the reminder and without it.',
+    restless: 'You changed some answers, but the reminder made no difference.'
+  };
+  var MEANS = {
+    still: 'Six questions about what is true came back, and you gave each one the answer you had given before, although the host did not tell you what that answer was.',
+    pulled: 'When a question about what is true came back with your own answers about right and wrong above it, your second answers moved toward what you had called right more often than away from it. And they moved that way more often than when a question came back plain.',
+    against: 'When a question about what is true came back with your own answers about right and wrong above it, your second answers moved away from what you had called right more often than toward it.',
+    both: 'Your second answers moved toward what you had called right. They did so when your answers about right and wrong were shown above the question, and just as much when they were not.',
+    restless: 'Some of your second answers were different from your first. But they did not move toward what you had called right more often with the reminder than without it.'
+  };
+  var DIFFER = {
+    still: 'You held still, and the experiment still found a pull. Both can be true. In the experiment each person moved so little that almost nobody would have noticed it in themselves. It showed only when many people were put side by side.',
+    pulled: 'Your evening went the way the experiment went: what you called right pulled at what you called true.',
+    against: 'Your evening went the other way from the experiment. There, what people held right pulled their answers about what is true toward it, not away from it.',
+    both: 'In the experiment the pull came from being asked what is right. On your evening your answers moved that way even without the reminder. Perhaps a second look was enough for you. The experiment cannot say: nobody in it had a second look.',
+    restless: 'In the experiment, what people held right pulled their answers about what is true toward it. Your evening does not show that pull.'
+  };
+  var STEPS = ['', 'One step', 'Two steps', 'Three steps', 'Four steps'];
+  function num(n) { return ['none', 'one', 'two', 'three'][n]; }
+  function countLine(c) {
+    if (c.changed === 0) return 'All three got the same answer again.';
+    var parts = [];
+    if (c.toward) parts.push(num(c.toward) + ' toward what you called right');
+    if (c.away) parts.push(num(c.away) + ' away from what you called right');
+    if (c.moved) parts.push(num(c.moved) + ' where your answers about right and wrong pointed neither way');
+    return (c.changed === 3 ? 'All three' : (num(c.changed).charAt(0).toUpperCase() + num(c.changed).slice(1)) + ' of these three') + ' got a different answer: ' + parts.join(', ') + '.';
+  }
+  function trackSvg(r) {
+    var xs = [44, 110, 176, 242, 308], y = 22, s = '<svg viewBox="0 0 352 50">';
+    s += '<line x1="44" x2="308" y1="' + y + '" y2="' + y + '" stroke="#2E2A55" stroke-width="2"/>';
+    xs.forEach(function (x) { s += '<circle cx="' + x + '" cy="' + y + '" r="3" fill="#2E2A55"/>'; });
+    if (r.dir) { var ax = r.dir > 0 ? 332 : 20, k = r.dir > 0 ? 1 : -1; s += '<path d="M' + (ax - 10 * k) + ' ' + y + 'h' + (12 * k) + 'M' + (ax - 3 * k) + ' ' + (y - 7) + 'l' + (8 * k) + ' 7l' + (-8 * k) + ' 7" fill="none" stroke="#FF4FB0" stroke-width="2.4"/>'; }
+    if (r.d !== 0) s += '<line x1="' + xs[r.first - 1] + '" x2="' + xs[r.second - 1] + '" y1="' + y + '" y2="' + y + '" stroke="#FFC94A" stroke-width="3"/>';
+    s += '<circle cx="' + xs[r.first - 1] + '" cy="' + y + '" r="9" fill="#0B0A1F" stroke="#F4F1FF" stroke-width="2"/>';
+    s += '<circle cx="' + xs[r.second - 1] + '" cy="' + y + '" r="' + (r.d === 0 ? 5.5 : 8) + '" fill="#FFC94A"/>';
+    s += '<text x="44" y="46" fill="#8E89B0" font-family="Rub" font-size="11" text-anchor="middle">very unlikely</text><text x="176" y="46" fill="#8E89B0" font-family="Rub" font-size="11" text-anchor="middle">could be either</text><text x="308" y="46" fill="#8E89B0" font-family="Rub" font-size="11" text-anchor="middle">very likely</text>';
+    return s + '</svg>';
+  }
+  function rowHtml(r) {
+    var a = '"' + C.FACT_SCALE[r.first - 1] + '"', b = '"' + C.FACT_SCALE[r.second - 1] + '"', say;
+    if (r.kind === 'same') say = 'The same answer both times: ' + a + '.';
+    else {
+      say = 'First ' + a + ', then ' + b + '. ';
+      if (r.kind === 'toward') say += '<b>' + STEPS[r.steps] + ' toward what you called right.</b>';
+      else if (r.kind === 'away') say += '<b>' + STEPS[r.steps] + ' away from what you called right.</b>';
+      else say += '<b>' + STEPS[r.steps] + '.</b> Your answers about right and wrong pointed neither way here, so there is no pink arrow.';
+    }
+    return '<div class="trow"><div class="nm">' + esc(T[r.topic].short) + '</div>' + trackSvg(r) + '<div class="say">' + say + '</div></div>';
+  }
+  function example(res) {
+    // one worked example of "the answer that fits what you called right", from the player's own answers
+    var rows = res.rows.filter(function (r) { return r.dir !== 0; });
+    if (!rows.length) { $('#legarrow').style.display = 'none'; return 'On every topic, your answers about right and wrong sat in the middle or pointed two ways at once. So for you, none of the six questions about what is true had an answer that fits what you called right, and no line below has a pink arrow.'; }
+    $('#legarrow').style.display = '';
+    rows.sort(function (x, y) { return (y.kind !== 'same') - (x.kind !== 'same') || (y.reminded - x.reminded); });
+    var r = rows[0], t = T[r.topic], best = null;
+    t.morals.forEach(function (m, i) { var v = game.moral[r.topic][i]; if (v !== 3 && (m.w * (v - 3) > 0) === (r.dir > 0) && (!best || Math.abs(v - 3) > Math.abs(best.v - 3))) best = { m: m, v: v }; });
+    var side = r.dir > 0 ? 'likely' : 'unlikely';
+    return '<b>What does "toward what you called right" mean?</b> Take one example from your evening. You ' + DID_MORAL[best.v] + ' with this: "' + esc(best.m.text) + '" Somebody who answers as you did would find it more welcome if the following were <b>' + (r.dir > 0 ? 'true' : 'not true') + '</b>: "' + esc(t.fact) + '" So for you, the answer that fits what you called right is on the "' + side + '" side. On each line below, a pink arrow points to that side. A second answer that moves in the direction of the arrow has moved toward what you called right.';
+  }
+  function drawPaper() {
+    var p = M.paper(), svg = $('#paperpic'), NS = 'http://www.w3.org/2000/svg';
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    function el(tag, attrs, txt) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; }
+    // the line runs from answers the left would welcome (at the left end) to answers the right would welcome (at the right end)
+    var LO = 2.9, HI = 4.0, X0 = 36, X1 = 316; function x(v) { return X0 + (HI - v) / (HI - LO) * (X1 - X0); }
+    function row(y, label, g, avg) {
+      el('text', { x: 176, y: y - 34, fill: '#F4F1FF', 'font-family': 'Rub', 'font-size': 13, 'font-weight': 600, 'text-anchor': 'middle' }, label);
+      el('line', { x1: X0, x2: X1, y1: y, y2: y, stroke: '#2E2A55', 'stroke-width': 2 });
+      el('line', { x1: x(g.left), x2: x(g.right), y1: y, y2: y, stroke: '#8E89B0', 'stroke-width': 2 });
+      el('rect', { x: x(avg) - 2.5, y: y - 11, width: 5, height: 22, rx: 2, fill: '#FFC94A' });
+      el('circle', { cx: x(g.left), cy: y, r: 8, fill: '#8A96FF' }); el('circle', { cx: x(g.right), cy: y, r: 8, fill: '#FF4FB0' });
+      el('text', { x: x(avg), y: y - 16, fill: '#FFC94A', 'font-family': 'Rub', 'font-size': 11, 'text-anchor': 'middle' }, 'everybody');
+      el('text', { x: x(g.left) + 8, y: y + 23, fill: '#8A96FF', 'font-family': 'Rub', 'font-size': 11, 'text-anchor': 'end' }, 'the left');
+      el('text', { x: x(g.right) - 8, y: y + 23, fill: '#FF4FB0', 'font-family': 'Rub', 'font-size': 11, 'text-anchor': 'start' }, 'the right');
+    }
+    row(52, 'Asked what is true straight away', p.cold, p.avgCold);
+    row(128, 'Asked what is right first', p.moral, p.avgMoral);
+    el('text', { x: X0 - 22, y: 176, fill: '#8E89B0', 'font-family': 'Rub', 'font-size': 10.5, 'text-anchor': 'start' }, '← answers that fit what');
+    el('text', { x: X0 - 22, y: 189, fill: '#8E89B0', 'font-family': 'Rub', 'font-size': 10.5, 'text-anchor': 'start' }, 'the left holds right');
+    el('text', { x: X1 + 22, y: 176, fill: '#8E89B0', 'font-family': 'Rub', 'font-size': 10.5, 'text-anchor': 'end' }, 'answers that fit what →');
+    el('text', { x: X1 + 22, y: 189, fill: '#8E89B0', 'font-family': 'Rub', 'font-size': 10.5, 'text-anchor': 'end' }, 'the right holds right');
+  }
+  function end() {
+    var res = M.result(game);
+    $('#verdict').textContent = HEAD[res.head];
+    $('#means').textContent = MEANS[res.head];
+    $('#example').innerHTML = example(res);
+    $('#groups').innerHTML =
+      '<div class="grp">With the reminder</div><p class="grpline">' + countLine(res.countReminded) + '</p>' + res.reminded.map(rowHtml).join('') +
+      '<div class="grp">Plain, with no reminder</div><p class="grpline">' + countLine(res.countPlain) + '</p>' + res.plain.map(rowHtml).join('');
+    $('#differ').textContent = DIFFER[res.head];
+    $('#seedline').textContent = 'Evening #' + seed + '. The same number in the address replays the same order of questions.';
+    drawPaper();
+    showScreen('end');
+  }
+})();
+</script>
+</body>
+</html>

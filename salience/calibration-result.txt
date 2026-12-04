@@ -1,42 +1,49 @@
-The Question Before — checks against Barron, Becker & Huck (2025), EER 172, 104929, and against the game's own rules
+The Question Before (third build) — checks against Barron, Becker & Huck (2025) [B], Young et al. (2026) [Y], and the game's own rules
 
-ok   1. asked the facts first, the left sits 0.269 above the right (Table 3 col 1, Pol. attitude)  [0.269]
-ok   2. asked what is right first, the gap grows by 0.199 (Table 3 col 1, interaction)  [0.199]
-ok   3. which the screen calls "about three quarters" of the first gap  [0.74]
-ok   4. each camp moves "about a tenth of a step": left up, right down  [0.075 / -0.124]
-ok   5. the average of everybody "stays where it was" (moves less than 0.05)  [-0.032]
-ok   6. the experiment had 1,863 people (Section 1)
-ok   7. six debates; each with the paper's moral statement and one of ours, marked
-ok   8. every stream has 24 cards: each of six facts twice, twelve moral statements once
-ok   9. the first card is always a question of fact
-ok   10. exactly three facts come back with the reminder and three come back plain
-ok   11. a reminded fact returns after both of its moral statements; a plain fact returns before either of them
-ok   12. never three questions of the same kind in a row (what is true, what is right)
-ok   13. never three cards in a row from the same debate
-ok   14. between a fact and its return there are at least 5 and at most 12 other cards  [seen 5 to 12]
-ok   15. the reminded returns and the plain returns wait about equally long: averages at most 1.5 cards apart  [largest seen 1.33]
-ok   16. a reminder comes at least 2 cards after the moral answers it shows  [smallest seen 3]
-ok   17. the last card is always a return with the reminder, so no card comes after everything it could matter for
-ok   18. of the last 8 cards, at most 4 ask what is right  [most seen 4]
-ok   19. every stream passes the mechanism's own test of the pacing rules (streamOk)
-ok   20. the list holds 60 different orders and each keeps every pacing rule (node orders.js --check shows there are no others)  [60]
-ok   21. over many evenings every order on the list is used  [60 different orders in 3000 evenings]
-ok   22. an order that breaks a rule is refused
-ok   23. each debate is a reminded one in about half of all games  [0.50 0.49 0.48 0.50 0.51 0.51]
-ok   24. the same number replays the same stream; another number gives another
-ok   25. agreeing with every "likely-side" statement and disagreeing with every "unlikely-side" one points to "likely" in all six debates
-ok   26. and the reverse points to "unlikely" in all six
-ok   27. "neither" on every moral statement points nowhere; a changed answer is then "moved", neither toward nor away
-ok   28. agreeing with everything: animals → "unlikely", gender → "likely", abortion → nowhere (its two statements pull against each other)
-ok   29. the paper's six pairs: agreeing fits "likely" for migration, gender, prostitution, marriage; "unlikely" for animals and abortion  [1,-1,1,-1,1,1]
-ok   30. the same answer six times twice: every debate "same", headline "still"
-ok   31. one step toward the values on the three reminded facts only: headline "pulled"
-ok   32. one step away from the values on the reminded facts: headline "against"
-ok   33. one step toward the values on all six: headline "both"
-ok   34. changes on the plain facts only: headline "restless"
-ok   35. already at "very likely": there is no further step to take, and holding there is "still"
-ok   36. an answer outside the five steps is refused and the card stays
-ok   37. the reminder shows both moral answers on a reminded debate and nothing on a plain one
-ok   38. the reminder only ever shows answers the player has already given
+ok   1. [B] asked the facts first, the left sits 0.269 above the right (Table 3 col 1, Pol. attitude)  [0.269]
+ok   2. [B] asked what is right first, the gap grows by 0.199 (Table 3 col 1, interaction)  [0.199]
+ok   3. [B] which the screen calls "about three quarters" of the first gap  [0.74]
+ok   4. [B] each camp moves "about a tenth of a step": left up, right down  [0.075 / -0.124]
+ok   5. [B] the average of everybody "stays where it was" (moves less than 0.05)  [-0.032]
+ok   6. [B] 1,863 people; Hypothesis 2b slope 0.034, p = 0.759
+ok   7. [Y] Figure 6 has 14 items, from abortion (1.72) down to income equality (0.22)
+ok   8. nine debates carry a number from [Y] Figure 6, and each number is the figure's for the item named
+ok   9. their heat follows the cut: 1.0 and above hot, 0.3 up to 1.0 medium, below 0.3 mild  [abortion 1.72 hot; prostitution 1.39 hot; marriage 1.53 hot; bribes 0.67 medium; leader 0.42 medium; incomes 0.22 mild; ownership 0.23 mild; competition 0.22 mild; welfare 0.23 mild]
+ok   10. three debates have no item in [Y]: migration, animals, women and men
+ok   11. the three debates both papers share (abortion, prostitution, same-sex marriage) are all hot in [Y]
+ok   12. our reading of [B] Fig. 3(b): a spread of moral answers inside the range of those three is hot, below it is medium  [migration 1.27 hot; animals 0.98 medium; gender 1.05 medium; range 1.13–1.4]
+ok   13. twelve debates: four hot, four medium, four mild
+ok   14. six debates are [B]'s (fact and first moral statement; a second moral statement of ours); six take their moral statement from [Y]'s survey items and an invented fact
+ok   15. the deck has 36 different cards  [36]
+ok   16. 12 questions of fact, 18 moral questions, the jar and the stranger, 4 cards of small talk
+ok   17. each hand has twelve different cards
+ok   18. no card of the first hand is in the second hand
+ok   19. each hand holds exactly five debates complete: the fact and a moral question
+ok   20. no hand holds more than two hot, two medium or two mild debates
+ok   21. one hand holds the charity jar and the other holds the stranger
+ok   22. the twelfth card is a single card of a sixth debate, a second moral question, or small talk  [{"single":2648,"second":2690,"chat":2662}]
+ok   23. the best show of every hand is three facts each asked just after its own moral question (18 order points)
+ok   24. the best show of a hand makes between 24 and 32 points  [28:33% 32:67%]
+ok   25. every debate is dealt complete about equally often, and lands in the first hand about half the time  [0.84 0.83 0.84 0.84 0.83 0.83 0.83 0.83 0.84 0.84 0.84 0.83]
+ok   26. the same number deals the same two hands; another number deals others
+ok   27. three hot pairs, each moral question just before its fact: 18 issue + 18 order = 36  [18+18]
+ok   28. three mild pairs, back to back: 0 issue + 18 order  [0+18]
+ok   29. six facts asked cold (four hot, two medium debates): 14 issue points, no order points  [14+0]
+ok   30. three moral questions, then their three facts in the same order: no fact has its own moral question just before it, so each gets 3  [0,0,0,3,3,3]
+ok   31. the same with the facts turned round: the one fact that follows its own moral question directly gets 6  [0,0,0,6,3,3]
+ok   32. a moral question after its fact comes too late: no order points  [cold,late,cold,late,jar,chat]
+ok   33. two moral questions on one debate: each card scores its issue points, but the fact still gets 6 for the order, not more  [9+6]
+ok   34. the jar, the stranger and small talk score nothing
+ok   35. a moral question helps only the fact of its own debate, and "just before" means the very last card  [loads,jar,earlier,loads,cold,earlier]
+ok   36. a moral question is marked as used only if its fact came later
+ok   37. a mild pair played back to back (6) beats a hot card played alone (3) and is worth as much as two hot cards in the wrong order (6)
+ok   38. no random show beats the best show the mechanism reports  [12000 shows tried]
+ok   39. a show with five cards, with a card twice, or with a card not in the hand is refused
+ok   40. playing the best show makes the best total, and the second hand follows
+ok   41. the best show twice: headline "master"
+ok   42. any six cards in the first show and the best show in the second: headline "master" (the headline reads the second show)
+ok   43. the three coolest pairs, back to back, twice: headline "order" (the order found, the issues not)  [4/20 issue, 36/36 order]
+ok   44. the three hottest debates, each fact before its moral question, twice: headline "issues"  [20/20 issue, 0/36 order]
+ok   45. duds and cold facts on the coolest debates, twice: headline "harmless"  [10/20 issue, 0/36 order]
 
-all 38 checks passed
+all 45 checks passed

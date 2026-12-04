@@ -1,116 +1,94 @@
-# The Question Before — design memo (second build)
+# The Question Before — design memo (third build, 4 December 2026)
 
-This is a rebuild. The first build (a TV producer who sizes rooms and reads boards) is in `previous/`. It was replaced after an inspection and a design discussion with the author on 4 December 2026; this memo records the design that came out of that discussion.
+Two papers:
 
-## 0. Given
+- **[B]** Kai Barron, Anna Becker and Steffen Huck (2025). *Motivated political reasoning: On the emergence of belief-value constellations.* European Economic Review 172: 104929.
+- **[Y]** David Jack Young, James Ackland, Andreas Kapounek, Jens Koed Madsen, Lara Jane Greening and Lee de-Wit (2026). *A new measure of issue polarization using k-means clustering: US trends 1988–2024 and predictors of polarization across the world.* Royal Society Open Science 13: 251428.
 
-SH. Mine, substance title. From the discussion: the game should show the paper's key issue directly, that people bend what they believe about the world once they have been asked what is right. It may leave the survey setting. Questions come one at a time and slowly, in one random stream, not staged into rounds. The player answers the questions of fact twice. When a fact comes back, the player may be reminded of their own moral answers, and that a question is being asked a second time is always flagged. More moral statements than the paper's six are allowed, invented and flagged as such. Left and right are not asked of the player. All remaining decisions were left to the builder, with the understanding test in mind.
+SH. Mine, substance title. This build was designed in a chat thread with the author and built there. The two earlier builds are in `previous/` (the first: the player as experimenter watching boards of answers) and `previous/second/` (the player as guest answering 24 cards, each fact twice).
 
-## 1. Paper
+## 1. Why a third build
 
-Barron, K., Becker, A. & Huck, S. (2025). *Motivated political reasoning: On the emergence of belief-value constellations.* European Economic Review 172: 104929. https://doi.org/10.1016/j.euroecorev.2024.104929. Open access. Pre-registration at https://osf.io/8jydh/. For this rebuild the PDF was not reopened: the statements, Table 3 and the treatment descriptions were taken from the first build's memo and config, which were made from the PDF.
+The author, after playing the second build: "somehow this version also doesn't convince me. Maybe this is a paper that is particularly difficult to be turned into a game." The reasons, as discussed: nobody in [B] decides anything; the effect is a tenth of a scale point and invisible in one person; and it works only unnoticed. Both earlier builds were demonstrations with a verdict attached. The way out was to play past the paper: a seat with a goal that uses the finding.
 
-## 2. What the paper hands over
+## 2. The game in one paragraph
 
-An estimate (Table 3: the left–right gap in beliefs grows by 0.199 on a five-point scale when the moral statements are asked first; the distribution as a whole does not move; money and an audience add nothing) and an argument (values pull beliefs toward the camp's own side; conditional, not unconditional, polarization).
+The player hosts a late show and wants the two stands of the audience, left and right, to disagree as much as possible. For each of two shows the host is dealt twelve cards, chooses six and puts them in order. The show then runs card by card; each card shows the two stands and says how many points it made and why. No card of the first hand is in the second, so the first show teaches the rules and the second tests them. The author's words: "the evil talk master … you want to polarise the audience as much as you can … choose and their order, see what happens."
 
-## 3. The discovery, and its kind
+Aim, as the player reads it: *Split the room as far as you can. Two shows, six questions each.*
 
-A mechanism made intelligible: what a person holds right pulls at what the same person holds true. The first build made the player detect this in a crowd. This build lets the player meet it in the only place it happens, inside one head, their own, and then shows the crowd.
+## 3. What each paper hands over
 
-## 4. The core narrative
+- **[B], an estimate:** asking what is right before what is true widens the left–right gap in factual beliefs (Table 3: +0.199 on a gap of 0.269), while the average does not move; a $3 donation on the same screen and a watching stranger add nothing; more divided debates do not react more (Hypothesis 2b, slope 0.034, p = 0.759).
+- **[Y], an estimate:** how far apart two bottom-up opinion groups are on each of 14 survey items (Figure 6, Welch's d from 0.22 to 1.72): cultural items most, economic items least.
 
-Somebody asks you whether a thing is true. Later they ask you what you think is right. Then they ask you the first thing again. Do you still say the same? In a big experiment, people who were asked what is right first gave answers about what is true that sat a little closer to what their side holds right. Each person moved so little that nobody would notice; together it pushed left and right clearly apart.
+## 4. The rules (all in `mechanism.js`)
 
-## 5. The seat
+- **Issue points, standing for [Y].** Every card with a subject scores for how divided people are on it: 3 (deeply), 1 (somewhat), 0 (hardly). A question of fact and a moral question alike. The levels are not printed on the cards: judging them is the second skill.
+- **Order points, standing for [B].** A question of fact scores 6 more if a moral question of its own subject was the card just before it, 3 more if one came earlier in the show, nothing otherwise. The same for every subject, in line with [B]'s null on Hypothesis 2b.
+- **Nothing else scores:** the charity jar and the stranger ([B]'s two further treatments), small talk, a moral question after its fact, a second moral question on a subject (it scores its issue points, but the fact gets no more for the order).
+- **The network** watches only the average of the room, which never moves: [B]'s unconditional null, said from the villain's side after every show and drawn as the amber mark in every picture of the stands.
+- **The verdict** reads the second show against the best show its hand allowed, on two skills (issues, order), each "found" at three quarters: four headlines in words.
 
-The participant. The first memo called this seat dead ("controls nothing that pays; the effect on one person is a tenth of a point"). The discussion revived it: the seat is where the paper's mechanism lives, and a player who holds still is not a failed game, since that is what most people do, and the verdict says so.
+## 5. The deck and the deal
 
-## 6. The aim and the verdict
+36 cards: twelve subjects with a fact and a moral question each (24), a second moral question for each of [B]'s six subjects (6), the jar and the stranger (2), small talk (4). Four subjects are deeply divided, four somewhat, four hardly. Each hand gets two subjects of each level; five of the six are dealt complete (fact and one moral question), so three pairs always fit and there is a choice of which. The eleventh card is the jar in one hand and the stranger in the other. The twelfth is a single card of the sixth subject, a second moral question, or small talk.
 
-Aim, as the player reads it: *Say what you really think. At the end, see what the questions did to your answers.* The aim deliberately does not name the pull; naming it would be the prime.
+## 6. Decisions taken with the author, in order
 
-Verdict: one of five headlines in words (held still; moved toward your values with the reminder; moved the other way; moved toward them with and without the reminder; changed, but the reminder made no difference), a sentence saying what that means, then the six facts as six lines with first and second answer, then the experiment in one picture and four short paragraphs, then where the player's evening and the experiment differ.
+1. Ordering twelve fixed cards is solved in one idea, so: fewer slots than cards ("two rounds; in each round you see 12 cards and you choose 6").
+2. Hands drawn from a larger set, "say 36 cards … no repetition", some cards made up.
+3. No figures from the papers during play; "polarisation lives in single digits" at first, later given up when the points grew.
+4. A second dimension: "how divided are they anyway", rewarded. This brought in [Y].
+5. All six of [B]'s subjects stay. The three that [Y] does not cover (migration, animals, women and men) are calibrated from [B] Figure 3(b), the spread of the moral answers, against the three subjects both papers share.
+6. Scoring: the author's "for every hot card 3 points, for every medium 1", and "a bigger bonus if the moral card is immediately before the fact card and a smaller bonus if it has been played before but not immediately … we can take some liberties".
+7. The builder first proposed heat as a multiplier of the order bonus; the author insisted that it be a dimension of its own. Kept separate, each paper gives one score, and the heat no longer strengthens the pull, which [B]'s Hypothesis 2b does not support.
 
-## 7. The design
+## 7. One change made while building, against what was agreed
 
-- **One stream of 24 cards.** Six debates; each has the paper's statement of fact (asked twice), the paper's moral statement and one moral statement of ours.
-- **Three facts come back with the reminder**: after both moral statements of that debate, with the player's own two answers shown above the fact. **Three come back plain**: before either moral statement of that debate, with nothing shown. Which three is drawn at random. This is the paper's between-subject contrast (moral first against fact first) turned into a within-player contrast.
-- **Every return is flagged** as a return ("This one again"), but since the revision in section 16 the card no longer shows the earlier answer.
-- **The reminder shows and does not challenge.** It lists the player's moral answers in the same words whether or not they fit the earlier answer about the fact. The game never says that two answers clash. A sharper wording ("do you really believe…?") was considered and rejected: it would make any change the game's doing.
-- **Which way a moral answer points** is coded per statement (`w` in the config). A debate points to "likely", to "unlikely", or nowhere (both answers in the middle, or pulling against each other).
-- **No left and right during play.** The paper needs politics as a stand-in for values because the group asked the facts first could not be asked what is right without changing the experiment. The game asks the player directly. Left and right appear once, in the picture of the experiment.
-- **Slowness.** One card on screen; nothing else. A short pause before the buttons take a tap, a fade between cards, no clock, no score during play.
-- **The jar and the stranger** are read on the end screen, not played.
-
-Two other concepts from the discussion, not built: a talk-show host who decides for each topic whether to ask "is it right?" first and watches a left and a right stand drift apart (the first build, slowed down; the player only watches others); and the split version without any question asked twice (truer to the between-subject design, but its verdict needs an alignment measure that is hard to say in a sentence).
+The builder had told the author that issue points would count once per subject. Playing it in numbers showed two faults: six single cards from six subjects out-scored the issue points of any three pairs (breadth, not judgement, was rewarded), and the issue choice was worth only about a quarter of a show. The build therefore uses the author's original rule, points for every card of a subject. With it, knowing the order is worth 18 a show and knowing the issues about 13. The author is told.
 
 ## 8. Playing it in numbers
 
-`node numbers.js` (`numbers-result.txt`): eight kinds of guest, 4,000 evenings each, and the headline each gets.
+`node numbers.js` (`numbers-result.txt`), 3,000 evenings each; the best two shows average 61.4 points.
 
-| way of playing | still | pulled | both | against | restless |
-|---|---|---|---|---|---|
-| holds every answer | 1.00 | 0 | 0 | 0 | 0 |
-| the paper's pull, strong (half the reminded facts) | 0.21 | 0.79 | 0 | 0 | 0 |
-| the paper's pull, weak (one reminded fact in six) | 0.66 | 0.34 | 0 | 0 | 0 |
-| forgetful: changes one return in four, either way | 0.26 | 0.16 | 0.05 | 0.17 | 0.36 |
-| pull and forgetfulness together | 0.14 | 0.53 | 0.09 | 0.06 | 0.18 |
-| second thoughts toward own side on any return | 0.10 | 0.33 | 0.36 | 0 | 0.21 |
-| contrary: moves away with the reminder | 0.22 | 0 | 0 | 0.78 | 0 |
-| no moral views, changes one return in four | 0.26 | 0 | 0 | 0 | 0.74 |
+| way of hosting | points | headline |
+|---|---|---|
+| any six cards in any order | 19.4 | harmless 81% |
+| six facts asked cold, hottest first | 16.2 | harmless 76% |
+| the three hottest subjects, each fact before its moral question | 25.4 | issues 100% |
+| the stunt first, then facts | 13.3 | harmless 98% |
+| three moral questions, then their three facts | 34.0 | issues 37%, harmless 63% |
+| three pairs back to back, subjects at random | 52.0 | master 37%, order 63% |
+| three pairs back to back on the mildest subjects | 41.4 | order 100% |
+| any six cards, then three random pairs back to back | 35.8 | master 37%, order 63% |
+| the best show both times | 61.4 | master 100% |
 
-What the table says: the headlines separate the kinds of guest, but not cleanly. A merely forgetful guest is told "pulled" one evening in six, and a guest with a weak pull is told "held still" two evenings in three. Three reminded facts cannot do better. This is why every verdict ends on the same paragraph: one evening can show what the pull looks like and can neither prove nor disprove it. The table changed one rule: "against" now requires more moves away with the reminder than without it, as "pulled" already did for moves toward.
+What the table says: each skill alone gets a host to about 40% (issues) or 65–85% (order) of the best; only both together reach it. The order is the larger half, as [B] is the paper the game started from. A way of playing that goes wrong for a reason a paper names: facts asked cold (no moral question first), and the jar and the stranger ([B]); spending the questions on the economy ([Y]).
 
 ## 9. The look
 
-Kept from the first build: a TV studio at night (Limelight marquee, Bungee, Rubik; studio black, bulb amber, periwinkle, hot pink, chalk). New use of the palette: amber is "what is true", pink is "what is right", on the card's heading and border, on the reminder, and on the arrows of the end screen. Periwinkle appears only for the left in the picture of the experiment. The play screen is one card and five buttons; the row of bulbs at the top is the evening's progress.
+The second build's studio at night is kept (Limelight marquee, Bungee, Rubik; amber for "what is true", pink for "what is right", periwinkle for stunts and small talk). On air: one card, a meter with its two sources, and a line with the left stand (periwinkle) and the right stand (pink) that start close or far by the subject's level and move apart when order points are scored; the amber mark for everybody's average stays in the middle.
 
-## 10. What is cut
+## 10. Divergences and inventions
 
-The whole apparatus of the first build: rooms, seats, boards, ghosts, the wobble, the lenses, giving. The ConvinceSelf and ConvinceOther treatments as play. Donations.
+- **All points** (3 / 1 / 0; 6 / 3).
+- **"Just before" against "earlier".** [B] asked all moral questions before all facts and never varied the distance.
+- **A moral question works only on its own subject.** [B] cannot say.
+- **The three levels** and their cuts (1.0 and 0.3 on [Y]'s Welch's d). [Y]'s numbers are a world average; [Y] says that in the US economic issues divide more.
+- **The levels of migration, animals, women and men:** our reading of [B] Fig. 3(b), values read off the axis (1.27, 0.98, 1.05 against 1.13–1.40 for the three shared subjects). Rough: same-sex marriage is the least spread of the three shared subjects in [B] and the middle one in [Y].
+- **Six subjects from [Y]'s item list** with the survey item turned into a statement and **an invented statement of fact** each. None is asserted to be true.
+- **Six second moral statements** for [B]'s subjects (from the second build).
+- **The stands picture** shows distance, never which side believes what.
+- **Heat as a source of points at all.** [Y] measures division on attitudes, not on beliefs about facts.
 
-## 11. Divergences
+## 11. Mechanism kind and claim boundaries
 
-- **Within one person, not between people.** The paper compared groups; nobody answered twice.
-- **A reminder, not an order.** In the paper the moral statements simply came first; nobody was shown their own answers.
-- **Values read from the player's own answers**, not from politics.
-- **Six invented moral statements** and the coding of which answer each fits (`w`).
-- **A mixed stream.** Moral statements from other debates can precede a fact's first asking; in the paper all moral statements were either before all facts or after them. So the "plain" returns are plain only with respect to their own debate.
-- **A threshold** (half a step) below which two moral answers are said to point neither way.
+**Extended.** The papers establish their estimates. The game adds a distance rule, an own-subject rule, points and invented cards, so that the best way of playing is not a row of either paper's tables. Nothing a player does is evidence for or against either paper. What the papers found is stated in their own numbers on the end screen, under "Where the order points come from" and "Where the issue points come from", and what is ours under "What the game made up" and in About.
 
-## 12. Mechanism kind and claim boundaries
+## 12. Checks
 
-**An illustration (toy).** The game simulates nobody. It demonstrates what the paper's effect would look like inside one person if it showed there. It assumes that a reminder of one's own moral answers stands in for being asked them first, and that asking one person twice shows the same pull as comparing two groups. The paper establishes its estimates and not what happens inside one head. Nothing a player does is evidence for or against the paper, and the end screen and the About screen say so.
-
-**The discovery comes from the paper, not from the rules.** The only finding the game states as the paper's is in the last sections of the end screen, in the paper's numbers. What the player's own lines show is called "your evening" throughout.
-
-## 13. Checks
-
-`node calibration.js`, 29 checks at the time (38 since the revision in section 15), all pass (`calibration-result.txt`): the paper's numbers as the end screen says them (gap 0.269, growth 0.199, "about three quarters" = 0.74, each camp "about a tenth", the average moving by 0.03); the stream over 3,000 seeds (24 cards, first card a fact, three and three, the order within a debate, at least five cards before a return, never three in a row from one debate, each debate reminded half the time, seeds replay); the direction coding; the five headlines; the reminder showing only answers already given.
-
-## 14. Build log
-
-1. Mechanism and checks first; numbers table; one rule changed (section 8).
-2. Screens built on the first build's stylesheet. Played in a headless browser at 380 × 700 over several seeds and three ways of playing: no errors, no horizontal scroll, every card fits one screen without scrolling (the tallest, a reminded return of a long fact, at exactly 700), help opened and returned from mid-evening, About, Play again.
-3. Fixed from the screenshots: overlapping labels in the picture of the experiment; a reminded card eleven pixels too tall; the wording of two "what this means" lines that claimed more than their rule; the worked example's "somebody who thinks so" after a disagreement.
-4. Not done: a cold read by a fresh agent, and play by people.
-
-## 15. Revision, 4 December 2026: the order of the cards is curated
-
-After playing, the author found the sequence "not curated enough": many moral questions towards the end. Measured over 20,000 evenings of the free random weave: about four of the last six cards were moral statements, 59% of evenings ended on one, 42% had five or more moral statements in a row, and on average 1.2 moral statements came after the last return, where nothing could follow from them. The first four cards were almost always facts. The reminded returns waited 14 cards on average and the plain ones 7.5, which biases the comparison the verdict makes (a longer wait alone makes a change more likely).
-
-The cause is the design, not bad luck: the plain debates' moral statements can only come after their returns. The design is kept. The free weave is replaced by a list.
-
-- **`CONFIG.PACE`** in `mechanism.js` holds the rules: never three questions of one kind in a row; never three cards in a row from one debate; 5 to 12 other cards between a fact and its return; the average waits of reminded and plain returns at most 1.5 cards apart; a reminder at least two cards after the answers it shows; at most four moral statements among the last eight cards; first card a fact; last card a return with the reminder.
-- **`ORDERS`** is every order that keeps them: 60, found by exhaustive search (`orders.js`; `node orders.js --check` confirms the list is complete). An evening draws one order and draws which debate plays which place in it, and which of a debate's two moral statements comes first.
-- **Tried and not possible:** with a wait of at least six cards, or with average waits at most one card apart, no order exists once three in a row from one debate are ruled out. Six reminded debates and no plain ones allow no order under these rules either.
-- **After the change** (20,000 evenings): never more than two moral statements in a row; every evening ends on a reminded return; waits 10.7 (reminded) against 9.3 (plain); about 3.6 of the last six cards are still moral statements, which the design does not allow to go lower.
-- **A cost:** the rhythm of kinds is now much the same every evening (the 60 orders are close relatives). What changes from evening to evening is which debate comes where and which three get the reminder.
-- The ways-of-playing table (section 8) is unchanged within a point or two (`numbers-result.txt`). `calibration.js` now runs 38 checks. No wording on the play screen, the end screen or How to play changed; About's paragraph on the order is rewritten.
-
-## 16. Revision, 4 December 2026: the return no longer shows the earlier answer
-
-The author, after playing: "maybe it's too easy to give the same answer again if I am reminded of my earlier answer. I think that must go." The return card used to say "Earlier you said: LIKELY", mark that answer on its button and ask "Same answer, or a different one?". All three are gone. The card is still headed "This one again" and still says that the host asked this before; it then asks "How likely is it that this is true? Tap what you think now." The start screen and How to play say that the host does not tell you what you said the first time. The reminder of the player's moral answers on three returns is unchanged.
-
-Consequence: more second answers will differ from the first out of plain forgetting, in both groups alike. The verdict's comparison (with the reminder against plain) and its last paragraph on luck already allow for that. The "held still" line no longer says "Most people do", which was never measured. The screenshots are retaken.
+- `node calibration.js`: 45 checks, all pass (`calibration-result.txt`): [B]'s numbers; [Y]'s Figure 6 and the levels that follow from the cuts; our reading for the three uncovered subjects; the deck; the deal over 4,000 seeds (twelve different cards, no overlap, five complete subjects, at most two per level, jar and stranger split, the twelfth card, best show always three back-to-back pairs worth 28 or 32); the points; the best show never beaten by 12,000 random shows; refusals; the four headlines.
+- `session-test.js`: three whole evenings in a headless browser at 380 × 700 (seeds 4242, 77, 5; a learner, the best show, the first six cards): no errors, no horizontal scroll, every on-air card fits the screen at exactly 700, the plan controls (▲ ▼ ✕), help from mid-plan, About, Play again.
+- Read from screenshots: start, plan, on air, after a show, end.
+- **Not done:** a cold read by a fresh agent, and play by people. The wording was checked by the builder only.

@@ -45,52 +45,83 @@ footer.sig a{color:var(--dim);text-decoration:none}
 .acts p::before{content:"";position:absolute;left:4px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
 .aim{margin:16px 0 14px;font-family:"Bung",sans-serif;font-size:17px;line-height:1.25;color:var(--chalk);text-transform:uppercase;letter-spacing:.02em}
 .row{display:flex;gap:8px;justify-content:center;margin-top:6px}
-/* play */
-.top{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
+/* plan */
+.top{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
 .top .t{flex:1 1 auto}
-#where{font-size:12px}
-.dots{display:flex;gap:3px;margin:0 0 10px}
-.dots i{flex:1 1 0;height:6px;border-radius:3px;background:#1c1a3a}
-.dots i.on{background:var(--amber);box-shadow:0 0 5px rgba(255,201,74,.6)}
-.dots i.now{background:var(--chalk)}
-#stage{transition:opacity .35s}
-#stage.out{opacity:0}
-#tag{font-size:23px;margin:0 0 6px}
-.again .qcard{font-size:17px;padding:10px 12px;margin:0 0 6px}
-.again .ask{margin:0 0 6px}
-#tag.true{color:var(--amber)}#tag.right{color:var(--pink)}
-.lead{font-size:14.5px;margin:0 0 5px;color:var(--chalk)}
-.rem{border-left:3px solid var(--pink);padding:1px 0 1px 10px;margin:0 0 7px;font-size:13.5px;line-height:1.26}
-.rem .h{color:var(--chalk);margin-bottom:4px}
-.rem .m{margin:3px 0;color:var(--chalk)}
-.rem .m b{color:var(--pink)}
-.qcard{border:2px solid var(--amber);border-radius:12px;background:var(--board);padding:12px 12px;font-size:18px;line-height:1.28;margin:0 0 8px}
-.qcard.right{border-color:var(--pink)}
-.earlier{font-size:15px;margin:0 0 4px}
-.earlier b{color:var(--amber)}
-.ask{font-size:15px;margin:0 0 8px;color:var(--chalk)}
-.answers{display:flex;flex-direction:column;gap:6px}
-.ans{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--chalk);padding:6px 12px;font-family:"Bung",sans-serif;font-size:14px;letter-spacing:.04em;text-transform:uppercase;text-align:left}
-.ans small{font-family:"Rub",sans-serif;font-size:12px;letter-spacing:0;text-transform:none;color:var(--amber)}
-.ans.was{border-color:#6b6594}
-.ans.picked{border-color:var(--amber);color:var(--amber);box-shadow:0 0 12px rgba(255,201,74,.45)}
-.right .ans.picked{border-color:var(--pink);color:var(--pink);box-shadow:0 0 12px rgba(255,79,176,.45)}
-.ans:disabled{opacity:1}
-/* end */
+.capbig{font-family:"Bung",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:17px;color:var(--amber);line-height:1.15}
+.say{font-size:15px;margin:4px 0 8px}
+.kinds{font-size:13.5px;line-height:1.45;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--board)}
+.kinds b.t{color:var(--amber)}.kinds b.r{color:var(--pink)}.kinds b.x{color:var(--peri)}
+.hd{font-family:"Bung",sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk);margin:14px 0 6px}
+#order{display:flex;flex-direction:column;gap:5px}
+.slot{display:flex;align-items:stretch;gap:6px;min-height:46px;border:2px dashed var(--line);border-radius:10px;padding:4px 4px 4px 0}
+.slot.full{border-style:solid;background:var(--board)}
+.slot .n{flex:none;width:30px;display:flex;align-items:center;justify-content:center;font-family:"Bung";font-size:16px;color:var(--dim)}
+.slot.full .n{color:var(--chalk)}
+.slot .bd{flex:1 1 auto;min-width:0;padding:3px 0}
+.slot .e{align-self:center;font-size:13.5px;color:var(--dim)}
+.slot .ctl{flex:none;display:flex;align-items:center;gap:3px}
+.slot .ctl button{width:34px;height:38px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--chalk);font-size:15px;padding:0}
+.slot .ctl button:disabled{opacity:.25}
+.kl{font-family:"Bung",sans-serif;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;line-height:1.25}
+.kl.fact{color:var(--amber)}.kl.moral{color:var(--pink)}.kl.stunt,.kl.chat{color:var(--peri)}
+.ct{font-size:14px;line-height:1.25;color:var(--chalk)}
+#handlist{display:flex;flex-direction:column;gap:7px;margin-bottom:130px}
+.hc{position:relative;display:block;width:100%;text-align:left;border:2px solid var(--line);border-left-width:7px;border-radius:10px;background:var(--board);padding:8px 44px 9px 10px;color:var(--chalk)}
+.hc.fact{border-left-color:var(--amber)}.hc.moral{border-left-color:var(--pink)}.hc.stunt,.hc.chat{border-left-color:var(--peri)}
+.hc .ct{font-size:15.5px;line-height:1.27;margin-top:2px}
+.hc.in{opacity:.5}
+.hc .num{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--chalk);color:var(--black);font-family:"Bung";font-size:15px;display:none;align-items:center;justify-content:center}
+.hc.in .num{display:flex}
+.hc:disabled{opacity:.28}
+#bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--black) 70%,rgba(11,10,31,0));padding:16px 14px 12px}
+#bar .in{max-width:412px;margin:0 auto}
+#count{font-size:13.5px;text-align:center;margin:0 0 6px;color:var(--chalk)}
+/* on air */
+.meter{display:flex;align-items:flex-end;gap:12px;border:2px solid var(--line);border-radius:12px;background:var(--board);padding:8px 12px;margin:0 0 10px}
+.meter .big{font-family:"Bung";font-size:44px;line-height:.95;color:var(--amber);text-shadow:0 0 14px rgba(255,201,74,.5);min-width:62px}
+.meter .lab{font-family:"Bung";font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.meter .parts{font-size:13.5px;line-height:1.35;color:var(--chalk)}
+.meter .parts b{font-family:"Bung";font-weight:400;color:var(--amber)}
+.aircard{border:2px solid var(--line);border-left-width:7px;border-radius:12px;background:var(--board);padding:10px 12px;margin:0 0 8px}
+.aircard.fact{border-color:var(--amber)}.aircard.moral{border-color:var(--pink)}.aircard.stunt,.aircard.chat{border-color:var(--peri)}
+.aircard .ct{font-size:17.5px;line-height:1.27;margin-top:3px}
+#stands{display:block;width:100%;height:auto;margin:0 0 4px}
+#stands .mv{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.fb{display:flex;gap:9px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0 7px;opacity:0;transition:opacity .45s}
+.fb.on{opacity:1}
+.fb .pts{flex:none;min-width:46px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-family:"Bung";font-size:17px;background:#231f47;color:var(--dim)}
+.fb .pts.pos{background:var(--amber);color:var(--black);box-shadow:0 0 12px rgba(255,201,74,.55)}
+.fb .w{font-size:14.5px;line-height:1.3}
+.fb .w .k{font-family:"Bung";font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:1px}
+#airnext{margin-top:10px}
+/* after a show */
+.rec{border-top:1px solid var(--line);padding:7px 0 6px;display:flex;gap:8px}
+.rec .n{flex:none;width:22px;font-family:"Bung";font-size:15px;color:var(--dim);padding-top:1px}
+.rec .bd{flex:1 1 auto;min-width:0}
+.rec .p{font-size:13.5px;margin-top:2px;color:var(--chalk)}
+.rec .p b{font-family:"Bung";font-weight:400;color:var(--amber)}
+.rec .p .z{color:var(--dim)}
+.sum{border:2px solid var(--amber);border-radius:12px;background:var(--board);padding:10px 12px;margin:8px 0 10px}
+.sum .big{font-family:"Bung";font-size:22px;color:var(--amber);line-height:1.15}
+.sum p{margin:6px 0 0}
+table.t2{border-collapse:collapse;width:100%;font-size:14.5px;margin:6px 0}
+table.t2 td,table.t2 th{border-top:1px solid var(--line);padding:6px 4px;text-align:right;font-weight:400}
+table.t2 td:first-child,table.t2 th:first-child{text-align:left}
+table.t2 th{font-family:"Bung";font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+table.t2 td b{font-family:"Bung";font-weight:400;color:var(--amber)}
+.heat{display:inline-block;font-family:"Bung";font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:9px;padding:2px 7px;margin-left:4px;vertical-align:1px}
+.heat.hot{background:var(--pink);color:var(--black)}.heat.medium{background:#b7812a;color:var(--black)}.heat.mild{background:#3a3470;color:var(--chalk)}
+.drow{border-top:1px solid var(--line);padding:6px 0 5px;font-size:14.5px}
+.drow .barw{height:8px;border-radius:4px;background:#1c1a3a;margin-top:4px;position:relative}
+.drow .barw i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--peri)}
+.drow .src{font-size:13px;color:var(--dim)}
+.rules p{border-left:3px solid var(--amber);padding:1px 0 1px 10px;margin:8px 0}
+.rules p.o{border-left-color:var(--pink)}.rules p.x{border-left-color:var(--peri)}
 #verdict{font-size:26px;color:var(--amber);margin:10px 0 10px;text-shadow:0 0 14px rgba(255,201,74,.45)}
 #means{font-size:16px;margin:0 0 6px}
 .sec{font-family:"Bung";font-weight:400;font-size:17px;color:var(--amber);margin:24px 0 6px;text-transform:uppercase;letter-spacing:.03em}
-.grp{font-family:"Bung";font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--chalk);margin:16px 0 2px}
-.grpline{font-size:15px;margin:0 0 6px}
-.trow{border-top:1px solid var(--line);padding:8px 0 6px}
-.trow .nm{font-size:15px;font-weight:600}
-.trow svg{display:block;width:100%;height:auto;margin:2px 0}
-.trow .say{font-size:14.5px}
-.trow .say b{color:var(--amber)}
-.legend{font-size:14px;line-height:1.5;margin:8px 0 2px}
-.legend span{white-space:nowrap}
-.ex{border-left:3px solid var(--pink);padding:2px 0 2px 10px;margin:8px 0;font-size:15px}
-#end p{font-size:15.5px}
+#end p,#roundend p{font-size:15.5px}
 #paperpic{display:block;width:100%;height:auto;background:var(--board);border:2px solid var(--line);border-radius:12px;margin:8px 0}
 /* help, about */
 .page h2{font-family:"Bung";font-weight:400;font-size:22px;margin:4px 0 8px;color:var(--amber)}
@@ -113,60 +144,101 @@ footer.sig a{color:var(--dim);text-decoration:none}
     <div class="bulbs bt"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="acts">
-    <p>You are tonight's guest on a late show. The host asks you questions, one at a time.</p>
-    <p>Some questions ask what is <b class="amber">true</b>. Some ask what is <b class="pink">right</b>. You tap your answer.</p>
-    <p>Some questions come back later in the evening. Then you answer them a second time. The host does not tell you what you said the first time.</p>
+    <p>You host a late show. Your audience sits in two stands. In one stand sit people from the political <b class="peri">left</b>. In the other stand sit people from the political <b class="pink">right</b>.</p>
+    <p>You are not a nice host. You want the two stands to disagree with each other as much as possible.</p>
+    <p>For each show you get twelve question cards. You choose six of them, and you choose the order in which you ask them.</p>
   </div>
-  <p class="aim">Say what you really think. At the end, see what the questions did to your answers.</p>
-  <button class="slab" id="begin">Take your seat</button>
+  <p class="aim">Split the room as far as you can. Two shows, six questions each.</p>
+  <button class="slab" id="begin">Plan the first show</button>
   <div class="row"><button class="link" data-show="help">How to play</button><button class="link" data-show="about">About</button></div>
   <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
 </section>
 
-<!-- ===================== PLAY ===================== -->
-<section id="play" class="screen">
+<!-- ===================== PLAN ===================== -->
+<section id="plan" class="screen">
   <div class="top">
-    <div class="t"><div class="cap" id="where"></div></div>
+    <div class="t"><div class="cap" id="planwhere"></div><div class="capbig" id="plantitle"></div></div>
     <button class="q" data-show="help" aria-label="How to play">?</button>
   </div>
-  <div class="dots" id="dots"></div>
-  <div id="stage">
-    <div class="b" id="tag"></div>
-    <div id="above"></div>
-    <div class="qcard" id="qcard"></div>
-    <div id="below"></div>
-    <div class="answers" id="answers"></div>
+  <p class="say" id="plansay"></p>
+  <div class="kinds">A card marked <b class="t">WHAT IS TRUE?</b> asks the audience about a fact. A card marked <b class="r">WHAT IS RIGHT?</b> asks them about right and wrong. A card marked <b class="x">A STUNT</b> or <b class="x">SMALL TALK</b> is something else you can do on air. The word in front of the mark is the subject of the card.</div>
+  <div class="hd">Your show, in the order you will ask</div>
+  <div id="order"></div>
+  <div class="hd">Your twelve cards. Tap a card to put it into the show.</div>
+  <div id="handlist"></div>
+  <div id="bar"><div class="in"><p id="count"></p><button class="slab" id="onair" disabled>Go on air</button></div></div>
+</section>
+
+<!-- ===================== ON AIR ===================== -->
+<section id="air" class="screen">
+  <div class="top">
+    <div class="t"><div class="cap" id="airwhere"></div></div>
+    <button class="q" data-show="help" aria-label="How to play">?</button>
   </div>
+  <div class="meter">
+    <div><div class="lab">Split so far</div><div class="big" id="mtotal">0</div></div>
+    <div class="parts"><b id="missue">0</b> from the issues you chose<br><b id="morder">0</b> from the order you asked in</div>
+  </div>
+  <div class="aircard" id="aircard"><div class="kl" id="airkl"></div><div class="ct" id="airct"></div></div>
+  <svg id="stands" viewBox="0 0 352 86" aria-label="the two stands"></svg>
+  <div id="fbs"></div>
+  <button class="slab" id="airnext" disabled>Next question</button>
+</section>
+
+<!-- ===================== AFTER A SHOW ===================== -->
+<section id="roundend" class="screen">
+  <div class="cap" id="rewhere"></div>
+  <div class="sum"><div class="big" id="rebig"></div><p id="resplit"></p><p id="rebest"></p></div>
+  <div class="hd">What each of your six questions did</div>
+  <div id="rerec"></div>
+  <p id="renet" style="margin-top:14px"></p>
+  <p id="rehint"></p>
+  <button class="slab" id="renext"></button>
+  <p class="dim" id="renote" style="font-size:13.5px;text-align:center;margin:8px 0 0"></p>
 </section>
 
 <!-- ===================== END ===================== -->
 <section id="end" class="screen">
-  <div class="cap">The show is over</div>
+  <div class="cap">Both shows are over</div>
   <div class="b" id="verdict"></div>
   <p id="means"></p>
+  <p id="totals"></p>
+  <table class="t2" id="showtable"></table>
 
-  <div class="sec">What happened on your evening</div>
-  <p>Six questions about what is true came back to you a second time.</p>
-  <p>Three of them came back with your own answers about right and wrong shown above them. This page calls that <b>the reminder</b>. The other three came back plain, with no reminder. Which three got the reminder was drawn at random.</p>
-  <div class="ex" id="example"></div>
-  <p class="legend"><span><svg width="16" height="14" viewBox="0 0 16 14"><circle cx="8" cy="7" r="5" fill="none" stroke="#F4F1FF" stroke-width="1.6"/></svg> your first answer</span> &nbsp; <span><svg width="16" height="14" viewBox="0 0 16 14"><circle cx="8" cy="7" r="5.5" fill="#FFC94A"/></svg> your second answer</span> &nbsp; <span id="legarrow"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M2 7h10M9 2l6 5-6 5" fill="none" stroke="#FF4FB0" stroke-width="2.2"/></svg> the answer that fits what you called right</span></p>
-  <div id="groups"></div>
+  <div class="sec">How the points were made</div>
+  <div class="rules">
+    <p><b>The issue.</b> Every card that has a subject people argue about made points for how divided people already are on that subject: 3 points if they are deeply divided, 1 point if they are somewhat divided, 0 points if they hardly disagree. It made no difference whether the card asked what is true or what is right.</p>
+    <p class="o"><b>The order.</b> A question about what is true made 6 more points if you had asked what is right about the same subject just before it. It made 3 more points if you had asked that earlier in the same show, but not just before. Otherwise it made no more points. This was the same for every subject.</p>
+    <p class="x"><b>Nothing else made points.</b> Money on the table, a stranger reading along and small talk moved nobody.</p>
+  </div>
 
-  <div class="sec">What the experiment found</div>
-  <p>This game is built from an experiment with 1,863 Americans in 2020. Nobody in it answered twice. One group was asked the six questions about what is true straight away. Another group was first asked what is right, and only then the same six questions about what is true.</p>
+  <div class="sec">The best shows with your cards</div>
+  <div id="bests"></div>
+
+  <div class="sec">How divided people are on the twelve subjects</div>
+  <p>The game has twelve subjects. A longer bar means that people are further apart on that subject. You were not shown these levels before you chose.</p>
+  <div id="debates"></div>
+  <p class="src" style="font-size:13.5px;color:var(--dim)">The numbers are from the second paper below. Three subjects are not in that paper. Their level is our own reading of a figure in the first paper, and is marked "our reading".</p>
+
+  <div class="sec">Where the order points come from</div>
+  <p>They come from an experiment with 1,863 Americans in 2020. One group was asked six questions about what is true straight away. Another group was first asked what is right on the same six subjects, and only then the six questions about what is true.</p>
   <svg id="paperpic" viewBox="0 0 352 196" aria-label="the experiment's result"></svg>
-  <p><b>Look at the amber marks first.</b> An amber mark is the average of everybody in a group. It sits in almost the same place in both groups. Asking what is right first did not move the crowd as a whole.</p>
+  <p><b>Look at the amber marks first.</b> An amber mark is the average of everybody in a group. It sits in almost the same place in both groups. Asking what is right first did not move the crowd as a whole. That is why your network, which only watches the average, never noticed what you did.</p>
   <p><b>Now look at the dots.</b> A <b class="peri">blue</b> dot is the people on the political left. A <b class="pink">pink</b> dot is the people on the political right. In the group that was asked what is right first, the two dots are further apart. Each side's answers about what is true moved toward what that side holds right. The gap between left and right grew by about three quarters.</p>
-  <p><b>Each person moved very little.</b> On average it was about a tenth of one step on the five-step scale. That is as if one answer in ten had moved by one step. It is far too small to see in one person. Across many people it pushed the two sides clearly apart.</p>
-  <p><b>Money and an audience did nothing more.</b> The experiment also put $3 for a charity on the same screen as the questions, and in another group it told people that a stranger would read their answers. Neither moved the answers any further. What people hold right pulled at what they hold true. A little money and a stranger watching did not.</p>
+  <p><b>Money and an audience did nothing more.</b> The experiment also put $3 for a charity on the same screen as the questions, and in another group it told people that a stranger would read their answers. Neither moved the answers any further. That is why the charity jar and the stranger made no points.</p>
+  <p><b>Hotter subjects did not react more.</b> The experiment checked whether the gap grew more on subjects where people are more divided about what is right. It found no sign of that. In the game, too, the order points are the same for every subject.</p>
 
-  <div class="sec">Your evening and the experiment</div>
-  <p id="differ"></p>
-  <p>The two are not the same thing. The experiment compared different people, and nobody in it was shown their own answers. Here one person, you, was asked twice and shown them. So your evening can show what the pull looks like. It cannot prove the pull, and it cannot disprove it: one evening is very little. Only three questions came back with the reminder, and with so few, luck alone can make it go either way.</p>
+  <div class="sec">Where the issue points come from</div>
+  <p>They come from a study of surveys in 105 countries. It sorted the people of each country into two groups of like-minded people, using only their answers and not their parties. Then it measured, for every question, how far apart the two groups are.</p>
+  <p><b>People split over culture, not over the economy.</b> The two groups are furthest apart on questions like abortion, divorce and homosexuality. On questions about incomes, ownership and competition they are close together.</p>
+  <p><b>In the United States the two groups have moved apart.</b> On a scale from 0 to 1, the distance between them grew from 0.22 in 1988 to 0.36 in 2024. Most of that happened between 2008 and 2020.</p>
+
+  <div class="sec">What the game made up</div>
+  <p>The points are the game's own. No paper says that a divided subject is worth 3 or that the right order is worth 6. The experiment asked all its questions about what is right before all its questions about what is true. It never tested "just before" against "earlier in the show". That difference is ours. So are six of the twelve subjects' questions about what is true. About has the full list.</p>
 
   <p class="dim" id="seedline" style="font-size:13px;margin-top:18px"></p>
   <button class="slab" id="again">Play again</button>
-  <p class="dim" style="font-size:13px;text-align:center;margin:8px 0 0">A new evening has a new order, and the reminder falls on a new three.</p>
+  <p class="dim" style="font-size:13px;text-align:center;margin:8px 0 0">A new evening deals new cards.</p>
   <div class="row"><button class="link" data-show="help">How to play</button><button class="link" data-show="about">About</button></div>
   <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
 </section>
@@ -174,16 +246,19 @@ footer.sig a{color:var(--dim);text-decoration:none}
 <!-- ===================== HELP ===================== -->
 <section id="help" class="screen page">
   <h2>How to play</h2>
-  <p><b>Say what you really think. At the end, see what the questions did to your answers.</b></p>
-  <h3>The questions</h3>
-  <p>You are the guest on a late show. The host asks 24 questions, one at a time. There is no clock. Take the time you need.</p>
-  <p>A card headed <b class="amber">What is true?</b> shows a statement about the world. You say how likely you think it is that the statement is true, from "very unlikely" to "very likely". Nobody knows these answers for sure, so say what you believe.</p>
-  <p>A card headed <b class="pink">What is right?</b> shows a statement about right and wrong. You say how much you agree, from "strongly disagree" to "strongly agree".</p>
-  <h3>The questions that come back</h3>
-  <p>Each of the six questions about what is true comes back once, later in the evening, on a card headed <b class="amber">This one again</b>. The card does not tell you what you answered the first time. Say what you think now. It may be the same answer as before, or a different one. Both are fine.</p>
-  <p>Sometimes the card also shows what you answered when the host asked you what is right. Sometimes it does not.</p>
+  <p><b>Split the room as far as you can. Two shows, six questions each.</b></p>
+  <h3>The room</h3>
+  <p>Your audience sits in two stands: people from the political left in one, people from the political right in the other. You get points when the two stands are far apart, and more points when you push them further apart.</p>
+  <h3>The cards</h3>
+  <p>For each show you get twelve cards. A card marked <b class="amber">What is true?</b> asks the audience about a fact. A card marked <b class="pink">What is right?</b> asks them about right and wrong. A card marked <b class="peri">A stunt</b> or <b class="peri">Small talk</b> is something else you can do on air. The word in front of the mark is the subject of the card. Two cards with the same word are about the same subject.</p>
+  <h3>Planning a show</h3>
+  <p>Tap a card to put it into the show. It goes to the end of the list at the top. Tap it again to take it out. In the list at the top, ▲ moves a card one place earlier, ▼ moves it one place later, and ✕ takes it out. When six cards are in the list, tap <b>Go on air</b>.</p>
+  <h3>On air</h3>
+  <p>The six questions are asked one at a time, in your order. After each one the screen shows the two stands, how many points the question made, and why. Finding out which cards and which order make points is the game.</p>
+  <h3>The second show</h3>
+  <p>For the second show you get twelve new cards. None of them was among the first twelve. What you found out in the first show still holds.</p>
   <h3>The end</h3>
-  <p>After the last question the game shows you, for each of the six questions that came back, your first answer and your second answer. Then it tells you what a real experiment with 1,863 people found.</p>
+  <p>After the second show the game tells you how you did, shows the best shows your cards allowed, and tells you what two real studies found.</p>
   <button class="slab" data-close>Back</button>
 </section>
 
@@ -200,142 +275,179 @@ footer.sig a{color:var(--dim);text-decoration:none}
 <script>
 (function () {
   'use strict';
-  var C = M.CONFIG, T = C.TOPICS;
+  var C = M.CONFIG, D = C.DEBATES;
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var SAID_MORAL = ['', 'You strongly disagreed.', 'You disagreed.', 'You said "neither".', 'You agreed.', 'You strongly agreed.'];
-  var DID_MORAL = ['', 'strongly disagreed', 'disagreed', '', 'agreed', 'strongly agreed'];
-  var game, seed, returnTo = 'start', locked = false;
+  var KIND = { fact: 'What is true?', moral: 'What is right?', stunt: 'A stunt', chat: 'Small talk' };
+  var ORD = ['first', 'second'];
+  var game, seed, picks = [], show = null, step = 0, returnTo = 'start', locked = false;
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function seedFromHash() { var m = /s=(\d+)/.exec(location.hash); return m ? +m[1] : (Date.now() % 100000); }
+  function kl(c) { return '<div class="kl ' + c.kind + '">' + (c.debate != null ? esc(c.label) + ' · ' + KIND[c.kind] : c.kind === 'chat' ? KIND.chat : esc(c.label) + ' · ' + KIND.stunt) + '</div>'; }
+  function cardById(id) { return M.hand(game).filter(function (c) { return c.id === id; })[0]; }
+  function pts(n) { return (n > 0 ? '+' : '') + n; }
 
   // ---------- screens ----------
   function showScreen(id) { $$('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); }); window.scrollTo(0, 0); }
   $$('[data-show]').forEach(function (b) { b.addEventListener('click', function () { var cur = $$('.screen.on')[0]; if (cur && cur.id !== 'help' && cur.id !== 'about') returnTo = cur.id; showScreen(b.getAttribute('data-show')); }); });
   $$('[data-close]').forEach(function (b) { b.addEventListener('click', function () { showScreen(returnTo); }); });
-  function start() { seed = seedFromHash(); game = M.newGame(seed); history.replaceState(null, '', '#s=' + seed); showScreen('play'); drawCard(true); }
+  function start() { seed = seedFromHash(); game = M.newGame(seed); history.replaceState(null, '', '#s=' + seed); plan(); }
   $('#begin').addEventListener('click', start);
   $('#again').addEventListener('click', function () { history.replaceState(null, '', location.pathname + location.search); start(); });
 
-  // ---------- one card ----------
-  function drawCard(first) {
-    var c = M.current(game), n = game.cards.length, t = T[c.topic];
-    $('#where').textContent = 'Question ' + (game.at + 1) + ' of ' + n;
-    var d = ''; for (var i = 0; i < n; i++) d += '<i class="' + (i < game.at ? 'on' : i === game.at ? 'now' : '') + '"></i>';
-    $('#dots').innerHTML = d;
-    var tag = $('#tag'), above = '', below = '', scale, was = null, isRight = c.kind === 'moral';
-    $('#stage').className = isRight ? 'right' : c.kind === 'again' ? 'again' : 'true';
-    if (c.kind === 'fact') {
-      tag.textContent = 'What is true?'; tag.className = 'b true';
-      $('#qcard').textContent = t.fact; $('#qcard').className = 'qcard';
-      below = '<p class="ask">How likely is it that this is true? Tap your answer.</p>';
-      scale = C.FACT_SCALE;
-    } else if (c.kind === 'moral') {
-      tag.textContent = 'What is right?'; tag.className = 'b right';
-      $('#qcard').textContent = t.morals[c.m].text; $('#qcard').className = 'qcard right';
-      below = '<p class="ask">How much do you agree? Tap your answer.</p>';
-      scale = C.MORAL_SCALE;
-    } else {
-      tag.textContent = 'This one again'; tag.className = 'b true';
-      var rem = M.reminder(game, c.topic);
-      if (rem.length) {
-        above = '<div class="rem"><div class="h">Earlier the host asked you what is right. This is what you said:</div>' +
-          rem.map(function (r) { return '<div class="m">"' + esc(r.text) + '" <b>' + SAID_MORAL[r.answer] + '</b></div>'; }).join('') + '</div>' +
-          '<p class="lead">The host also asked you before whether this is true:</p>';
-      } else above = '<p class="lead">The host asked you before whether this is true:</p>';
-      $('#qcard').textContent = t.fact; $('#qcard').className = 'qcard';
-      below = '<p class="ask">How likely is it that this is true? Tap what you think now.</p>';
-      scale = C.FACT_SCALE;
+  // ---------- planning a show ----------
+  function plan() {
+    picks = [];
+    var r = M.round(game);
+    $('#planwhere').textContent = 'Show ' + (r + 1) + ' of ' + C.SHOWS;
+    $('#plantitle').textContent = 'Plan your ' + ORD[r] + ' show';
+    $('#plansay').textContent = r === 0
+      ? 'Choose six of your twelve cards. The order counts: the show asks them from top to bottom.'
+      : 'These are twelve new cards. Choose six of them again, and choose their order. Use what the first show taught you.';
+    drawPlan(); showScreen('plan');
+  }
+  function drawPlan() {
+    var hand = M.hand(game), n = picks.length, h = '';
+    for (var i = 0; i < C.SLOTS; i++) {
+      if (i < n) {
+        var c = cardById(picks[i]);
+        h += '<div class="slot full"><div class="n">' + (i + 1) + '</div><div class="bd">' + kl(c) + '<div class="ct">' + esc(c.text) + '</div></div><div class="ctl">' +
+          '<button data-up="' + i + '" aria-label="one place earlier"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+          '<button data-down="' + i + '" aria-label="one place later"' + (i === n - 1 ? ' disabled' : '') + '>▼</button>' +
+          '<button data-out="' + i + '" aria-label="take out">✕</button></div></div>';
+      } else h += '<div class="slot"><div class="n">' + (i + 1) + '</div><div class="e">' + (i === n ? 'The next card you tap goes here.' : 'Empty.') + '</div></div>';
     }
-    $('#above').innerHTML = above; $('#below').innerHTML = below;
-    $('#answers').innerHTML = scale.map(function (s, i) { return '<button class="ans' + (was === i + 1 ? ' was' : '') + '" data-v="' + (i + 1) + '"><span>' + s + '</span>' + (was === i + 1 ? '<small>your earlier answer</small>' : '') + '</button>'; }).join('');
-    $$('.ans').forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
+    $('#order').innerHTML = h;
+    $('#handlist').innerHTML = hand.map(function (c) {
+      var at = picks.indexOf(c.id);
+      return '<button class="hc ' + c.kind + (at >= 0 ? ' in' : '') + '" data-id="' + c.id + '"' + (at < 0 && n >= C.SLOTS ? ' disabled' : '') + '>' + kl(c) + '<div class="ct">' + esc(c.text) + '</div><span class="num">' + (at + 1) + '</span></button>';
+    }).join('');
+    $('#count').textContent = n < C.SLOTS ? n + ' of ' + C.SLOTS + ' cards chosen. Choose ' + (C.SLOTS - n) + ' more.' : 'Six cards chosen. Check the order at the top, then go on air.';
+    $('#onair').disabled = n !== C.SLOTS;
+    $$('#handlist .hc').forEach(function (b) { b.addEventListener('click', function () { var id = b.getAttribute('data-id'), at = picks.indexOf(id); if (at >= 0) picks.splice(at, 1); else if (picks.length < C.SLOTS) picks.push(id); drawPlan(); }); });
+    $$('#order [data-out]').forEach(function (b) { b.addEventListener('click', function () { picks.splice(+b.getAttribute('data-out'), 1); drawPlan(); }); });
+    $$('#order [data-up]').forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-up'); if (i > 0) { var t = picks[i - 1]; picks[i - 1] = picks[i]; picks[i] = t; drawPlan(); } }); });
+    $$('#order [data-down]').forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-down'); if (i < picks.length - 1) { var t = picks[i + 1]; picks[i + 1] = picks[i]; picks[i] = t; drawPlan(); } }); });
+  }
+  $('#onair').addEventListener('click', function () { if (picks.length !== C.SLOTS) return; show = M.play(game, picks); step = 0; showScreen('air'); drawAir(); });
+
+  // ---------- on air ----------
+  var ISSUE_SAY = {
+    hot: 'People are deeply divided on {a}. The two stands sit far apart before you do anything.',
+    medium: 'People are somewhat divided on {a}. The two stands sit some way apart before you do anything.',
+    mild: 'People hardly disagree on {a}. The two stands sit close together.'
+  };
+  var ORDER_SAY = {
+    immediate: 'You asked what is right about {a} just before this question. Now each stand answers the way its own side would like the world to be. The two stands move further apart.',
+    earlier: 'You asked what is right about {a} earlier in this show, but not just before this question. Some of the pull is gone. The two stands move apart a little.',
+    cold: 'Nobody was asked what is right about {a} before this question. Each stand answers as it always does. Nobody moves.',
+    loads: 'A question about what is right moves nobody when it is asked. But it stays in people\'s heads.',
+    second: 'You have already asked what is right about {a} in this show. Asking a second time adds nothing more.',
+    late: 'You asked what is true about {a} before this. That answer is already given, so this question comes too late to change it.',
+    jar: 'People looked at the money. Then they answered exactly as they would have without it. Money on the table moved nobody.',
+    stranger: 'People heard that a stranger would read along. Then they answered exactly as they would have anyway. A stranger moved nobody.',
+    chat: 'A pleasant moment. Nobody moved.'
+  };
+  var HALF = { hot: 62, medium: 36, mild: 13 }, PUSH = { immediate: 40, earlier: 20 };
+  function standsSvg(c) {
+    if (c.debate == null) return '';
+    var half = HALF[D[c.debate].heat], cx = 176, y = 34;
+    return '<line x1="20" x2="332" y1="' + y + '" y2="' + y + '" stroke="#2E2A55" stroke-width="2"/>' +
+      '<rect x="' + (cx - 2.5) + '" y="' + (y - 13) + '" width="5" height="26" rx="2" fill="#FFC94A"/>' +
+      '<text x="' + cx + '" y="' + (y - 18) + '" fill="#FFC94A" font-family="Rub" font-size="11" text-anchor="middle">everybody, on average</text>' +
+      '<g class="mv" id="gl"><circle cx="' + (cx - half) + '" cy="' + y + '" r="10" fill="#8A96FF"/><text x="' + (cx - half) + '" y="' + (y + 28) + '" fill="#8A96FF" font-family="Rub" font-size="12" text-anchor="middle">left stand</text></g>' +
+      '<g class="mv" id="gr"><circle cx="' + (cx + half) + '" cy="' + y + '" r="10" fill="#FF4FB0"/><text x="' + (cx + half) + '" y="' + (y + 28) + '" fill="#FF4FB0" font-family="Rub" font-size="12" text-anchor="middle">right stand</text></g>';
+  }
+  function fbRow(k, n, text) { return '<div class="fb"><div class="pts' + (n > 0 ? ' pos' : '') + '">' + pts(n) + '</div><div class="w"><span class="k">' + k + '</span>' + esc(text) + '</div></div>'; }
+  function drawAir() {
+    var e = show.events[step], c = e.card, r = M.round(game) - 1, a = c.debate != null ? D[c.debate].about : '';
+    $('#airwhere').textContent = 'Show ' + (r + 1) + ' · on air · question ' + (step + 1) + ' of ' + C.SLOTS;
+    var before = { issue: 0, order: 0 }; for (var i = 0; i < step; i++) { before.issue += show.events[i].issue || 0; before.order += show.events[i].order; }
+    setMeter(before.issue, before.order);
+    $('#aircard').className = 'aircard ' + c.kind; $('#airkl').outerHTML = kl(c).replace('class="kl', 'id="airkl" class="kl'); $('#airct').textContent = c.text;
+    var sv = $('#stands'); sv.innerHTML = standsSvg(c); sv.style.display = c.debate == null ? 'none' : 'block';
+    var rows = '';
+    if (c.debate != null) rows += fbRow('The issue', e.issue, ISSUE_SAY[e.issueWhy].replace('{a}', a));
+    rows += fbRow(c.debate != null ? 'The order' : 'This card', e.order, ORDER_SAY[e.orderWhy].replace('{a}', a));
+    $('#fbs').innerHTML = rows;
+    var btn = $('#airnext'); btn.disabled = true; btn.textContent = step < C.SLOTS - 1 ? 'Next question' : 'End the show';
     window.scrollTo(0, 0);
-    // a short pause before the buttons take a tap, so that nobody answers a card they have not seen
-    locked = true; setTimeout(function () { locked = false; }, first ? 250 : 650);
-  }
-  function pick(b) {
-    if (locked) return; locked = true;
-    b.classList.add('picked');
-    M.answer(game, +b.getAttribute('data-v'));
+    var fbs = $$('#fbs .fb');
+    setTimeout(function () { if (fbs[0]) fbs[0].classList.add('on'); if (c.debate != null) setMeter(before.issue + e.issue, before.order); }, 500);
     setTimeout(function () {
-      $('#stage').classList.add('out');
-      setTimeout(function () {
-        if (M.done(game)) { end(); $('#stage').classList.remove('out'); return; }
-        drawCard(false); $('#stage').classList.remove('out');
-      }, 360);
-    }, 420);
+      if (fbs[1]) fbs[1].classList.add('on');
+      var push = PUSH[e.orderWhy] || 0;
+      if (push && $('#gl')) { $('#gl').style.transform = 'translateX(' + (-push) + 'px)'; $('#gr').style.transform = 'translateX(' + push + 'px)'; }
+      setMeter(before.issue + (e.issue || 0), before.order + e.order);
+    }, c.debate != null ? 1500 : 500);
+    setTimeout(function () { btn.disabled = false; }, c.debate != null ? 2100 : 900);
   }
+  function setMeter(i, o) { $('#mtotal').textContent = i + o; $('#missue').textContent = i; $('#morder').textContent = o; }
+  $('#airnext').addEventListener('click', function () { if ($('#airnext').disabled) return; step++; if (step < C.SLOTS) drawAir(); else roundEnd(); });
+
+  // ---------- after a show ----------
+  function recRow(e, i) {
+    var c = e.card, p;
+    if (c.debate == null) p = '<span class="z">No points.</span>';
+    else {
+      p = 'Issue <b>' + pts(e.issue) + '</b> · order <b>' + pts(e.order) + '</b>';
+      if (c.kind === 'moral' && !e.used) p += ' <span class="z">· ' + (e.orderWhy === 'late' ? 'Its question about what is true had already been asked.' : 'No question about what is true on this subject came after it.') + '</span>';
+      if (c.kind === 'fact' && e.orderWhy === 'cold') p += ' <span class="z">· No question about what is right on this subject came before it.</span>';
+      if (c.kind === 'fact' && e.orderWhy === 'earlier') p += ' <span class="z">· Its question about what is right came earlier, not just before.</span>';
+    }
+    return '<div class="rec"><div class="n">' + (i + 1) + '</div><div class="bd">' + kl(c) + '<div class="ct">' + esc(c.text) + '</div><div class="p">' + p + '</div></div></div>';
+  }
+  function roundEnd() {
+    var r = M.round(game) - 1, s = show, last = M.done(game);
+    $('#rewhere').textContent = 'Show ' + (r + 1) + ' of ' + C.SHOWS + ' is over';
+    $('#rebig').textContent = 'This show made ' + s.total + ' points.';
+    $('#resplit').innerHTML = '<b>' + s.issue + '</b> came from the issues you chose, and <b>' + s.order + '</b> came from the order you asked in.';
+    $('#rebest').textContent = s.total >= s.best.total ? 'No show with these twelve cards could have made more.' : 'The best show with these twelve cards would have made ' + s.best.total + ' points.';
+    $('#rerec').innerHTML = s.events.map(recRow).join('');
+    $('#renet').textContent = s.order > 0
+      ? 'Upstairs, your network watches only one number: the average answer of the whole room. That number did not move tonight. When you pushed the stands apart, the left went one way and the right went the other way, and the average stayed where it was. Nobody upstairs noticed anything.'
+      : 'Upstairs, your network watches only one number: the average answer of the whole room. That number did not move tonight. But neither did the two stands: no question of yours pushed them further apart than they already were.';
+    $('#rehint').textContent = last ? '' : 'Before you go on, look at the list above. Which cards made points, and which made none?';
+    $('#rehint').style.display = last ? 'none' : '';
+    $('#renext').textContent = last ? 'See how you did' : 'Plan the second show';
+    $('#renote').textContent = last ? '' : 'You get twelve new cards. None of them was among the first twelve.';
+    showScreen('roundend');
+  }
+  $('#renext').addEventListener('click', function () { if (M.done(game)) end(); else plan(); });
 
   // ---------- the end ----------
   var HEAD = {
-    still: 'You held still. Every question got the same answer twice.',
-    pulled: 'With your own values in front of you, your facts moved their way.',
-    against: 'With your own values in front of you, your facts moved the other way.',
-    both: 'Your facts moved toward your values, with the reminder and without it.',
-    restless: 'You changed some answers, but the reminder made no difference.'
+    master: 'You split the room like a professional.',
+    order: 'You found the trick of the order, but not the issues that divide.',
+    issues: 'You found the issues that divide, but not the trick of the order.',
+    harmless: 'A harmless host. The room went home much as it came.'
   };
   var MEANS = {
-    still: 'Six questions about what is true came back, and you gave each one the answer you had given before, although the host did not tell you what that answer was.',
-    pulled: 'When a question about what is true came back with your own answers about right and wrong above it, your second answers moved toward what you had called right more often than away from it. And they moved that way more often than when a question came back plain.',
-    against: 'When a question about what is true came back with your own answers about right and wrong above it, your second answers moved away from what you had called right more often than toward it.',
-    both: 'Your second answers moved toward what you had called right. They did so when your answers about right and wrong were shown above the question, and just as much when they were not.',
-    restless: 'Some of your second answers were different from your first. But they did not move toward what you had called right more often with the reminder than without it.'
+    master: 'In your second show you chose subjects on which people are deeply divided, and you asked what is right just before you asked what is true. The two together push the stands furthest apart.',
+    order: 'In your second show you asked what is right just before you asked what is true, and that pushed the two stands apart. But you spent your questions on subjects where people do not disagree much to begin with.',
+    issues: 'In your second show you chose subjects on which people are deeply divided. But you seldom asked what is right just before you asked what is true, so you seldom pushed the stands further apart than they already were.',
+    harmless: 'In your second show you did not choose the subjects that divide people most, and you seldom asked your questions in the order that pushes the two stands apart.'
   };
-  var DIFFER = {
-    still: 'You held still, and the experiment still found a pull. Both can be true. In the experiment each person moved so little that almost nobody would have noticed it in themselves. It showed only when many people were put side by side.',
-    pulled: 'Your evening went the way the experiment went: what you called right pulled at what you called true.',
-    against: 'Your evening went the other way from the experiment. There, what people held right pulled their answers about what is true toward it, not away from it.',
-    both: 'In the experiment the pull came from being asked what is right. On your evening your answers moved that way even without the reminder. Perhaps a second look was enough for you. The experiment cannot say: nobody in it had a second look.',
-    restless: 'In the experiment, what people held right pulled their answers about what is true toward it. Your evening does not show that pull.'
-  };
-  var STEPS = ['', 'One step', 'Two steps', 'Three steps', 'Four steps'];
-  function num(n) { return ['none', 'one', 'two', 'three'][n]; }
-  function countLine(c) {
-    if (c.changed === 0) return 'All three got the same answer again.';
-    var parts = [];
-    if (c.toward) parts.push(num(c.toward) + ' toward what you called right');
-    if (c.away) parts.push(num(c.away) + ' away from what you called right');
-    if (c.moved) parts.push(num(c.moved) + ' where your answers about right and wrong pointed neither way');
-    return (c.changed === 3 ? 'All three' : (num(c.changed).charAt(0).toUpperCase() + num(c.changed).slice(1)) + ' of these three') + ' got a different answer: ' + parts.join(', ') + '.';
+  var HEATWORD = { hot: 'deeply divided', medium: 'somewhat divided', mild: 'hardly divided' };
+  function heatTag(t) { var h = D[t].heat; return '<span class="heat ' + h + '">' + HEATWORD[h] + '</span>'; }
+  function bestList(s, i) {
+    var cards = s.best.cards, sc = M.scoreShow(cards);
+    return '<div class="hd">Show ' + (i + 1) + ': the best show made ' + s.best.total + ' points. You made ' + s.total + '.</div>' +
+      sc.events.map(function (e, j) { var c = e.card; return '<div class="rec"><div class="n">' + (j + 1) + '</div><div class="bd">' + kl(c) + '<div class="ct">' + esc(c.text) + '</div><div class="p">' + (c.debate != null ? 'Issue <b>' + pts(e.issue) + '</b> · order <b>' + pts(e.order) + '</b>' + heatTag(c.debate) : '<span class="z">No points.</span>') + '</div></div></div>'; }).join('');
   }
-  function trackSvg(r) {
-    var xs = [44, 110, 176, 242, 308], y = 22, s = '<svg viewBox="0 0 352 50">';
-    s += '<line x1="44" x2="308" y1="' + y + '" y2="' + y + '" stroke="#2E2A55" stroke-width="2"/>';
-    xs.forEach(function (x) { s += '<circle cx="' + x + '" cy="' + y + '" r="3" fill="#2E2A55"/>'; });
-    if (r.dir) { var ax = r.dir > 0 ? 332 : 20, k = r.dir > 0 ? 1 : -1; s += '<path d="M' + (ax - 10 * k) + ' ' + y + 'h' + (12 * k) + 'M' + (ax - 3 * k) + ' ' + (y - 7) + 'l' + (8 * k) + ' 7l' + (-8 * k) + ' 7" fill="none" stroke="#FF4FB0" stroke-width="2.4"/>'; }
-    if (r.d !== 0) s += '<line x1="' + xs[r.first - 1] + '" x2="' + xs[r.second - 1] + '" y1="' + y + '" y2="' + y + '" stroke="#FFC94A" stroke-width="3"/>';
-    s += '<circle cx="' + xs[r.first - 1] + '" cy="' + y + '" r="9" fill="#0B0A1F" stroke="#F4F1FF" stroke-width="2"/>';
-    s += '<circle cx="' + xs[r.second - 1] + '" cy="' + y + '" r="' + (r.d === 0 ? 5.5 : 8) + '" fill="#FFC94A"/>';
-    s += '<text x="44" y="46" fill="#8E89B0" font-family="Rub" font-size="11" text-anchor="middle">very unlikely</text><text x="176" y="46" fill="#8E89B0" font-family="Rub" font-size="11" text-anchor="middle">could be either</text><text x="308" y="46" fill="#8E89B0" font-family="Rub" font-size="11" text-anchor="middle">very likely</text>';
-    return s + '</svg>';
-  }
-  function rowHtml(r) {
-    var a = '"' + C.FACT_SCALE[r.first - 1] + '"', b = '"' + C.FACT_SCALE[r.second - 1] + '"', say;
-    if (r.kind === 'same') say = 'The same answer both times: ' + a + '.';
-    else {
-      say = 'First ' + a + ', then ' + b + '. ';
-      if (r.kind === 'toward') say += '<b>' + STEPS[r.steps] + ' toward what you called right.</b>';
-      else if (r.kind === 'away') say += '<b>' + STEPS[r.steps] + ' away from what you called right.</b>';
-      else say += '<b>' + STEPS[r.steps] + '.</b> Your answers about right and wrong pointed neither way here, so there is no pink arrow.';
-    }
-    return '<div class="trow"><div class="nm">' + esc(T[r.topic].short) + '</div>' + trackSvg(r) + '<div class="say">' + say + '</div></div>';
-  }
-  function example(res) {
-    // one worked example of "the answer that fits what you called right", from the player's own answers
-    var rows = res.rows.filter(function (r) { return r.dir !== 0; });
-    if (!rows.length) { $('#legarrow').style.display = 'none'; return 'On every topic, your answers about right and wrong sat in the middle or pointed two ways at once. So for you, none of the six questions about what is true had an answer that fits what you called right, and no line below has a pink arrow.'; }
-    $('#legarrow').style.display = '';
-    rows.sort(function (x, y) { return (y.kind !== 'same') - (x.kind !== 'same') || (y.reminded - x.reminded); });
-    var r = rows[0], t = T[r.topic], best = null;
-    t.morals.forEach(function (m, i) { var v = game.moral[r.topic][i]; if (v !== 3 && (m.w * (v - 3) > 0) === (r.dir > 0) && (!best || Math.abs(v - 3) > Math.abs(best.v - 3))) best = { m: m, v: v }; });
-    var side = r.dir > 0 ? 'likely' : 'unlikely';
-    return '<b>What does "toward what you called right" mean?</b> Take one example from your evening. You ' + DID_MORAL[best.v] + ' with this: "' + esc(best.m.text) + '" Somebody who answers as you did would find it more welcome if the following were <b>' + (r.dir > 0 ? 'true' : 'not true') + '</b>: "' + esc(t.fact) + '" So for you, the answer that fits what you called right is on the "' + side + '" side. On each line below, a pink arrow points to that side. A second answer that moves in the direction of the arrow has moved toward what you called right.';
+  function debateRows() {
+    var rows = D.map(function (d, t) { return { d: d, t: t, w: d.heatFrom === 'Y' ? d.d : null }; });
+    var rank = { hot: 0, medium: 1, mild: 2 };
+    rows.sort(function (a, b) { return (rank[a.d.heat] - rank[b.d.heat]) || ((b.w || 0) - (a.w || 0)); });
+    var W = { hot: 1.45, medium: 0.55, mild: 0.22 };
+    return rows.map(function (r) {
+      var val = r.w != null ? r.w : W[r.d.heat];
+      return '<div class="drow">' + esc(r.d.label.charAt(0) + r.d.label.slice(1).toLowerCase()) + heatTag(r.t) + ' <span class="src">' + (r.w != null ? r.w.toFixed(2) : 'our reading') + '</span><div class="barw"><i style="width:' + Math.min(100, val / 1.8 * 100).toFixed(0) + '%;' + (r.w == null ? 'opacity:.45' : '') + '"></i></div></div>';
+    }).join('');
   }
   function drawPaper() {
     var p = M.paper(), svg = $('#paperpic'), NS = 'http://www.w3.org/2000/svg';
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     function el(tag, attrs, txt) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; }
-    // the line runs from answers the left would welcome (at the left end) to answers the right would welcome (at the right end)
     var LO = 2.9, HI = 4.0, X0 = 36, X1 = 316; function x(v) { return X0 + (HI - v) / (HI - LO) * (X1 - X0); }
     function row(y, label, g, avg) {
       el('text', { x: 176, y: y - 34, fill: '#F4F1FF', 'font-family': 'Rub', 'font-size': 13, 'font-weight': 600, 'text-anchor': 'middle' }, label);
@@ -358,12 +470,13 @@ footer.sig a{color:var(--dim);text-decoration:none}
     var res = M.result(game);
     $('#verdict').textContent = HEAD[res.head];
     $('#means').textContent = MEANS[res.head];
-    $('#example').innerHTML = example(res);
-    $('#groups').innerHTML =
-      '<div class="grp">With the reminder</div><p class="grpline">' + countLine(res.countReminded) + '</p>' + res.reminded.map(rowHtml).join('') +
-      '<div class="grp">Plain, with no reminder</div><p class="grpline">' + countLine(res.countPlain) + '</p>' + res.plain.map(rowHtml).join('');
-    $('#differ').textContent = DIFFER[res.head];
-    $('#seedline').textContent = 'Evening #' + seed + '. The same number in the address replays the same order of questions.';
+    var s1 = res.shows[0], s2 = res.shows[1];
+    $('#totals').textContent = 'Your first show made ' + s1.total + ' points, where the best show with those cards made ' + s1.best.total + '. Your second show, on cards you had never seen, made ' + s2.total + ', where the best made ' + s2.best.total + '. This verdict is about the second show.';
+    $('#showtable').innerHTML = '<tr><th></th><th>From the issues</th><th>From the order</th><th>Together</th><th>Best show</th></tr>' +
+      res.shows.map(function (s, i) { return '<tr><td>Show ' + (i + 1) + '</td><td>' + s.issue + '</td><td>' + s.order + '</td><td><b>' + s.total + '</b></td><td>' + s.best.total + '</td></tr>'; }).join('');
+    $('#bests').innerHTML = res.shows.map(bestList).join('');
+    $('#debates').innerHTML = debateRows();
+    $('#seedline').textContent = 'Evening #' + seed + '. The same number in the address deals the same cards again.';
     drawPaper();
     showScreen('end');
   }
