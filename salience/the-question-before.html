@@ -87,13 +87,17 @@ footer.sig a{color:var(--dim);text-decoration:none}
 .aircard.fact{border-color:var(--amber)}.aircard.moral{border-color:var(--pink)}.aircard.stunt,.aircard.chat{border-color:var(--peri)}
 .aircard .ct{font-size:17.5px;line-height:1.27;margin-top:3px}
 #stands{display:block;width:100%;height:auto;margin:0 0 4px}
-#stands .mv{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#stands .mv circle{stroke:transparent;stroke-width:3;transition:stroke .25s}
+#stands.locked .mv circle{stroke:var(--chalk)}
 .fb{display:flex;gap:9px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0 7px;opacity:0;transition:opacity .45s}
 .fb.on{opacity:1}
 .fb .pts{flex:none;min-width:46px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-family:"Bung";font-size:17px;background:#231f47;color:var(--dim)}
 .fb .pts.pos{background:var(--amber);color:var(--black);box-shadow:0 0 12px rgba(255,201,74,.55)}
 .fb .w{font-size:14.5px;line-height:1.3}
 .fb .w .k{font-family:"Bung";font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:1px}
+.fb.bonus{border:2px solid var(--pink);border-radius:12px;padding:8px 10px;margin-top:4px;background:rgba(255,79,176,.08)}
+.fb.bonus .pts{background:var(--pink);color:var(--black);box-shadow:0 0 14px rgba(255,79,176,.6);transform:rotate(-6deg)}
+.fb.bonus .w .k{color:var(--pink)}
 #airnext{margin-top:10px}
 /* after a show */
 .rec{border-top:1px solid var(--line);padding:7px 0 6px;display:flex;gap:8px}
@@ -177,7 +181,7 @@ table.t2 td b{font-family:"Bung";font-weight:400;color:var(--amber)}
   </div>
   <div class="meter">
     <div><div class="lab">Split so far</div><div class="big" id="mtotal">0</div></div>
-    <div class="parts"><b id="missue">0</b> from the issues you chose<br><b id="morder">0</b> from the order you asked in</div>
+    <div class="parts"><b id="missue">0</b> from the subjects you chose<br><b id="morder">0</b> in bonuses</div>
   </div>
   <div class="aircard" id="aircard"><div class="kl" id="airkl"></div><div class="ct" id="airct"></div></div>
   <svg id="stands" viewBox="0 0 352 86" aria-label="the two stands"></svg>
@@ -207,8 +211,8 @@ table.t2 td b{font-family:"Bung";font-weight:400;color:var(--amber)}
 
   <div class="sec">How the points were made</div>
   <div class="rules">
-    <p><b>The issue.</b> Every card that has a subject people argue about made points for how divided people already are on that subject: 3 points if they are deeply divided, 1 point if they are somewhat divided, 0 points if they hardly disagree. It made no difference whether the card asked what is true or what is right.</p>
-    <p class="o"><b>The order.</b> A question about what is true made 6 more points if you had asked what is right about the same subject just before it. It made 3 more points if you had asked that earlier in the same show, but not just before. Otherwise it made no more points. This was the same for every subject.</p>
+    <p><b>The subject.</b> Every card that has a subject people argue about made points for how divided people already are on that subject: 3 points if they are deeply divided, 1 point if they are somewhat divided, 0 points if they hardly disagree. It made no difference whether the card asked what is true or what is right.</p>
+    <p class="o"><b>The bonus.</b> A question about what is true made a bonus of 6 points if you had asked what is right about the same subject just before it. It made a bonus of 3 points if you had asked that earlier in the same show, but not just before. Otherwise it made no bonus. The bonus was the same for every subject.</p>
     <p class="x"><b>Nothing else made points.</b> Money on the table, a stranger reading along and small talk moved nobody.</p>
   </div>
 
@@ -220,21 +224,21 @@ table.t2 td b{font-family:"Bung";font-weight:400;color:var(--amber)}
   <div id="debates"></div>
   <p class="src" style="font-size:13.5px;color:var(--dim)">The numbers are from the second paper below. Three subjects are not in that paper. Their level is our own reading of a figure in the first paper, and is marked "our reading".</p>
 
-  <div class="sec">Where the order points come from</div>
+  <div class="sec">Where the bonus comes from</div>
   <p>They come from an experiment with 1,863 Americans in 2020. One group was asked six questions about what is true straight away. Another group was first asked what is right on the same six subjects, and only then the six questions about what is true.</p>
   <svg id="paperpic" viewBox="0 0 352 196" aria-label="the experiment's result"></svg>
   <p><b>Look at the amber marks first.</b> An amber mark is the average of everybody in a group. It sits in almost the same place in both groups. Asking what is right first did not move the crowd as a whole. That is why your network, which only watches the average, never noticed what you did.</p>
   <p><b>Now look at the dots.</b> A <b class="peri">blue</b> dot is the people on the political left. A <b class="pink">pink</b> dot is the people on the political right. In the group that was asked what is right first, the two dots are further apart. Each side's answers about what is true moved toward what that side holds right. The gap between left and right grew by about three quarters.</p>
   <p><b>Money and an audience did nothing more.</b> The experiment also put $3 for a charity on the same screen as the questions, and in another group it told people that a stranger would read their answers. Neither moved the answers any further. That is why the charity jar and the stranger made no points.</p>
-  <p><b>Hotter subjects did not react more.</b> The experiment checked whether the gap grew more on subjects where people are more divided about what is right. It found no sign of that. In the game, too, the order points are the same for every subject.</p>
+  <p><b>Hotter subjects did not react more.</b> The experiment checked whether the gap grew more on subjects where people are more divided about what is right. It found no sign of that. In the game, too, the bonus is the same for every subject.</p>
 
-  <div class="sec">Where the issue points come from</div>
+  <div class="sec">Where the points for the subject come from</div>
   <p>They come from a study of surveys in 105 countries. It sorted the people of each country into two groups of like-minded people, using only their answers and not their parties. Then it measured, for every question, how far apart the two groups are.</p>
   <p><b>People split over culture, not over the economy.</b> The two groups are furthest apart on questions like abortion, divorce and homosexuality. On questions about incomes, ownership and competition they are close together.</p>
   <p><b>In the United States the two groups have moved apart.</b> On a scale from 0 to 1, the distance between them grew from 0.22 in 1988 to 0.36 in 2024. Most of that happened between 2008 and 2020.</p>
 
   <div class="sec">What the game made up</div>
-  <p>The points are the game's own. No paper says that a divided subject is worth 3 or that the right order is worth 6. The experiment asked all its questions about what is right before all its questions about what is true. It never tested "just before" against "earlier in the show". That difference is ours. So are six of the twelve subjects' questions about what is true. About has the full list.</p>
+  <p>The points are the game's own. No paper says that a deeply divided subject is worth 3 or that the bonus is worth 6. The experiment asked all its questions about what is right before all its questions about what is true. It never tested "just before" against "earlier in the show". That difference is ours. So are six of the twelve subjects' questions about what is true. About has the full list.</p>
 
   <p class="dim" id="seedline" style="font-size:13px;margin-top:18px"></p>
   <button class="slab" id="again">Play again</button>
@@ -254,7 +258,7 @@ table.t2 td b{font-family:"Bung";font-weight:400;color:var(--amber)}
   <h3>Planning a show</h3>
   <p>Tap a card to put it into the show. It goes to the end of the list at the top. Tap it again to take it out. In the list at the top, ▲ moves a card one place earlier, ▼ moves it one place later, and ✕ takes it out. When six cards are in the list, tap <b>Go on air</b>.</p>
   <h3>On air</h3>
-  <p>The six questions are asked one at a time, in your order. After each one the screen shows the two stands, how many points the question made, and why. Finding out which cards and which order make points is the game.</p>
+  <p>The six questions are asked one at a time, in your order. After each one the two stands swing and then settle. Then the screen shows how many points the question made, and why. Some questions also make a bonus, and the screen says what for. Finding out which cards and which order make points is the game.</p>
   <h3>The second show</h3>
   <p>For the second show you get twelve new cards. None of them was among the first twelve. What you found out in the first show still holds.</p>
   <h3>The end</h3>
@@ -274,11 +278,11 @@ table.t2 td b{font-family:"Bung";font-weight:400;color:var(--amber)}
   <h3>What the second paper does</h3>
   <p>It takes survey answers on 14 political questions from 247 samples in 105 countries. In each sample it sorts people into two groups of like-minded people, using a clustering method and no information about parties. It then measures how far apart the two groups are, how tight each group is, and how equal the groups are in size. Its Figure 6 shows, for each of the 14 questions, how far apart the two groups are on average. Cultural questions (abortion, divorce, homosexuality, prostitution, euthanasia) divide the groups most. Questions about the economy divide them least. For the United States it finds that the distance between the two groups grew from 0.22 in 1988 to 0.36 in 2024.</p>
   <h3>What the game does with them</h3>
-  <p>You are a talk-show host who wants to split the audience. The <b>order points</b> stand for the first paper's finding: a question about what is true splits the room further when a question about what is right, on the same subject, came before it. The <b>issue points</b> stand for the second paper's finding: on some subjects people are far apart to begin with, on others they are not. The charity jar and the stranger are the first paper's two further treatments, and they do nothing, as in the paper. The network that watches only the average of the room is the first paper's other result: the average did not move.</p>
+  <p>You are a talk-show host who wants to split the audience. The <b>bonus</b> stands for the first paper's finding: a question about what is true splits the room further when a question about what is right, on the same subject, came before it. The <b>points for the subject</b> stand for the second paper's finding: on some subjects people are far apart to begin with, on others they are not. The charity jar and the stranger are the first paper's two further treatments, and they do nothing, as in the paper. The network that watches only the average of the room is the first paper's other result: the average did not move.</p>
   <h3>What is ours, and not the papers'</h3>
   <ul>
     <li><b>The late show, the host, the two stands and the network.</b> Both papers use surveys.</li>
-    <li><b>All the points.</b> No paper says that a deeply divided subject is worth 3, a somewhat divided one 1, or the right order 6. We chose the numbers so that knowing the subjects and knowing the order are worth about the same.</li>
+    <li><b>All the points.</b> No paper says that a deeply divided subject is worth 3, a somewhat divided one 1, or the bonus 6 or 3. We chose the numbers so that knowing the subjects and knowing the order are worth about the same.</li>
     <li><b>"Just before" against "earlier in the show".</b> The first paper asked all moral questions before all questions of fact. It never varied how far apart the two were. That a moral question works best directly before its fact, and half as well from further back, is our invention.</li>
     <li><b>A moral question works only on the fact of its own subject.</b> The first paper cannot say this either way, because every participant in that group got all six moral questions.</li>
     <li><b>A fact asked before its moral question is not affected.</b> This follows the first paper's comparison group, which was asked the facts first.</li>
@@ -658,13 +662,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
     medium: 'People are somewhat divided on {a}. The two stands sit some way apart before you do anything.',
     mild: 'People hardly disagree on {a}. The two stands sit close together.'
   };
-  var ORDER_SAY = {
+  var BONUS_SAY = {
     immediate: 'You asked what is right about {a} just before this question. Now each stand answers the way its own side would like the world to be. The two stands move further apart.',
-    earlier: 'You asked what is right about {a} earlier in this show, but not just before this question. Some of the pull is gone. The two stands move apart a little.',
-    cold: 'Nobody was asked what is right about {a} before this question. Each stand answers as it always does. Nobody moves.',
-    loads: 'A question about what is right moves nobody when it is asked. But it stays in people\'s heads.',
-    second: 'You have already asked what is right about {a} in this show. Asking a second time adds nothing more.',
-    late: 'You asked what is true about {a} before this. That answer is already given, so this question comes too late to change it.',
+    earlier: 'You asked what is right about {a} earlier in this show, but not just before this question. Some of the pull is gone. The two stands move apart a little.'
+  };
+  var DUD_SAY = {
     jar: 'People looked at the money. Then they answered exactly as they would have without it. Money on the table moved nobody.',
     stranger: 'People heard that a stranger would read along. Then they answered exactly as they would have anyway. A stranger moved nobody.',
     chat: 'A pleasant moment. Nobody moved.'
@@ -679,29 +681,54 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
       '<g class="mv" id="gl"><circle cx="' + (cx - half) + '" cy="' + y + '" r="10" fill="#8A96FF"/><text x="' + (cx - half) + '" y="' + (y + 28) + '" fill="#8A96FF" font-family="Rub" font-size="12" text-anchor="middle">left stand</text></g>' +
       '<g class="mv" id="gr"><circle cx="' + (cx + half) + '" cy="' + y + '" r="10" fill="#FF4FB0"/><text x="' + (cx + half) + '" y="' + (y + 28) + '" fill="#FF4FB0" font-family="Rub" font-size="12" text-anchor="middle">right stand</text></g>';
   }
-  function fbRow(k, n, text) { return '<div class="fb"><div class="pts' + (n > 0 ? ' pos' : '') + '">' + pts(n) + '</div><div class="w"><span class="k">' + k + '</span>' + esc(text) + '</div></div>'; }
+  // The two stands swing and then lock in. xs are the places (in pixels, outward from the resting place) the stands pass
+  // through; the last one is where they stay. The left stand moves by −x, the right stand by +x.
+  function swing(xs, ms, then) {
+    var gl = $('#gl'), gr = $('#gr'), sv = $('#stands'), end = xs[xs.length - 1];
+    sv.classList.remove('locked');
+    var frames = function (sign) { return xs.map(function (x) { return { transform: 'translateX(' + (sign * x) + 'px)' }; }); };
+    var lock = function () { gl.style.transform = 'translateX(' + (-end) + 'px)'; gr.style.transform = 'translateX(' + end + 'px)'; sv.classList.add('locked'); if (then) then(); };
+    gl.style.transform = 'translateX(' + (-xs[0]) + 'px)'; gr.style.transform = 'translateX(' + xs[0] + 'px)';
+    if (!gl.animate) { setTimeout(lock, 200); return; }
+    var opt = { duration: ms, easing: 'ease-in-out' };
+    gl.animate(frames(-1), opt); var an = gr.animate(frames(1), opt);
+    var fired = false, once = function () { if (!fired) { fired = true; lock(); } };
+    an.onfinish = once; setTimeout(once, ms + 150);
+  }
+  function fbRow(k, n, text, cls) { return '<div class="fb' + (cls ? ' ' + cls : '') + '"><div class="pts' + (n > 0 ? ' pos' : '') + '">' + pts(n) + '</div><div class="w"><span class="k">' + k + '</span>' + esc(text) + '</div></div>'; }
+  var airRun = 0;
   function drawAir() {
-    var e = show.events[step], c = e.card, r = M.round(game) - 1, a = c.debate != null ? D[c.debate].about : '';
+    var e = show.events[step], c = e.card, r = M.round(game) - 1, a = c.debate != null ? D[c.debate].about : '', run = ++airRun;
     $('#airwhere').textContent = 'Show ' + (r + 1) + ' · on air · question ' + (step + 1) + ' of ' + C.SLOTS;
     var before = { issue: 0, order: 0 }; for (var i = 0; i < step; i++) { before.issue += show.events[i].issue || 0; before.order += show.events[i].order; }
     setMeter(before.issue, before.order);
     $('#aircard').className = 'aircard ' + c.kind; $('#airkl').outerHTML = kl(c).replace('class="kl', 'id="airkl" class="kl'); $('#airct').textContent = c.text;
-    var sv = $('#stands'); sv.innerHTML = standsSvg(c); sv.style.display = c.debate == null ? 'none' : 'block';
-    var rows = '';
-    if (c.debate != null) rows += fbRow('The issue', e.issue, ISSUE_SAY[e.issueWhy].replace('{a}', a));
-    rows += fbRow(c.debate != null ? 'The order' : 'This card', e.order, ORDER_SAY[e.orderWhy].replace('{a}', a));
-    $('#fbs').innerHTML = rows;
+    var sv = $('#stands'); sv.classList.remove('locked'); sv.innerHTML = standsSvg(c); sv.style.display = c.debate == null ? 'none' : 'block';
     var btn = $('#airnext'); btn.disabled = true; btn.textContent = step < C.SLOTS - 1 ? 'Next question' : 'End the show';
     window.scrollTo(0, 0);
+    var ready = function () { setTimeout(function () { if (run === airRun) btn.disabled = false; }, 450); };
+    if (c.debate == null) {                                   // a stunt or small talk: one line, no stands
+      $('#fbs').innerHTML = fbRow('This card', 0, DUD_SAY[e.orderWhy]);
+      setTimeout(function () { if (run !== airRun) return; $$('#fbs .fb')[0].classList.add('on'); ready(); }, 500);
+      return;
+    }
+    // a card with a subject: first the two stands swing out to where they stand on this subject, and lock in; then the score
+    var half = HALF[D[c.debate].heat], inward = -(half - 5), push = PUSH[e.orderWhy] || 0;
+    $('#fbs').innerHTML = fbRow('This subject', e.issue, ISSUE_SAY[e.issueWhy].replace('{a}', a)) + (push ? fbRow('Bonus', e.order, BONUS_SAY[e.orderWhy].replace('{a}', a), 'bonus') : '');
     var fbs = $$('#fbs .fb');
-    setTimeout(function () { if (fbs[0]) fbs[0].classList.add('on'); if (c.debate != null) setMeter(before.issue + e.issue, before.order); }, 500);
-    setTimeout(function () {
-      if (fbs[1]) fbs[1].classList.add('on');
-      var push = PUSH[e.orderWhy] || 0;
-      if (push && $('#gl')) { $('#gl').style.transform = 'translateX(' + (-push) + 'px)'; $('#gr').style.transform = 'translateX(' + push + 'px)'; }
-      setMeter(before.issue + (e.issue || 0), before.order + e.order);
-    }, c.debate != null ? 1500 : 500);
-    setTimeout(function () { btn.disabled = false; }, c.debate != null ? 2100 : 900);
+    swing([inward, 9, -6, 4, -2, 0], 1500, function () {
+      if (run !== airRun) return;
+      fbs[0].classList.add('on'); setMeter(before.issue + e.issue, before.order);
+      if (!push) { ready(); return; }
+      // the bonus: a question about what is true, asked after a question about what is right on the same subject
+      setTimeout(function () {
+        if (run !== airRun) return;
+        swing([0, push + 10, push - 6, push + 3, push], 1300, function () {
+          if (run !== airRun) return;
+          fbs[1].classList.add('on'); setMeter(before.issue + e.issue, before.order + e.order); ready();
+        });
+      }, 900);
+    });
   }
   function setMeter(i, o) { $('#mtotal').textContent = i + o; $('#missue').textContent = i; $('#morder').textContent = o; }
   $('#airnext').addEventListener('click', function () { if ($('#airnext').disabled) return; step++; if (step < C.SLOTS) drawAir(); else roundEnd(); });
@@ -711,10 +738,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
     var c = e.card, p;
     if (c.debate == null) p = '<span class="z">No points.</span>';
     else {
-      p = 'Issue <b>' + pts(e.issue) + '</b> · order <b>' + pts(e.order) + '</b>';
-      if (c.kind === 'moral' && !e.used) p += ' <span class="z">· ' + (e.orderWhy === 'late' ? 'Its question about what is true had already been asked.' : 'No question about what is true on this subject came after it.') + '</span>';
-      if (c.kind === 'fact' && e.orderWhy === 'cold') p += ' <span class="z">· No question about what is right on this subject came before it.</span>';
-      if (c.kind === 'fact' && e.orderWhy === 'earlier') p += ' <span class="z">· Its question about what is right came earlier, not just before.</span>';
+      p = 'Subject <b>' + pts(e.issue) + '</b>' + (e.order > 0 ? ' · bonus <b>' + pts(e.order) + '</b>' : '');
+      if (c.kind === 'fact' && e.orderWhy === 'immediate') p += ' <span class="z">· You had asked what is right on this subject just before.</span>';
+      if (c.kind === 'moral' && !e.used) p += ' <span class="z">· ' + (e.orderWhy === 'late' ? 'The question about what is true on this subject had already been asked.' : 'No question about what is true on this subject came after it.') + '</span>';
+      if (c.kind === 'fact' && e.orderWhy === 'cold') p += ' <span class="z">· No bonus: no question about what is right on this subject came before it.</span>';
+      if (c.kind === 'fact' && e.orderWhy === 'earlier') p += ' <span class="z">· A smaller bonus: you had asked what is right on this subject earlier, not just before.</span>';
     }
     return '<div class="rec"><div class="n">' + (i + 1) + '</div><div class="bd">' + kl(c) + '<div class="ct">' + esc(c.text) + '</div><div class="p">' + p + '</div></div></div>';
   }
@@ -722,7 +750,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
     var r = M.round(game) - 1, s = show, last = M.done(game);
     $('#rewhere').textContent = 'Show ' + (r + 1) + ' of ' + C.SHOWS + ' is over';
     $('#rebig').textContent = 'This show made ' + s.total + ' points.';
-    $('#resplit').innerHTML = '<b>' + s.issue + '</b> came from the issues you chose, and <b>' + s.order + '</b> came from the order you asked in.';
+    $('#resplit').innerHTML = '<b>' + s.issue + '</b> came from the subjects you chose, and <b>' + s.order + '</b> came from bonuses.';
     $('#rebest').textContent = s.total >= s.best.total ? 'No show with these twelve cards could have made more.' : 'The best show with these twelve cards would have made ' + s.best.total + ' points.';
     $('#rerec').innerHTML = s.events.map(recRow).join('');
     $('#renet').textContent = s.order > 0
@@ -754,7 +782,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
   function bestList(s, i) {
     var cards = s.best.cards, sc = M.scoreShow(cards);
     return '<div class="hd">Show ' + (i + 1) + ': the best show made ' + s.best.total + ' points. You made ' + s.total + '.</div>' +
-      sc.events.map(function (e, j) { var c = e.card; return '<div class="rec"><div class="n">' + (j + 1) + '</div><div class="bd">' + kl(c) + '<div class="ct">' + esc(c.text) + '</div><div class="p">' + (c.debate != null ? 'Issue <b>' + pts(e.issue) + '</b> · order <b>' + pts(e.order) + '</b>' + heatTag(c.debate) : '<span class="z">No points.</span>') + '</div></div></div>'; }).join('');
+      sc.events.map(function (e, j) { var c = e.card; return '<div class="rec"><div class="n">' + (j + 1) + '</div><div class="bd">' + kl(c) + '<div class="ct">' + esc(c.text) + '</div><div class="p">' + (c.debate != null ? 'Subject <b>' + pts(e.issue) + '</b>' + (e.order > 0 ? ' · bonus <b>' + pts(e.order) + '</b>' : '') + heatTag(c.debate) : '<span class="z">No points.</span>') + '</div></div></div>'; }).join('');
   }
   function debateRows() {
     var rows = D.map(function (d, t) { return { d: d, t: t, w: d.heatFrom === 'Y' ? d.d : null }; });
@@ -794,7 +822,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
     $('#means').textContent = MEANS[res.head];
     var s1 = res.shows[0], s2 = res.shows[1];
     $('#totals').textContent = 'Your first show made ' + s1.total + ' points, where the best show with those cards made ' + s1.best.total + '. Your second show, on cards you had never seen, made ' + s2.total + ', where the best made ' + s2.best.total + '. This verdict is about the second show.';
-    $('#showtable').innerHTML = '<tr><th></th><th>From the issues</th><th>From the order</th><th>Together</th><th>Best show</th></tr>' +
+    $('#showtable').innerHTML = '<tr><th></th><th>From the subjects</th><th>From bonuses</th><th>Together</th><th>Best show</th></tr>' +
       res.shows.map(function (s, i) { return '<tr><td>Show ' + (i + 1) + '</td><td>' + s.issue + '</td><td>' + s.order + '</td><td><b>' + s.total + '</b></td><td>' + s.best.total + '</td></tr>'; }).join('');
     $('#bests').innerHTML = res.shows.map(bestList).join('');
     $('#debates').innerHTML = debateRows();
