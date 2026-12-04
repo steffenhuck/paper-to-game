@@ -1,4 +1,4 @@
-// The Question Before — mechanism (third build). The single source of truth: every rule that decides anything lives here.
+// The Evil Host (until 4 December 2026: The Question Before) — mechanism (third build). The single source of truth: every rule that decides anything lives here.
 // Runs unchanged in Node (node calibration.js) and in the browser (build.py inlines this file verbatim).
 //
 // Built from two papers.

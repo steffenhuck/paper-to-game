@@ -1,4 +1,4 @@
-# The Question Before — note for the author (third build)
+# The Evil Host — note for the author (third build)
 
 1. **Look first** at a planning screen (`screenshot-plan.png`), at a question on air (`screenshot-air-just-before.png`) and at the end screen (`screenshot-end.png`). The game is now the talk-show host who wants to split the room: two shows, twelve cards each, six chosen and ordered.
 2. **The config block** is at the top of `mechanism.js`: the points (`ISSUE`, `ORDER`), the cuts for the three levels (`HEAT_CUT`), the twelve subjects with their source for the level and for each statement, the jar, the stranger and the small talk, and the two papers' numbers for the end screen. Lines marked `// invented` are ours. `node calibration.js` runs 45 checks; `python3 build.py` refuses to build if one fails; `node numbers.js` reprints the ways-of-hosting table.

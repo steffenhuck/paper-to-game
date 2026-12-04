@@ -1,4 +1,4 @@
-# The Question Before — design memo (third build, 4 December 2026)
+# The Evil Host — design memo (third build, 4 December 2026)
 
 Two papers:
 
@@ -102,3 +102,7 @@ The author, after playing: the on-air screen said "The order" already on the fir
 - **Why a card made no bonus** is no longer said on air. It is said in the list after the show ("No bonus: no question about what is right on this subject came before it."), where the six cards can be compared.
 - **The stands swing and lock in.** On every card with a subject the two stands start together at the average, swing out past their place, settle, and get a white ring when they lock. Only then does the score appear. For a bonus they swing a second time, further apart, and lock again; then the bonus appears.
 - No rule and no number changed. All checks pass; one evening replayed in a headless browser, and the movement of the stands measured frame by frame.
+
+## 14. Renamed, 4 December 2026 (evening)
+
+From *The Question Before* to *The Evil Host*. The old title named the trick the first show is there to find out. The author first proposed *The Evil Host*; "show master" is the German word, so the English "host" was taken. The file name and the address stay `the-question-before.html`, so that existing links keep working.

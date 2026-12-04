@@ -2,7 +2,7 @@
 const M = require('./mechanism.js'), C = M.CONFIG;
 let fails = 0, k = 0;
 function ok(cond, what, got) { k++; if (!cond) fails++; console.log((cond ? 'ok   ' : 'FAIL ') + k + '. ' + what + (got !== undefined ? '  [' + got + ']' : '')); }
-console.log('The Question Before (third build) — checks against Barron, Becker & Huck (2025) [B], Young et al. (2026) [Y], and the game\'s own rules\n');
+console.log('The Evil Host (third build; file name the-question-before.html) — checks against Barron, Becker & Huck (2025) [B], Young et al. (2026) [Y], and the game\'s own rules\n');
 
 // --- [B]'s numbers, as the end screen says them ---
 const p = M.paper();
