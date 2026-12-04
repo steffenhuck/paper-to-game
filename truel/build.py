@@ -11,7 +11,7 @@ about = open('about.html', encoding='utf-8').read()
 def font(f): return base64.b64encode(open('fonts/' + f, 'rb').read()).decode()
 t = open('template.html', encoding='utf-8').read()
 subs = {
-    '/*__F_SMOKUM__*/': font('smokum.woff2'),
+    '/*__F_RYE__*/': font('rye.woff2'),
     '/*__F_BITTER__*/': font('bitter.woff2'),
     '/*__ABOUT__*/': about,
     '/*__MECHANISM__*/': mech,
