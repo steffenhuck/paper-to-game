@@ -291,7 +291,7 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
   }
 
   function reason(nt, state){ var K=nt.K, T=nt.T;
-    if(nt.tip===1) return T===0 ? 'a good tip goes in, empty room or not. Somebody has to be first, and you cannot know you are not.' : 'a good tip goes in.';
+    if(nt.tip===1) return T===0 ? 'A good tip goes in, empty room or not. Somebody has to be first, and you cannot know you are not.' : 'A good tip goes in.';
     if(T<K) return T+' head'+(T===1?'':'s')+' '+(T===1?'is':'are')+' too few for '+nt.streetLabel+': it takes '+K+', about a third of the '+nt.streetAbout.replace('about a ','').replace('about ','')+' who pass. The heads are the good tips; the bad tips walked past where you could not see them. Follow your tip.';
     return T+' heads are enough for '+nt.streetLabel+': once '+K+' are inside, about a third of the '+nt.streetAbout.replace('about a ','').replace('about ','')+' who pass, the room outweighs any one tip. Join it.'+(state===0?' This time the crowd was wrong. It is right more often than not.':'');
   }
@@ -331,7 +331,7 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
       r3+='The night ended with '+after.finalCount+' inside.'; }
     $('r3').textContent=r3;
     var ps=paperSays(nt.n,nt.T,nt.tip,nt.K);
-    var same = ps===goIn, okNight = correct(goIn,st); var luck = same && !okNight ? ' A right call, a bad night: a tip that is right 3 times in 4 is wrong 1 time in 4.' : (!same && okNight ? ' Lucky tonight.' : '');
+    var same = ps===goIn, okNight = correct(goIn,st); var luck = same && !okNight ? ' The same call as the paper\'s, and the night still went wrong: a tip that is right 3 times in 4 is wrong 1 time in 4, and the night is scored by the food.' : (!same && okNight ? ' Lucky tonight.' : '');
     $('r4').innerHTML='<b>This game is built from a paper. The paper\'s tourist, here: '+(ps?'goes in':'walks on')+(same?', as you did.':', not what you did.')+'</b> '+reason(nt,st)+luck;
     $('b-next').textContent = i<5 ? 'Night '+(i+2) : 'See how you did';
     renderPlates($('plates'), $('platesline'));
