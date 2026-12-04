@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pay at Sundown</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:'Rye';src:url(data:font/woff2;base64,/*__F_RYE__*/) format('woff2');font-display:block}
+@font-face{font-family:'Alfa';src:url(data:font/woff2;base64,/*__F_ALFA__*/) format('woff2');font-display:block}
+@font-face{font-family:'Barlow';font-weight:400;src:url(data:font/woff2;base64,/*__F_B400__*/) format('woff2');font-display:block}
+@font-face{font-family:'Barlow';font-weight:600;src:url(data:font/woff2;base64,/*__F_B600__*/) format('woff2');font-display:block}
+:root{--blue:#1D3F6E;--cream:#F6E7C1;--paper:#FBF1D8;--orange:#F08A24;--berry:#C8102E;--leaf:#3E7C3A;--ink:#2A1A0E;--tan:#D9C39A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--blue) repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 6px,transparent 6px 14px);color:var(--ink);font-family:'Barlow',sans-serif;font-size:16px;line-height:1.3;min-height:100vh}
+#app{max-width:400px;margin:0 auto;padding:8px 6px 20px}
+.label{position:relative;background:var(--cream);border:3px solid var(--ink);border-radius:12px;padding:12px 12px 14px;box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 4.5px var(--ink),0 6px 0 rgba(0,0,0,.25);overflow:hidden}
+.label+.label{margin-top:10px}
+.hidden{display:none!important}
+h1.title{font-family:'Rye',serif;font-weight:400;font-size:44px;line-height:.95;margin:6px 0 4px;color:var(--berry);text-align:center;text-shadow:2px 2px 0 var(--orange),4px 4px 0 var(--ink)}
+.band{font-family:'Alfa',serif;font-size:12px;letter-spacing:.14em;text-align:center;color:var(--paper);background:var(--blue);margin:-12px -12px 10px;padding:7px 10px}
+.dayline{font-family:'Rye',serif;font-size:27px;line-height:1;color:var(--berry);margin:2px 0 0}
+.dayline .wk{font-family:'Alfa',serif;font-size:12px;color:var(--blue);margin-left:8px;vertical-align:middle;white-space:nowrap}
+.do{font-family:'Alfa',serif;font-size:19px;line-height:1.1;color:var(--blue);margin:2px 0 6px}
+p{margin:6px 0}
+.small{font-size:14px}
+.aim{font-family:'Alfa',serif;font-size:20px;line-height:1.15;color:var(--blue);margin:12px 0;padding:8px 10px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);text-align:center}
+.acts{font-size:17px;font-weight:600;text-align:center;margin:8px 0}
+.stamp{display:block;width:100%;font-family:'Alfa',serif;font-size:19px;letter-spacing:.04em;color:var(--paper);background:var(--blue);border:3px solid var(--ink);border-radius:10px;padding:12px 10px;margin:10px 0 0;cursor:pointer;box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 0 3.5px var(--paper),0 4px 0 var(--ink);text-transform:uppercase;line-height:1.1;min-height:52px}
+.stamp:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 0 3.5px var(--paper),0 1px 0 var(--ink)}
+.stamp.berry{background:var(--berry);box-shadow:inset 0 0 0 2px var(--berry),inset 0 0 0 3.5px var(--paper),0 4px 0 var(--ink)}
+.stamp.leaf{background:var(--leaf);box-shadow:inset 0 0 0 2px var(--leaf),inset 0 0 0 3.5px var(--paper),0 4px 0 var(--ink)}
+.stamp[disabled]{opacity:.45;cursor:default}
+.links{text-align:center;margin:12px 0 0;font-size:15px}
+.links a,.links button{font:inherit;font-weight:600;color:var(--blue);background:none;border:0;padding:4px 8px;cursor:pointer;text-decoration:underline}
+footer.sig{text-align:center;margin:14px 0 0;font-style:italic;font-size:14px;opacity:.6}
+footer.sig a{color:var(--ink);text-decoration:none}
+/* sun */
+.sun{position:absolute;right:14px;top:10px;}#s-start .sun{top:50px}.sun{width:46px;height:46px;transition:transform 1.4s ease-in-out}
+.sun circle{fill:var(--orange);stroke:var(--ink);stroke-width:2}
+.sun line{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.sun.noon{transform:translate(-120px,-2px)}
+.sun.down{transform:translate(-240px,14px)}
+/* help button */
+.q{position:absolute;left:10px;top:8px;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);background:var(--paper);font-family:'Alfa',serif;font-size:18px;color:var(--blue);cursor:pointer;line-height:1;z-index:3}
+/* jar */
+.jarwrap{display:flex;gap:10px;align-items:stretch;margin:4px 0 2px}
+.jar{flex:0 0 auto;width:206px;background:var(--paper);border:3px solid var(--ink);border-radius:8px 8px 26px 26px;padding:9px 8px 7px;position:relative}
+.jar:before{content:'';position:absolute;left:28px;right:28px;top:-11px;height:10px;background:var(--tan);border:3px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cardb{height:46px;border:2.5px solid var(--ink);border-radius:5px;background:#fff;font-family:'Alfa',serif;font-size:14px;color:var(--ink);cursor:pointer;padding:0;line-height:1;transition:background .12s;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.cardb.d{background:var(--orange);font-size:18px;color:var(--ink)}
+.cardb small{font-family:'Barlow';font-size:9px;font-weight:600;letter-spacing:.04em}
+.cardb[disabled]{cursor:default}
+.jarside{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.tag{font-family:'Alfa',serif;color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:4px 14px 14px 4px;padding:5px 8px 5px 10px;position:relative;line-height:1.05}
+.tag:after{content:'';position:absolute;right:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--ink)}
+.tag b{display:block;font-size:11px;font-family:'Barlow';font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.tag .v{font-size:22px}
+.sumline{font-size:15px;margin:5px 0 0;min-height:20px}
+.sumline b{font-family:'Alfa',serif;font-weight:400}
+/* pickers */
+.crew{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:2px 0 0}
+.crewcap{font-size:14px;margin:4px 0 0;min-height:18px;color:var(--blue);font-weight:600;line-height:1.25}
+.picker{text-align:center;position:relative;height:102px}
+.bubble{font-family:'Alfa',serif;font-size:13px;line-height:1;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:3px 2px;margin:0 2px;height:22px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s;position:relative;white-space:nowrap}
+.bubble:after{content:'';position:absolute;left:50%;bottom:-6px;width:6px;height:6px;margin-left:-3px;background:#fff;border:2px solid var(--ink);border-radius:50%;border-top-color:transparent;border-left-color:transparent;transform:rotate(45deg)}
+.bubble.on{opacity:1;transform:scale(1)}
+.bubble.looked{background:var(--tan)}
+.bubble.shake{border-color:var(--berry);color:var(--berry)}
+.fig{width:38px;height:29px;display:block;margin:3px auto 0}
+.fig .hat{fill:var(--orange);stroke:var(--ink);stroke-width:1.8}
+.fig .face{fill:#F2C9A0;stroke:var(--ink);stroke-width:1.8}
+.fig .shirt{stroke:var(--ink);stroke-width:1.8}
+.fig .drop{fill:#6FB3E8;stroke:var(--ink);stroke-width:1.2;opacity:0}
+.picker.shaking .fig{animation:shake .25s infinite}
+.picker.shaking .fig .drop{opacity:1}
+@keyframes shake{0%{transform:translateX(-1.5px) rotate(-2deg)}50%{transform:translateX(1.5px) rotate(2deg)}100%{transform:translateX(-1.5px) rotate(-2deg)}}
+.crate{width:56px;height:30px;margin:2px auto 0;border:2.5px solid var(--ink);border-radius:3px;background:var(--paper);position:relative;overflow:hidden;background-image:linear-gradient(90deg,transparent 0 50%,rgba(0,0,0,.06) 50% 100%);background-size:12px 100%}
+.crate .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--berry);background-image:radial-gradient(circle at 3px 3px,#E8395A 1.6px,transparent 2px);background-size:7px 7px;transition:height .25s linear}
+.crate .n{position:absolute;left:0;right:0;bottom:2px;font-family:'Alfa',serif;font-size:14px;color:var(--ink);text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 3px var(--paper)}
+.pcard{position:absolute;right:0;top:26px;width:30px;height:38px;border:2px solid var(--ink);border-radius:3px;background:#fff;font-family:'Alfa',serif;font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:0;transform:rotateY(90deg);transition:opacity .25s,transform .35s;z-index:2}
+.pcard.d{background:var(--orange);font-size:13px}
+.pcard.on{opacity:1;transform:none}
+.pcard.gate{top:22px}
+.ppay{font-size:12.5px;font-weight:600;color:var(--ink);height:15px;margin-top:1px}
+/* order meter */
+.meterwrap{margin:30px 0 2px}
+.meter{position:relative;height:30px;border:3px solid var(--ink);border-radius:5px;background:var(--paper);overflow:visible}
+.meter .mfill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--berry);background-image:radial-gradient(circle at 3px 3px,#E8395A 1.6px,transparent 2px);background-size:7px 7px;transition:width .25s linear;border-radius:2px 0 0 2px}
+.meter .oline{position:absolute;top:-8px;bottom:-8px;width:0;border-left:4px dashed var(--ink)}
+.meter .olab{position:absolute;top:-22px;transform:translateX(-50%);font-family:'Alfa',serif;font-size:12px;color:var(--ink);white-space:nowrap;background:var(--cream);padding:0 3px}
+.meter .mnum{position:absolute;right:6px;top:4px;font-family:'Alfa',serif;font-size:17px;color:var(--ink);text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 4px var(--paper)}
+.meterwrap .mcap{font-size:14px;margin:3px 0 0;min-height:18px;line-height:1.25}
+/* result */
+.voice{font-size:15.5px;margin:8px 0 0;border-top:2px solid var(--ink);padding-top:6px}
+.voice p{margin:4px 0}
+.voice .tally{font-family:'Alfa',serif;font-size:15px;line-height:1.3}
+.costtag{display:flex;gap:8px;align-items:center;margin:8px 0 0}
+.costtag .tag{flex:1}
+.costtag .tag .v{font-size:26px}
+.costtag .tag.red .v{color:var(--berry)}
+.weekline{font-size:13px;color:var(--blue);font-weight:600;text-align:right;margin:4px 0 0}
+/* request overlay */
+.overlay{position:fixed;inset:0;background:rgba(29,63,110,.92);z-index:10;padding:10px 6px;overflow:auto}
+.overlay .label{max-width:400px;margin:0 auto}
+.ask{font-family:'Rye',serif;font-size:26px;line-height:1.05;color:var(--berry);margin:4px 0 8px;text-align:center}
+.quote{font-size:18px;font-weight:600;text-align:center;margin:8px 0;padding:8px;border:2px dashed var(--ink);border-radius:8px;background:var(--paper)}
+/* end */
+.big{font-family:'Alfa',serif;font-size:34px;line-height:1;color:var(--berry);text-align:center;margin:8px 0 2px}
+.fate{font-family:'Rye',serif;font-size:22px;line-height:1.1;color:var(--blue);text-align:center;margin:6px 0 10px}
+.sect{font-family:'Alfa',serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:14px 0 4px;border-bottom:2px solid var(--ink)}
+.map{width:100%;height:auto;display:block;margin:6px 0 0}
+.help h2{font-family:'Alfa',serif;font-size:16px;margin:12px 0 2px;color:var(--blue)}
+.help p,.help li{font-size:15px}
+.help ul{padding-left:18px;margin:4px 0}
+.about p,.about li{font-size:14.5px}
+.about h2{font-family:'Alfa',serif;font-size:15px;margin:12px 0 2px;color:var(--blue)}
+.about ul{padding-left:18px;margin:4px 0}
+.deal{font-size:13px;opacity:.75;text-align:center;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- START -->
+<section id="s-start" class="label">
+  <div class="band">A BERRY FARM &middot; PAID BY THE BASKET</div>
+  <svg class="sun" viewBox="0 0 46 46" aria-hidden="true"><g><line x1="23" y1="2" x2="23" y2="8"/><line x1="23" y1="38" x2="23" y2="44"/><line x1="2" y1="23" x2="8" y2="23"/><line x1="38" y1="23" x2="44" y2="23"/><line x1="8" y1="8" x2="12" y2="12"/><line x1="34" y1="34" x2="38" y2="38"/><line x1="8" y1="38" x2="12" y2="34"/><line x1="34" y1="12" x2="38" y2="8"/><circle cx="23" cy="23" r="12"/></g></svg>
+  <h1 class="title">Pay at<br>Sundown</h1>
+  <p class="acts">Tap the cards in the jar.<br>Open the gate. Watch the crates fill.</p>
+  <p>You run a berry farm with ten pickers, paid by the basket. You never say the rate in the morning. A jar of ten cards stands at the gate: some say <b>10&cent;</b> a basket, some say <b>$1</b>. Everyone sees the jar. At sundown each picker draws one card and is paid that rate for every basket they picked. If the day&rsquo;s order is not filled, you buy the missing baskets from the neighbour at $5 each.</p>
+  <p class="aim">Seven days. Fill each day&rsquo;s order of 255 baskets for the least money.</p>
+  <button class="stamp berry" id="b-start">Open the farm</button>
+  <div class="links"><button id="b-help-start">How to play</button> &middot; <button id="b-about-start">About</button></div>
+  <div class="deal" id="deal-start"></div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- PLAY -->
+<section id="s-play" class="label hidden">
+  <button class="q" id="b-help-play" aria-label="How to play">?</button>
+  <svg class="sun" id="sun" viewBox="0 0 46 46" aria-hidden="true"><g><line x1="23" y1="2" x2="23" y2="8"/><line x1="23" y1="38" x2="23" y2="44"/><line x1="2" y1="23" x2="8" y2="23"/><line x1="38" y1="23" x2="44" y2="23"/><line x1="8" y1="8" x2="12" y2="12"/><line x1="34" y1="34" x2="38" y2="38"/><line x1="8" y1="38" x2="12" y2="34"/><line x1="34" y1="12" x2="38" y2="8"/><circle cx="23" cy="23" r="12"/></g></svg>
+  <div style="padding-left:40px;min-height:48px">
+    <div class="dayline" id="dayline">Day 1 of 7</div>
+    <div class="do" id="doline">Fill the jar</div>
+  </div>
+  <div class="jarwrap">
+    <div class="jar"><div class="cards" id="cards"></div></div>
+    <div class="jarside">
+      <div class="tag"><b>dollar cards</b><span class="v" id="t-k">0 of 10</span></div>
+      <div class="tag"><b>average card</b><span class="v" id="t-avg">10&cent;</span></div>
+    </div>
+  </div>
+  <div class="sumline" id="sumline"></div>
+  <div class="crewcap" id="crewcap"></div>
+  <div class="crew" id="crew"></div>
+  <div class="meterwrap">
+    <div class="meter"><div class="mfill" id="mfill"></div><div class="oline" id="oline"><span class="olab">ORDER: 255</span></div><div class="mnum" id="mnum">0</div></div>
+    <div class="mcap" id="mcap">Today&rsquo;s baskets, all ten crates together.</div>
+  </div>
+  <div class="voice hidden" id="voice"></div>
+  <div class="costtag hidden" id="costtag"><div class="tag"><b>wages</b><span class="v" id="t-wages"></span></div><div class="tag red hidden" id="t-fine-wrap"><b>neighbour</b><span class="v" id="t-fine"></span></div><div class="tag"><b>today cost</b><span class="v" id="t-cost"></span></div></div>
+  <div class="weekline" id="weekline"></div>
+  <p id="rule" style="font-size:14px;margin:6px 0 0"></p>
+  <button class="stamp" id="b-main">Open the gate</button>
+</section>
+
+<!-- END -->
+<section id="s-end" class="label hidden">
+  <div class="band">THE WEEK&rsquo;S RECKONING</div>
+  <div class="big" id="e-spent"></div>
+  <div class="fate" id="e-fate"></div>
+  <p class="aim" id="e-vs" style="font-size:17px;margin:4px 0 10px"></p>
+  <div id="e-body"></div>
+  <button class="stamp berry" id="b-again">Play again, new deal</button>
+  <div class="links"><button id="b-help-end">How to play</button> &middot; <button id="b-about-end">About</button></div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+</div>
+
+<!-- REQUEST -->
+<div class="overlay hidden" id="o-ask">
+  <section class="label">
+    <div class="ask">The pickers ask</div>
+    <div class="quote">&ldquo;May we look at our card at the gate, in the morning, before we pick &mdash; if we want to?&rdquo;</div>
+    <p>It costs you nothing. A picker who looks knows their rate all day. A picker who does not look draws at sundown, as before. Each picker decides for themselves.</p>
+    <p>Your answer holds for the rest of the week.</p>
+    <button class="stamp leaf" id="b-yes">Yes, they may look</button>
+    <button class="stamp" id="b-no">No. Sundown, as before</button>
+  </section>
+</div>
+
+<!-- HELP -->
+<div class="overlay hidden" id="o-help">
+  <section class="label help">
+    <div class="band">HOW TO PLAY</div>
+    <p class="aim">Seven days. Fill each day&rsquo;s order of 255 baskets for the least money.</p>
+    <h2>The farm</h2>
+    <p>Ten pickers, paid by the basket. The rate is not said in the morning: a jar of ten cards stands at the gate, each card saying 10&cent; or $1 a basket. Everyone sees the jar. At sundown each picker draws one card and is paid that rate for every basket they picked that day.</p>
+    <h2>Each day</h2>
+    <ul>
+      <li><b>Fill the jar.</b> Tap a card to flip it between 10&cent; and $1. The two tags show how many cards say $1 and the average card. Every day the jar starts with ten dime cards.</li>
+      <li><b>Open the gate.</b> The crates fill. A bubble over each picker shows the rate they are picking as if they will get; nobody knows their card, so most pick for a better card than the average. A picker with a red bubble and a shaking hat has the shakes: too much money on the table makes their hands unsteady, and they pick less. Nobody knows their card, so the hopeful pick for more than the average card and the nervous keep their hopes under what shakes them.</li>
+      <li><b>Sundown.</b> Each picker draws a card. Wages are each picker&rsquo;s card times their baskets. A basket short of the order is bought from the neighbour at $5. Today&rsquo;s cost is wages plus what the neighbour was paid.</li>
+    </ul>
+    <h2>Day 5</h2>
+    <p>The pickers ask to be allowed to look at their card at the gate, before picking. Yes or No holds for the rest of the week. A picker who looks works knowing their rate; a bubble on tan paper shows what they saw.</p>
+    <h2>The end</h2>
+    <p>After seven days: what the week cost you, against the cheapest week there is, and what the paper behind this game found.</p>
+    <button class="stamp" id="b-help-close">Back</button>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="overlay hidden" id="o-about">
+  <section class="label about">
+    <div class="band">ABOUT</div>
+    /*__ABOUT__*/
+    <button class="stamp" id="b-about-close">Back</button>
+  </section>
+</div>
+
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function(){
+  var C = CONFIG;
+  var $ = function(id){ return document.getElementById(id); };
+  var DISPLAY = [6, 1, 9, 3, 0, 7, 4, 2, 8, 5]; // the order the crew stands in on screen; cosmetic
+  var state = { day: 1, k: 0, allowed: null, days: [], phase: 'morning', seed: 0, visited: {} };
+  var timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function cents(x){ return x >= 1 ? '$' + (Math.round(x * 100) / 100 === 1 ? '1' : (Math.round(x*100)/100).toFixed(2)) : Math.round(x * 100) + '¢'; }
+  function money(x){ return '$' + (Math.round(x) === x ? x.toFixed(0) : x.toFixed(2)); }
+  function plural(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+  // seed from the URL or at random
+  var m = /[?&]deal=(\d+)/.exec(location.search);
+  state.seed = m ? (parseInt(m[1], 10) % C.SEED_MOD) || 1 : 1 + Math.floor(Math.random() * C.SEED_MOD);
+  $('deal-start').textContent = 'Card shuffle #' + state.seed + ' (the same number gives the same draws)';
+
+  // build the jar
+  var cardsEl = $('cards');
+  var cards = [];
+  for (var i = 0; i < C.N; i++) {
+    var b = document.createElement('button');
+    b.className = 'cardb'; b.type = 'button'; b.setAttribute('data-i', i);
+    b.innerHTML = '10¢';
+    b.addEventListener('click', onCard);
+    cardsEl.appendChild(b); cards.push(b);
+  }
+  function onCard(ev){
+    if (state.phase !== 'morning') return;
+    var i = +ev.currentTarget.getAttribute('data-i');
+    var isD = cards[i].classList.contains('d');
+    // keep dollar cards contiguous from the left so "k of 10" reads off the jar: flipping any card changes the count
+    state.k = isD ? state.k - 1 : state.k + 1;
+    renderJar();
+  }
+  function renderJar(){
+    cards.forEach(function(b, i){
+      var d = i < state.k;
+      b.classList.toggle('d', d);
+      b.innerHTML = d ? '$1' : '10¢';
+      b.disabled = state.phase !== 'morning';
+    });
+    var j = jar(state.k);
+    $('t-k').textContent = state.k + ' of 10';
+    $('t-avg').textContent = cents(j.mean);
+    var sl = '';
+    if (state.phase === 'morning') {
+      sl = state.k + ' × $1 + ' + (C.N - state.k) + ' × 10¢ over 10 cards = <b>' + cents(j.mean) + '</b> a basket.';
+    } else {
+      sl = state.k + ' × $1 + ' + (C.N - state.k) + ' × 10¢ over 10 cards = <b>' + cents(j.mean) + '</b> a basket.';
+    }
+    $('sumline').innerHTML = sl;
+  }
+
+  // build the crew
+  var crewEl = $('crew');
+  var pick = [];
+  var FIG = '<svg class="fig" viewBox="0 0 44 36"><path class="shirt" d="M8 36 L10 24 Q22 18 34 24 L36 36 Z" fill="__C__"/><circle class="face" cx="22" cy="13" r="8"/><path class="hat" d="M9 9 L35 9 L31 7 L29 1 L15 1 L13 7 Z"/><path class="drop" d="M33 10 q3 4 0 6 q-3 -2 0 -6 z"/></svg>';
+  var SHIRTS = ['#3E7C3A','#1D3F6E','#C8102E','#F08A24','#7A4E9B','#3E7C3A','#1D3F6E','#C8102E','#F08A24','#7A4E9B'];
+  DISPLAY.forEach(function(idx, pos){
+    var d = document.createElement('div');
+    d.className = 'picker'; d.setAttribute('data-i', idx);
+    d.innerHTML = '<div class="bubble"></div>' + FIG.replace('__C__', SHIRTS[pos]) + '<div class="crate"><div class="fill"></div><span class="n">0</span></div><div class="ppay"></div><div class="pcard"></div>';
+    crewEl.appendChild(d);
+    pick[idx] = d;
+  });
+  function resetCrew(){
+    pick.forEach(function(d){
+      d.classList.remove('shaking');
+      var b = d.querySelector('.bubble'); b.className = 'bubble'; b.textContent = '';
+      d.querySelector('.fill').style.height = '0';
+      d.querySelector('.n').textContent = '0';
+      d.querySelector('.ppay').textContent = '';
+      var c = d.querySelector('.pcard'); c.className = 'pcard'; c.textContent = '';
+    });
+    $('mfill').style.width = '0';
+    $('mnum').textContent = '0';
+  }
+  var METER_MAX = 320;
+  $('oline').style.left = (C.ORDER / METER_MAX * 100) + '%';
+
+  // screens
+  function show(id){ ['s-start','s-play','s-end'].forEach(function(s){ $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0,0); }
+  function openOverlay(id){ $(id).classList.remove('hidden'); $(id).scrollTop = 0; }
+  function closeOverlay(id){ $(id).classList.add('hidden'); }
+  $('b-help-start').onclick = $('b-help-play').onclick = $('b-help-end').onclick = function(){ openOverlay('o-help'); };
+  $('b-about-start').onclick = $('b-about-end').onclick = function(){ openOverlay('o-about'); };
+  $('b-help-close').onclick = function(){ closeOverlay('o-help'); };
+  $('b-about-close').onclick = function(){ closeOverlay('o-about'); };
+  $('b-start').onclick = function(){ startWeek(); };
+  $('b-again').onclick = function(){ state.seed = 1 + Math.floor(Math.random() * C.SEED_MOD); startWeek(); };
+  $('b-yes').onclick = function(){ state.allowed = true; closeOverlay('o-ask'); morning(); };
+  $('b-no').onclick = function(){ state.allowed = false; closeOverlay('o-ask'); morning(); };
+  $('b-main').onclick = function(){
+    if (state.phase === 'morning') runDay();
+    else if (state.phase === 'noon') sundown();
+    else if (state.phase === 'evening') nextDay();
+  };
+
+  function startWeek(){
+    clearTimers();
+    state.day = 1; state.allowed = null; state.days = []; state.visited = {};
+    show('s-play');
+    morning();
+  }
+  function nextDay(){
+    state.day++;
+    if (state.day > C.DAYS) { reckoning(); return; }
+    if (state.day === C.REQUEST_DAY) { $('b-main').disabled = true; openOverlay('o-ask'); return; }
+    morning();
+  }
+  function lookingToday(){ return state.allowed === true && state.day >= C.REQUEST_DAY; }
+  function morning(){
+    clearTimers();
+    state.phase = 'morning'; state.k = 0;
+    $('sun').className = 'sun';
+    $('dayline').innerHTML = 'Day ' + state.day + ' of ' + C.DAYS + (state.days.length ? '<span class="wk">so far ' + money(weekTotal()) + '</span>' : '');
+    $('doline').textContent = 'Fill a fresh jar: tap a card';
+    resetCrew();
+    renderJar();
+    $('voice').classList.add('hidden'); $('costtag').classList.add('hidden');
+    $('weekline').textContent = '';
+    $('mcap').textContent = 'All ten crates together. The dashed line is the order: 255. Every basket short of it you buy from the neighbour at $5.';
+    $('crewcap').textContent = 'Ten pickers. Each draws one card at sundown and is paid that rate for every basket in their crate.';
+    $('rule').classList.toggle('hidden', !lookingToday());
+    $('rule').innerHTML = lookingToday()
+      ? '<b>A picker who wants to may look at their card at the gate</b>; the others draw at sundown. Each is paid their card per basket.'
+      : '';
+    $('b-main').textContent = 'Open the gate';
+    $('b-main').disabled = false;
+    window.scrollTo(0,0);
+  }
+  function weekTotal(){ return state.days.reduce(function(s, d){ return s + d.cost; }, 0); }
+
+  var current = null;
+  function runDay(){
+    state.phase = 'day';
+    renderJar();
+    $('b-main').disabled = true;
+    var d = playDay(state.k, lookingToday(), state.seed, state.day);
+    current = d;
+    state.visited[state.k] = (state.visited[state.k] || 0) + 1;
+    $('sun').className = 'sun noon';
+    var look = d.nLook > 0;
+    $('doline').textContent = look ? 'At the gate, then the crates fill' : 'The crates fill';
+    var t = 0;
+    if (look) {
+      $('crewcap').textContent = d.nLook + ' of 10 look at their card at the gate (tan bubble): they know their rate all day.';
+      DISPLAY.forEach(function(idx){
+        var p = d.pickers[idx];
+        if (!p.looks) return;
+        later(function(){
+          var c = pick[idx].querySelector('.pcard');
+          c.textContent = p.card === C.HIGH ? '$1' : '10¢';
+          c.className = 'pcard gate on' + (p.card === C.HIGH ? ' d' : '');
+        }, t);
+        t += 180;
+      });
+      t += 500;
+    }
+    later(function(){ $('crewcap').textContent = 'Each bubble is the rate that picker is working for, in their own head. Nobody knows their card, so the hopeful work for more than the average card. A red bubble means the shakes: too much money on the table, unsteady hands, fewer baskets.'; }, t);
+    DISPLAY.forEach(function(idx){
+      var p = d.pickers[idx];
+      later(function(){
+        var b = pick[idx].querySelector('.bubble');
+        b.textContent = cents(p.felt);
+        b.className = 'bubble on' + (p.looks ? ' looked' : '') + (p.shakes ? ' shake' : '');
+        if (p.shakes) pick[idx].classList.add('shaking');
+      }, t);
+      t += 120;
+    });
+    t += 300;
+    // crates fill over 2.4 s
+    var steps = 24, dur = 2400;
+    for (var s = 1; s <= steps; s++) (function(s){
+      later(function(){
+        var tot = 0;
+        d.pickers.forEach(function(p){
+          var n = Math.round(p.baskets * s / steps);
+          tot += n;
+          pick[p.i].querySelector('.fill').style.height = (n / C.EMAX * 100) + '%';
+          pick[p.i].querySelector('.n').textContent = n;
+        });
+        $('mfill').style.width = Math.min(100, tot / METER_MAX * 100) + '%';
+        $('mnum').textContent = tot;
+      }, t + dur * s / steps);
+    })(s);
+    t += dur + 200;
+    later(function(){
+      state.phase = 'noon';
+      $('doline').textContent = 'Crates full. Now: sundown';
+      $('mcap').textContent = d.filled ? 'The crates hold ' + d.baskets + ' baskets: the order of ' + C.ORDER + ' is filled.' : 'The crates hold ' + d.baskets + ' baskets: ' + d.short + ' short of the order of ' + C.ORDER + ', to buy from the neighbour at $5 each.';
+      $('b-main').textContent = 'Sundown: draw the cards';
+      $('b-main').disabled = false;
+    }, t);
+  }
+  function sundown(){
+    state.phase = 'sundown';
+    var d = current;
+    $('b-main').disabled = true;
+    $('sun').className = 'sun down';
+    $('doline').textContent = 'The cards are drawn';
+    var t = 0;
+    DISPLAY.forEach(function(idx){
+      var p = d.pickers[idx];
+      later(function(){
+        var c = pick[idx].querySelector('.pcard');
+        c.textContent = p.card === C.HIGH ? '$1' : '10¢';
+        c.className = 'pcard on' + (p.card === C.HIGH ? ' d' : '') + (p.looks ? ' gate' : '');
+        pick[idx].querySelector('.ppay').textContent = money(p.pay);
+      }, t);
+      t += 110;
+    });
+    t += 250;
+    later(function(){
+      state.days.push(d);
+      state.phase = 'evening';
+      $('doline').textContent = 'What today cost';
+      renderVoice(d);
+      $('t-wages').textContent = money(d.wages);
+      $('t-fine-wrap').classList.toggle('hidden', !d.fine);
+      $('t-fine').textContent = money(d.fine);
+      $('t-cost').textContent = money(d.cost);
+      $('costtag').classList.remove('hidden');
+      $('voice').classList.remove('hidden');
+      $('weekline').textContent = 'So far this week: ' + money(weekTotal());
+      $('b-main').textContent = state.day < C.DAYS ? 'Next day' : 'The week’s reckoning';
+      $('b-main').disabled = false;
+      window.scrollTo(0, $('voice').offsetTop - 70);
+    }, t);
+  }
+  function renderVoice(d){
+    var k = d.k, h = [];
+    h.push('<p><b>' + k + ' of 10 cards said $1.</b> The average card was ' + cents(d.mean) + '.</p>');
+    if (d.nLook > 0) {
+      var lookers = d.pickers.filter(function(p){ return p.looks; });
+      var dimes = lookers.filter(function(p){ return p.card === C.LOW; }).length;
+      var dollars = lookers.length - dimes;
+      var shakeL = lookers.filter(function(p){ return p.shakes; }).length;
+      var s = plural(d.nLook, 'picker') + ' looked at the gate. ';
+      if (dimes) s += 'The ' + dimes + ' who saw a dime picked like dime-pickers. ';
+      if (dollars) s += 'The ' + dollars + ' who saw a dollar picked for a dollar' + (shakeL ? ', and ' + shakeL + ' of them got the shakes' : '') + '. ';
+      var sealed = d.pickers.filter(function(p){ return !p.looks; });
+      var hopers = sealed.filter(function(p){ return p.felt > d.mean + 1e-9; }).length;
+      s += 'The ' + sealed.length + ' who kept their card sealed picked as if for ' + (hopers ? 'more than the average card: they hoped.' : 'the average card.');
+      h.push('<p>' + s + '</p>');
+    } else if (k === 0) {
+      h.push('<p>Every card was a dime, so every picker knew their rate: a dime. Nobody had anything to hope for. All ten picked like dime-pickers.</p>');
+    } else if (k === C.N) {
+      h.push('<p>Every card was a dollar, so every picker knew their rate: a dollar. ' + (d.nShake ? plural(d.nShake, 'picker') + ' got the shakes: a sure dollar a basket is too much money on the table for them, and their hands went unsteady. They picked less than the rest.' : '') + '</p>');
+    } else {
+      var s2 = plural(d.nHope, 'picker') + ' picked as if for more than the average card. Nobody knew their card, so each picked for the card they hoped to draw' + (d.nHope < C.N ? '; ' + (C.N - d.nHope) + ', hoping for nothing, picked as if for just the average card' : '') + '.';
+      if (d.nShake) s2 += ' ' + plural(d.nShake, 'picker') + ' got the shakes all the same: with the jar nearly all dollars, even the average card was more than their nerves take.';
+      else if (k >= 7) s2 += ' The nervous ones kept their hopes under what shakes them, and picked steadily.';
+      h.push('<p>' + s2 + '</p>');
+    }
+    h.push('<p class="tally">Baskets: ' + d.baskets + '. ' + (d.filled ? 'The order of ' + C.ORDER + ' is filled, with ' + (d.baskets - C.ORDER) + ' to spare.' : d.short + ' short of the order of ' + C.ORDER + ', bought from the neighbour at $5 each: ' + money(d.fine) + '.') + '</p>');
+    h.push('<p class="tally">Wages: each picker’s card × their baskets, all ten together: ' + money(d.wages) + (d.k > 0 && d.k < C.N ? ' (who drew a dollar is the luck of the draw)' : '') + (d.fine ? '. Plus ' + money(d.fine) + ' to the neighbour: today cost ' + money(d.cost) + '.' : '. Today cost ' + money(d.cost) + '.') + '</p>');
+    $('voice').innerHTML = h.join('');
+  }
+
+  function reckoning(){
+    var r = reckon(state.days);
+    show('s-end');
+    $('e-spent').textContent = 'You spent ' + money(Math.round(r.total));
+    var fates = {
+      sharp: 'The smartest farm in the valley. The cannery sends a case of its best.',
+      sound: 'A sound week. The neighbour sold you a few baskets and tipped his hat.',
+      dear: 'A dear week. The neighbour bought a new truck on your fines.',
+      ruinous: 'A ruinous week. The bank is asking about the farm.'
+    };
+    $('e-fate').textContent = fates[r.tier];
+    $('e-vs').textContent = 'The cheapest week there is: about ' + money(Math.round(r.best.cost)) + '. ' + (r.tier === 'sharp' ? 'You came within a hair of it.' : r.tier === 'sound' ? 'You spent up to half as much again.' : r.tier === 'dear' ? 'You spent well over half as much again.' : 'You spent more than twice as much.');
+    var h = [];
+    var bk = r.best.k, bd = expectedDay(bk, false);
+    h.push('<p>That cheapest week is ' + bk + ' dollar cards in the jar every day. The average card is then ' + cents(bd.mean) + ', the pickers still fill the order, and the wage bill is about ' + money(Math.round(bd.wages)) + ' a day.</p>');
+    var ch = r.cheapest;
+    h.push('<p>Your cheapest day was day ' + ch.day + ': ' + ch.k + ' dollar card' + (ch.k === 1 ? '' : 's') + ', average ' + cents(ch.mean) + ', ' + ch.baskets + ' baskets, ' + money(ch.cost) + '. You filled the order on ' + r.filledDays + ' of ' + C.DAYS + ' days.</p>');
+    h.push('<div class="sect">The whole map</div>');
+    h.push(drawMap());
+    h.push('<p class="small">Each bar: what a day costs with that many dollar cards in the jar, nobody looking. The green bar is the cheapest. A red dot under a bar marks a jar you tried.</p><p class="small">Fewer dollar cards means a lower average card, and the pickers go on hoping for a dollar, until there are too few dollar cards for the hoping to fill the order. All dollar cards means a sure dollar, and four pickers get the shakes: too much money on the table makes their hands unsteady, and they pick less.</p>');
+    h.push('<div class="sect">What the paper found</div>');
+    h.push('<p>This game is built from an experiment. Students typed lines of text backwards for an hour and were paid per correct line. Some knew their rate from the start. Some knew only that a folded card in the room said either 10 cents or 1 euro, half and half, and would be opened after the hour.</p>');
+    h.push('<ul class="small"><li>Sure of 1 euro a line: about 26 lines.</li><li>Sure of 55 cents: about 25 lines.</li><li>Sure of 80 cents: about 28 lines.</li><li>Card folded, 10 cents or 1 euro: about 28 lines. More work than any sure rate, at about half the pay of the sure euro.</li><li>Offered a look at the card before starting, one in three said no. Those who said no did best of all: about 30 lines. Those who looked did about 21.</li></ul>');
+    h.push('<p>The paper’s reading, which this game’s pickers act out: people who do not know their rate let themselves picture a good one and work to that picture. A high rate that is certain is too much pressure for some, and they do worse. Not knowing lets each person set their own hopes: high for the hopeful, moderate for the nervous.</p>');
+    h.push('<div class="sect">Where the game went past the paper</div>');
+    h.push('<p>The paper only ever ran the card at half and half. Every other jar in this game, three dollar cards in ten included, is this game’s guess at what the paper’s explanation would mean out there. The paper’s authors raise exactly that question and call it open.</p>');
+    if (state.allowed === true) {
+      h.push('<div class="sect">You let them look</div>');
+      h.push('<p>In the paper, letting people choose whether to look brought the crew back down to the level of telling everyone: two in three looked, and those who saw the low rate worked like low-rate workers. The third who chose not to look worked hardest of all. In this game the same happened on your farm from day ' + C.REQUEST_DAY + '.</p>');
+    } else if (state.allowed === false) {
+      h.push('<div class="sect">You kept the cards sealed</div>');
+      h.push('<p>In the paper, two in three people who were offered a look took it, and those who saw the low rate worked like low-rate workers. A crew that was not offered the look did as well as the third who refused it. Your answer kept the hoping going.</p>');
+    }
+    $('e-body').innerHTML = h.join('');
+  }
+  function drawMap(){
+    var L = landscape(false), maxC = 0;
+    L.forEach(function(d){ if (d.cost > maxC) maxC = d.cost; });
+    var W = 340, H = 160, top = 16, pad = 10, bw = (W - pad - 6) / 11, best = bestDay().k;
+    var s = '<svg class="map" viewBox="0 0 ' + W + ' ' + (H + 50) + '">';
+    L.forEach(function(d, k){
+      var h = Math.max(3, d.cost / maxC * (H - top));
+      var x = pad + k * bw + 3, y = H - h;
+      var fill = k === best ? '#3E7C3A' : (k === 0 || k === 10 ? '#1D3F6E' : '#F08A24');
+      s += '<rect x="' + x + '" y="' + y + '" width="' + (bw - 6) + '" height="' + h + '" fill="' + fill + '" stroke="#2A1A0E" stroke-width="2"/>';
+      s += '<text x="' + (x + (bw - 6) / 2) + '" y="' + (y - 4) + '" font-family="Alfa" font-size="11" text-anchor="middle" fill="#2A1A0E">$' + Math.round(d.cost) + '</text>';
+      s += '<text x="' + (x + (bw - 6) / 2) + '" y="' + (H + 14) + '" font-family="Alfa" font-size="12" text-anchor="middle" fill="#2A1A0E">' + k + '</text>';
+      if (state.visited[k]) s += '<circle cx="' + (x + (bw - 6) / 2) + '" cy="' + (H + 27) + '" r="5.5" fill="#C8102E" stroke="#2A1A0E" stroke-width="1.5"/>';
+    });
+    s += '<text x="' + (pad + 11 * bw / 2) + '" y="' + (H + 46) + '" font-family="Barlow" font-weight="600" font-size="11.5" text-anchor="middle" fill="#2A1A0E">dollar cards in the jar · bar: cost of the day · red dot: a jar you tried</text>';
+    s += '</svg>';
+    return s;
+  }
+})();
+</script>
+</body>
+</html>
