@@ -122,7 +122,7 @@ footer.sig a{color:#C9B58C;text-decoration:none}
     <div class="town"><span class="n" id="townN">TOWN 1 OF 5</span><span id="townName">Dry Gulch</span></div>
     <div class="bag"><span class="lab">YOUR GOLD</span><span id="bag">$0</span></div>
   </div>
-  <p class="do" id="do">Pour whisky if you want to. Tap the one man you will shoot. Then press DRAW.</p>
+  <p class="do" id="do">Pour whisky if you want to. Tap the one man you will shoot. Then press DRAW to lock both in.</p>
   <p class="small" id="blurb"></p>
   <p class="rule" id="potline">$600 in the strongbox. All three men fire one bullet at the same moment. Then the whisky: a man keels over as often as his poster says. The $600 is split between whoever is still standing.</p>
   <div class="street" id="street">
@@ -168,7 +168,7 @@ footer.sig a{color:#C9B58C;text-decoration:none}
     <p>This game is built from a research paper by four economists about how a candidate wins a primary election. Its model is this gunfight.</p>
     <p>In a three-way gunfight where everyone fires once, nobody wastes a bullet on a man who is likely to go down anyway. So the man likeliest to fall on his own gets left alone. When the other two are real pros, the man everybody ignored is often the likeliest to be left standing. Being likely to self-destruct is not a weakness there. It is what keeps the bullets off you.</p>
     <p>The paper is about the 2016 Republican primary. Donald Trump led the polls from the start, yet his rivals aimed at each other, because almost everyone expected him to implode on his own. By the time they turned their fire on him, it was too late. The authors call such a candidate a buffoon: a poor shot who is likely to self-destruct. Their model says a buffoon is the one to leave alone, and that against real pros he is often the favourite.</p>
-    <p><b>In the lab.</b> 129 people played this game in Berlin in 2020 for real money. When one player was a buffoon, likelier to implode than to hit, the other two left him alone far more often: both spared him about a third of the time, against one time in ten when he was no buffoon. Among the players best at working out their own best shot, two times in three.</p>
+    <p><b>In the lab.</b> 129 people played this game in Berlin in 2020 for real money. When one player was a buffoon, the other two left him alone about three times as often as when he was not. The players who were best at working out their own best shot left him alone two times in three.</p>
   </div>
   <button class="btn red" id="b-again">RIDE OUT AGAIN</button>
   <div class="links"><button id="b-help-end">How to play</button> · <button id="b-about-end">About</button></div>
@@ -266,9 +266,9 @@ footer.sig a{color:#C9B58C;text-decoration:none}
     })(k);
     ['stamp-you', 'stamp-0', 'stamp-1'].forEach(function (id) { $(id).className = 'stamp'; $(id).textContent = ''; });
     ['youCard', 'pro0', 'pro1'].forEach(function (id) { $(id).classList.remove('hit', 'down'); });
-    $('reveal').classList.add('hidden'); $('result').classList.add('hidden');
+    $('reveal').classList.add('hidden'); $('result').classList.add('hidden'); $('b-next').classList.remove('hidden');
     $('b-draw').classList.remove('hidden'); $('glassHint').classList.remove('hidden');
-    $('do').textContent = 'Pour whisky if you want to. Tap the one man you will shoot. Then press DRAW.';
+    $('do').textContent = 'Pour whisky if you want to. Tap the one man you will shoot. Then press DRAW to lock both in.';
     renderGlasses(); renderAim();
     window.scrollTo(0, 0);
   }
@@ -282,7 +282,7 @@ footer.sig a{color:#C9B58C;text-decoration:none}
   function renderAim() {
     for (var i = 0; i < 2; i++) { $('pro' + i).classList.toggle('target', S.aim === i); $('pro' + i).querySelector('.pick').textContent = S.aim === i ? 'YOUR TARGET' : 'TAP TO SHOOT ' + town().pros[i].name.toUpperCase(); }
     var b = $('b-draw');
-    if (S.aim < 0) { b.textContent = 'PICK A MAN TO SHOOT'; b.disabled = true; }
+    if (S.aim < 0) { b.textContent = 'DRAW (tap a man first)'; b.disabled = true; }
     else { b.textContent = 'DRAW'; b.disabled = false; }
   }
 
@@ -322,11 +322,11 @@ footer.sig a{color:#C9B58C;text-decoration:none}
       h += '<p><b>' + me + ' is more than ' + y + ':</b> you are the one more likely to go down anyway, so neither pro wastes a bullet on you. <b>' + n0 + ' shoots ' + n1 + '. ' + n1 + ' shoots ' + n0 + '.</b> Nobody shoots you.</p>';
       h += '<p class="say">' + n0 + ': \u201CNot wasting lead on a man who can\u2019t stand up.\u201D</p>';
     } else {
-      h += '<p><b>' + me + ' is not more than ' + y + ':</b> you are the one less likely to go down anyway, so you get a bullet. The pros have a habit for this: the best shot takes you, the other pro takes the best shot. <b>' + n0 + ' shoots you. ' + n1 + ' shoots ' + n0 + '.</b> Nobody shoots ' + n1 + '.</p>';
+      h += '<p><b>' + me + ' is not more than ' + y + ':</b> you are the one less likely to go down anyway, so a bullet comes your way. The pros have a habit for this: the best shot takes you, the other pro takes the best shot. <b>' + n0 + ' shoots you. ' + n1 + ' shoots ' + n0 + '.</b> Nobody shoots ' + n1 + '.</p>';
       h += '<p class="say">' + n0 + ': \u201CThe stranger is the one who won\u2019t fall over by himself.\u201D</p>';
     }
     var tgt = tw.pros[S.aim].name;
-    h += '<p>Your bullet goes to <b>' + tgt + '</b>. Without it, ' + tgt + ' would go down anyway <b>' + pct(A.yourExits[S.aim]) + '</b> of the time.</p>';
+    h += '<p>Your bullet goes to <b>' + tgt + '</b>. Without your bullet, ' + tgt + ' would go down anyway <b>' + pct(A.yourExits[S.aim]) + '</b> of the time.</p>';
     $('revealText').innerHTML = h;
     var names = [n0, n1, 'You'];
     $('bars').innerHTML = [0, 1, 2].map(function (i) {
@@ -337,7 +337,7 @@ footer.sig a{color:#C9B58C;text-decoration:none}
     else if (sv[2] < sv[0] && sv[2] < sv[1]) who = 'less often than either pro';
     else if (sv[2] >= sv[0]) who = 'more often than ' + n0 + ', less often than ' + n1;
     else who = 'more often than ' + n1 + ', less often than ' + n0;
-    $('oddsLine').innerHTML = 'Standing like this, you walk away <b>' + pct(sv[2]) + '</b> of the time, ' + who + '. Played out a hundred times, this would bring you <b>' + money(A.expectedGold) + '</b> a time on average.';
+    $('oddsLine').innerHTML = 'With the guns aimed like this, you walk away <b>' + pct(sv[2]) + '</b> of the time, ' + who + '. Played out a hundred times, this would bring you <b>' + money(A.expectedGold) + '</b> a time on average.';
     $('b-draw').classList.add('hidden'); $('glassHint').classList.add('hidden');
     $('reveal').classList.remove('hidden'); $('b-fire').classList.remove('hidden');
     $('do').textContent = 'They have drawn. See who is aiming at whom, then press FIRE.';
@@ -355,6 +355,9 @@ footer.sig a{color:#C9B58C;text-decoration:none}
     var names = [tw.pros[0].name, tw.pros[1].name, 'you'];
     var ids = ['pro0', 'pro1', 'youCard'], sids = ['stamp-0', 'stamp-1', 'stamp-you'];
     var log = $('log'); log.innerHTML = '';
+    $('resultHead').textContent = 'The shots'; $('b-next').classList.add('hidden'); $('result').classList.remove('hidden');
+    $('do').textContent = 'The bullets fly. Then the whisky.';
+    setTimeout(function () { $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
     var steps = [];
     // step 1: the shots
     steps.push(function () {
@@ -389,7 +392,7 @@ footer.sig a{color:#C9B58C;text-decoration:none}
         else $(ids[i]).classList.add('down');
       }
       var split;
-      if (R.nStanding === 0) split = 'Nobody is standing. The bank keeps the $600.';
+      if (R.nStanding === 0) split = 'Nobody is standing. Nobody gets the $600.';
       else if (R.nStanding === 1) split = 'Only ' + standing[0] + ' standing: the whole $600 to ' + (standing[0] === 'you' ? 'you' : standing[0]) + '.';
       else split = 'Standing: ' + standing.join(' and ') + '. $600 split ' + R.nStanding + ' ways: ' + money(R.share) + ' each.';
       S.bag += R.yourGold; if (R.standing[2]) S.stood++;
@@ -397,7 +400,7 @@ footer.sig a{color:#C9B58C;text-decoration:none}
       log.innerHTML += '<p><b>' + split + '</b></p>' + '<p>' + (R.yourGold > 0 ? money(R.yourGold) + ' to you.' : 'Nothing for you this time.') + '</p>';
       $('resultHead').textContent = R.standing[2] ? (R.nStanding === 1 ? 'You walk off with the strongbox' : 'You are still standing') : 'You are down';
       $('b-next').textContent = S.t + 1 < T.length ? 'NEXT TOWN' : 'THE RECKONING';
-      $('result').classList.remove('hidden');
+      $('b-next').classList.remove('hidden');
       $('do').textContent = 'The smoke clears. Press ' + (S.t + 1 < T.length ? 'NEXT TOWN' : 'THE RECKONING') + '.';
       S.phase = 'done';
       setTimeout(function () { $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
