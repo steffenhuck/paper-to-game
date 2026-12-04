@@ -1,0 +1,59 @@
+CALIBRATION: The Ones That Opened vs Barron, Huck & Jehiel (2024), AEJ: Micro 16(3)
+
+-- the data-generating process (Sec. II, III.A) --
+ok   Pr(success | s=1) = (s^2 - s)/200 (Sec. II.B)   [0.000]
+ok   Pr(success | s=2) = (s^2 - s)/200 (Sec. II.B)   [0.010]
+ok   Pr(success | s=3) = (s^2 - s)/200 (Sec. II.B)   [0.030]
+ok   Pr(success | s=4) = (s^2 - s)/200 (Sec. II.B)   [0.060]
+ok   Pr(success | s=5) = (s^2 - s)/200 (Sec. II.B)   [0.100]
+ok   Pr(success | s=6) = (s^2 - s)/200 (Sec. II.B)   [0.150]
+ok   Pr(success | s=7) = (s^2 - s)/200 (Sec. II.B)   [0.210]
+ok   Pr(success | s=8) = (s^2 - s)/200 (Sec. II.B)   [0.280]
+ok   Pr(success | s=9) = (s^2 - s)/200 (Sec. II.B)   [0.360]
+ok   Pr(success | s=10) = (s^2 - s)/200 (Sec. II.B)   [0.450]
+ok   a project succeeds iff the three dice sum to 22 or more
+
+-- the Bayesian benchmark (eq. 1, Table 1) --
+ok   Bayesian threshold s^Bayes = 9 at c=1, x=3.40   [9]
+ok   Bayesian propensity to invest = 0.2   [0.2]
+
+-- naive-extrapolation equilibria (Sec. II.C, Table 1, online Appendix A) --
+ok   Scenario 1 (Selected): threshold 6 is the fixed point   [6,11]
+ok   Scenario 1 propensity 0.5
+ok   Scenario 2 (Correlated): threshold 9 is a fixed point (honest data wherever covered)   [9,10,11]
+ok   Scenario 2 propensity 0.2
+ok   Scenario 4 (Control): threshold 9, the only fixed point   [9]
+ok   Scenario 3 (Externality): no pure fixed point; best response to 6 is 5 and to 5 is 6   [BR(6)=5 BR(5)=6]
+ok   Scenario 3 mixing weight mu = 0.8 on threshold 5 (Table 1)   [0.8000]
+ok   Scenario 3 propensity 0.58 = 0.8 x 0.6 + 0.2 x 0.5
+ok   Ranking of naive propensities: Correlated = Control < Selected < Externality (Sec. III.B)
+
+-- the game's guides, built from those rules --
+ok   year one (cooks at 6): naive plan is 6 and up, the Selected threshold   [6]
+ok   year one guide rate at street 6 is 0.30, at 10 is 0.70 (eq. 2 at q from threshold 6)   [0.30, 0.70]
+ok   year one guide overstates the truth at every street 2..10
+ok   year two (cooks + star): naive plan is 5 and up, the Externality threshold   [5]
+ok   year two guide is rosier than year one at every street 2..10 (Fig. 17 in the online appendix, as described in Sec. III.B)
+ok   year three (club, same lens): rates equal the truth wherever covered
+ok   year three naive plan is 9 and up, the Correlated threshold   [9]
+ok   handover: the cooks' guide read through the chef lens is honest for chef 6..10 and empty below
+ok   handover: the cooks' guide sends the niece to 9 and up   [9]
+ok   handover: the star guide through the chef lens shows 100% at chefs 2..5 and sends the niece to 2 and up   [2]
+ok   handover: the club's book through the chef lens overstates and sends the niece to 7 and up   [7]
+
+-- the player's year and the draw (our construction; checked for sense and shape) --
+ok   plan 7 opens 8 sites on each of streets 7..10 = 32   [32]
+ok   money: paid = opened leases, back = 3.4 per lasting
+ok   each site lasts iff its three dice sum to 22+
+ok   expected net per year peaks at plan 9 (the Bayesian plan)   [6.03]
+ok   floor holds: at plan 7 in year one, lasted falls at least 2 short of the promise in every seed   [2000/2000]
+ok   floor is rare: redraws in under 5% of seeds   [2.6%]
+ok   mean lasted at plan 7 in year one is near the truth (10.4), not the promise (17.6)   [10.25]
+ok   the honest year is never redrawn and its mean lasted matches the truth at plan 9   [6.55]
+ok   the reveal always has something to show: the player's chefs include one under 6 in every seed   [2000/2000]
+ok   rng is uniform-ish (mean of 1000 draws within 0.45..0.55)   [0.481]
+
+-- the study numbers carried to the verdict (read off Fig. 3) --
+ok   Selected > Control and Externality > Selected and Correlated near Control
+
+44 of 44 checks passed

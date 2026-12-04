@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ones That Opened</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:'Spectral';font-weight:400;src:url(data:font/woff2;base64,/*__F_S400__*/) format('woff2');font-display:block}
+@font-face{font-family:'Spectral';font-weight:400;font-style:italic;src:url(data:font/woff2;base64,/*__F_S400I__*/) format('woff2');font-display:block}
+@font-face{font-family:'Spectral';font-weight:600;src:url(data:font/woff2;base64,/*__F_S600__*/) format('woff2');font-display:block}
+@font-face{font-family:'Oswald';font-weight:500;src:url(data:font/woff2;base64,/*__F_O500__*/) format('woff2');font-display:block}
+@font-face{font-family:'Oswald';font-weight:700;src:url(data:font/woff2;base64,/*__F_O700__*/) format('woff2');font-display:block}
+:root{--red:#B2112B;--cream:#F5EEDC;--ink:#1E1A17;--grey:#A39E93;--gold:#C99A2E;--paper:#FBF7EC;--rule:#D9CFB8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--red);color:var(--ink);font-family:'Spectral',Georgia,serif;font-size:16px;line-height:1.35;min-height:100vh}
+#app{max-width:400px;margin:0 auto;padding:10px 8px 24px}
+.page{background:var(--cream);border-radius:4px;padding:0 0 14px;box-shadow:0 3px 0 rgba(0,0,0,.25);position:relative;overflow:hidden}
+.hidden{display:none!important}
+.head{background:var(--red);color:var(--cream);font-family:'Oswald',sans-serif;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px 8px 48px;display:flex;justify-content:space-between;align-items:center;min-height:38px}
+.head .seed{opacity:.75;letter-spacing:.06em}
+.body{padding:10px 12px 0}
+h1.title{font-family:'Oswald',sans-serif;font-weight:700;font-size:40px;line-height:1;margin:8px 0 2px;color:var(--red);text-transform:uppercase;letter-spacing:.01em;text-align:center}
+.sub{text-align:center;font-style:italic;margin:0 0 10px;color:var(--ink)}
+.do{font-family:'Oswald',sans-serif;font-weight:700;font-size:21px;line-height:1.1;color:var(--red);margin:2px 0 8px;text-transform:uppercase;letter-spacing:.01em}
+.do small{display:block;font-weight:500;font-size:13px;letter-spacing:.14em;color:var(--ink);opacity:.8;margin-bottom:3px}
+p{margin:6px 0}
+.box{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:7px 0;margin:8px 0;font-size:15px}
+.box+.box{border-top:0;margin-top:-8px}
+.box b{font-weight:600}
+.aim{font-family:'Oswald',sans-serif;font-weight:500;font-size:19px;line-height:1.2;text-align:center;margin:14px 0 6px;padding:10px 6px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.acts{text-align:center;margin:10px 0 0;font-size:17px}
+.byline{font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:6px 0 0;text-align:center}
+.byline span{display:block;font-family:'Spectral',serif;text-transform:none;letter-spacing:0;color:var(--ink);font-size:14px;font-style:italic;margin-top:2px}
+svg.guide{display:block;width:100%;height:auto;margin:2px 0 0}
+.gt{font-family:'Oswald',sans-serif;font-weight:500;font-size:12px;fill:var(--ink)}
+.gt.halo{stroke:#F5EEDC;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.gl{font-family:'Oswald',sans-serif;font-weight:700;font-size:14px;fill:var(--ink)}
+.gl.on{fill:var(--cream)}
+.gt.cap{font-family:'Spectral',serif;font-style:italic;font-size:11px;fill:var(--ink)}
+.col{cursor:pointer}
+.stamp{display:block;width:100%;font-family:'Oswald',sans-serif;font-weight:500;font-size:19px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);background:var(--red);border:0;border-radius:30px;padding:13px 10px;margin:10px 0 0;cursor:pointer;line-height:1.1;min-height:50px}
+.stamp:active{transform:translateY(1px);filter:brightness(.92)}
+.stamp[disabled]{opacity:.35;cursor:default}
+.stamp.ink{background:var(--ink)}
+.choice{text-align:left;text-transform:none;letter-spacing:0;font-family:'Spectral',serif;font-size:16px;padding:11px 14px;border-radius:14px;line-height:1.25}
+.choice b{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:15px;display:block;margin-bottom:2px}
+.links{text-align:center;margin:12px 0 0;font-size:15px}
+.links a,.links button{font:inherit;color:var(--red);background:none;border:0;padding:4px 8px;cursor:pointer;text-decoration:underline}
+footer.sig{text-align:center;margin:14px 0 0;font-style:italic;font-size:14px;opacity:.6}
+footer.sig a{color:var(--ink);text-decoration:none}
+.q{position:absolute;left:10px;top:6px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--cream);background:transparent;font-family:'Oswald',sans-serif;font-size:17px;color:var(--cream);cursor:pointer;line-height:1;z-index:3}
+.status{font-family:'Spectral',serif;font-size:15px;margin:6px 0 0;min-height:22px}
+.status b{font-weight:600}
+/* dice */
+.dice{display:flex;gap:8px;margin:8px 0 2px;align-items:stretch}
+.die{flex:1;background:var(--paper);border:1.5px solid var(--ink);border-radius:8px;text-align:center;padding:6px 2px 5px}
+.die small{display:block;font-family:'Oswald',sans-serif;font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.die .n{font-family:'Oswald',sans-serif;font-weight:700;font-size:34px;line-height:1.05}
+.die.luck .n{color:var(--grey)}
+.die.luck.set .n{color:var(--ink)}
+.die.sum{flex:1.25;background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.die.sum small{color:var(--cream)}
+.die.sum .n{font-size:34px}
+.die.sum.lasts{background:var(--red)}
+.die.sum.closes{background:var(--grey)}
+.dieline{text-align:center;font-size:15px;margin:3px 0 0;min-height:21px}
+/* result lines */
+.res{font-family:'Oswald',sans-serif;font-weight:700;font-size:23px;line-height:1.1;margin:10px 0 0;color:var(--red);text-transform:uppercase}
+.res2{font-family:'Oswald',sans-serif;font-weight:500;font-size:18px;line-height:1.15;margin:3px 0 0;color:var(--ink)}
+.res2 .g{color:var(--grey)}
+/* reveal rows */
+.scale{margin:10px 0 0}
+.scale .lab{font-family:'Oswald',sans-serif;font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 3px}
+.scale svg{display:block;width:100%;height:auto}
+.voice{margin:10px 0 0;font-size:16px}
+.voice p{margin:6px 0}
+.verd{font-family:'Oswald',sans-serif;font-weight:700;font-size:24px;line-height:1.12;color:var(--red);text-transform:uppercase;margin:8px 0 6px}
+.entry{margin:8px 0 0;padding:8px 0;border-top:1.5px solid var(--ink)}
+.entry h3{font-family:'Oswald',sans-serif;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 3px}
+.entry p{margin:3px 0}
+.help h3{font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:12px 0 2px}
+.help p,.about p{margin:5px 0;font-size:15px}
+.about h3{font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:14px 0 3px}
+.about ul{padding-left:18px;margin:4px 0}
+.about li{margin:3px 0;font-size:15px}
+.about table{border-collapse:collapse;font-size:13px;margin:6px 0;width:100%}
+.about td,.about th{border-bottom:1px solid var(--rule);padding:3px 4px;text-align:left;vertical-align:top}
+.about code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.blk{transform-box:fill-box;transform-origin:center;animation:pop .18s ease-out}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- START -->
+<section class="page" id="s-start">
+  <div class="head" style="padding-left:14px"><span>Le Guide · Paris</span><span class="seed" id="seed-start"></span></div>
+  <div class="body">
+    <h1 class="title">The Ones<br>That Opened</h1>
+    <p class="sub">A red guide to the restaurants of Paris</p>
+    <p class="acts">Read the guide. Tap the quietest street you would open on. Watch your restaurants open, and last or close.</p>
+    <div class="aim">Open on the streets where a restaurant pays back its lease.</div>
+    <button class="stamp" id="b-play">Open the guide</button>
+    <div class="links"><button id="b-help-start">How to play</button><button id="b-about-start">About</button></div>
+    <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+  </div>
+</section>
+
+<!-- YEAR -->
+<section class="page hidden" id="s-year">
+  <button class="q" data-help>?</button>
+  <div class="head"><span id="y-head">Year 1 of 3</span><span class="seed" id="seed-year"></span></div>
+  <div class="body">
+    <div class="do" id="y-do"></div>
+    <div class="box" id="y-rule"></div>
+    <div class="box" id="y-line"></div>
+    <div class="byline" id="y-byline"></div>
+    <div id="y-guide"></div>
+    <div class="status" id="y-status"></div>
+    <div id="y-dice" class="hidden">
+      <div class="dice">
+        <div class="die"><small>Street</small><div class="n" id="d-street">–</div></div>
+        <div class="die luck"><small>Chef</small><div class="n" id="d-chef">?</div></div>
+        <div class="die luck"><small>Idea</small><div class="n" id="d-idea">?</div></div>
+        <div class="die sum"><small>Adds to</small><div class="n" id="d-sum">?</div></div>
+      </div>
+      <div class="dieline" id="d-line"></div>
+    </div>
+    <div id="y-result" class="hidden">
+      <div class="res" id="r-1"></div>
+      <div class="res2" id="r-2"></div>
+      <div class="res2" id="r-3"></div>
+    </div>
+    <button class="stamp" id="b-sign" disabled>Sign the leases</button>
+    <button class="stamp ink hidden" id="b-why">See why</button>
+  </div>
+</section>
+
+<!-- REVEAL -->
+<section class="page hidden" id="s-reveal">
+  <button class="q" data-help>?</button>
+  <div class="head"><span id="rv-head">What the guide never printed</span><span class="seed" id="seed-reveal"></span></div>
+  <div class="body">
+    <div class="do" id="rv-do"></div>
+    <div id="rv-pic"></div>
+    <div class="voice" id="rv-voice"></div>
+    <button class="stamp" id="b-next">Next year</button>
+  </div>
+</section>
+
+<!-- NIECE -->
+<section class="page hidden" id="s-niece">
+  <button class="q" data-help>?</button>
+  <div class="head"><span>One more thing</span><span class="seed" id="seed-niece"></span></div>
+  <div class="body">
+    <div class="do"><small>After three years</small>Which guide do you give your niece?</div>
+    <p>Your niece wants to open a restaurant in Paris. She can judge a <b>chef</b> and nothing else: the street and the idea are luck to her. She will read one guide through her own eyes, chef by chef, and open wherever its bar is above the line. Which do you hand her?</p>
+    <button class="stamp choice" data-niece="cooks"><b>The guide</b>Restaurants opened by cooks, who judged the chef.</button>
+    <button class="stamp choice" data-niece="star"><b>The guide with Madame Perrin's forty</b>The cooks' restaurants plus hers. She judged everything and never had one close.</button>
+    <button class="stamp choice" data-niece="club"><b>The street-watchers' book</b>Restaurants opened by people who judged the street.</button>
+  </div>
+</section>
+
+<!-- NIECE RESULT -->
+<section class="page hidden" id="s-niece2">
+  <button class="q" data-help>?</button>
+  <div class="head"><span>Your niece's year</span><span class="seed" id="seed-niece2"></span></div>
+  <div class="body">
+    <div class="do" id="n-do"></div>
+    <div class="byline" id="n-byline"></div>
+    <div id="n-guide"></div>
+    <div id="n-result">
+      <div class="res" id="n-1"></div>
+      <div class="res2" id="n-2"></div>
+      <div class="res2" id="n-3"></div>
+    </div>
+    <div class="voice" id="n-voice"></div>
+    <button class="stamp" id="b-verdict">The verdict</button>
+  </div>
+</section>
+
+<!-- END -->
+<section class="page hidden" id="s-end">
+  <div class="head" style="padding-left:14px"><span>Your entry in the guide</span><span class="seed" id="seed-end"></span></div>
+  <div class="body">
+    <div class="verd" id="e-verd"></div>
+    <div id="e-entries"></div>
+    <div class="entry"><h3>The truth about streets</h3><div id="e-truth"></div><p id="e-truthline"></p></div>
+    <div class="entry"><h3>What the paper found</h3><div id="e-paper"></div></div>
+    <button class="stamp" id="b-again">Play again</button>
+    <div class="links"><button id="b-about-end">About the paper and the game</button><button id="b-help-end">How to play</button></div>
+    <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+  </div>
+</section>
+
+<!-- HELP -->
+<section class="page hidden help" id="s-help">
+  <div class="head" style="padding-left:14px"><span>How to play</span></div>
+  <div class="body">
+    <div class="aim">Open on the streets where a restaurant pays back its lease.</div>
+    <h3>The world</h3>
+    <p>A restaurant lasts if its street, its chef and its idea add up to 22 or more. Each scores 1 to 10. You can judge the street. The chef and the idea are luck.</p>
+    <p>A lease costs 1. A restaurant that lasts pays back three leases and a bit. So a street pays if more than 3 in 10 of its restaurants last. That share is the dashed line on every page.</p>
+    <h3>Each year</h3>
+    <p>You get a guide: ten columns, one for each kind of street from quiet (1) to busy (10). Each column shows the restaurants the guide lists on that kind of street, red for still open, grey for closed. The line under the guide says who opened those restaurants.</p>
+    <p>Tap a street. You will open on that street and every busier one, eight restaurants on each. The columns you would open on turn red at the bottom. Tap another street to change your mind, then press Sign the leases.</p>
+    <p>The first restaurant is shown with its three scores. Then the rest open: beside each column's bar, eight blocks fill, red for a restaurant that lasted, grey for one that closed. Under the picture: how many lasted, how many the guide said would, and leases paid against leases back.</p>
+    <p>Press See why for what the guide never printed. Then the next year, with a new guide.</p>
+    <h3>At the end</h3>
+    <p>Your niece judges chefs, not streets. You hand her one of the three guides. She opens wherever its bars, read chef by chef, are above the line. Then the verdict: what you opened, what was true, and what the study behind the game found.</p>
+    <button class="stamp" id="b-help-back">Back</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page hidden about" id="s-about">
+  <div class="head" style="padding-left:14px"><span>About</span></div>
+  <div class="body">
+    /*__ABOUT__*/
+    <button class="stamp" id="b-about-back">Back</button>
+  </div>
+</section>
+
+</div>
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function () {
+  'use strict';
+  var M = window.MECH, C = M.CONFIG, N = C.SIDES;
+  var $ = function (id) { return document.getElementById(id); };
+  var game, yearIdx, t, busy = false, backTo = null, cur = 's-start';
+  var SRC = {
+    cooks: { name: 'Le Guide', who: 'Restaurants opened by cooks, who judge the chef, not the street.' },
+    star: { name: 'Le Guide, new edition', who: 'The cooks’ restaurants, plus the forty Madame Perrin opened this year. She judges everything and has never had one close.' },
+    club: { name: 'The street-watchers’ book', who: 'Restaurants opened by people who judge the street, like you.' }
+  };
+  function seedFromUrl() { var m = /[?&]seed=(\d+)/.exec(location.search); return m ? +m[1] : 1 + Math.floor(Math.random() * 9000); }
+  function show(id) { ['s-start', 's-year', 's-reveal', 's-niece', 's-niece2', 's-end', 's-help', 's-about'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); cur = id; window.scrollTo(0, 0); }
+  function pct(x) { return Math.round(x * 100); }
+  function rnd(x) { return Math.round(x); }
+  function tenths(rate) { var k = Math.round(rate * 10); return k + ' in 10'; }
+
+  // ---------- the guide picture ----------
+  // g: printed guide (1..10). opts: {lens, plan (bool array), year (run result with blocks), gold (printed guide of the cooks alone, to show the star's share), truth, onTap, blocksSoFar}
+  function guideSvg(g, opts) {
+    opts = opts || {};
+    var W = 372, H = 150, top = 18, cw = W / N, bw = 17, bx = 3, kx = 23, kw = 11, labY = top + H + 20, capY = top + H + 38, VH = capY + 6;
+    var L = M.line(), lineY = top + H * (1 - L);
+    var s = '<svg class="guide" viewBox="0 0 ' + W + ' ' + VH + '" xmlns="http://www.w3.org/2000/svg">';
+    for (var v = 1; v <= N; v++) {
+      var e = g[v], x0 = (v - 1) * cw, on = opts.plan && opts.plan[v];
+      s += '<g class="col" data-v="' + v + '">';
+      s += '<rect x="' + x0 + '" y="' + (top - 6) + '" width="' + cw + '" height="' + (H + 10) + '" fill="' + (on ? 'rgba(178,17,43,.13)' : 'transparent') + '"/>';
+      if (e.has) {
+        var rh = H * e.rate;
+        s += '<rect x="' + (x0 + bx) + '" y="' + top + '" width="' + bw + '" height="' + H + '" fill="#D8D2C4"/>';
+        s += '<rect x="' + (x0 + bx) + '" y="' + (top + H - rh) + '" width="' + bw + '" height="' + rh + '" fill="' + (opts.truth ? '#B2112B' : '#B2112B') + '"/>';
+        if (opts.gold) { var gh = H * (opts.gold[v].lasted / e.n); s += '<rect x="' + (x0 + bx) + '" y="' + (top + H - gh) + '" width="' + bw + '" height="' + gh + '" fill="#C99A2E"/>'; }
+      } else {
+        s += '<rect x="' + (x0 + bx) + '" y="' + top + '" width="' + bw + '" height="' + H + '" fill="none" stroke="#D8D2C4" stroke-dasharray="3 3"/>';
+        s += '<text class="gt cap" x="' + (x0 + bx + bw / 2) + '" y="' + (top + H / 2) + '" text-anchor="middle" transform="rotate(-90 ' + (x0 + bx + bw / 2) + ' ' + (top + H / 2) + ')">none listed</text>';
+      }
+      // blocks: the player's own restaurants on this street
+      if (opts.year) {
+        var st = opts.year.streets[v - 1], K = C.SITES_PER_STREET, bh = H / K;
+        if (st.open) {
+          var shown = opts.blocksSoFar ? opts.blocksSoFar[v] : st.sites.map(function (x) { return x.lasted; });
+          var ordered = opts.sorted ? shown.slice().sort(function (a, b) { return (b ? 1 : 0) - (a ? 1 : 0); }) : shown;
+          for (var i = 0; i < K; i++) {
+            var y = top + H - (i + 1) * bh + 1;
+            if (i < ordered.length) s += '<rect class="blk" x="' + (x0 + kx) + '" y="' + y + '" width="' + kw + '" height="' + (bh - 2) + '" fill="' + (ordered[i] ? '#B2112B' : '#A39E93') + '"/>';
+            else s += '<rect x="' + (x0 + kx) + '" y="' + y + '" width="' + kw + '" height="' + (bh - 2) + '" fill="none" stroke="#D8D2C4"/>';
+          }
+        }
+      }
+      // label
+      if (on) s += '<rect x="' + (x0 + 2) + '" y="' + (labY - 14) + '" width="' + (cw - 4) + '" height="20" rx="6" fill="#B2112B"/>';
+      s += '<text class="gl' + (on ? ' on' : '') + '" x="' + (x0 + cw / 2) + '" y="' + labY + '" text-anchor="middle">' + v + '</text>';
+      s += '</g>';
+    }
+    // the line
+    s += '<line x1="0" x2="' + W + '" y1="' + lineY + '" y2="' + lineY + '" stroke="#1E1A17" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    s += '<text class="gt halo" x="3" y="' + (lineY - 4) + '">pays back above this line</text>';
+    var lensWord = opts.lens === 'chef' ? 'chef' : 'street';
+    s += '<text class="gt cap" x="2" y="' + capY + '">' + (opts.lens === 'chef' ? 'worst chef' : 'quiet street') + '</text>';
+    s += '<text class="gt cap" x="' + (W - 2) + '" y="' + capY + '" text-anchor="end">' + (opts.lens === 'chef' ? 'best chef' : 'busy street') + '</text>';
+    s += '<text class="gt cap" x="' + (W / 2) + '" y="' + capY + '" text-anchor="middle">' + (opts.truth ? 'how many last, in truth' : 'red: still open · grey: closed' + (opts.year ? ' · blocks: yours' : '')) + '</text>';
+    s += '</svg>';
+    return s;
+  }
+  function drawGuide(el, g, opts) {
+    el.innerHTML = guideSvg(g, opts);
+    if (opts && opts.onTap) Array.prototype.forEach.call(el.querySelectorAll('.col'), function (c) {
+      c.addEventListener('click', function () { opts.onTap(+c.getAttribute('data-v')); });
+    });
+  }
+  // a 1..10 scale with a band or dots: the reveal's chef rows
+  function scaleSvg(kind, data) {
+    var W = 372, H = 34, pad = 12, cw = (W - 2 * pad) / N, s = '<svg viewBox="0 0 ' + W + ' ' + (H + 16) + '" xmlns="http://www.w3.org/2000/svg">';
+    s += '<rect x="' + pad + '" y="6" width="' + (W - 2 * pad) + '" height="' + (H - 12) + '" rx="4" fill="#E9E2D0"/>';
+    if (kind === 'band') s += '<rect x="' + (pad + (data.from - 1) * cw) + '" y="6" width="' + ((data.to - data.from + 1) * cw) + '" height="' + (H - 12) + '" rx="4" fill="' + (data.color || '#B2112B') + '"/>';
+    if (kind === 'dots') {
+      var counts = {}; data.values.forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+      data.values.forEach(function (v, i) { var k = data.values.slice(0, i).filter(function (u) { return u === v; }).length; var cx = pad + (v - 0.5) * cw + ((k % 3) - 1) * 5, cy = 6 + (H - 12) / 2 + (Math.floor(k / 3) % 2 ? 5 : -5); s += '<circle cx="' + cx + '" cy="' + cy + '" r="3.6" fill="' + (data.color || '#1E1A17') + '"/>'; });
+    }
+    for (var v = 1; v <= N; v++) s += '<text class="gt" x="' + (pad + (v - 0.5) * cw) + '" y="' + (H + 12) + '" text-anchor="middle">' + v + '</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  // ---------- start ----------
+  function start(seed) {
+    game = M.newGame(seed); yearIdx = 0;
+    ['seed-start', 'seed-year', 'seed-reveal', 'seed-niece', 'seed-niece2', 'seed-end'].forEach(function (id) { $(id).textContent = 'No. ' + seed; });
+    showYear();
+  }
+  // ---------- a year ----------
+  function showYear() {
+    t = null; busy = false;
+    var src = C.SOURCES[yearIdx], g = M.yearGuide(yearIdx);
+    $('y-head').textContent = 'Year ' + (yearIdx + 1) + ' of ' + C.YEARS;
+    $('y-do').innerHTML = '<small>Year ' + (yearIdx + 1) + ' of ' + C.YEARS + '</small>Tap the quietest street you would open on';
+    $('y-rule').innerHTML = 'A restaurant lasts if <b>street + chef + idea</b> reach <b>22</b>. Each scores 1 to 10. You can judge the street. The chef and the idea are luck.';
+    $('y-line').innerHTML = 'A lease costs 1. A restaurant that lasts pays back <b>three leases and a bit</b>. So a street pays if <b>more than 3 in 10</b> of its restaurants last: the dashed line.';
+    $('y-byline').innerHTML = SRC[src].name + '<span>' + SRC[src].who + (src === 'club' ? ' Nobody in the club ever opened on a street under 5.' : ' Fifty listed on each kind of street.') + '</span>';
+    $('y-status').innerHTML = '';
+    $('y-rule').classList.remove('hidden'); $('y-line').classList.remove('hidden');
+    $('y-dice').classList.add('hidden'); $('y-result').classList.add('hidden');
+    $('b-sign').classList.remove('hidden'); $('b-sign').disabled = true; $('b-why').classList.add('hidden');
+    drawGuide($('y-guide'), g, { onTap: tap });
+    show('s-year');
+  }
+  function tap(v) {
+    if (busy) return;
+    t = v;
+    var g = M.yearGuide(yearIdx), n = (N + 1 - v) * C.SITES_PER_STREET;
+    drawGuide($('y-guide'), g, { onTap: tap, plan: M.thresholdPlan(v) });
+    $('y-status').innerHTML = 'You would open <b>' + n + ' restaurants</b>: ' + C.SITES_PER_STREET + ' on each kind of street from <b>' + v + '</b> to 10. Tap another street to change your mind.';
+    $('y-do').innerHTML = '<small>Year ' + (yearIdx + 1) + ' of ' + C.YEARS + '</small>Streets ' + v + ' to 10: sign the leases, or tap another street';
+    $('b-sign').disabled = false;
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function roll(el, finalN, ms) {
+    return new Promise(function (resolve) {
+      var t0 = Date.now(), iv = setInterval(function () {
+        el.textContent = 1 + Math.floor(Math.random() * N);
+        if (Date.now() - t0 > ms) { clearInterval(iv); el.textContent = finalN; el.parentNode.classList.add('set'); resolve(); }
+      }, 70);
+    });
+  }
+  async function sign() {
+    if (t === null || busy) return;
+    busy = true; $('b-sign').disabled = true;
+    $('y-rule').classList.add('hidden'); $('y-line').classList.add('hidden');
+    var y = M.playYear(game, t), g = y.guide;
+    $('y-do').innerHTML = '<small>Year ' + (yearIdx + 1) + ' of ' + C.YEARS + '</small>The leases are signed. The first restaurant opens';
+    $('y-status').innerHTML = 'Its street you knew. Its chef and its idea are the luck of the draw, 1 to 10 each. Together they must reach 22.';
+    // the first restaurant, watched
+    var f = y.first, dice = $('y-dice'); dice.classList.remove('hidden');
+    ['d-chef', 'd-idea'].forEach(function (id) { $(id).textContent = '?'; $(id).parentNode.classList.remove('set'); });
+    $('d-street').textContent = f.street; $('d-sum').textContent = '?'; $('d-sum').parentNode.classList.remove('lasts', 'closes'); $('d-line').textContent = '';
+    await wait(500);
+    await roll($('d-chef'), f.chef, 900);
+    await roll($('d-idea'), f.concept, 900);
+    await wait(300);
+    $('d-sum').textContent = f.sum; $('d-sum').parentNode.classList.add(f.lasted ? 'lasts' : 'closes');
+    $('d-line').innerHTML = f.lasted ? '<b>' + f.sum + ' is 22 or more: it lasts.</b>' : '<b>' + f.sum + ' is under 22: it closes.</b>';
+    // the rest of the year
+    var sofar = []; for (var v = 1; v <= N; v++) sofar.push([]); sofar.unshift(null);
+    sofar[f.street].push(f.lasted);
+    drawGuide($('y-guide'), g, { plan: y.plan, year: y, blocksSoFar: sofar });
+    await wait(900);
+    $('y-do').innerHTML = '<small>Year ' + (yearIdx + 1) + ' of ' + C.YEARS + '</small>The rest of the year';
+    $('y-status').innerHTML = 'Each block is one of your restaurants: red if it lasted, grey if it closed.';
+    var order = [];
+    y.streets.forEach(function (st) { st.sites.forEach(function (x, i) { if (!(st.v === f.street && i === 0)) order.push({ v: st.v, l: x.lasted }); }); });
+    for (var i = 0; i < order.length; i++) {
+      sofar[order[i].v].push(order[i].l);
+      drawGuide($('y-guide'), g, { plan: y.plan, year: y, blocksSoFar: sofar });
+      await wait(order.length > 40 ? 28 : 45);
+    }
+    await wait(400);
+    drawGuide($('y-guide'), g, { plan: y.plan, year: y, sorted: true });
+    // the result
+    $('y-result').classList.remove('hidden');
+    $('r-1').textContent = 'Lasted: ' + y.lasted + ' of ' + y.opened + '.';
+    $('r-2').innerHTML = 'The guide said about <b>' + rnd(y.promised) + '</b> would.';
+    $('r-3').innerHTML = 'Leases: <b>' + y.paid + ' paid</b>, <b>' + rnd(y.back) + ' back</b>' + (y.back >= y.paid ? '.' : '. You are short.');
+    $('y-status').innerHTML = 'Red blocks are lasting restaurants, grey ones closed; sorted so the red stands beside the guide’s red.';
+    $('y-do').innerHTML = '<small>Year ' + (yearIdx + 1) + ' of ' + C.YEARS + '</small>' + (y.lasted < y.promised - 1 ? 'Fewer lasted than the guide said. Press See why' : 'About what the guide said. Press See why');
+    $('b-sign').classList.add('hidden'); $('b-why').classList.remove('hidden');
+    busy = false;
+  }
+  // ---------- the reveal ----------
+  function reveal() {
+    var y = game.years[yearIdx], src = y.source, pic = '', voice = '', head = '', doLine = '';
+    if (src === 'cooks') {
+      head = 'What the guide never printed';
+      doLine = '<small>Year 1 of 3</small>The chefs behind the guide’s counts';
+      pic = '<div class="scale"><div class="lab">Chefs of the restaurants in the guide: 6 to 10, every one</div>' + scaleSvg('band', { from: C.WRITER_T, to: N }) + '</div>';
+      pic += '<div class="scale"><div class="lab">Chefs of your ' + y.opened + ' restaurants: whoever turned up</div>' + scaleSvg('dots', { values: y.chefs }) + '</div>';
+      voice = '<p>Every restaurant in the guide had a chef of <b>6 or more</b>. That is why a cook opened it, and a good chef is most of the way to 22. So most of them lasted, on busy streets and quiet ones.</p><p>Your chefs were whoever answered the advertisement. The guide’s counts were about the chef you did not get, not about the street.</p>';
+      $('b-next').textContent = 'Year 2';
+    } else if (src === 'star') {
+      head = 'Madame Perrin’s forty';
+      doLine = '<small>Year 2 of 3</small>Her restaurants, in gold';
+      var cooksG = M.yearGuide(0), gold = []; gold.push(null);
+      for (var v = 1; v <= N; v++) gold.push({ lasted: y.guide[v].lasted - cooksG[v].lasted });
+      pic = '<div class="byline">Le Guide, new edition<span>Gold: Madame Perrin’s restaurants. Red: the cooks’ that lasted. Grey: the cooks’ that closed.</span></div>' + guideSvg(y.guide, { gold: gold });
+      voice = '<p>She sees the street, the chef and the idea, and opens only where they reach 22. Every restaurant of hers lasts, on any street. Nobody else opens on a 3-street; she does, when the chef and the idea carry it.</p><p>In the guide her winners sit beside the cooks’ restaurants and pull every bar up. Take them out and you have last year’s guide, which was already too rosy. The better she is, the safer the guide looks, and the worse it is for you.</p>';
+      $('b-next').textContent = 'Year 3';
+    } else {
+      head = 'Written by people like you';
+      doLine = '<small>Year 3 of 3</small>Nothing in this book was picked for the chef';
+      pic = '<div class="scale"><div class="lab">Chefs of the restaurants in the book: 1 to 10</div>' + scaleSvg('band', { from: 1, to: N, color: '#A39E93' }) + '</div>';
+      pic += '<div class="scale"><div class="lab">Chefs of your ' + y.opened + ' restaurants: 1 to 10</div>' + scaleSvg('dots', { values: y.chefs }) + '</div>';
+      voice = '<p>The street-watchers opened wherever the street looked good enough and took whatever chef came along, like you. Nothing in their book was picked for the chef, so its counts were the truth for you: on a 9-street about <b>4 in 10</b> last, on an 8-street not quite 3 in 10.</p><p>A record is honest for you when the people who made it judged by the same thing you judge by.</p>';
+      $('b-next').textContent = 'One more thing';
+    }
+    $('rv-head').textContent = head; $('rv-do').innerHTML = doLine; $('rv-pic').innerHTML = pic; $('rv-voice').innerHTML = voice;
+    show('s-reveal');
+  }
+  function next() { yearIdx++; if (yearIdx < C.YEARS) showYear(); else show('s-niece'); }
+  // ---------- the niece ----------
+  function giveNiece(src) {
+    var y = M.playNiece(game, src), g = y.guide;
+    var NAMES = { cooks: 'the guide', star: 'the guide with Madame Perrin’s forty', club: 'the street-watchers’ book' };
+    $('n-do').innerHTML = '<small>Through your niece’s eyes</small>' + NAMES[src].charAt(0).toUpperCase() + NAMES[src].slice(1) + ', chef by chef';
+    $('n-byline').innerHTML = SRC[src].name + '<span>The same restaurants, listed by the chef, which is what she can judge.</span>';
+    drawGuide($('n-guide'), g, { lens: 'chef', plan: y.plan, year: y, sorted: true });
+    var open = []; for (var v = 1; v <= N; v++) if (y.plan[v]) open.push(v);
+    var where = open.length === 0 ? 'nowhere' : (open.length === N + 1 - open[0] ? 'chefs ' + open[0] + ' to 10' : 'chefs ' + open.join(', '));
+    $('n-1').textContent = 'She opened on ' + where + '.';
+    $('n-2').innerHTML = 'Lasted: <b>' + y.lasted + ' of ' + y.opened + '</b>. The guide said about <b>' + rnd(y.promised) + '</b> would.';
+    $('n-3').innerHTML = 'Leases: <b>' + y.paid + ' paid</b>, <b>' + rnd(y.back) + ' back</b>' + (y.back >= y.paid ? '.' : '. She is short.');
+    var voice = '';
+    if (src === 'cooks') voice = '<p>Through her eyes the guide lists only chefs of 6 and up, because a cook never opened with a worse one, and its counts are the truth: those restaurants were picked for the chef, and she picks chefs too. Nothing in them was picked for a street.</p><p>The guide that fooled you was the right one for her.</p>';
+    if (src === 'star') voice = '<p>Through her eyes, every restaurant with a chef of 2, 3, 4 or 5 in this guide is still open. No cook would open with such a chef; only Madame Perrin did, and she only opens winners. So the guide told your niece that bad chefs are safe.</p><p>She opened on almost every chef, and most of hers closed.</p>';
+    if (src === 'club') voice = '<p>Through her eyes the book lists restaurants that were picked for their streets, which she cannot judge. Those streets carried the weak chefs, so the book’s counts were too rosy for her, as the cooks’ guide was too rosy for you.</p><p>Honest for you, a trap for her: a record is honest only for people who judge what its makers judged.</p>';
+    $('n-voice').innerHTML = voice;
+    show('s-niece2');
+  }
+  // ---------- the verdict ----------
+  function wordsYear(i, y, v) {
+    var code = v.codes[i], s = 'You opened on ' + (y.t > N ? 'no street at all' : (y.t === N ? 'street 10 only' : 'streets ' + y.t + ' to 10')) + '. ';
+    if (i === 0) {
+      if (code === 'rosy') s += 'The guide’s counts came from cooks who had picked a good chef; your chef was luck. Like most people in the study, you believed the counts.';
+      else if (code === 'right') s += 'The right line, though the guide said 6 would do. You did not believe it.';
+      else s += 'Careful: the guide was too rosy, but the 9-streets pay, and you left them.';
+    } else if (i === 1) {
+      if (code === 'rosy') s += 'Madame Perrin’s forty winners pulled every bar up, and you went ' + (y.t < game.years[0].t ? 'lower than last year' : 'with the guide') + '. The better she is, the worse the guide is for you.';
+      else if (code === 'right') s += 'The guide looked safer than ever and you held the right line.';
+      else s += 'You trusted nothing, and the 9-streets paid without you.';
+    } else {
+      if (code === 'rosy') s += 'The street-watchers’ book was honest and said 9. You went below it.';
+      else if (code === 'right') s += 'The book was honest, because its makers judged what you judge, and you took it at its word.';
+      else s += 'The book was honest, and you had stopped believing books. It cost you the 9-streets.';
+    }
+    return s;
+  }
+  function endGame() {
+    var v = M.verdict(game), ys = game.years, n = game.niece;
+    var head;
+    if (v.codes[0] === 'rosy' && v.codes[2] === 'right' && v.niece === 'right') head = 'Fooled once, then you read who wrote the record.';
+    else if (v.codes.every(function (c) { return c === 'right'; }) && v.niece === 'right') head = 'You never believed a count without asking who made it.';
+    else if (v.codes[0] === 'rosy' && v.codes[1] === 'rosy') head = 'The guide fooled you, and the star fooled you harder.';
+    else if (v.codes[2] === 'careful' && v.codes[0] === 'rosy') head = 'Burned once, you stopped believing books, the honest one too.';
+    else if (v.codes[2] === 'careful') head = 'You never believed a book, not even the honest one.';
+    else if (v.niece !== 'right') head = 'You read the guides right, and handed your niece the wrong one.';
+    else head = 'A careful reader of other people’s records.';
+    $('e-verd').textContent = head;
+    var h = '';
+    ys.forEach(function (y, i) { h += '<div class="entry"><h3>Year ' + (i + 1) + ' · ' + SRC[y.source].name + '</h3><p>' + wordsYear(i, y, v) + '</p><p class="res2" style="font-size:16px">Lasted ' + y.lasted + ' of ' + y.opened + '. Leases ' + y.paid + ' paid, ' + rnd(y.back) + ' back.</p></div>'; });
+    var nw = '';
+    if (n.source === 'cooks') nw = 'You gave your niece the cooks’ guide: the one that fooled you, and the right one for her, because she judges what the cooks judged.';
+    else if (n.source === 'star') nw = 'You gave your niece the guide with Madame Perrin in it. Through a chef-judge’s eyes, Perrin’s restaurants with weak chefs were all still open, so your niece opened on nearly every chef.';
+    else nw = 'You gave your niece the street-watchers’ book: honest for you, a trap for her, because its restaurants were picked for their streets, which she cannot judge.';
+    h += '<div class="entry"><h3>Your niece</h3><p>' + nw + '</p><p class="res2" style="font-size:16px">Lasted ' + n.lasted + ' of ' + n.opened + '. Leases ' + n.paid + ' paid, ' + rnd(n.back) + ' back.</p></div>';
+    var net = v.net;
+    h += '<div class="entry"><h3>The money</h3><p>Over three years you paid <b>' + v.paid + ' leases</b> and your restaurants paid back <b>' + rnd(v.back) + '</b>' + (net >= 0 ? ': ' + rnd(net) + ' ahead.' : ': ' + rnd(-net) + ' behind.') + '</p><p>Opening on 9 and up every year, which the dice alone would tell you, pays back about <b>' + rnd(v.expectedBest) + ' leases more</b> than it costs over three years. Plans like yours pay back about <b>' + rnd(v.expectedMine) + '</b>' + (v.expectedMine < 0 ? ' less' : ' more') + '. Luck moves any one year by a good few leases either way.</p></div>';
+    $('e-entries').innerHTML = h;
+    var tg = [null]; for (var s = 1; s <= N; s++) tg.push({ v: s, has: true, rate: M.pSuccess(s), n: 100, lasted: Math.round(100 * M.pSuccess(s)), above: M.pSuccess(s) * C.PAYBACK > C.LEASE });
+    $('e-truth').innerHTML = guideSvg(tg, { truth: true, plan: M.thresholdPlan(v.bayesT) });
+    $('e-truthline').innerHTML = 'With any chef and any idea, a restaurant on a 10-street lasts a bit less than half the time, on a 9-street about 4 in 10, on an 8-street not quite 3 in 10. Only <b>9 and 10</b> pay back the lease. Year one’s guide said 6 and up; the star’s edition said 5 and up; the street-watchers’ book said 9.';
+    $('e-paper').innerHTML = '<p>Barron, Huck and Jehiel (2024) ran this as an investment game with three dice: people saw one die, were told exactly how the dice worked, and read a list of the investments other people had made, each listed by the one die the reader could see. People reading a list made by others who saw a different die invested on about <b>a third of all values</b>, when a fifth was right; with a computer that only backs winners adding to the list, on <b>more than four in ten</b>; with a list made by people who saw the same die as themselves, on <b>under three in ten</b>, the same as people shown every project, backed or not. In a second study, four in five people were at least partly fooled, and telling them more about the dice did not help.</p><p>The paper calls it selection neglect: you see the ones that opened, you forget why they were opened, and you end up more hopeful than the dice allow.</p>';
+    show('s-end');
+  }
+  // ---------- wiring ----------
+  $('b-play').addEventListener('click', function () { start(seedFromUrl()); });
+  $('b-sign').addEventListener('click', sign);
+  $('b-why').addEventListener('click', reveal);
+  $('b-next').addEventListener('click', next);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-niece]'), function (b) { b.addEventListener('click', function () { giveNiece(b.getAttribute('data-niece')); }); });
+  $('b-verdict').addEventListener('click', endGame);
+  $('b-again').addEventListener('click', function () { start(1 + Math.floor(Math.random() * 9000)); });
+  function openHelp() { backTo = cur; show('s-help'); }
+  function openAbout() { backTo = cur; show('s-about'); }
+  $('b-help-start').addEventListener('click', openHelp); $('b-help-end').addEventListener('click', openHelp);
+  $('b-about-start').addEventListener('click', openAbout); $('b-about-end').addEventListener('click', openAbout);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-help]'), function (b) { b.addEventListener('click', openHelp); });
+  $('b-help-back').addEventListener('click', function () { show(backTo || 's-start'); });
+  $('b-about-back').addEventListener('click', function () { show(backTo || 's-start'); });
+  $('seed-start').textContent = '';
+  window.__game = function () { return { game: game, yearIdx: yearIdx, t: t, busy: busy, cur: cur }; };
+})();
+</script>
+</body>
+</html>
