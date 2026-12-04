@@ -16,6 +16,8 @@ body{background:var(--ink);color:var(--text);font-family:'Nunito',sans-serif;fon
 .hidden{display:none!important}
 h1.title{font-family:'Baloo',sans-serif;font-weight:800;font-size:46px;line-height:.95;margin:14px 0 6px;color:var(--cream);text-align:center;text-shadow:3px 3px 0 var(--pink)}
 .sub{font-size:15px;text-align:center;color:var(--slate);margin:0 0 10px}
+.streetbig{font-family:'Baloo',sans-serif;font-weight:800;font-size:19px;line-height:1.1;color:var(--cream);margin:2px 0 4px;padding-right:46px}
+.streetbig.new{color:var(--pink)}
 .head{font-family:'Baloo',sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--amber);margin:6px 0 0}
 .head small{font-family:'Nunito';font-weight:700;font-size:14px;color:var(--slate);margin-left:8px;white-space:nowrap}
 .do{font-family:'Baloo',sans-serif;font-weight:800;font-size:22px;line-height:1.1;color:var(--cream);margin:4px 0 6px}
@@ -32,7 +34,7 @@ p{margin:6px 0}
 .door:active{transform:translateY(4px);box-shadow:0 1px 0 #a8731a}
 .door.walk{background:var(--pave);color:var(--cream);border-radius:10px;box-shadow:0 5px 0 #15224a}
 .door.walk:active{box-shadow:0 1px 0 #15224a}
-.door span{display:block;font-family:'Nunito';font-weight:700;font-size:12.5px;margin-top:4px;opacity:.85}
+.door span{display:block;font-family:'Nunito';font-weight:700;font-size:14px;margin-top:4px}
 .links{text-align:center;margin:14px 0 0;font-size:15px}
 .links a,.links button{font:inherit;font-weight:700;color:var(--slate);background:none;border:0;padding:4px 8px;cursor:pointer;text-decoration:underline}
 footer.sig{text-align:center;margin:16px 0 0;font-style:italic;font-size:14px;opacity:.6}
@@ -64,7 +66,7 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
 .bar .trk{flex:1;height:22px;background:#0f1733;border-radius:11px;overflow:hidden}
 .bar .fill{height:100%;border-radius:11px;background:var(--slate);transition:width 1.2s ease-out}
 .bar.paper .fill{background:var(--amber)}
-.bar .num{flex:0 0 34px;text-align:right;font-weight:800;color:var(--cream)}
+.bar .num{flex:0 0 62px;font-size:13.5px;text-align:right;font-weight:800;color:var(--cream)}
 .finding{background:var(--card);border-radius:14px;padding:10px 12px;margin:12px 0 0;border:2px solid var(--amber)}
 .finding p{font-size:15.5px;margin:6px 0}
 .finding .t{font-family:'Baloo',sans-serif;font-weight:800;font-size:17px;color:var(--amber);margin:0 0 4px}
@@ -98,7 +100,7 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
 
 <section id="s-start">
   <h1 class="title">The Hungry Tourist</h1>
-  <p class="sub">A game built from a paper on information cascades</p>
+  <p class="sub">A game built from a paper about crowds you can only half see</p>
   <div class="scenewrap" id="start-scene"></div>
   <p class="acts">Peek through the window. Read your tip.<br>Go in, or walk on.</p>
   <p class="aim">Six nights, six restaurants. Get each night right: eat where the food is good, walk past where it is bad.</p>
@@ -112,7 +114,7 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
 <section id="s-play" class="hidden" style="position:relative">
   <button class="q" id="b-help-play" aria-label="How to play">?</button>
   <p class="head" id="h-night">Night 1</p>
-  <p class="sub" style="text-align:left;margin:0" id="h-street"></p>
+  <p class="streetbig" id="h-street"></p>
   <p class="do" id="h-do">Go in, or walk on?</p>
   <div class="scenewrap"><div id="scene"></div><div class="tag" id="tag"></div></div>
   <div class="card" id="tipcard">
@@ -144,13 +146,13 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
   <div class="plates" id="plates-end"></div>
   <div class="parted" id="parted"></div>
   <div class="race" id="race">
-    <p class="v2">A whole summer, ninety nights on the avenue. Nights got right, worked out exactly from the paper's model:</p>
+    <p class="v2">Your six nights are few. Play a whole summer, ninety nights on the busy avenue, and here is how many nights each way of playing gets right, worked out exactly from the paper:</p>
     <div class="bar"><div class="nm">follows the crowd: in if anyone is inside</div><div class="trk"><div class="fill" id="f-crowd" style="width:0"></div></div><div class="num" id="n-crowd"></div></div>
     <div class="bar"><div class="nm">never peeks, follows the tip</div><div class="trk"><div class="fill" id="f-tip" style="width:0"></div></div><div class="num" id="n-tip"></div></div>
     <div class="bar paper"><div class="nm">the paper's tourist</div><div class="trk"><div class="fill" id="f-paper" style="width:0"></div></div><div class="num" id="n-paper"></div></div>
   </div>
   <div class="finding">
-    <p class="t">What the paper found</p>
+    <p class="t">What the paper this game is built from found</p>
     <p><b>An empty room is never a reason to walk past a good tip.</b> Somebody has to be first, and nobody can know they are not. So a good restaurant never stays empty just for being empty: the first good tip walks in.</p>
     <p><b>A crowd is only a crowd against its street.</b> The heads in the window are the good tips. The bad tips walked past, and you cannot see them. Four heads are a third of a quiet lane and almost nothing on a busy avenue.</p>
     <p><b>Past a certain size, the crowd stops reading its tips.</b> Everyone goes in, whatever they were told, and from then on the crowd tells you nothing new. It can be wrong, and nobody inside knows.</p>
@@ -179,11 +181,11 @@ svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:var
     <ul>
       <li>You see whether the food was good or bad, and how your night went: a feast, a disaster, a bad place dodged, or a good place missed.</li>
       <li>You see the street as it was before you came: who went in and on what tip, who walked past, and which number you were.</li>
-      <li>You see what the tourists after you did.</li>
-      <li>A grey line says what the tourist in the paper would have done here.</li>
+      <li>You see what the tourists after you did: the lilac heads are the ones who went in after you.</li>
+      <li>A grey line says what the tourist in the paper this game is built from would have done here, and why. A night is scored by the food, so a right call can still be a lost night: tips are wrong 1 time in 4.</li>
     </ul>
     <h2>The streets</h2>
-    <p>Three nights on a quiet lane, about a dozen tourists. Three on a busy avenue, about forty. The same number of heads can mean different things on the two.</p>
+    <p>Three nights on a quiet lane, where about a dozen tourists pass the door. Three on a busy avenue, where about forty do. The same number of heads can mean different things on the two: on the paper's rule, a crowd starts at about a third of the street.</p>
     <h2>The end</h2>
     <p>How your six nights went, where you and the paper's tourist parted, and what a whole summer of each way of playing would bring.</p>
     <button class="big" id="b-help-close">Back</button>
@@ -470,10 +472,10 @@ if(typeof module!=='undefined') module.exports={ CONFIG:CONFIG, threshold:thresh
     // heads
     s+='<g clip-path="url(#win)">';
     var n=heads.length, compact=n>24, cols=compact?10:8, dx=compact?19.5:24.5, r=compact?6.5:9.5, x0=compact?69:73, rowsY=compact?[108,130,152,174]:[112,144,176];
-    heads.forEach(function(h,i){ if(i>=cols*rowsY.length) return; var cx=x0+(i%cols)*dx, cy=rowsY[Math.floor(i/cols)], col=h.you?'#ff5c8a':(h.later?'#6b5a8a':'#2a1d3a');
+    heads.forEach(function(h,i){ if(i>=cols*rowsY.length) return; var cx=x0+(i%cols)*dx, cy=rowsY[Math.floor(i/cols)], col=h.you?'#ff5c8a':(h.later?'#b39ddb':'#2a1d3a');
       s+='<g class="'+(h.later?'later':'')+'"><ellipse cx="'+cx+'" cy="'+(cy+r*1.5)+'" rx="'+(r*1.35)+'" ry="'+(r*0.9)+'" fill="'+col+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+col+'"/>';
       if(h.you) s+='<text x="'+cx+'" y="'+(cy+3)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="'+(r*0.95)+'" fill="#fff2cc">you</text>';
-      if(h.tip!==undefined){ var my=cy-r-7; s+= h.tip ? star(cx,my,compact?5:7,'mark') : cross(cx,my,compact?4.5:6,'mark'); }
+      if(h.tip!==undefined){ var my=cy-r-8; s+= h.tip ? star(cx,my,compact?5.5:8.5,'mark') : cross(cx,my,compact?5:7.5,'mark'); }
       s+='</g>'; });
     s+='</g>';
     // door
@@ -488,7 +490,7 @@ if(typeof module!=='undefined') module.exports={ CONFIG:CONFIG, threshold:thresh
     // passers on the pavement (before you)
     var pc=0, px0=34, pdx=14.5, pcols=18, prow=[214,228,242];
     for(var i=0;i<passers;i++){ if(i>=pcols*prow.length) break; var cx=px0+(i%pcols)*pdx, cy=prow[Math.floor(i/pcols)];
-      s+='<g class="pave-fig" style="transition-delay:'+(Math.min(i,30)*25)+'ms"><circle cx="'+cx+'" cy="'+(cy-6)+'" r="3.2" fill="#9fb0d6"/><line x1="'+cx+'" y1="'+(cy-3)+'" x2="'+cx+'" y2="'+(cy+5)+'" stroke="#9fb0d6" stroke-width="3" stroke-linecap="round"/><line x1="'+(cx-3)+'" y1="'+(cy+7)+'" x2="'+(cx+3)+'" y2="'+(cy+7)+'" stroke="#9fb0d6" stroke-width="2.4" stroke-linecap="round"/></g>'; }
+      s+='<g class="pave-fig" style="transition-delay:'+(Math.min(i,30)*25)+'ms"><circle cx="'+cx+'" cy="'+(cy-7)+'" r="4" fill="#dbe4ff"/><line x1="'+cx+'" y1="'+(cy-3)+'" x2="'+cx+'" y2="'+(cy+5)+'" stroke="#dbe4ff" stroke-width="4.5" stroke-linecap="round"/></g>'; }
     // you, at the door (before) or walking off (after walking on)
     if(!o.youIn){ var yx=o.choice==='walk'?350:304, yy=222;
       s+='<g'+(o.choice==='walk'?' class="pave-fig" style="transition-delay:0ms"':'')+'><circle cx="'+yx+'" cy="'+(yy-14)+'" r="7" fill="#ff5c8a" stroke="#0b0d1f" stroke-width="2"/><rect x="'+(yx-8)+'" y="'+(yy-22)+'" width="16" height="4" rx="2" fill="#ffc247"/><line x1="'+yx+'" y1="'+(yy-6)+'" x2="'+yx+'" y2="'+(yy+10)+'" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round"/><text x="'+yx+'" y="'+(yy+22)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#fff2cc">you</text></g>'; }
@@ -509,21 +511,21 @@ if(typeof module!=='undefined') module.exports={ CONFIG:CONFIG, threshold:thresh
 
   function renderNight(){
     var nt=game.nights[idx], i=idx;
-    $('h-night').textContent='Night '+(i+1)+' of 6'; $('h-street').textContent=nt.streetLabel+' · '+nt.streetAbout+' tourists tonight';
+    $('h-night').textContent='Night '+(i+1)+' of 6'; var firstOnStreet = i===0 || game.nights[i-1].street!==nt.street; $('h-street').className='streetbig'+(firstOnStreet&&i>0?' new':''); var lab = firstOnStreet&&i>0 ? 'A new street: '+nt.streetLabel : nt.streetLabel.charAt(0).toUpperCase()+nt.streetLabel.slice(1); $('h-street').textContent=lab+'. '+nt.streetAbout.charAt(0).toUpperCase()+nt.streetAbout.slice(1)+' tourists pass this door tonight, you among them.';
     $('h-do').textContent='Go in, or walk on?';
     var heads=[]; for(var k=0;k<nt.T;k++) heads.push({});
     $('scene').innerHTML=scene(heads, 0, {name:NAMES[i]});
     $('tag').textContent = nt.T===0 ? 'nobody inside' : nt.T+' inside';
     $('tiptext').innerHTML = markSvg(nt.tip)+(nt.tip?GOODWORDS[i]:BADWORDS[i])+' <span style="font-weight:600;color:#9fb0d6">says '+TIPSTERS[i]+'</span>';
-    $('streetline').innerHTML = 'The heads in the window are the people who went in before you. <b>You cannot see who walked past, or how many tourists came before you.</b> Half the places in town are good.';
+    $('streetline').innerHTML = 'Anyone in the window went in before you. <b>You cannot see who walked past, or how many tourists came before you.</b> Half the places in town are good.';
     $('doors').classList.remove('hidden'); $('res').classList.add('hidden'); $('streetline').classList.remove('hidden');
     renderPlates($('plates'), $('platesline'));
   }
 
   function reason(nt, state){ var K=nt.K, T=nt.T;
     if(nt.tip===1) return T===0 ? 'a good tip goes in, empty room or not. Somebody has to be first, and you cannot know you are not.' : 'a good tip goes in.';
-    if(T<K) return T+' head'+(T===1?'':'s')+' '+(T===1?'is':'are')+' too few for '+nt.streetLabel+'. The heads are the good tips; the bad tips walked past where you could not see them. Follow your tip.';
-    return T+' heads are enough for '+nt.streetLabel+': once '+K+' are inside here, the crowd outweighs one tip. Join it.'+(state===0?' This time the crowd was wrong. It is right more often than not.':'');
+    if(T<K) return T+' head'+(T===1?'':'s')+' '+(T===1?'is':'are')+' too few for '+nt.streetLabel+': it takes '+K+', about a third of the '+nt.streetAbout.replace('about a ','').replace('about ','')+' who pass. The heads are the good tips; the bad tips walked past where you could not see them. Follow your tip.';
+    return T+' heads are enough for '+nt.streetLabel+': once '+K+' are inside, about a third of the '+nt.streetAbout.replace('about a ','').replace('about ','')+' who pass, the room outweighs any one tip. Join it.'+(state===0?' This time the crowd was wrong. It is right more often than not.':'');
   }
 
   function reveal(goIn){
@@ -547,20 +549,22 @@ if(typeof module!=='undefined') module.exports={ CONFIG:CONFIG, threshold:thresh
     if(nb===0) r2='Before you came: nobody. You were the <b>first</b> tourist at this door tonight.';
     else { r2='Before you came: '+nb+' tourist'+(nb===1?'':'s')+'. ';
       if(inGood>0) r2+=inGood+' went in on good tip'+(inGood===1?'':'s')+' (the stars)'+(inC?', and '+inC+' more went in on bad tips (the crosses in the window) because '+nt.K+' were already inside':'')+'. '; else if(inC>0) r2+=inC+' went in on bad tips because '+nt.K+' were already inside. ';
-      if(passers>0) r2+=passers+' walked past on bad tip'+(passers===1?'':'s')+': the small grey figures on the pavement. '; else r2+='Nobody walked past. ';
+      if(passers>0) r2+=passers+' walked past on '+(passers===1?'a bad tip: the pale figure on the pavement. ':'bad tips: the pale figures on the pavement. '); else r2+='Nobody walked past. ';
       r2+='You were the <b>'+ordinal(nt.pos)+'</b>.'; }
     $('r2').innerHTML=r2;
     var na=after.after.length, aIn=after.after.filter(function(b){return b.wentIn;}).length, aC=after.after.filter(function(b){return b.cascade;}).length, aGood=aIn-aC;
     var r3='After you: ';
     if(na===0) r3+='nobody else came. The night ended with '+after.finalCount+' inside.';
-    else { r3+=na+' more tourist'+(na===1?'':'s')+' came (the paler heads). ';
-      if(aC>0){ r3+= aGood>0 ? aGood+' went in on good tips, and '+aC+' went in on bad tips' : aC+' went in on bad tips'; r3+=': once '+nt.K+' were inside, nobody on this street read their tip any more. '; }
+    else { r3+=na+' more tourist'+(na===1?'':'s')+' came (the lilac heads). ';
+      if(aC>0){ r3+= aGood>0 ? aGood+' went in on good tips, and '+aC+' went in on bad tips' : aC+' went in on bad tips'; r3+=': once '+nt.K+' were inside, about a third of the '+nt.streetAbout.replace('about a ','').replace('about ','')+' who pass, the room outweighed any one tip and nobody read theirs any more. '; }
       else if(aIn>0) r3+=aIn+' went in on good tips. ';
-      if(na-aIn>0) r3+=(na-aIn)+' walked past on bad tips. ';
+      if(na-aIn>0) r3+=(na-aIn)+' walked past on bad tips (not in the picture). ';
+      if(after.finalCount<nt.K) r3+='The room never reached '+nt.K+', a third of this street, so everyone kept reading their own tip. ';
       r3+='The night ended with '+after.finalCount+' inside.'; }
     $('r3').textContent=r3;
     var ps=paperSays(nt.n,nt.T,nt.tip,nt.K);
-    $('r4').innerHTML='<b>The tourist in the paper, here: '+(ps?'goes in':'walks on')+'.</b> '+reason(nt,st);
+    var same = ps===goIn, okNight = correct(goIn,st); var luck = same && !okNight ? ' A right call, a bad night: a tip that is right 3 times in 4 is wrong 1 time in 4.' : (!same && okNight ? ' Lucky tonight.' : '');
+    $('r4').innerHTML='<b>This game is built from a paper. The paper\'s tourist, here: '+(ps?'goes in':'walks on')+(same?', as you did.':', not what you did.')+'</b> '+reason(nt,st)+luck;
     $('b-next').textContent = i<5 ? 'Night '+(i+2) : 'See how you did';
     renderPlates($('plates'), $('platesline'));
     setTimeout(function(){ $('res').scrollIntoView({behavior:'smooth', block:'nearest'}); }, 400);
@@ -577,9 +581,9 @@ if(typeof module!=='undefined') module.exports={ CONFIG:CONFIG, threshold:thresh
     game.nights.forEach(function(nt,i){ var ps=paperSays(nt.n,nt.T,nt.tip,nt.K); if(ps!==choices[i]){ any=true; ph+='<p><b>Night '+(i+1)+':</b> you '+(choices[i]?'went in':'walked on')+' with '+(nt.T===0?'nobody':nt.T)+' inside and a '+(nt.tip?'good':'bad')+' tip. The paper\'s tourist '+(ps?'goes in':'walks on')+': '+reason(nt,nt.state)+'</p>'; } });
     $('parted').innerHTML = any ? '<p class="v2">Where you and the paper\'s tourist parted:</p>'+ph : '<p class="v2">You and the paper\'s tourist made the same call at every window.</p>';
     var n=CONFIG.STREETS.avenue.n, S=CONFIG.SUMMER, c=expectedCorrect(POLICIES.crowd.f,n)*S, t=expectedCorrect(POLICIES.tipOnly.f,n)*S, p=expectedCorrect(POLICIES.paper.f,n)*S;
-    $('n-crowd').textContent='~'+Math.round(c); $('n-tip').textContent='~'+Math.round(t); $('n-paper').textContent='~'+Math.round(p);
+    $('n-crowd').textContent='~'+Math.round(c)+' of '+S; $('n-tip').textContent='~'+Math.round(t)+' of '+S; $('n-paper').textContent='~'+Math.round(p)+' of '+S;
     setTimeout(function(){ $('f-crowd').style.width=(100*c/S)+'%'; $('f-tip').style.width=(100*t/S)+'%'; $('f-paper').style.width=(100*p/S)+'%'; }, 100);
-    $('seedline').textContent='These six streets were drawn from seed '+seed+'.';
+    $('seedline').textContent='These six streets were drawn from seed '+seed+', so they can be played again as they were.';
   }
 
   // ---------- wiring ----------
