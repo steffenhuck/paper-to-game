@@ -328,7 +328,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     $('y-do').innerHTML = '<small>Year ' + (yearIdx + 1) + ' of ' + C.YEARS + '</small>Tap the quietest street you would open on';
     $('y-rule').innerHTML = 'A restaurant lasts if <b>street + chef + idea</b> reach <b>22</b>. Each scores 1 to 10. You can judge the street. The chef and the idea are luck.';
     $('y-line').innerHTML = 'A lease costs 1. A restaurant that lasts pays back <b>three leases and a bit</b>. So a street pays if <b>more than 3 in 10</b> of its restaurants last: the dashed line.';
-    $('y-byline').innerHTML = SRC[src].name + '<span>' + SRC[src].who + (src === 'club' ? ' Nobody in the club ever opened on a street under 5.' : ' Fifty listed on each kind of street.') + '</span>';
+    $('y-byline').innerHTML = SRC[src].name + '<span>' + SRC[src].who + (src === 'club' ? ' None of them ever opened on a street under 5. Fifty restaurants listed on each kind of street they did open on.' : ' Fifty restaurants listed on each kind of street.') + '</span>';
     $('y-status').innerHTML = 'Tap a street. You will open <b>' + C.SITES_PER_STREET + ' restaurants</b> on it and ' + C.SITES_PER_STREET + ' on every busier street, one lease each. The lower you tap, the more leases you pay.';
     $('y-rule').classList.remove('hidden'); $('y-line').classList.remove('hidden');
     $('y-dice').classList.add('hidden'); $('y-result').classList.add('hidden');
@@ -341,8 +341,8 @@ footer.sig a{color:var(--ink);text-decoration:none}
     t = v;
     var g = M.yearGuide(yearIdx), n = (N + 1 - v) * C.SITES_PER_STREET;
     drawGuide($('y-guide'), g, { onTap: tap, plan: M.thresholdPlan(v) });
-    $('y-status').innerHTML = 'You would open <b>' + n + ' restaurants</b>, ' + C.SITES_PER_STREET + ' on each kind of street from <b>' + v + '</b> to 10, and pay <b>' + n + ' leases</b>. Tap another street to change your mind.';
-    $('y-do').innerHTML = '<small>Year ' + (yearIdx + 1) + ' of ' + C.YEARS + '</small>Streets ' + v + ' to 10: sign the leases, or tap another street';
+    $('y-status').innerHTML = 'You would open <b>' + n + ' restaurants</b>, ' + (v === N ? 'all on street <b>10</b>' : C.SITES_PER_STREET + ' on each kind of street from <b>' + v + '</b> to 10') + ', and pay <b>' + n + ' leases</b>. Tap another street to change your mind.';
+    $('y-do').innerHTML = '<small>Year ' + (yearIdx + 1) + ' of ' + C.YEARS + '</small>' + (v === N ? 'Street 10 only' : 'Streets ' + v + ' to 10') + ': sign the leases, or tap another street';
     $('b-sign').disabled = false;
   }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -469,7 +469,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     var head;
     if (v.codes[0] === 'rosy' && v.codes[2] === 'right' && v.niece === 'right') head = 'Fooled once, then you read who wrote the record.';
     else if (v.codes.every(function (c) { return c === 'right'; }) && v.niece === 'right') head = 'You never believed a count without asking who made it.';
-    else if (v.codes[0] === 'rosy' && v.codes[1] === 'rosy') head = 'The guide fooled you, and the star fooled you harder.';
+    else if (v.codes[0] === 'rosy' && v.codes[1] === 'rosy') head = 'The guide fooled you, and Madame Perrin’s edition fooled you harder.';
     else if (v.codes[2] === 'careful' && v.codes[0] === 'rosy') head = 'Burned once, you stopped believing books, the honest one too.';
     else if (v.codes[2] === 'careful') head = 'You never believed a book, not even the honest one.';
     else if (v.niece !== 'right') head = 'You read the guides right, and handed your niece the wrong one.';
