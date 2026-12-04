@@ -1,44 +1,47 @@
-Court Days — calibration against the paper (typeset text and tables; nothing read off a figure)
-PASS payoffs are the lab payoff table in (cents - 50)/10 — {"build":[10,10],"caught":[10,7],"free":[-3,20],"idle":[0,0]}
-PASS a = .3, b = 1, c = .3 — a=0.3 b=1 c=0.3
-PASS assumptions a >= c, ac < b, b < 1 + a hold
-PASS thresholds a/(1+a) = .2308 and b/(b+c) = .7692 — low=0.2308 high=0.7692
-PASS Proposition 1 regimes for every court setting — 0:low 1:low 2:low 3:medium 4:medium 5:medium 6:medium 7:medium 8:high 9:high 10:high
-PASS the lab's p = .1, .5, .9 fall in low, medium, high
-PASS eq. (2) and eq. (3) hold at every setting
-PASS Table 1 (medium p): M as second mover earns p(1-c)+(1-p)(1+b) > 1 = H — runTake(3..7) = 16.1, 14.8, 13.5, 12.2, 10.9
-PASS Table 2 (low p): M earns 0, H earns 1 (x10) — knaveAvg=0 honestAvg=10
-PASS high p: both types earn 1 (x10), all contracts performed
-PASS low p crowds honesty in (every seed) — {"up":500,"down":0,"none":0}
-PASS medium p = .5 crowds honesty out (most seeds) — {"up":53,"down":447,"none":0}
-PASS medium p = .3 crowds honesty out (nearly every seed) — {"up":6,"down":494,"none":0}
-PASS medium p = .7 crowds honesty out on balance, weakly (the boundary) — {"up":210,"down":290,"none":0}
-PASS high p: no crowding (every seed) — {"up":0,"down":0,"none":500}
-PASS houses count performed contracts only (the paper's efficiency measure)
-PASS card draws: caught ~ Binomial(6, .5) at 5 days — mean=2.99 var=1.55
-PASS card draws: 7 days catches about 7 in 10 runaways — rate=0.700
-PASS the same seed replays the same game
-PASS best path found by search — houses=45 path=0,0,0,8,8,8
-PASS every order of three full courts and three shut seasons the purse allows reaches the best
-PASS the dark road (never open the court) reaches 39 with ten honest builders
-  dark           houses  39.0  (39–39)  honest at end 10.0
-  spendAll       houses  20.5  (20–36)  honest at end 0.1
-  spendIncome    houses  10.7  (10–31)  honest at end 0.0
-  bitMore7       houses  27.6  (21–39)  honest at end 5.0
-  full8or0       houses  45.0  (45–45)  honest at end 7.0
-  full10or0      houses  42.0  (42–42)  honest at end 8.0
-  full8elseRest  houses  20.5  (20–36)  honest at end 0.1
-PASS full-or-nothing is best; dark beats every middle road; spending what you have loses for the paper's reason
-PASS Result 2: season 1 full court (10) > dark (4); by season 3 dark (6) > half-court (2); by season 6 dark (9) is within one house of a full court
-  rule oneSwitch     dark 39.0  spendIncome 10.6  bitMore7 28.0  full8or0 45.0  full8elseRest 20.5
-  rule proportional  dark 48.0  spendIncome 10.5  bitMore7 34.7  full8or0 48.0  full8elseRest 20.4
-  rule stochastic    dark 42.1  spendIncome 12.8  bitMore7 32.4  full8or0 52.6  full8elseRest 26.0
-  income 2        dark 39.0  spendIncome 39.0  bitMore7 31.0  full8or0 42.0  full8elseRest 40.0
-  income 3        dark 39.0  spendIncome 10.2  bitMore7 29.3  full8or0 42.0  full8elseRest 20.2
-  income 4        dark 39.0  spendIncome 10.6  bitMore7 28.0  full8or0 45.0  full8elseRest 20.5
-  income 5        dark 39.0  spendIncome 11.8  bitMore7 25.7  full8or0 49.0  full8elseRest 21.4
-  income 6        dark 39.0  spendIncome 15.2  bitMore7 24.9  full8or0 49.0  full8elseRest 24.0
-PASS the discovery survives other switching rules and other incomes: the middle loses to the dark road, full-or-nothing wins
-NOTE clock: lab switchers 33/69 in six rounds; game dark road 6/6 in six seasons (our compression, CONFIG.SWITCH_PER_SEASON)
-NOTE Table 5 performance rate, rounds 4-9, low p: 0.41 0.61 0.63 0.69 0.67 0.77 (shown on the end screen)
-RESULT: all checks passed
+Seed on Credit — calibration against the paper
+
+ok   eq. 2: runner breaches if p < b/(b+c) = .769  [0.7692]
+ok   eq. 3: trusting an M pays if p > a/(1+a) = .231  [0.2308]
+ok   Prop. 1: at p = .9 runners pay
+ok   Prop. 1: at p = .5 runners run
+ok   Prop. 1: at p = .1 runners run
+ok   regimes carry the experiment's p = .9, .5, .1 (p.137)
+ok   Figure 1 (T,P): (1, 1) × coin  [10,10]
+ok   Figure 1 (T,P̄,L): (1, 1−c) × coin  [10,7]
+ok   Figure 1 (T,P̄,L̄): (−a, 1+b) × coin  [-3,20]
+ok   Figure 1 (T̄): (0, 0)
+ok   Appendix C: TP 150/150 → (+100, +100)/10
+ok   Appendix C: caught 150/120 → (+100, +70)/10
+ok   Appendix C: not caught 20/250 → (−30, +200)/10
+ok   experiment's a = .3, b = 1, c = .3 (p.137)
+ok   half court: a lent runner expects 13.5 (p(1−c)+(1−p)(1+b) = 1.35, p.135) vs keeper 10  [13.50]
+ok   half court: lending to a runner expects +3.5 for the merchant (p − a(1−p) > 0)  [3.50]
+ok   shut court: lending to a runner expects −1.7 for the merchant (< 0, eq. 3)  [-1.70]
+ok   full court: a lent runner pays, expects 10 = keeper (no crowding, Prop. 2)
+ok   Table 1 (medium p): M vs M = 1.7  [1.700]
+ok   Table 1 (medium p): M vs H = 2.35  [2.350]
+ok   Table 1 (medium p): H vs M = 1.35  [1.350]
+ok   Table 1 (medium p): H vs H = 2  [2.000]
+ok   Table 1: M strictly dominates (ESS M)
+ok   Table 2 (low p): M vs M = 0
+ok   Table 2 (low p): M vs H = 1
+ok   Table 2 (low p): H vs M = 1
+ok   Table 2 (low p): H vs H = 2
+ok   Table 2: H strictly dominates (ESS H)
+ok   Prop. 2, high p, lend to all: keepers unchanged at 6 after nine seasons  [6.00]
+ok   Prop. 2, medium p, lend to all: honesty crowded out (keepers fall well below 6)  [0.07]
+ok   Prop. 2, low p, perfect screening: honesty crowded in (keepers rise to 12)  [12.00]
+ok   references: keepers mean .68 ± .01  [0.681]
+ok   references: runners mean .32 ± .01  [0.321]
+ok   references: sd about .16 (clamped, ±.01)  [0.156, 0.156]
+ok   about one farm in eight on the wrong side of the middle (10–16%)  [12.9%]
+ok   court catches at p = 0.5 (± .02) over 5000 draws  [0.496]
+ok   court catches at p = 0.1 (± .02) over 5000 draws  [0.103]
+ok   same seed, same bars: same history
+ok   different seed: different history
+ok   nine seasons, full then half ×3 then shut ×5
+ok   physics merchant: mean repaid share rises every shut-court season (paper Table 5: .41 → .77)  [0.77 0.87 0.92 0.95 0.98]
+ok   lazy merchant: mean keepers fall every half-court season  [6.00 5.21 4.31 3.48]
+ok   yardstick: best fixed bars lend to all under the full court and screen under the others  [{"full":0,"half":0.5,"shut":0.3} → 888]
+
+43 of 43 checks passed
