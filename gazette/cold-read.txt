@@ -1,0 +1,72 @@
+COLD READS of the-clever-chart.html
+Two fresh agents, each given only a copy of the built HTML in a neutral folder, told to play once as a stranger on a phone (380x700, Playwright), read each sentence once, carry nothing between screens, compute nothing, and report. The builder read nothing of the reports before they were done.
+
+=====================================================================
+ROUND 1 (seed 23), on the build before the round-1 fixes
+=====================================================================
+
+COLD READ of game.html, seed 23, 380x700, Playwright headless. Read once, no carry-over, no computing.
+
+SCREEN-BY-SCREEN
+
+1. Start. "The Clever Chart." Two carts, I write their evening paper. "Tick the chart in or out" – no idea what "the chart" is or what ticking it in means. Goal: carts keep as many coins as they can. Press "Start the summer": expected an intro; got one.
+
+2. Intro "Sandy Point · the long summer · 600 days · beach 1 of 3". I took a screenshot because the text dumped bare numbers ("0 10 8 kept today –"); they were two dials (pink 8, mint 0) and two empty "kept today" boxes. Small caption under the picture, had to peer: "each bather buys 10, from whichever cart drew them" ("drew" undefined). "beach 1 of 3" unexplained. Rules: louder sells more, notch costs 6/day, 10/day regulars, four Gazette days. Press "Open the Gazette": expected a paper with a tick; got it.
+
+3. Day 1 Gazette. Table: Pink loudness 8 no coins yet, Mint 0. "Print the chart too?" asked before any screen says what the chart is. "Tap one to see what the carts will read" – so I tapped. Below the fold, a thin legend strip ("loudness, 0 to 10 pink mint / coins kept a day, 0 to 80, averaged over a week") over empty graph boxes; scrolled to find it. Tapping "Print the chart": two tiny curves "Pink, if Mint stays at 0, best: 2" and "Mint, if Pink stays at 8, best: 5" in small type, plus the one sentence that defines the chart (what each would have kept at every loudness given the other; round dot = where it is, red dot = best). Hoped for that; got it. "No chart" preview says carts see "both dials, both jars" – "jars" undefined. Chose chart (a cart that sees its best spot should keep more). Press Run: expected dials to move to the red dots and jars to fill.
+
+4. Days 1–25, with chart, watched ~9 s. Day 7: 5/5, 40/43. Day 17: 6/5, 40/37. Day 25: 5/5, 40/40. Dials did go to the middle; coins did not rise. Summary "Pink 8→5, 81→40; Mint 0→5, 12→40. They kept 41 a day each. Both carts got louder… The shouting ate the coins." Surprises: 81 on day 1 when day 1 said "no coins yet"; "both got louder" while Pink's row says 8→5; "41 each" vs 40 in table. Graph strips: a tiny squiggle at the far left, unreadable. Shown line "60 + 10 − 30 = 40" – read, not computed.
+
+5. Day 26 Gazette: "kept 40 / 40", now 125 days. Chart had cost Pink, so No chart. Expected drifting dials, hoped quieter. Watched: day 69 5/5 40/38; day 144 3/2 57/52; day 150 2/2 63/53. "Less shouting, more kept." Surprises: "42 coins a day each" vs 63 and 53; same loudness but 63 vs 53 with no reason given; Mint's quote "we left the dial where it was" although its row says 5→2.
+
+6. Day 151 Gazette: 63 / 53. No chart again (it was working). Watched: day 209 5/4 47/42; day 299 3/3 48/53; day 300 4/3 53/48. Dials crept back up – not what I hoped. Surprise: summary says "57→53, 59→48" but the Gazette I'd just left said 63 and 53; "53 each" vs 53/48.
+
+7. Day 301 – THE PRESS I HAD TO THINK ABOUT. Chart = both at 5, 40 each; no chart = down to 2 and 50–60, then creeping up. Stuck with No chart (40 was the worst seen). Watched: day 411 2/1 72/50; day 591 2/3 50/61; day 600 4/3 56/44. Summary "Pink 3→4, 49→56; Mint 3→3, 52→44" – start numbers again differ from Day 301's 53/48, and Pink's "3" when Day 301 said 4. Then "On to Pebble Bay" – the summer was not the whole game.
+
+8. Pebble Bay intro: "the Regatta weekend · 30 days" (a 30-day weekend?). Pink 8, Mint 10 (innerText lost Mint's number; screenshot shows it). Small italic "This beach is the game's own: the paper ran no 30-day weekend" – "the paper" is not the Gazette and nothing says what it is. Chose chart (both shouting, short stretch, chart pulled a loud cart down fast before). Watched: 5/5 39/39; 5/5 40/40; day 30 5/5 42/39. "16→42, 17→39. Less shouting, more kept." Expected. Surprise: "39 each" vs 42/39; the 16 and 17 never appeared on day 1.
+
+9. Quiet Cove intro: "next summer · 300 days · beach 3 of 3", old carts near 2 keeping about 60; same "the paper never started from…" italic. Day 1: Pink 2 kept 55, Mint 2 kept 64. No chart (chart always ended at 5 and ~40; leave them alone). Watched: day 9 2/2 62/52; day 69 1/2 59/63; day 300 0/0 76/60. "Less shouting, more kept." Then "The verdict".
+
+10. Verdict: headline "You gave them the chart to start, then took it away. They found their way, slowly." Sandy Point: my carts ended loudness 3, about 57 each; a "twin beach" with never a chart ended 2, about 59. Pebble Bay: my 39 vs 30 without. Quiet Cove: my 60 at loudness 0 vs 44 at loudness 4 with chart. Then "What the paper found": 36 pairs, 600 rounds; pairs shown the curve settled on the middle; pairs not shown it copied whoever earned more, then matched and nudged down, earning half again as much; more information made people worse off long run, better short run. Huck, Leutgeb & Oprea 2017. Graph strips now have a dashed grey twin line; legends small.
+
+FOUR ANSWERS
+
+What was I trying to do? Choose, four times plus twice more, whether the carts' paper prints a chart of what each cart could have earned, so that both carts keep as many coins as possible.
+
+Where did each gain or loss come from? Coins came from the beach (sales) and 10 from regulars; losses were "shouting" costs that rose with loudness. With the chart, both carts went to 5 and kept about 40. Without it they nudged down toward 2 and kept 50–60, sometimes creeping up. Several reported numbers (81, 16, 17, 57, 59, 49, 52) I cannot source from any screen I saw.
+
+Press I had to think about: Day 301 (keep withholding the chart after the dials crept back up). Also, at Day 1, pressing "Print the chart" before knowing what a chart was.
+
+What did the game find out? Showing carts a truthful "best spot" chart locks them at the middle loudness and about 40 coins; carts without it end quieter and richer in the long run, though the chart helps on a short stretch and would pull an already-quiet pair back to the middle.
+
+LISTS
+
+Sentences read twice: none deliberately. I did reread the dial number dump on screen 2 because it was unreadable as text (recorded as that screen's failure); otherwise each sentence once.
+
+Undefined words on their screen: "chart" (screens 1 and 3 until the preview sentence), "Tick… in or out" (1), "drew them" (2 and every play screen caption), "beach 1 of 3" (2), "jars" (3, No-chart preview), "stretch" (4), "Regatta weekend" (8), "the paper" (8, 9 – only defined at the verdict), "twin beach" / "the other Gazette" (10), "the curve" (10, where the game had said "chart").
+
+Had to look closely: caption under the beach picture (small grey); dial numbers; "best: 2 / best: 5" and axis labels in the chart preview; the two graph strips with their legend lines and dashed day markers on every play screen; italic "game's own" notes on intros 8 and 9.
+
+Rule surprises: day-1 coin figures appearing only in the summary (81, 12, 16, 17); stretch-start figures that differ from the Gazette page just shown (63/53 → "57/59"; 53/48 → "49/52"; Pink 4 → "3"); "kept N a day each" when the two columns differ (41 vs 40; 42 vs 63/53; 53 vs 53/48; 39 vs 42/39); "both got louder" when Pink went 8→5; Mint saying it left the dial where it was after moving 5→2; equal loudness but unequal coins (63 vs 53) with no stated reason; Pink's row showing "−2 for shouting at 0" when 0 notches should cost nothing per the intro; a 30-day "weekend"; the game continuing to two more beaches after "600 days" with no warning on the start screen that there were three; the coins graph strip being empty on Day 1 despite its legend.
+
+Nothing from memory was used; the one stored note (about a live page being unreachable) did not bear on this task.
+
+--- What the builder changed after round 1 ---
+Verdict of the read: the game has a decision (day 301 was "the press I had to think about") and the finding landed in the reader's own words. The defects were almost all words and numbers, not mechanism.
+- "chart" undefined on the start screen and the Gazette: the start screen and the Gazette question now say what the chart is ("a picture that tells each cart what it would have kept at every loudness").
+- "Tick the chart in or out": replaced by "Choose whether the Gazette prints the chart".
+- "beach 1 of 3" unexplained: start screen now says "Three beaches, one summer each."
+- "drew them": caption now "each bather buys 10, from the cart that called loudest".
+- "jars": "both dials, both jars" replaced by "both carts' loudness and coins"; jar label now "coins kept today".
+- "stretch": removed from Skip button ("Skip ahead to day N"), the help, and the summaries.
+- "Regatta weekend" / "30-day weekend": the beach is now "the Regatta month".
+- "the paper" undefined on the intros: now "the scientific study the game is built from (see About)"; verdict box now "What the study found", opening "This game is built from a scientific paper."
+- "the curve" at the verdict: now "the chart" throughout.
+- "twin beach" undefined: the verdict now defines it before using it.
+- Summary numbers that could not be sourced (day-1 coins "81", "16", "17"; stretch-start figures that differed from the Gazette just shown; "both got louder" while a row said 8→5; Mint "left the dial where it was" after moving): the summary table now runs from the day the Gazette was decided to the last day, using the exact numbers the Gazette showed ("–" where there were no coins yet); the movement sentence is computed per cart from those same numbers; the carts' quotes now list the habits each actually held during those days, in order.
+- "kept N a day each" differing from the two columns: now "Averaged over these N days: X coins a day each", so it reads as an average, not the last day.
+- Equal loudness but unequal coins with no reason: a note now says the louder cart is a touch louder than the rounded dial shows.
+- "−2 for shouting at 0": the intro and help now say a dial at 0 is a whisper that still costs a coin; the sum line says "a whisper at 0".
+- Small grey type (captions, dial labels, chart titles, axis labels, the italic "game's own" notes, strip legends): all raised a size and set in ink instead of grey.
+Not changed: the strips are still thin on a 380px phone; the reader called them unreadable at day 9 of 600, which is true of any 600-day strip early on. The coins strip is empty on day 1 by design.
+
