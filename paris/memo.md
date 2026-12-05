@@ -59,3 +59,7 @@ Talked through with the author first. He found the look-behind screen unclear ("
 - Checked (`calibration.js`): a reader who takes each printed edition at its word brings the writers to about 6 by the last years (the Selected steady state); a reader at 9 keeps them near 9.
 - A line on the site screen gives the player's own tally ("Your own restaurants so far: 1 of 4 lasted").
 - The simulated world of the morning (`worldPath`) stays in the mechanism only as the check that naive play reaches Table 1's steady states.
+
+## 9. Revision of 5 Dec 2026: looking on costs something
+
+The author's idea: a site turned down means the restaurant opens a little later, which lowers what it pays if it lasts. Built as €10,000 less per site turned down in the year (340, 330, 320, 310, 300). The dashed line is drawn for the site in hand. Checked: a 9 pays and an 8 does not at every site; "9 or 10, otherwise nothing" is the best rule at every site, no longer by a hair on the first. The verdict's account of the study now ends with a paragraph that names the hunt, the cost of looking on and the mirror as the game's inventions.

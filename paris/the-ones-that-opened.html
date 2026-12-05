@@ -134,7 +134,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     <p class="site">Every restaurant has three scores, each from 1 to 10: one for its <b>street</b>, one for its <b>kitchen</b>, one for its <b>cellar</b>. A restaurant lasts if the three scores add up to <b>22</b> or more. Otherwise it closes. This is the same for everybody.</p>
     <p class="site">Nobody opens blindly. Each kind opens only when the one thing they can judge looks good enough to them. And each kind reads a guide to the restaurants that <b>the other two kinds</b> opened. Your guide, Le Guide, lists the restaurants that <b>chefs and sommeliers</b> opened, sorted by street. A new edition comes out every year.</p>
     <p class="site">Chefs and sommeliers are no wiser than you. They are as bold or as careful with their guide as street people like you are with yours. If you open on a quiet street, they will open with less in the kitchen or in the cellar. If you hold out, so will they. In the beginning they are very careful.</p>
-    <p class="site">A lease costs <b>€100,000</b>, paid when you sign. A restaurant that lasts pays you <b>€340,000</b>. If it closes, the lease is gone.</p>
+    <p class="site">A lease costs <b>€100,000</b>, paid when you sign. If the restaurant closes, the lease is gone. If it lasts, it pays you <b>€340,000</b>, provided you open on the first site the agent shows you that year. Every site you turn down means you open a little later in the year, and a restaurant that lasts then pays you <b>€10,000 less</b>.</p>
     <button class="stamp" id="b-go">Go and look at sites</button>
   </div>
 </section>
@@ -216,11 +216,11 @@ footer.sig a{color:var(--ink);text-decoration:none}
     <p>Chefs and sommeliers are no wiser than you. They are as bold or as careful with their guide as street people like you are with yours. In the beginning they are very careful.</p>
     <h3>Your restaurant</h3>
     <p>You start with savings of €500,000 and you choose a name for your restaurant. If it closes and you try again, you can keep the name or choose a new one. The game runs for nine years. In each year you can open one restaurant, or none. If you have less than one lease left, the game is over.</p>
-    <p>The lease costs €100,000, paid when you sign. If the restaurant lasts, it pays you €340,000. If it closes, the lease is gone.</p>
+    <p>The lease costs €100,000, paid when you sign. If the restaurant closes, the lease is gone. If it lasts, it pays you €340,000 when you open on the first site of the year. Every site you turn down means you open a little later in the year, and a restaurant that lasts then pays you €10,000 less: €330,000 on the second site, €320,000 on the third, €310,000 on the fourth, €300,000 on the fifth.</p>
     <h3>Each year</h3>
     <p>An agent shows you 5 sites, one after the other. For each site you see how busy its street is, as a score out of 10. You either sign the lease and open there, or you keep looking. If you say no to a site, it is gone. About one site in five is on a street that scores 9 or 10.</p>
     <p>Under the site is this year's guide. It has ten columns, one for each kind of street, from quiet (1) to busy (10). Each column shows fifty restaurants on that kind of street: red for those still open, grey for those that closed. The line above the guide says who opened those restaurants. A new edition comes out every year, so the columns change from year to year.</p>
-    <p>The dashed line is at 3 in 10. Where more than 3 in 10 restaurants last, opening pays on average, because 3 lasting restaurants pay back more than 10 leases cost.</p>
+    <p>The dashed line shows how many restaurants must last for opening to pay on average. On the first site of a year that is 15 of the 50, because 15 lasting restaurants pay back more than 50 leases cost. On later sites a lasting restaurant pays less, so the line is a little higher.</p>
     <p>When you sign, it is opening night: the kitchen and the cellar get their scores, the three scores are added up, and your restaurant lasts or closes. Then the next year starts.</p>
     <h3>At the end</h3>
     <p>After nine years you see what you have left, how each of your choices would do on average, and how much of your result was luck. You see, year by year, what you did and what the chefs and sommeliers did. You also see what the study behind the game found.</p>
@@ -246,7 +246,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
 <p>A reader who takes every edition at its word pulls the chefs and sommeliers down to about 6, which is the paper's prediction for the Selected treatment (Table 1). A reader who holds out for a 9 or a 10 keeps them near 9, and the guide stays rosy for the whole game. Either way the guide never shows the truth about streets. This mirror is the game's construction; the paper does not study it.</p>
 <p>Each printed edition is fifty restaurants per kind of street, drawn from that year's record, so the counts also wobble by chance.</p>
 <h3>What the game invents</h3>
-<p>In the paper every project is a separate decision: invest or not, twenty rounds of fifty projects. In the game you open one restaurant a year at most. An agent shows you five sites, one after the other, and a site you say no to is gone. That hunt is the game's own. With five sites a year, "open on a 9 or a 10, otherwise open nothing" is the best rule at every site within a year.</p>
+<p>In the paper every project is a separate decision: invest or not, twenty rounds of fifty projects. In the game you open one restaurant a year at most. An agent shows you five sites, one after the other, and a site you say no to is gone. A site you turn down also means opening later in the year, and a restaurant that lasts then pays €10,000 less. The hunt and this cost of looking on are the game's own; in the paper, saying no costs nothing. They were built so that the paper's right answer stays right: at every site of the year, a street of 9 or 10 pays on average and a street of 8 does not, and "open on a 9 or a 10, otherwise open nothing" is the best rule at every site within a year.</p>
 <p>The agent shows streets that score 5 to 8 twice as often as streets that score 9 or 10, and none below 5, so that most sites are a real temptation. One site in five is a 9 or a 10, as with a fair die. Your kitchen and your cellar are fair dice, drawn honestly.</p>
 <p>Also invented: the names, the savings of €500,000, the nine years, the rule that the game is over when less than one lease is left, the street descriptions, and every sentence of the verdict. Your own restaurants do not enter the guide. The lab never showed people their own outcomes; the game does.</p>
 <h3>Mechanism kind: extended</h3>
@@ -289,6 +289,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     SITES_PER_YEAR: 5,    // our choice: the agent shows five sites a year, one at a time; with five, "open on 9 or 10, else nothing" is the best rule at every site (checked in calibration.js)
     SITE_WEIGHTS: [0, 0, 0, 0, 0, 2, 2, 2, 2, 1, 1], // our choice (index = street score): the agent shows streets of 5 to 8 twice as often as a 9 or a 10; one site in five is a 9 or a 10, as with a fair die
     LEASE_EUR: 100,       // our choice of unit: the paper's cost of 1 is a lease of 100 (thousand euros); a lasting restaurant pays PAYBACK x that
+    DELAY_EUR: 10,        // our choice: each site turned down in a year means opening later; a restaurant that lasts then pays this much less (thousand euros)
     SAVINGS_EUR: 500,     // our choice: savings of five leases; when less than one lease is left the game is over
     YEARS: 9,             // our choice: nine years, all with Le Guide (the record of the two other kinds: the paper's Selected scenario)
     YEARS_PER_GUIDE: 3,   // our choice: three years with each guide: the cooks' guide, the guide with the star in it, the club's book
@@ -356,14 +357,19 @@ footer.sig a{color:var(--ink);text-decoration:none}
   }
   function die(r) { return 1 + Math.floor(r() * N); }
   // What opening on a street of score s is worth on average, in thousand euros (eq. 1 at the paper's stakes, times LEASE_EUR)
-  function evOpen(s) { return CONFIG.LEASE_EUR * (CONFIG.PAYBACK * pSuccess(s) - CONFIG.LEASE); }
-  // The hunt as an optimal-stopping problem: value of a year with k sites still to come, opening at most one, none allowed.
+  // What a lasting restaurant pays when opened on the k-th site of the year (k = 0 for the first): later openings pay less.
+  function payEur(k) { return CONFIG.LEASE_EUR * CONFIG.PAYBACK - CONFIG.DELAY_EUR * (k || 0); }
+  function lineAt(k) { return CONFIG.LEASE_EUR / payEur(k); } // the share that must last for opening on the k-th site to pay (eq. 1 at that pay)
+  // What opening on a street of score s is worth on average, in thousand euros, on the k-th site of the year
+  function evOpen(s, k) { return payEur(k) * pSuccess(s) - CONFIG.LEASE_EUR; }
   function siteProb(v) { var w = CONFIG.SITE_WEIGHTS, t = 0; for (var i = 1; i <= N; i++) t += w[i]; return w[v] / t; }
-  function contValue(k) { var V = 0; for (var j = 0; j < k; j++) { var s = 0; for (var v = 1; v <= N; v++) s += siteProb(v) * Math.max(evOpen(v), V); V = s; } return V; }
+  // The hunt as an optimal-stopping problem over the year's sites 0..n-1: valueFrom(j) is the value of standing before site j, opening at most one, none allowed.
+  function valueFrom(j) { var n = CONFIG.SITES_PER_YEAR, V = 0; for (var q = n - 1; q >= j; q--) { var x = 0; for (var v = 1; v <= N; v++) x += siteProb(v) * Math.max(evOpen(v, q), V); V = x; } return V; }
+  function contValue(k) { return valueFrom(CONFIG.SITES_PER_YEAR - k); } // value of the year with k sites still to come
   // The lowest street worth taking when k sites are still to come after this one
-  function bestThreshold(kAfter) { var V = contValue(kAfter); for (var v = 1; v <= N; v++) if (evOpen(v) > V && evOpen(v) > 0) return v; return N + 1; }
-  // Value of the rule "open on the first site of score t or more" over a year of n sites
-  function ruleValue(t, n) { var q = 0, m = 0; for (var v = t; v <= N; v++) { q += siteProb(v); m += siteProb(v) * evOpen(v); } return q ? (1 - Math.pow(1 - q, n)) * m / q : 0; }
+  function bestThreshold(kAfter) { var j = CONFIG.SITES_PER_YEAR - 1 - kAfter, V = valueFrom(j + 1); for (var v = 1; v <= N; v++) if (evOpen(v, j) > V && evOpen(v, j) > 0) return v; return N + 1; }
+  // Value over a year of the rule "open on the first site of score t or more"
+  function ruleValue(t, n) { var q = 0, tot = 0, stay = 1; for (var v = t; v <= N; v++) q += siteProb(v); for (var j = 0; j < n; j++) { for (var u = t; u <= N; u++) tot += stay * siteProb(u) * evOpen(u, j); stay *= 1 - q; } return tot; }
   function yearSites(seed, i) { var r = rng(seed * 7919 + i * 104729 + 3), out = []; for (var k = 0; k < CONFIG.SITES_PER_YEAR; k++) { var u = r(), c = 0, pick = N; for (var v = 1; v <= N; v++) { c += siteProb(v); if (u < c) { pick = v; break; } } out.push(pick); } return out; }
   function siteDice(seed, i, k) { var r = rng(seed * 7919 + i * 104729 + (k + 1) * 1009 + 17); return { chef: die(r), concept: die(r) }; }
   function newGame(seed) { return { seed: seed, years: [], savings: CONFIG.SAVINGS_EUR }; }
@@ -444,8 +450,8 @@ footer.sig a{color:var(--ink);text-decoration:none}
   function openSite(game) {
     var y = game.years[game.years.length - 1]; if (y.done) return y;
     var s = y.sites[y.at], d = siteDice(game.seed, y.i, y.at), ok = success(s, d.chef, d.concept);
-    game.savings -= CONFIG.LEASE_EUR; if (ok) game.savings += CONFIG.LEASE_EUR * CONFIG.PAYBACK;
-    y.opened = { street: s, chef: d.chef, concept: d.concept, sum: s + d.chef + d.concept, lasted: ok, siteNo: y.at + 1 };
+    var pay = payEur(y.at); game.savings -= CONFIG.LEASE_EUR; if (ok) game.savings += pay;
+    y.opened = { street: s, chef: d.chef, concept: d.concept, sum: s + d.chef + d.concept, lasted: ok, siteNo: y.at + 1, pay: pay };
     y.done = true; y.after = game.savings; return y;
   }
   // The verdict's facts. Words are the interface's, from these codes.
@@ -456,7 +462,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
       return y.sites.some(function (s) { return s >= bt; }) ? 'careful' : 'none';
     });
     var mine = 0, opened = 0, lasted = 0;
-    ys.forEach(function (y) { if (y.opened) { mine += evOpen(y.opened.street); opened++; if (y.opened.lasted) lasted++; } });
+    ys.forEach(function (y) { if (y.opened) { mine += evOpen(y.opened.street, y.opened.siteNo - 1); opened++; if (y.opened.lasted) lasted++; } });
     var net = game.savings - CONFIG.SAVINGS_EUR;
     var naiveT = CONFIG.SOURCES.map(function (s) { return naiveThreshold(printed(guide(s, 'street'))); });
     return { codes: codes, bayesT: bt, naiveT: naiveT, net: net, opened: opened, lasted: lasted, expectedMine: mine,
@@ -485,7 +491,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
 
   var M = { CONFIG: CONFIG, success: success, pSuccess: pSuccess, line: line, bayesThreshold: bayesThreshold, propensity: propensity,
     guide: guide, printed: printed, naiveThreshold: naiveThreshold, naivePlan: naivePlan, thresholdPlan: thresholdPlan, rng: rng,
-    siteProb: siteProb, evOpen: evOpen, contValue: contValue, bestThreshold: bestThreshold, ruleValue: ruleValue, yearSites: yearSites, siteDice: siteDice,
+    siteProb: siteProb, payEur: payEur, lineAt: lineAt, evOpen: evOpen, contValue: contValue, bestThreshold: bestThreshold, ruleValue: ruleValue, yearSites: yearSites, siteDice: siteDice,
     mirrorNext: mirrorNext, printGuide: printGuide, newGame: newGame, sourceOf: sourceOf, canOpen: canOpen, yearGuide: yearGuide, table: table, naiveLine: naiveLine, streetTable: streetTable, craftTable: craftTable, worldPath: worldPath, world: world, startYear: startYear, passSite: passSite, openSite: openSite, verdict: verdict, scenarioRates: scenarioRates, bestResponse: bestResponse,
     fixedPoints: fixedPoints, mixedIndifference: mixedIndifference };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.MECH = M;
@@ -551,7 +557,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
   function guideSvg(g, opts) {
     opts = opts || {};
     var W = 372, H = 150, top = 18, cw = W / N, bw = 23, bx = 7, labY = top + H + 20, capY = top + H + 38, VH = capY + 6;
-    var L = M.line(), lineY = top + H * (1 - L);
+    var L = opts.line || M.line(), lineY = top + H * (1 - L);
     var s = '<svg class="guide" viewBox="0 0 ' + W + ' ' + VH + '" xmlns="http://www.w3.org/2000/svg">';
     for (var v = 1; v <= N; v++) {
       var e = g[v], x0 = (v - 1) * cw, on = opts.site === v || (opts.mark && opts.mark.indexOf(v) >= 0);
@@ -569,7 +575,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
       s += '<text class="gl' + (on ? ' on' : '') + '" x="' + (x0 + cw / 2) + '" y="' + labY + '" text-anchor="middle">' + v + '</text>';
     }
     s += '<line x1="0" x2="' + W + '" y1="' + lineY + '" y2="' + lineY + '" stroke="#1E1A17" stroke-width="1.5" stroke-dasharray="5 4"/>';
-    s += '<text class="gt halo" x="3" y="' + (lineY - 4) + '">3 in 10: pays above this line</text>';
+    s += '<text class="gt halo" x="3" y="' + (lineY - 4) + '">' + (opts.lineLabel || 'pays above this line') + '</text>';
     s += '<text class="gt cap" x="2" y="' + capY + '">quiet street</text>';
     s += '<text class="gt cap" x="' + (W - 2) + '" y="' + capY + '" text-anchor="end">busy street</text>';
     s += '<text class="gt cap" x="' + (W / 2) + '" y="' + capY + '" text-anchor="middle">' + (opts.truth ? 'red: the share that lasts' : (opts.gold ? 'gold: hers · red: others, open · grey: closed' : 'red: still open · grey: closed')) + '</text>';
@@ -604,13 +610,14 @@ footer.sig a{color:var(--ink);text-decoration:none}
     $('y-site').innerHTML = story(year.i) + 'The agent shows you a site on <b>' + STREET[s] + '</b>. For how busy it is, this street scores <b>' + s + ' out of 10</b>.';
     $('d-street').textContent = s; ['d-chef', 'd-menu'].forEach(function (id) { $(id).textContent = '?'; $(id).parentNode.classList.remove('set'); });
     $('d-sumlab').textContent = 'Must reach'; $('d-sum').textContent = C.SUCCESS_SUM; $('d-sum').parentNode.classList.remove('lasts', 'closes'); $('d-line').textContent = '';
-    $('y-rules').innerHTML = '<div class="box">Lasts if <b>street + kitchen + cellar</b> reach <b>22</b>. You see the street; your kitchen and your cellar are luck. The lease costs €100,000; a restaurant that lasts pays you €340,000.</div>' +
-      '<div class="box">The agent shows you <b>5 sites</b> a year, one after the other. A site you say no to is gone. You can open one restaurant a year, or none. About one site in five is on a street that scores 9 or 10.</div>';
+    var pay = M.payEur(year.at), need = Math.floor(C.GUIDE_N * M.lineAt(year.at)) + 1;
+    $('y-rules').innerHTML = '<div class="box">Lasts if <b>street + kitchen + cellar</b> reach <b>22</b>. You see the street; your kitchen and your cellar are luck. The lease costs €100,000. If you open here and the restaurant lasts, it pays you <b>' + eur(pay) + '</b>.</div>' +
+      '<div class="box">The agent shows you <b>5 sites</b> a year, one after the other. A site you say no to is gone, and you open a little later: a restaurant that lasts then pays you <b>€10,000 less</b>. You can open one restaurant a year, or none. About one site in five is on a street that scores 9 or 10.</div>';
     firstSiteShown = true;
     $('y-byline').innerHTML = 'Le Guide, edition of year ' + (year.i + 1) + '<span>' + SRC[year.source].who + '</span>';
-    $('y-guide').innerHTML = guideSvg(g, { site: s });
+    $('y-guide').innerHTML = guideSvg(g, { site: s, line: M.lineAt(year.at) });
     $('y-read').innerHTML = e.has ? 'Streets that score <b>' + s + '</b>, in this year’s edition: <b>' + e.lasted + ' of ' + e.n + '</b> restaurants are still open.' : 'This year’s book lists no restaurants on streets that score <b>' + s + '</b>: no street people opened there last year.';
-    $('y-linenote').innerHTML = 'The dashed line is at 3 in 10. Where more than 3 in 10 restaurants last, opening pays on average, because 3 lasting restaurants pay back more than 10 leases cost.';
+    $('y-linenote').innerHTML = 'The dashed line: opening on this site pays on average where at least <b>' + need + ' of 50</b> restaurants last. ' + need + ' lasting restaurants at ' + eur(pay) + ' each pay back more than 50 leases cost.';
     var mineSoFar = openBefore(year.i), mineOpen = mineSoFar.filter(function (y) { return y.opened.lasted; }).length;
     $('y-own').innerHTML = mineSoFar.length ? 'Your own restaurants so far: <b>' + mineOpen + ' of ' + mineSoFar.length + '</b> lasted.' : '';
     $('y-passed').innerHTML = year.passed.length ? 'Sites you said no to this year: streets that score <b>' + year.passed.join(', ') + '</b>.' : '';
@@ -668,7 +675,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     await wait(500);
     $('y-result').classList.remove('hidden');
     var thisOne = aliveBefore(year.i) ? 'The new ' + name : name;
-    if (o.lasted) { $('r-1').innerHTML = thisOne + ' lasts.'; $('r-2').innerHTML = 'It pays you <b>€340,000</b>.'; }
+    if (o.lasted) { $('r-1').innerHTML = thisOne + ' lasts.'; $('r-2').innerHTML = 'It pays you <b>' + eur(o.pay) + '</b>.'; }
     else { $('r-1').innerHTML = thisOne + ' closes.'; $('r-2').innerHTML = 'The lease of <b>€100,000</b> is gone.' + (aliveBefore(year.i) ? (aliveBefore(year.i) === 1 ? ' Your other restaurant stays open.' : ' Your other restaurants stay open.') : ''); }
     $('r-3').innerHTML = 'Savings: <b>' + eur(game.savings) + '</b>.' + (!M.canOpen(game) ? ' That is less than one lease. You cannot open again.' : '');
     $('y-sav').textContent = savText();
@@ -697,7 +704,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
       var good = y.sites.filter(function (x) { return x >= 9; });
       return s + 'No restaurant. But one of the five sites scored ' + good[0] + ', and that one was worth a lease: on such a street ' + TRUTH[good[0]] + ', even when the kitchen and the cellar are luck.';
     }
-    var st = o.street, ev = M.evOpen(st);
+    var st = o.street, ev = M.evOpen(st, o.siteNo - 1);
     s += cap(label(y.i, y.name)) + ' on ' + STREET[st] + ', a street that scores ' + st + '. Street ' + st + ' + kitchen ' + o.chef + ' + cellar ' + o.concept + ' = ' + o.sum + ': it ' + (o.lasted ? '<b>lasted</b>' : '<b>closed</b>') + '. ';
     if (code === 'rosy') {
       s += 'That year’s guide showed ' + g[st].lasted + ' of ' + g[st].n + ' still open on such streets. But when the kitchen and the cellar are luck, ';
@@ -732,7 +739,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
       j += '<p>Take the streets you opened on, and play them over and over with new kitchens and new cellars. On average they ' + (em >= 0 ? '<b>make ' + eurK(em) + '</b>' : '<b>lose ' + eurK(em) + '</b>') + '. That part was your judgement.</p>';
       j += '<p>In this game you ' + (v.net >= 0 ? 'made ' : 'lost ') + eur(v.net) + '. The difference, ' + eurK(luck) + ', was ' + (luck >= 0 ? '<b>good luck</b>' : '<b>bad luck</b>') + ' with kitchens and cellars.</p>';
     } else j += '<p>You opened nothing, so you risked nothing and luck had no part in it.</p>';
-    j += '<p>The best way to hunt is to open only on a street that scores 9 or 10, and to open nothing in a year when no such site comes up. Over nine years that makes about <b>' + eurK(v.expectedBest) + '</b> on average. In any one game luck moves the result a long way: one restaurant that lasts pays for three that close.</p>';
+    j += '<p>The best way to hunt is to open only on a street that scores 9 or 10, and to open nothing in a year when no such site comes up. Over nine years that makes about <b>' + eurK(v.expectedBest) + '</b> on average. In any one game luck moves the result a long way: one restaurant that lasts pays for about three that close.</p>';
     var h = '<div class="entry"><h3>Judgement and luck</h3>' + j + '</div>';
     for (var b = 0; b * P < ys.length; b++) {
       h += '<div class="entry"><h3>Years ' + (b * P + 1) + ' to ' + Math.min(b * P + P, ys.length) + '</h3>';
@@ -741,7 +748,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     }
     $('e-entries').innerHTML = h;
     var tg = [null]; for (var s = 1; s <= N; s++) tg.push({ v: s, has: true, rate: M.pSuccess(s), n: 100 });
-    $('e-truth').innerHTML = guideSvg(tg, { truth: true, mark: [9, 10] });
+    $('e-truth').innerHTML = guideSvg(tg, { truth: true, mark: [9, 10], lineLabel: 'pays above this line (first site of a year)' });
     var rows = ys.map(function (y) { return '<b>Year ' + (y.i + 1) + '.</b> The chefs and sommeliers in this edition had opened ' + (y.line < N ? 'with a ' + y.line + ' or more' : 'only with a 10') + ' in their kitchen or their cellar. You ' + (y.opened ? 'opened on a street that scores ' + y.opened.street + '.' : 'opened nothing.'); }).join('<br>');
     $('e-truthline').innerHTML = '<p>This is how many restaurants last on each kind of street when the kitchen and the cellar are luck, as they are for you. Only streets that score <b>9 or 10</b> are above the line. It is the book that street people like you would write, if they wrote one.</p>' +
       '<p>Le Guide never showed this. Its restaurants were opened by chefs and sommeliers, and each of them opened only with one score they were sure of. A restaurant that starts with a sure 8 or 9 in the kitchen is a long way towards 22, on a quiet street too. Yours starts with a kitchen and a cellar that can be anything from 1 to 10.</p>';
@@ -752,7 +759,8 @@ footer.sig a{color:var(--ink);text-decoration:none}
       '<p>The right thing was to invest only on a 9 or a 10: on <b>two</b> values of the die out of ten. People who read such a list invested on between <b>three and four</b> values out of ten. They took the list at its word.</p>' +
       '<p>When a computer that backs only winners added its projects to the list, people invested on <b>more than four</b> values out of ten. When the list was made by people who had seen the same die as the reader the extra optimism went away: a record made by people who choose the way you choose is honest.</p>' +
       '<p>In the experiment the lists were not made up. They came from what the other participants had really done in earlier rounds, so everybody’s choices shaped everybody else’s lists. The game copies this in a simple way: each year’s edition comes from chefs and sommeliers who are as bold or as careful as you have just been.</p>' +
-      '<p>The paper calls this selection neglect. You see the ones that opened. You forget why they were opened. And you end up more hopeful than you should be.</p>';
+      '<p>The paper calls this selection neglect. You see the ones that opened. You forget why they were opened. And you end up more hopeful than you should be.</p>' +
+      '<p><b>What this game added.</b> In the study there was no hunt. People said yes or no to each project, and saying no cost nothing. The agent, the five sites a year, the rule that a site you turn down is gone, and the lower pay for opening later in the year are inventions of this game. So are the nine years, the savings, and chefs and sommeliers who copy you.</p>';
     show('s-end');
   }
   // ---------- wiring ----------

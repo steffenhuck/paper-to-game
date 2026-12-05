@@ -35,6 +35,7 @@ check('year three (club, same lens): rates equal the truth wherever covered', [5
 check('year three naive plan is 9 and up, the Correlated threshold', M.naiveThreshold(g3) === 9, M.naiveThreshold(g3));
 console.log('\n-- the hunt (our construction; checked for sense and shape) --');
 check('worth of opening is positive on 9 and 10 only (eq. 1)', [1,2,3,4,5,6,7,8].every(function (s) { return M.evOpen(s) < 0; }) && M.evOpen(9) > 0 && M.evOpen(10) > 0, M.evOpen(8).toFixed(1) + ' / ' + M.evOpen(9).toFixed(1));
+check('opening later pays less, and at every site of the year a 9 still pays and an 8 does not', [0,1,2,3,4].every(function (k) { return M.payEur(k) === 340 - 10 * k && M.evOpen(9, k) > 0 && M.evOpen(8, k) < 0; }), M.evOpen(9, 4).toFixed(1) + ' / ' + M.evOpen(8, 0).toFixed(1));
 var ks = []; for (var k = 0; k < C.SITES_PER_YEAR; k++) ks.push(M.bestThreshold(k));
 check('with ' + C.SITES_PER_YEAR + ' sites a year the best rule is "9 or 10, else nothing" at every site (optimal stopping)', ks.every(function (t) { return t === 9; }), ks.join(','));
 check('one site in five is a 9 or a 10, as with a fair die', near(M.siteProb(9) + M.siteProb(10), 0.2, 1e-12), '');
@@ -51,7 +52,7 @@ var pg = M.yearGuide(0, 7); check('a printed guide lists ' + C.GUIDE_N + ' resta
 // the mirror: a reader who takes each printed edition at face value drags the chefs and sommeliers down to about 6; a careful one keeps them high
 function mirrorRun(seed, rule) { var g = M.newGame(seed); for (var i = 0; i < C.YEARS; i++) { var y = M.startYear(g); while (!y.done) { if (rule(y, y.sites[y.at])) M.openSite(g); else M.passSite(g); } } M.startYear(g); return g.lines; }
 var endN = 0, endR = 0, firstOk = true, MS = 2000;
-for (var ms = 1; ms <= MS; ms++) { var ln = mirrorRun(ms, function (y, s) { return y.guide[s].above; }), lr = mirrorRun(ms, function (y, s) { return s >= 9; }); endN += (ln[7] + ln[8] + ln[9]) / 3; endR += (lr[7] + lr[8] + lr[9]) / 3; if (ln[0] !== C.MIRROR_START) firstOk = false; }
+for (var ms = 1; ms <= MS; ms++) { var ln = mirrorRun(ms, function (y, s) { return y.guide[s].rate > M.lineAt(y.at); }), lr = mirrorRun(ms, function (y, s) { return s >= 9; }); endN += (ln[7] + ln[8] + ln[9]) / 3; endR += (lr[7] + lr[8] + lr[9]) / 3; if (ln[0] !== C.MIRROR_START) firstOk = false; }
 check('the mirror: the first edition is written at ' + C.MIRROR_START + '; facing a face-value reader the writers end near 6 (Table 1, Selected)', firstOk && endN / MS > 5.2 && endN / MS < 6.8, (endN / MS).toFixed(2));
 check('the mirror: facing a reader who opens only on 9 or 10 the writers stay at 8 or above on average', endR / MS >= 8, (endR / MS).toFixed(2));
 var seeds = 20000, cnt = {}, lastN = {}, drawnNet = 0, moneyOk = true, cap = true;

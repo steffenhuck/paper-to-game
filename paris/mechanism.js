@@ -22,6 +22,7 @@
     SITES_PER_YEAR: 5,    // our choice: the agent shows five sites a year, one at a time; with five, "open on 9 or 10, else nothing" is the best rule at every site (checked in calibration.js)
     SITE_WEIGHTS: [0, 0, 0, 0, 0, 2, 2, 2, 2, 1, 1], // our choice (index = street score): the agent shows streets of 5 to 8 twice as often as a 9 or a 10; one site in five is a 9 or a 10, as with a fair die
     LEASE_EUR: 100,       // our choice of unit: the paper's cost of 1 is a lease of 100 (thousand euros); a lasting restaurant pays PAYBACK x that
+    DELAY_EUR: 10,        // our choice: each site turned down in a year means opening later; a restaurant that lasts then pays this much less (thousand euros)
     SAVINGS_EUR: 500,     // our choice: savings of five leases; when less than one lease is left the game is over
     YEARS: 9,             // our choice: nine years, all with Le Guide (the record of the two other kinds: the paper's Selected scenario)
     YEARS_PER_GUIDE: 3,   // our choice: three years with each guide: the cooks' guide, the guide with the star in it, the club's book
@@ -89,14 +90,19 @@
   }
   function die(r) { return 1 + Math.floor(r() * N); }
   // What opening on a street of score s is worth on average, in thousand euros (eq. 1 at the paper's stakes, times LEASE_EUR)
-  function evOpen(s) { return CONFIG.LEASE_EUR * (CONFIG.PAYBACK * pSuccess(s) - CONFIG.LEASE); }
-  // The hunt as an optimal-stopping problem: value of a year with k sites still to come, opening at most one, none allowed.
+  // What a lasting restaurant pays when opened on the k-th site of the year (k = 0 for the first): later openings pay less.
+  function payEur(k) { return CONFIG.LEASE_EUR * CONFIG.PAYBACK - CONFIG.DELAY_EUR * (k || 0); }
+  function lineAt(k) { return CONFIG.LEASE_EUR / payEur(k); } // the share that must last for opening on the k-th site to pay (eq. 1 at that pay)
+  // What opening on a street of score s is worth on average, in thousand euros, on the k-th site of the year
+  function evOpen(s, k) { return payEur(k) * pSuccess(s) - CONFIG.LEASE_EUR; }
   function siteProb(v) { var w = CONFIG.SITE_WEIGHTS, t = 0; for (var i = 1; i <= N; i++) t += w[i]; return w[v] / t; }
-  function contValue(k) { var V = 0; for (var j = 0; j < k; j++) { var s = 0; for (var v = 1; v <= N; v++) s += siteProb(v) * Math.max(evOpen(v), V); V = s; } return V; }
+  // The hunt as an optimal-stopping problem over the year's sites 0..n-1: valueFrom(j) is the value of standing before site j, opening at most one, none allowed.
+  function valueFrom(j) { var n = CONFIG.SITES_PER_YEAR, V = 0; for (var q = n - 1; q >= j; q--) { var x = 0; for (var v = 1; v <= N; v++) x += siteProb(v) * Math.max(evOpen(v, q), V); V = x; } return V; }
+  function contValue(k) { return valueFrom(CONFIG.SITES_PER_YEAR - k); } // value of the year with k sites still to come
   // The lowest street worth taking when k sites are still to come after this one
-  function bestThreshold(kAfter) { var V = contValue(kAfter); for (var v = 1; v <= N; v++) if (evOpen(v) > V && evOpen(v) > 0) return v; return N + 1; }
-  // Value of the rule "open on the first site of score t or more" over a year of n sites
-  function ruleValue(t, n) { var q = 0, m = 0; for (var v = t; v <= N; v++) { q += siteProb(v); m += siteProb(v) * evOpen(v); } return q ? (1 - Math.pow(1 - q, n)) * m / q : 0; }
+  function bestThreshold(kAfter) { var j = CONFIG.SITES_PER_YEAR - 1 - kAfter, V = valueFrom(j + 1); for (var v = 1; v <= N; v++) if (evOpen(v, j) > V && evOpen(v, j) > 0) return v; return N + 1; }
+  // Value over a year of the rule "open on the first site of score t or more"
+  function ruleValue(t, n) { var q = 0, tot = 0, stay = 1; for (var v = t; v <= N; v++) q += siteProb(v); for (var j = 0; j < n; j++) { for (var u = t; u <= N; u++) tot += stay * siteProb(u) * evOpen(u, j); stay *= 1 - q; } return tot; }
   function yearSites(seed, i) { var r = rng(seed * 7919 + i * 104729 + 3), out = []; for (var k = 0; k < CONFIG.SITES_PER_YEAR; k++) { var u = r(), c = 0, pick = N; for (var v = 1; v <= N; v++) { c += siteProb(v); if (u < c) { pick = v; break; } } out.push(pick); } return out; }
   function siteDice(seed, i, k) { var r = rng(seed * 7919 + i * 104729 + (k + 1) * 1009 + 17); return { chef: die(r), concept: die(r) }; }
   function newGame(seed) { return { seed: seed, years: [], savings: CONFIG.SAVINGS_EUR }; }
@@ -177,8 +183,8 @@
   function openSite(game) {
     var y = game.years[game.years.length - 1]; if (y.done) return y;
     var s = y.sites[y.at], d = siteDice(game.seed, y.i, y.at), ok = success(s, d.chef, d.concept);
-    game.savings -= CONFIG.LEASE_EUR; if (ok) game.savings += CONFIG.LEASE_EUR * CONFIG.PAYBACK;
-    y.opened = { street: s, chef: d.chef, concept: d.concept, sum: s + d.chef + d.concept, lasted: ok, siteNo: y.at + 1 };
+    var pay = payEur(y.at); game.savings -= CONFIG.LEASE_EUR; if (ok) game.savings += pay;
+    y.opened = { street: s, chef: d.chef, concept: d.concept, sum: s + d.chef + d.concept, lasted: ok, siteNo: y.at + 1, pay: pay };
     y.done = true; y.after = game.savings; return y;
   }
   // The verdict's facts. Words are the interface's, from these codes.
@@ -189,7 +195,7 @@
       return y.sites.some(function (s) { return s >= bt; }) ? 'careful' : 'none';
     });
     var mine = 0, opened = 0, lasted = 0;
-    ys.forEach(function (y) { if (y.opened) { mine += evOpen(y.opened.street); opened++; if (y.opened.lasted) lasted++; } });
+    ys.forEach(function (y) { if (y.opened) { mine += evOpen(y.opened.street, y.opened.siteNo - 1); opened++; if (y.opened.lasted) lasted++; } });
     var net = game.savings - CONFIG.SAVINGS_EUR;
     var naiveT = CONFIG.SOURCES.map(function (s) { return naiveThreshold(printed(guide(s, 'street'))); });
     return { codes: codes, bayesT: bt, naiveT: naiveT, net: net, opened: opened, lasted: lasted, expectedMine: mine,
@@ -218,7 +224,7 @@
 
   var M = { CONFIG: CONFIG, success: success, pSuccess: pSuccess, line: line, bayesThreshold: bayesThreshold, propensity: propensity,
     guide: guide, printed: printed, naiveThreshold: naiveThreshold, naivePlan: naivePlan, thresholdPlan: thresholdPlan, rng: rng,
-    siteProb: siteProb, evOpen: evOpen, contValue: contValue, bestThreshold: bestThreshold, ruleValue: ruleValue, yearSites: yearSites, siteDice: siteDice,
+    siteProb: siteProb, payEur: payEur, lineAt: lineAt, evOpen: evOpen, contValue: contValue, bestThreshold: bestThreshold, ruleValue: ruleValue, yearSites: yearSites, siteDice: siteDice,
     mirrorNext: mirrorNext, printGuide: printGuide, newGame: newGame, sourceOf: sourceOf, canOpen: canOpen, yearGuide: yearGuide, table: table, naiveLine: naiveLine, streetTable: streetTable, craftTable: craftTable, worldPath: worldPath, world: world, startYear: startYear, passSite: passSite, openSite: openSite, verdict: verdict, scenarioRates: scenarioRates, bestResponse: bestResponse,
     fixedPoints: fixedPoints, mixedIndifference: mixedIndifference };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.MECH = M;

@@ -16,7 +16,7 @@ function out(s) { log.push(s); console.log(s); }
   for (var i = 0; i < 9; i++) {
     var first = true;
     for (;;) {
-      var st = await page.evaluate(function () { var y = window.__game().year; return { s: y.sites[y.at], at: y.at, above: y.guide[y.sites[y.at]].above }; });
+      var st = await page.evaluate(function () { var y = window.__game().year; return { s: y.sites[y.at], at: y.at, above: y.guide[y.sites[y.at]].rate > window.MECH.lineAt(y.at) }; });
       out('\nY' + (i + 1) + ' SITE ' + (st.at + 1) + ': ' + await text('#s-year .body'));
       if (first) { if (i % 3 === 0 || i === 1) await shot('year' + (i + 1) + '-site'); first = false; }
       if (byGuide ? st.above : st.s >= plan[Math.floor(i / 3)]) { await page.click('#b-open'); await page.waitForSelector('#b-why:not(.hidden)', { timeout: 15000 }); break; }
