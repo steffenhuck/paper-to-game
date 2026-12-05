@@ -1,4 +1,4 @@
-// Three Guns, One Strongbox — the mechanism. The single source of truth: every rule that moves an outcome lives here.
+// Three Guns, Whiskey, and a Box of Gold: the mechanism. The single source of truth: every rule that moves an outcome lives here.
 // Castanheira, Huck, Leutgeb & Schotter (2023), How Trump triumphed: multi-candidate primaries with buffoons, EER 157:104506.
 // Runs unchanged in Node (require) and in the browser (inlined by build.py). No DOM.
 (function (root, factory) {
@@ -7,27 +7,31 @@
   'use strict';
 
   var CONFIG = {
-    POT: 600,                 // our choice: the strongbox; the paper's prize is 1, split equally among survivors (Section 4)
-    GLASS_STEP: 0.10,         // our choice: one glass of whisky = +10 points of implosion probability beta_Z (the paper's beta is a parameter; here the player sets it)
-    MAX_GLASSES: 8,           // our choice: beta_Z runs 0 .. 0.8, the range of Fig. 5
-    TIE_AGAINST_STRANGER: true, // our choice: at beta_Z exactly equal to the pros' yardstick the pros still shoot the stranger (the paper's buffoon condition is strict: pi_Z < beta_Z, Prop. 1)
-    // The five towns. pros[0] is the better shot (the paper's X), pros[1] the other (Y); the player is Z. proWhisky is beta_X = beta_Y.
-    // Precisions are the game's own, chosen from the numbers table (memo section 9); none is a paper treatment (Table 2 uses 0.5/0.3/0.6).
+    POT: 600,                 // our choice: the box of gold; the paper's prize is 1, split equally among survivors (Section 4)
+    GLASS_STEP: 0.10,         // our choice: one glass of whiskey = 10 points of a man's implosion probability beta (in the paper beta is a given parameter)
+    MAX_BETA: 0.95,           // our choice: nobody is certain to keel over
+    ORDERS: 5,                // our choice: the stranger can buy at most five orders in the saloon; an order is one glass for each of the men he names
+    ACCEPT_BASE: 0.40,        // our choice: a pro offered a glass takes it with probability ACCEPT_BASE + ACCEPT_STEP per glass he already has in him
+    ACCEPT_STEP: 0.10,
+    ACCEPT_MAX: 0.95,
+    // The five towns. pros[0] is the better shot (the paper's X), pros[1] the other (Y); the player is Z. Every man starts the evening with some glasses
+    // already in him: his implosion probability beta is GLASS_STEP per glass. Precisions are the game's own, chosen from the numbers table (memo);
+    // none is a paper treatment (Table 2 uses 0.5/0.3/0.6).
     TOWNS: [
-      { name: 'Dry Gulch',     you: 0.40, pros: [{ name: 'Hank',  hit: 0.70 }, { name: 'Doc',   hit: 0.60 }], proWhisky: 0,    blurb: 'Two pros, one stranger: you. Your hand is ordinary: you hit 40%.' },
-      { name: 'Deadeye Flats', you: 0.30, pros: [{ name: 'Ike',   hit: 0.90 }, { name: 'Cole',  hit: 0.85 }], proWhisky: 0,    blurb: 'The two best shots in the territory. Your hand is shaky today.' },   // Corollary 2: pros better than the buffoon's implosion rate
-      { name: 'Sleepy Creek',  you: 0.40, pros: [{ name: 'Pete',  hit: 0.20 }, { name: 'Lou',   hit: 0.15 }], proWhisky: 0,    blurb: 'The Sleepy Creek boys can’t hit a barn.' },                 // Corollary 2 fails: poor shots
-      { name: 'Fort Grace',    you: 0.75, pros: [{ name: 'Vance', hit: 0.60 }, { name: 'Boone', hit: 0.50 }], proWhisky: 0,    blurb: 'Your hand is steady today.' },                                    // Prop. 1: the threshold is your own precision
-      { name: 'Bottle Hill',   you: 0.40, pros: [{ name: 'Jesse', hit: 0.70 }, { name: 'Amos',  hit: 0.60 }], proWhisky: 0.30, blurb: 'The pros have been at the bottle too. Your hand is ordinary.' }                           // Section 4.4, condition (4): beta_X = beta_Y > 0
+      { name: 'Dry Gulch',         you: 0.40, youGlasses: 1, pros: [{ name: 'Hank',  hit: 0.70, glasses: 1 }, { name: 'Doc',   hit: 0.60, glasses: 1 }] },
+      { name: 'Rattlesnake Ridge', you: 0.50, youGlasses: 1, pros: [{ name: 'Hank',  hit: 0.70, glasses: 1 }, { name: 'Doc',   hit: 0.30, glasses: 6 }] },    // Prop. 1 with a pro as the buffoon
+      { name: 'Sleepy Creek',      you: 0.40, youGlasses: 1, pros: [{ name: 'Pete',  hit: 0.20, glasses: 1 }, { name: 'Lou',   hit: 0.15, glasses: 1 }] },    // Corollary 2 fails: poor shots
+      { name: 'Fort Grace',        you: 0.70, youGlasses: 1, pros: [{ name: 'Vance', hit: 0.60, glasses: 1 }, { name: 'Boone', hit: 0.15, glasses: 6 }] },    // a steady hand, and a pro buffoon
+      { name: 'Bottle Hill',       you: 0.40, youGlasses: 1, pros: [{ name: 'Jesse', hit: 0.70, glasses: 3 }, { name: 'Amos',  hit: 0.60, glasses: 3 }] }     // Section 4.4, generalised implosion probabilities
     ]
   };
 
   // ---- the truel (Section 4) -------------------------------------------------------------------------------------
-  // guns: [{hit, whisky}], targets: [index or -1]. Shots and implosions are independent; an imploding gun's shot still counts.
+  // guns: [{hit, beta}], targets: [index or -1]. Shots and implosions are independent; an imploding gun's shot still counts.
   function survivalProbs(guns, targets) {
     var s = [];
     for (var i = 0; i < guns.length; i++) {
-      var p = 1 - guns[i].whisky;
+      var p = 1 - guns[i].beta;
       for (var k = 0; k < guns.length; k++) if (k !== i && targets[k] === i) p *= (1 - guns[k].hit);
       s.push(p);
     }
@@ -68,66 +72,96 @@
   }
 
   // ---- the game's three guns: index 0 = better pro (X), 1 = other pro (Y), 2 = the stranger (Z) -------------------
+  // Every man has a hit chance and a chance of keeling over (beta), which is GLASS_STEP per glass in him. Any of the three can be the buffoon
+  // (hit chance below keel-over chance); the paper's results are about whichever man that is.
   var P = 2;
-  function guns(town, glasses) {
-    var w = Math.min(CONFIG.MAX_GLASSES, Math.max(0, glasses)) * CONFIG.GLASS_STEP;
+  function betaOf(glasses) { return Math.min(CONFIG.MAX_BETA, Math.round(glasses * CONFIG.GLASS_STEP * 100) / 100); }
+  function baseGlasses(town) { return [town.pros[0].glasses, town.pros[1].glasses, town.youGlasses]; }
+  // glasses in each man after the stranger's drinks: add = [glasses added to X, to Y, to the stranger]
+  function haveGlasses(town, add) { var b = baseGlasses(town), a = add || [0, 0, 0]; return [b[0] + a[0], b[1] + a[1], b[2] + a[2]]; }
+  function guns(town, add) {
+    var h = haveGlasses(town, add);
     return [
-      { hit: town.pros[0].hit, whisky: town.proWhisky },
-      { hit: town.pros[1].hit, whisky: town.proWhisky },
-      { hit: town.you, whisky: Math.round(w * 100) / 100 }
+      { hit: town.pros[0].hit, beta: betaOf(h[0]) },
+      { hit: town.pros[1].hit, beta: betaOf(h[1]) },
+      { hit: town.you, beta: betaOf(h[2]) }
     ];
   }
-  // The pros' yardstick: the most the other pro can be expected to go down without my bullet = his whisky, then the stranger's bullet if he is still up.
-  // Condition (4) with beta_X = beta_Y: the stranger is left alone iff pi_Z < (beta_Z - beta_X)/(1 - beta_X)  <=>  beta_X + (1 - beta_X) pi_Z < beta_Z.
-  function yardstick(town) { return town.proWhisky + (1 - town.proWhisky) * town.you; }
-  function ignored(town, glasses) {
-    var g = guns(town, glasses);
-    var y = yardstick(town), w = g[P].whisky;
-    return CONFIG.TIE_AGAINST_STRANGER ? w > y + 1e-9 : w >= y - 1e-9;
+  // All pure-strategy Nash equilibria of the truel (Section 4.2: eight profiles, each man picks one of the other two).
+  var OPTS = [[1, 2], [0, 2], [0, 1]];
+  function equilibria(g) {
+    var r = [];
+    for (var a = 0; a < 2; a++) for (var b = 0; b < 2; b++) for (var c = 0; c < 2; c++) {
+      var t = [OPTS[0][a], OPTS[1][b], OPTS[2][c]];
+      if (isEquilibrium(g, t)) r.push(t);
+    }
+    return r;
   }
-  // The pros' targets. Buffoon region: the unique equilibrium, the pros shoot each other (Prop. 1). Otherwise one of the two circular
-  // equilibria of Table 1; the game fixes Case 2 (X -> Z, Y -> X, Z -> Y). calibration.js checks it is an equilibrium everywhere it is used.
-  function prosTargets(town, glasses) {
-    return ignored(town, glasses) ? [1, 0] : [P, 0];
-  }
-  // The stranger's best aim, by Lemma 1, given the pros' targets (the rule the pros use, applied to your own bullet).
-  function bestAim(town, glasses) {
-    var g = guns(town, glasses), pt = prosTargets(town, glasses);
-    var t = [pt[0], pt[1], -1];
-    return bestResponse(g, t, P).target;
+  // Equilibrium selection, the game's own (the paper names the equilibria and picks none): the three men move at the same moment, so
+  // the pros play their part of some equilibrium. If the stranger's aim belongs to one or more of them, the pros play their part of one
+  // of those (a die chooses when there are several). If it belongs to none, the pros play their part of one of all the equilibria.
+  function settle(g, aim) {
+    var all = equilibria(g), fit = all.filter(function (t) { return t[P] === aim; });
+    return { all: all, options: fit.length ? fit : all, deviation: fit.length === 0 };
   }
   // Everything the reveal screen needs for one commitment. aim: 0 or 1 (which pro the stranger shoots).
-  function arrangement(town, glasses, aim) {
-    var g = guns(town, glasses), pt = prosTargets(town, glasses);
-    var t = [pt[0], pt[1], aim];
-    var s = survivalProbs(g, t);
-    // The pros' reckoning (eq. 3) is made in equilibrium: each pro expects the stranger to aim by the rule, whatever the stranger does.
-    var expectedAim = bestResponse(g, [pt[0], pt[1], -1], P).target;
-    var te = [pt[0], pt[1], expectedAim];
-    var lines = [];
-    for (var i = 0; i < 2; i++) lines.push(bestResponse(g, te, i));
-    var yourExits = bestResponse(g, t, P).exits;
+  function arrangement(town, add, aim) {
+    var g = guns(town, add), S = settle(g, aim), opts = [];
+    S.options.forEach(function (eq) {
+      var t = [eq[0], eq[1], aim];                       // what is actually fired
+      var s = survivalProbs(g, t), lines = [];
+      for (var i = 0; i < 2; i++) lines.push(bestResponse(g, eq, i)); // the pros' reckoning is made on the equilibrium they play
+      opts.push({ targets: t, eq: eq, survival: s, prosReckoning: lines, yourExits: bestResponse(g, t, P).exits,
+        walkAway: s[P], expectedGold: expectedShare(g, t, P) * CONFIG.POT, alone: t[0] !== P && t[1] !== P });
+    });
+    var n = opts.length, mean = function (f) { return opts.reduce(function (a, o) { return a + f(o) / n; }, 0); };
     return {
-      guns: g, targets: t, ignored: ignored(town, glasses), yardstick: yardstick(town), expectedAim: expectedAim,
-      survival: s, prosReckoning: lines, yourExits: yourExits,
-      walkAway: s[P], expectedGold: expectedShare(g, t, P) * CONFIG.POT,
-      proGold: [expectedShare(g, t, 0) * CONFIG.POT, expectedShare(g, t, 1) * CONFIG.POT],
-      favourite: s[P] > s[0] && s[P] > s[1],
-      equilibrium: isEquilibrium(g, t)
+      guns: g, options: opts, n: n, deviation: S.deviation, nEquilibria: S.all.length,
+      survival: [0, 1, 2].map(function (i) { return mean(function (o) { return o.survival[i]; }); }),
+      expectedGold: mean(function (o) { return o.expectedGold; }),
+      walkAway: mean(function (o) { return o.walkAway; }),
+      aloneShare: mean(function (o) { return o.alone ? 1 : 0; }), alone: mean(function (o) { return o.alone ? 1 : 0; }) > 0.5
     };
   }
-  // The whole map of one town: expected gold for each glass count at the best aim (the verdict's picture), and the best choice.
-  function townMap(town) {
-    var rows = [], best = { glasses: 0, aim: 0, gold: -1 };
-    for (var k = 0; k <= CONFIG.MAX_GLASSES; k++) {
-      var a0 = arrangement(town, k, 0), a1 = arrangement(town, k, 1);
-      var aim = a1.expectedGold > a0.expectedGold + 1e-9 ? 1 : 0;
-      var a = aim ? a1 : a0;
-      rows.push({ glasses: k, aim: aim, gold: a.expectedGold, walkAway: a.walkAway, ignored: a.ignored, goldByAim: [a0.expectedGold, a1.expectedGold] });
-      if (a.expectedGold > best.gold + 1e-9) best = { glasses: k, aim: aim, gold: a.expectedGold };
-    }
-    return { rows: rows, best: best };
+  function optionDetail(a, k) {  // one chosen option, in the shape the screens use
+    var o = a.options[k];
+    return { guns: a.guns, targets: o.targets, eq: o.eq, survival: o.survival, prosReckoning: o.prosReckoning, yourExits: o.yourExits,
+      expectedGold: o.expectedGold, walkAway: o.walkAway, alone: o.alone, favourite: o.survival[P] > o.survival[0] && o.survival[P] > o.survival[1],
+      deviation: a.deviation, n: a.n };
   }
+  // The whole map of one town: every evening the stranger could have had, as glasses added to each man (0 .. ORDERS each; with ORDERS orders and no
+  // refusals any such vector can be bought, since one order gives one glass to each man named). For each, the expected gold at the better aim.
+  var cache = {};
+  function landscape(town) {
+    if (cache[town.name]) return cache[town.name];
+    var N = CONFIG.ORDERS, rows = [], best = null;
+    for (var a = 0; a <= N; a++) for (var b = 0; b <= N; b++) for (var c = 0; c <= N; c++) {
+      var add = [a, b, c], a0 = arrangement(town, add, 0), a1 = arrangement(town, add, 1);
+      var aim = a1.expectedGold > a0.expectedGold + 1e-9 ? 1 : 0, ar = aim ? a1 : a0;
+      var row = { add: add, aim: aim, gold: ar.expectedGold, walkAway: ar.walkAway, alone: ar.alone, goldByAim: [a0.expectedGold, a1.expectedGold], drinks: a + b + c };
+      rows.push(row);
+      // the best evening; on a tie the one with fewer drinks
+      if (!best || row.gold > best.gold + 1e-9 || (Math.abs(row.gold - best.gold) <= 1e-9 && row.drinks < best.drinks)) best = row;
+    }
+    return (cache[town.name] = { rows: rows, best: best, sober: rows[0] });
+  }
+  function evening(town, add) { var N = CONFIG.ORDERS + 1; return landscape(town).rows[(add[0] * N + add[1]) * N + add[2]]; }
+
+  // ---- the saloon --------------------------------------------------------------------------------------------------
+  // The chance that a pro offered a glass takes it: the more he has in him, the likelier.
+  function acceptChance(glasses) { return Math.min(CONFIG.ACCEPT_MAX, CONFIG.ACCEPT_BASE + CONFIG.ACCEPT_STEP * glasses); }
+  // One order: a glass for each man named (men: indices, 0 and 1 the pros, 2 the stranger). The stranger always drinks his own. A round for the house
+  // (all three named) is taken by everybody; a glass for one or two pros is taken with acceptChance. have: glasses in each man before the order.
+  // Returns who drank; the dice are drawn only for pros who might refuse, in order of index.
+  function pour(have, men, rng) {
+    var house = men.length === 3, took = [];
+    men.slice().sort().forEach(function (m) {
+      var chance = (m === P || house) ? 1 : acceptChance(have[m]);
+      took.push({ man: m, chance: chance, took: chance >= 1 ? true : rng() < chance });
+    });
+    return { house: house, took: took };
+  }
+  function saloonRng(seed, townIndex) { return mulberry32((seed * 6007 + townIndex * 15485863 + 29) >>> 0); }
 
   // ---- dice ------------------------------------------------------------------------------------------------------
   function mulberry32(seed) {
@@ -141,12 +175,14 @@
     };
   }
   function townRng(seed, townIndex) { return mulberry32((seed * 7919 + townIndex * 104729 + 17) >>> 0); }
-  // One showdown: every gun fires at its target; then the whisky. Returns who hit, who fell, who stands, and the split.
-  function resolve(town, glasses, aim, rng) {
-    var a = arrangement(town, glasses, aim);
+  // One showdown. First the dice settle how the pros aim (only when more than one equilibrium fits), then every gun fires, then the whiskey.
+  function resolve(town, add, aim, rng) {
+    var arr = arrangement(town, add, aim);
+    var pick = arr.n > 1 ? Math.min(arr.n - 1, Math.floor(rng() * arr.n)) : 0;
+    var a = optionDetail(arr, pick);
     var hits = [], falls = [], standing = [];
     for (var i = 0; i < 3; i++) hits.push(rng() < a.guns[i].hit);
-    for (i = 0; i < 3; i++) falls.push(rng() < a.guns[i].whisky);
+    for (i = 0; i < 3; i++) falls.push(rng() < a.guns[i].beta);
     for (i = 0; i < 3; i++) {
       var shot = false;
       for (var k = 0; k < 3; k++) if (k !== i && a.targets[k] === i && hits[k]) shot = true;
@@ -154,26 +190,27 @@
     }
     var n = standing.filter(function (x) { return x; }).length;
     var share = n ? CONFIG.POT / n : 0;
-    return { arrangement: a, hits: hits, falls: falls, standing: standing, nStanding: n, share: share, yourGold: standing[P] ? share : 0 };
+    return { arrangement: a, pick: pick, hits: hits, falls: falls, standing: standing, nStanding: n, share: share, yourGold: standing[P] ? share : 0 };
   }
 
   // ---- the verdict's arithmetic ----------------------------------------------------------------------------------
-  // choices: [{glasses, aim}] per town. Returns worth of the choices on average vs the best, town by town.
+  // choices: [{add: [glasses added to X, Y, you], aim}] per town. Returns what the evenings are worth on average (over the dice) vs the best, town by town.
   function ledger(choices) {
     var rows = [], worth = 0, best = 0;
     for (var t = 0; t < CONFIG.TOWNS.length && t < choices.length; t++) {
-      var town = CONFIG.TOWNS[t], c = choices[t], a = arrangement(town, c.glasses, c.aim), m = townMap(town);
-      rows.push({ town: town.name, glasses: c.glasses, aim: c.aim, gold: a.expectedGold, ignored: a.ignored, walkAway: a.walkAway,
-        best: m.best, bestAimAtYourGlasses: m.rows[c.glasses].aim, goldAtYourGlassesBestAim: m.rows[c.glasses].gold, map: m.rows });
-      worth += a.expectedGold; best += m.best.gold;
+      var town = CONFIG.TOWNS[t], c = choices[t], a = arrangement(town, c.add, c.aim), L = landscape(town), here = evening(town, c.add);
+      rows.push({ town: town.name, add: c.add, aim: c.aim, gold: a.expectedGold, alone: a.alone, walkAway: a.walkAway, guns: a.guns,
+        best: L.best, sober: L.sober, bestAimHere: here.aim, goldByAimHere: here.goldByAim, goldHereBestAim: here.gold });
+      worth += a.expectedGold; best += L.best.gold;
     }
-    return { rows: rows, worth: worth, best: best };
+    return { rows: rows, best: best, worth: worth };
   }
 
   return {
     CONFIG: CONFIG, P: P,
     survivalProbs: survivalProbs, counterfactualExit: counterfactualExit, bestResponse: bestResponse, isEquilibrium: isEquilibrium,
-    expectedShare: expectedShare, guns: guns, yardstick: yardstick, ignored: ignored, prosTargets: prosTargets, bestAim: bestAim,
-    arrangement: arrangement, townMap: townMap, mulberry32: mulberry32, townRng: townRng, resolve: resolve, ledger: ledger
+    expectedShare: expectedShare, guns: guns, betaOf: betaOf, baseGlasses: baseGlasses, haveGlasses: haveGlasses, equilibria: equilibria, settle: settle,
+    arrangement: arrangement, optionDetail: optionDetail, landscape: landscape, evening: evening, acceptChance: acceptChance, pour: pour,
+    mulberry32: mulberry32, townRng: townRng, saloonRng: saloonRng, resolve: resolve, ledger: ledger
   };
 }));

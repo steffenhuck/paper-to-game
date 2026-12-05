@@ -130,3 +130,11 @@ Mixed-strategy equilibria (Section 4.4); the two-period dynamics; N players (Pro
 - Bottle Hill's yardstick line gained its sum (30% + 28% = 58%).
 - Two scripted sessions (`session-test.js`, `session-log.txt` and `session-log-alt.txt`): no console errors, no horizontal scroll, help opened mid-play, the reckoning reached, a replay started.
 - Cold read 1 led to ten screen changes (glasses, the world rule above the posters, the rule in one word, the reveal as two questions, bar heading, wording of the odds and the verdict); cold read 2, on the changed game, found the decision and stated the finding in one sentence, and led to five small wording and ordering changes (the result panel opens at once on FIRE). Both reports and the change lists are in `cold-read.txt`; what stays open is in the author-note.
+
+## 10. Revision 3 (buffoon from any seat, equilibrium selection)
+
+The design in section 9 is superseded. Towns: Dry Gulch, Rattlesnake Ridge, Sleepy Creek, Fort Grace, Bottle Hill (hit/whisky per man in mechanism.js CONFIG). The player is always the stranger; there are no two-fool towns. Selection rule: pros play an equilibrium fitting the player's aim, die over several, any equilibrium if none fits. Current numbers: numbers-result.txt (best possible $932 over five towns, always sober $762). See author-note.md for the Table 1 Case 2 caveat.
+
+## 11. Revision 4: the saloon (supersedes the controls in sections 9 and 10)
+
+Title now *Three Guns, Whiskey, and a Box of Gold*. Each town opens in a saloon; every man arrives with glasses in him (1 glass = beta 10%). The stranger has five orders: a glass for each man named, a round for the house taken by all, his own always drunk, a pro's glass taken with 40% + 10 points per glass he has (max 95%). Then the street, the pros' equilibrium choice (aim-fitting, dice when several), the dice, the split. Best evening = best of the 216 glass vectors (0..5 each) at the better aim, every drink assumed taken. Results in `numbers-result.txt`; rules and checks in `mechanism.js` and `calibration.js`.
