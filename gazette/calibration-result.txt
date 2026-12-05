@@ -1,0 +1,49 @@
+== payoff function (paper, Results: 10 + 120 x_i/(x_i+x_j) - 10 x_i) ==
+ok   both at 6 (max competition) -> 10 points = 0.5 cents: 10.000  [9.999, 10.001]
+ok   both at 0.1 (max cooperation) -> 69 points = 3.45 cents: 69.000  [68.999, 69.001]
+ok   both at 3 (Nash) -> 40 points = 2 cents: 40.000  [39.999, 40.001]
+ok   best reply to 3 is 3 (Nash fixed point): 3.000  [2.999, 3.001]
+ok   best reply never above 3 (max over rival actions): 3.000  [0, 3.001]
+ok   higher action always earns more than the rival (imitate-the-best pushes up): pay(4,2)-pay(2,4): 20.000  [0.001, 999]
+
+== the two arms, 600 periods, phases 1-25 / 26-300 / 301-600 ==
+NoInfo phase means 3.96 / 1.89 / 1.27   paper 3.65 / 2.22 / 1.23
+Info   phase means 3.13 / 2.80 / 2.63   paper 3.37 / 2.93 / 2.62
+ok   NoInfo naive phase mean (paper 3.65): 3.957  [3.25, 4.05]
+ok   NoInfo learning phase mean (paper 2.22): 1.893  [1.82, 2.62]
+ok   NoInfo long-run phase mean (paper 1.23): 1.266  [0.83, 1.63]
+ok   Info naive phase mean (paper 3.37): 3.134  [2.97, 3.77]
+ok   Info learning phase mean (paper 2.93): 2.801  [2.53, 3.33]
+ok   Info long-run phase mean (paper 2.62): 2.633  [2.22, 3.02]
+ok   Info below NoInfo in the naive phase (paper: Info converges on Nash, NoInfo above it): 0.823  [0.05, 2]
+earnings per subject, euro (points/2000): NoInfo total 16.00 (paper 15.66), Info total 12.81 (paper 12.63); long-run phase NoInfo 8.60 (paper median 9.56), Info 6.55 (paper median 6.01)
+ok   ratio of total earnings NoInfo/Info (paper 15.66/12.63 = 1.24): 1.250  [1.1, 1.4]
+ok   ratio of long-run earnings NoInfo/Info (paper 9.56/6.01 = 1.59): 1.313  [1.25, 1.95]
+ok   Info total earnings, euro (paper 12.63): 12.807  [11.4, 13.9]
+ok   NoInfo total earnings, euro (paper 15.66): 16.003  [14.1, 17.2]
+spread at the end: NoInfo pairs below 1: 44%, above 2: 10%; Info pairs below 1: 8%, above 2: 81%  (paper: s.d. 1.45 and 1.80, so both spread)
+ok   NoInfo: some pairs still above 2 at the end (paper s.d. 1.45): 0.097  [0.05, 0.5]
+ok   Info: some pairs below 1 at the end (paper s.d. 1.80, mean 2.62): 0.077  [0.05, 0.45]
+
+== the game's own stretches (invented; checked for sense only; Sandy Point with its floor on starting habits) ==
+summer coins (both carts): never 63103, always 51538, rescue after the first 25 days 50553, chart for the first 25 days then off 61182, chart in the last stretch only 55206
+ok   never beats always (the paper's result): 1.224  [1.1, 1.5]
+ok   rescue after a crash ends near the middle (lock-in): end x: 2.613  [2.4, 3.3]
+ok   chart then off: the early chart costs the summer something (between always and never): coins: 0.834  [0.15, 0.9]
+ok   chart then off: the carts stay louder at the end than carts that never had it: end x difference: 0.091  [0.05, 2]
+ok   chart in the last stretch pulls the carts back up: end x above never's: 1.363  [0.6, 3]
+weekend coins: no chart 1800, chart 2326
+ok   the weekend: chart beats no chart (the paper's short run): 1.292  [1.1, 2.5]
+cove coins: no chart 34823 (end x 1.22), chart 26516 (end x 2.56)
+ok   the cove: the chart unravels established cooperation (end x near the middle): 2.555  [2.2, 3.2]
+ok   the cove: without the chart the carts stay quiet (end x): 1.223  [0.1, 1.3]
+ok   the cove: no chart beats chart: 1.313  [1.1, 2]
+
+== seeds: the shape of the draw over 500 seeds (one pair each, NoInfo) ==
+(the arms above start carts by the paper's rule; the game's first beach applies the floor, so every seed opens as the naive phase did)
+first 25 days: carts got louder than they started on 97% of seeds, and ended the stretch poorer than they began on 81%; a spell with both under 25 coins a day in the first 60 days on 77%; last quarter above 50 coins a day each on 93%
+ok   most seeds end the first 25 days poorer than they began: 0.814  [0.7, 1]
+ok   nearly every seed shows the carts getting louder first: 0.974  [0.9, 1]
+ok   most seeds end rich: 0.928  [0.5, 1]
+
+ALL CHECKS PASSED

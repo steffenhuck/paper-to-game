@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Clever Chart</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:'Alfa';src:url(data:font/woff2;base64,/*__F_ALFA__*/) format('woff2');font-display:block}
+@font-face{font-family:'Nunito';font-weight:300 900;src:url(data:font/woff2;base64,/*__F_NUNITO__*/) format('woff2');font-display:block}
+@font-face{font-family:'Nunito';font-weight:400;font-style:italic;src:url(data:font/woff2;base64,/*__F_NUNITO_I__*/) format('woff2');font-display:block}
+:root{--sand:#F6E3B4;--sea:#2BA3C9;--deep:#176F8C;--pink:#F26B8A;--mint:#4FBF9F;--mintlight:#9FE3CC;--red:#E2402F;--ink:#1E1A2B;--cream:#FFF6E5;--paper:#FBF3DF;--muted:#6B6475;--rule:#D9C9A5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--sea);background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:16px;line-height:1.35;min-height:100vh}
+#app{max-width:400px;margin:0 auto;padding:8px 8px 20px}
+.screen{display:none}.screen.on{display:block}
+.panel{background:var(--cream);border-radius:0 0 10px 10px;padding:12px 12px 14px;margin:0 0 12px;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.awning{height:16px;background:repeating-linear-gradient(90deg,var(--red) 0 16px,#fff 16px 32px);border-radius:8px 8px 0 0;position:relative;margin-top:10px}
+.awning:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 8px -2px,transparent 7px,var(--red) 8px) 0 0/16px 8px repeat-x;z-index:1}
+.awning.blue{background:repeating-linear-gradient(90deg,var(--deep) 0 16px,#fff 16px 32px)}.awning.blue:after{background:radial-gradient(circle at 8px -2px,transparent 7px,var(--deep) 8px) 0 0/16px 8px repeat-x}
+.panel{padding-top:18px}
+h1{font-family:'Alfa',serif;font-weight:400;font-size:40px;line-height:1;margin:6px 0 8px;color:var(--red);text-shadow:3px 3px 0 var(--sand)}
+h2{font-family:'Alfa',serif;font-weight:400;font-size:22px;line-height:1.1;margin:0 0 8px;color:var(--ink)}
+h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:14px 0 4px;color:var(--deep)}
+p{margin:0 0 10px}
+.aim{font-weight:800;font-size:18px;line-height:1.3;border-left:6px solid var(--red);padding:6px 10px;background:#fff;margin:10px 0}
+.acts{font-size:17px;margin:0 0 6px}
+.btn{display:block;width:100%;font-family:'Alfa',serif;font-size:19px;line-height:1.1;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:8px;padding:12px 12px 12px;margin:10px 0 0;cursor:pointer;position:relative;text-align:center;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.quiet{font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;background:var(--cream);box-shadow:0 3px 0 var(--ink);padding:9px}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:10px}.row .btn{margin-top:10px}
+.topline{font-family:'Alfa',serif;font-size:19px;line-height:1.15;color:#fff;text-shadow:2px 2px 0 var(--deep);margin:4px 2px 8px}
+.topline small{display:block;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;text-shadow:none;color:var(--cream);margin-top:2px}
+.help{position:absolute;right:10px;top:-2px;z-index:2;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--ink);font-family:'Alfa',serif;font-size:19px;color:var(--ink);cursor:pointer;line-height:1}
+svg{display:block}
+#beach{width:100%;height:auto;background:#CDEFFA;border-radius:8px;border:3px solid var(--ink)}
+.strips{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.strip{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:2px 4px 0}
+.strip .lab{font-size:13px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;padding:0 2px}
+.strip svg{width:100%;height:auto}
+.gaz{background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:8px 10px 10px;font-family:Georgia,'Times New Roman',serif;color:#2A2420;margin-top:8px;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px)}
+.gaz .mast{font-family:'Alfa',serif;font-size:19px;text-align:center;letter-spacing:.5px;border-bottom:3px double #2A2420;padding-bottom:4px;margin-bottom:4px;line-height:1.1}
+.gaz .date{font-size:12px;text-align:center;border-bottom:1px solid #2A2420;padding-bottom:3px;margin-bottom:6px;font-style:italic}
+.gaz table{width:100%;border-collapse:collapse;font-size:15px}
+.gaz td{padding:2px 0;border-bottom:1px dotted #998}
+.gaz td.n{font-family:'Alfa',serif;font-size:18px;text-align:right;white-space:nowrap}
+.gaz .q{font-size:15px;margin:8px 0 4px;font-weight:bold;font-family:'Nunito',sans-serif}
+.gaz .chart{margin-top:6px}
+.gaz .chart svg{width:100%;height:auto}
+.gaz .cap{font-size:13.5px;line-height:1.3;margin:4px 0 0;color:#2A2420}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;border:1.5px solid var(--ink)}
+.pinkt{color:#C9344F;font-weight:800}.mintt{color:#1F8A6A;font-weight:800}
+.toggle{display:flex;gap:8px;margin-top:6px}
+.toggle .btn{font-size:16px;padding:10px 6px;margin-top:0;flex:1}
+.toggle .btn.sel{background:var(--red);color:#fff}
+.result{margin-top:8px}
+.result table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}
+.result td,.result th{padding:3px 4px;border-bottom:1px solid var(--rule);text-align:left}
+.result td.n{font-family:'Alfa',serif;font-size:18px;text-align:center;white-space:nowrap}
+.result th{font-weight:800;font-size:13px;color:var(--muted)}
+.bubble{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:7px 10px;margin:6px 0;font-style:italic;position:relative;font-size:15px}
+.bubble b{font-style:normal}
+.sum{font-family:'Alfa',serif;font-size:15px;line-height:1.5;background:#fff;border:2px dashed var(--ink);border-radius:6px;padding:6px 8px;margin:8px 0}
+.verdict{font-family:'Alfa',serif;font-size:24px;line-height:1.15;color:var(--red);margin:4px 0 12px}
+.beachv{border-top:3px solid var(--ink);padding-top:8px;margin-top:10px}
+.beachv h3{margin-top:0}
+.paper{background:#fff;border:3px solid var(--deep);border-radius:8px;padding:10px 12px;margin:12px 0}
+.paper h3{color:var(--deep);margin-top:0}
+.small{font-size:13.5px;color:var(--muted)}
+.sig{text-align:center;margin:14px 0 0;font-style:italic;font-size:14px}.sig a{color:var(--cream);text-decoration:none;opacity:.9}
+.about p,.about li{font-size:15px}.about ul{padding-left:18px}.about a{color:var(--deep)}.about code{font-size:13px}
+.seedline{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.legend{font-size:13.5px;margin:6px 0 0;color:var(--muted)}
+.ghost{color:#777}
+ol.howto{padding-left:20px;margin:0}ol.howto li{margin-bottom:6px}
+.own{font-size:14px;font-style:italic;color:var(--ink);margin-top:6px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section class="screen on" id="s-start">
+  <div class="awning"></div>
+  <div class="panel">
+    <h1>The Clever Chart</h1>
+    <p class="acts">Two ice-cream carts share one beach, and shout for customers. Every evening they read a little newspaper, the Gazette. <b>You write it.</b></p>
+    <p class="acts">Read what the carts read. Choose whether the Gazette prints <b>the chart</b>: a picture that tells each cart what it would have kept at every loudness. Watch the beach. Three beaches, one summer each.</p>
+    <p class="aim">Help two ice-cream carts keep as many coins as they can, by choosing what their evening paper tells them.</p>
+    <button class="btn red" id="b-start">Start the summer</button>
+    <div class="row"><button class="btn quiet" id="b-help-start">How to play</button><button class="btn quiet" id="b-about-start">About</button></div>
+    <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+  </div>
+</section>
+
+<section class="screen" id="s-intro">
+  <div class="topline" id="intro-top"></div>
+  <div class="awning blue"></div>
+  <div class="panel">
+    <div id="intro-beach"></div>
+    <div id="intro-text"></div>
+    <button class="btn red" id="b-intro-go">Open the Gazette</button>
+  </div>
+</section>
+
+<section class="screen" id="s-play">
+  <div class="topline" id="play-top"></div>
+  <div class="awning"></div>
+  <div class="panel">
+    <button class="help" id="b-help-play" aria-label="How to play">?</button>
+    <div id="beach-holder"></div>
+    <div id="gaz" class="gaz"></div>
+    <button class="btn red" id="b-run"></button>
+    <div class="strips">
+      <div class="strip"><div class="lab"><span>loudness, 0 to 10 <span class="swatch" style="background:var(--pink)"></span> pink <span class="swatch" style="background:var(--mint)"></span> mint</span><span id="lab-days"></span></div><svg id="strip-x" viewBox="0 0 360 60"></svg></div>
+      <div class="strip"><div class="lab"><span>coins kept a day, 0 to 80, averaged over a week</span><span></span></div><svg id="strip-p" viewBox="0 0 360 60"></svg></div>
+    </div>
+    <div id="result" class="result"></div>
+    <button class="btn quiet" id="b-skip">Skip ahead</button>
+    <button class="btn red" id="b-next"></button>
+  </div>
+</section>
+
+<section class="screen" id="s-end">
+  <div class="topline">The summer is over</div>
+  <div class="awning"></div>
+  <div class="panel">
+    <div id="end-body"></div>
+    <button class="btn red" id="b-again">Play again</button>
+    <div class="row"><button class="btn quiet" id="b-help-end">How to play</button><button class="btn quiet" id="b-about-end">About</button></div>
+    <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+  </div>
+</section>
+
+<section class="screen" id="s-help">
+  <div class="awning blue"></div>
+  <div class="panel">
+    <h2>How to play</h2>
+    <p class="aim">Help two ice-cream carts keep as many coins as they can, by choosing what their evening paper tells them.</p>
+    <ol class="howto">
+      <li><b>The beach.</b> It buys 120 ice creams a day, whatever happens. The louder cart sells more of them: a cart at loudness 8 against a cart at 4 sells two thirds. Both at the same loudness: half each.</li>
+      <li><b>Loudness costs.</b> Each cart has a dial from 0 to 10. Every notch costs 6 coins a day in shouters and batteries; even 0 is a whisper that costs a coin. Each cart also gets 10 coins a day from its regulars, whatever happens. So: coins kept = sales + 10 − 6 × loudness.</li>
+      <li><b>The Gazette.</b> Every evening both carts read it, and nothing else. It always prints both carts' loudness and coins. You decide whether it also prints <b>the chart</b>: for each cart, what it would have kept yesterday at every loudness, given the other cart's loudness, with the best spot marked.</li>
+      <li><b>Deciding.</b> Tap <i>Print the chart</i> or <i>No chart</i> to see what the Gazette will look like, then tap <i>Run</i>. The carts read it every evening of those days and turn their dials however they turn them. You cannot change it until those days are over.</li>
+      <li><b>Watching.</b> The dials, the bathers and the coin jars move day by day; the two strips draw loudness and coins over the days. At the end the game says what happened and the carts say what they were doing.</li>
+      <li><b>Three beaches.</b> Sandy Point: 600 days, you decide on day 1, 26, 151 and 301. Pebble Bay, the Regatta month: 30 days, one decision. Quiet Cove: 300 days with two old carts that already share the beach, one decision.</li>
+      <li><b>The verdict</b> says what became of each beach, what the other Gazette would have brought, and what the scientific study the game is built from found.</li>
+    </ol>
+    <button class="btn red" id="b-help-back">Back</button>
+  </div>
+</section>
+
+<section class="screen" id="s-about">
+  <div class="awning blue"></div>
+  <div class="panel about">
+    /*__ABOUT__*/
+    <button class="btn red" id="b-about-back">Back</button>
+  </div>
+</section>
+
+</div>
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function () {
+var C = MECH.CONFIG, $ = function (id) { return document.getElementById(id); };
+var params = new URLSearchParams(location.search), seed = parseInt(params.get('seed'), 10) || ((Date.now() % 90000) + 1000);
+var NAMES = ['Pink', 'Mint'], COL = ['#F26B8A', '#4FBF9F'];
+var ACTS = [
+  { key: 'sandy', name: 'Sandy Point', sub: 'the long summer', days: C.TIDES_SUMMER, stretches: C.STRETCHES.slice(),
+    intro: '<p><b>Sandy Point buys 120 ice creams a day, whatever happens.</b> The louder cart sells more of them. Both equally loud: 60 each.</p><p>Each cart has a <b>loudness dial, 0 to 10</b>. Every notch costs 6 coins a day in shouters and batteries. Each cart also gets 10 coins a day from its regulars, whatever happens. Even at 0 the dial is a whisper that costs a coin. The dials start wherever last year\'s carts left them; the coin boxes stay empty until a day has been sold.</p><p><b>Every evening both carts read the Gazette, and nothing else.</b> You write it. Four times this summer you decide what it prints: on day 1, day 26, day 151 and day 301.</p>' },
+  { key: 'pebble', name: 'Pebble Bay', sub: 'the Regatta month', days: C.TIDES_WEEKEND, stretches: [C.TIDES_WEEKEND],
+    intro: '<p><b>Pebble Bay, the Regatta month: 30 days.</b> Same beach rules: 120 ice creams a day, the louder cart sells more, every notch costs 6 coins, 10 from the regulars.</p><p>Two fresh carts, dials wherever last month\'s carts left them. <b>One Gazette for the whole month.</b></p><p class="own">This beach is the game\'s own invention: the scientific study the game is built from (see About) ran no 30-day stretch.</p>' },
+  { key: 'cove', name: 'Quiet Cove', sub: 'next summer', days: C.TIDES_COVE, stretches: [C.TIDES_COVE],
+    intro: '<p><b>Quiet Cove, 300 days.</b> Same beach rules. Two old carts that have shared this beach for years: dials near 2, each keeping close to 60 coins a day.</p><p><b>One Gazette for the whole summer.</b></p><p class="own">This beach is the game\'s own invention: the scientific study the game is built from (see About) never started from carts that already shared.</p>' }
+];
+var G, RUN = null, raf = null;
+function newGame() { G = { rng: MECH.makeRng(seed), act: 0, k: 0, pair: null, logs: [], choices: [], choice: null, cur: 's-start' }; }
+function show(id) { document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); }); if (id !== 's-help' && id !== 's-about') G.cur = id; window.scrollTo(0, 0); }
+function dial(x) { return Math.round(MECH.dialOf(x)); }
+function r0(v) { return Math.round(v); }
+function act() { return ACTS[G.act]; }
+function actLog() { return [].concat.apply([], G.logs[G.act] || []); }
+function dayOfAct() { return actLog().length; }
+function stretchStart() { var s = 1; for (var i = 0; i < G.k; i++) s += act().stretches[i]; return s; }
+
+// ---------- the beach picture ----------
+function beachSvg(id) {
+  var s = '<svg id="' + id + '" viewBox="0 0 360 252" xmlns="http://www.w3.org/2000/svg">';
+  s += '<rect x="0" y="0" width="360" height="42" fill="#CDEFFA"/><circle cx="318" cy="16" r="12" fill="#FFD43B" stroke="#1E1A2B" stroke-width="2"/>';
+  s += '<rect x="0" y="38" width="360" height="40" fill="#2BA3C9"/><path d="M0 42 Q 15 34 30 42 T 60 42 T 90 42 T 120 42 T 150 42 T 180 42 T 210 42 T 240 42 T 270 42 T 300 42 T 330 42 T 360 42" fill="none" stroke="#fff" stroke-width="3"/>';
+  s += '<rect x="0" y="76" width="360" height="176" fill="#F6E3B4"/>';
+  for (var i = 0; i < 2; i++) {
+    var cx = i === 0 ? 48 : 312, col = COL[i], dirn = i === 0 ? 1 : -1;
+    s += '<path d="M' + (cx - 30) + ' 60 Q ' + cx + ' 38 ' + (cx + 30) + ' 60 Z" fill="' + col + '" stroke="#1E1A2B" stroke-width="2"/>';
+    s += '<rect x="' + (cx - 1.5) + '" y="58" width="3" height="20" fill="#1E1A2B"/>';
+    s += '<rect x="' + (cx - 24) + '" y="76" width="48" height="30" rx="4" fill="#fff" stroke="#1E1A2B" stroke-width="2.5"/>';
+    s += '<rect x="' + (cx - 24) + '" y="76" width="48" height="10" rx="3" fill="' + col + '" stroke="#1E1A2B" stroke-width="2.5"/>';
+    s += '<circle cx="' + (cx - 13) + '" cy="110" r="6" fill="#1E1A2B"/><circle cx="' + (cx + 13) + '" cy="110" r="6" fill="#1E1A2B"/>';
+    var mx = cx + dirn * 24;
+    s += '<path d="M' + mx + ' 86 L' + (mx + dirn * 14) + ' 79 L' + (mx + dirn * 14) + ' 101 L' + mx + ' 94 Z" fill="#1E1A2B"/>';
+    for (var a = 1; a <= 4; a++) { var rr = 8 + a * 8, ox = mx + dirn * 16; s += '<path id="' + id + '-arc' + i + a + '" d="M' + (ox + dirn * rr * 0.5) + ' ' + (90 - rr * 0.87) + ' A ' + rr + ' ' + rr + ' 0 0 ' + (i === 0 ? 1 : 0) + ' ' + (ox + dirn * rr * 0.5) + ' ' + (90 + rr * 0.87) + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round" opacity="0"/>'; }
+    var dx = cx, dy = 222;
+    s += '<text x="' + dx + '" y="174" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#1E1A2B">' + NAMES[i].toLowerCase() + '</text><text x="' + dx + '" y="187" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#1E1A2B">loudness</text>';
+    s += '<path d="M' + (dx - 28) + ' ' + dy + ' A 28 28 0 0 1 ' + (dx + 28) + ' ' + dy + '" fill="none" stroke="#1E1A2B" stroke-width="4"/>';
+    s += '<text x="' + (dx - 34) + '" y="' + (dy + 10) + '" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#6B6475">0</text><text x="' + (dx + 26) + '" y="' + (dy + 10) + '" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#6B6475">10</text>';
+    s += '<line id="' + id + '-needle' + i + '" x1="' + dx + '" y1="' + dy + '" x2="' + (dx - 24) + '" y2="' + dy + '" stroke="#E2402F" stroke-width="4" stroke-linecap="round"/>';
+    s += '<circle cx="' + dx + '" cy="' + dy + '" r="4" fill="#1E1A2B"/>';
+    s += '<text id="' + id + '-dialn' + i + '" x="' + dx + '" y="' + (dy + 26) + '" text-anchor="middle" font-family="Alfa,serif" font-size="20" fill="#1E1A2B">5</text>';
+    var jx = i === 0 ? 122 : 238, jy = 192;
+    s += '<text x="' + jx + '" y="174" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#1E1A2B">coins kept</text><text x="' + jx + '" y="187" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#1E1A2B">today</text>';
+    s += '<rect x="' + (jx - 20) + '" y="' + jy + '" width="40" height="52" rx="6" fill="#fff" stroke="#1E1A2B" stroke-width="2.5"/>';
+    s += '<rect id="' + id + '-jar' + i + '" x="' + (jx - 18) + '" y="' + (jy + 50) + '" width="36" height="0" rx="4" fill="' + col + '"/>';
+    s += '<text id="' + id + '-jarn' + i + '" x="' + jx + '" y="' + (jy + 34) + '" text-anchor="middle" font-family="Alfa,serif" font-size="22" fill="#1E1A2B" stroke="#fff" stroke-width="3" paint-order="stroke">40</text>';
+  }
+  for (var b = 0; b < 12; b++) s += '<g id="' + id + '-b' + b + '" transform="translate(' + (105 + b * 14) + ',124)"><ellipse cx="0" cy="8" rx="9" ry="3" fill="#E2402F" opacity=".8"/><circle cx="0" cy="0" r="7" fill="' + ['#8D5524', '#C68642', '#E0AC69', '#F1C27D', '#FFDBAC'][b % 5] + '" stroke="#1E1A2B" stroke-width="1.5"/></g>';
+  s += '<text x="180" y="147" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#1E1A2B">the beach buys 120 ice creams a day, whatever happens</text>';
+  s += '<text x="180" y="160" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#1E1A2B">each bather buys 10, from the cart that called loudest</text>';
+  s += '</svg>';
+  return s;
+}
+var bath = []; // current bather x positions (animated)
+function drawBeach(id, x, pay, instant) {
+  for (var i = 0; i < 2; i++) {
+    var d = MECH.dialOf(x[i]), ang = Math.PI * (1 - d / 10), cx = i === 0 ? 48 : 312, dy = 222;
+    var nd = $(id + '-needle' + i); nd.setAttribute('x2', cx + 24 * Math.cos(ang)); nd.setAttribute('y2', dy - 24 * Math.sin(ang));
+    $(id + '-dialn' + i).textContent = Math.round(d);
+    for (var a = 1; a <= 4; a++) $(id + '-arc' + i + a).setAttribute('opacity', d >= a * 2.5 - 1.2 ? Math.min(1, 0.35 + d / 10) : 0);
+    var kept = pay ? pay[i] : null, jar = $(id + '-jar' + i);
+    var h = kept == null ? 0 : Math.max(0, Math.min(50, 50 * kept / 80)); jar.setAttribute('height', h); jar.setAttribute('y', 192 + 50 - h);
+    $(id + '-jarn' + i).textContent = kept == null ? '–' : Math.round(kept);
+  }
+  var share = x[0] / (x[0] + x[1]), nPink = Math.round(12 * share);
+  for (var b = 0; b < 12; b++) {
+    var target = b < nPink ? 96 + b * 13 : 264 - (11 - b) * 13;
+    if (instant || bath[b] == null) bath[b] = target; else bath[b] += (target - bath[b]) * 0.25;
+    $(id + '-b' + b).setAttribute('transform', 'translate(' + bath[b].toFixed(1) + ',124)');
+  }
+}
+
+// ---------- the strips ----------
+var SMOOTH = 7; // the strips show a trailing 7-day average (the paper's figure bins periods too); the jars show the day itself
+function stripPath(log, days, which, i) {
+  var d = '', n = log.length;
+  for (var t = 0; t < n; t++) {
+    var sum = 0, cnt = 0; for (var u = Math.max(0, t - SMOOTH + 1); u <= t; u++) { sum += which === 'x' ? MECH.dialOf(log[u].x[i]) / 10 : Math.min(80, log[u].pay[i]) / 80; cnt++; }
+    var px = 8 + 344 * (days === 1 ? 0 : t / (days - 1)), v = sum / cnt, py = 56 - 50 * v;
+    d += (t === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1);
+  }
+  return d;
+}
+function drawStrips(log, days, stretches, ghost, prefix) {
+  ['x', 'p'].forEach(function (which) {
+    var svg = $((prefix || '') + 'strip-' + which), s = '', acc = 0;
+    s += '<line x1="8" y1="56" x2="352" y2="56" stroke="#1E1A2B" stroke-width="1.5"/>';
+    for (var k = 0; k < stretches.length - 1; k++) { acc += stretches[k]; var px = 8 + 344 * acc / (days - 1); s += '<line x1="' + px + '" y1="4" x2="' + px + '" y2="56" stroke="#999" stroke-dasharray="3 3"/><text x="' + (px + 2) + '" y="12" font-size="9" fill="#777" font-family="Nunito,sans-serif" font-weight="800">day ' + (acc + 1) + '</text>'; }
+    if (ghost) s += '<path d="' + stripPath(ghost, days, which, 0) + '" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="4 3"/>';
+    if (log.length) for (var i = 0; i < 2; i++) s += '<path d="' + stripPath(log, days, which, i) + '" fill="none" stroke="' + COL[i] + '" stroke-width="2.5" stroke-linejoin="round"/>';
+    svg.innerHTML = s;
+  });
+}
+
+// ---------- the Gazette ----------
+function chartSvg(p, info) {
+  var s = '<svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">';
+  for (var i = 0; i < 2; i++) {
+    var ox = i * 175, j = 1 - i, xj = p.x[j], best = MECH.br(xj);
+    s += '<rect x="' + (ox + 4) + '" y="4" width="160" height="112" fill="#fff" stroke="#2A2420"/>';
+    s += '<text x="' + (ox + 84) + '" y="17" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="' + (i === 0 ? '#C9344F' : '#1F8A6A') + '">' + NAMES[i] + ', if ' + NAMES[j] + ' stays at ' + dial(xj) + '</text>';
+    var d = '';
+    for (var k = 0; k <= 40; k++) { var dl = k / 4, xx = MECH.xOfDial(dl), v = MECH.pay(xx, xj), px = ox + 34 + 116 * dl / 10, py = 98 - 70 * Math.min(1, Math.max(0, v / 100)); d += (k ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1); }
+    s += '<line x1="' + (ox + 34) + '" y1="98" x2="' + (ox + 150) + '" y2="98" stroke="#2A2420"/>';
+    s += '<text x="' + (ox + 34) + '" y="110" font-size="11" font-family="Nunito,sans-serif" fill="#333">0</text><text x="' + (ox + 150) + '" y="110" text-anchor="end" font-size="11" font-family="Nunito,sans-serif" fill="#333">10</text><text x="' + (ox + 92) + '" y="110" text-anchor="middle" font-size="11" font-family="Nunito,sans-serif" fill="#333">loudness</text>';
+    s += '<text x="' + (ox + 31) + '" y="101" text-anchor="end" font-size="10" font-family="Nunito,sans-serif" fill="#333">0</text><text x="' + (ox + 31) + '" y="35" text-anchor="end" font-size="10" font-family="Nunito,sans-serif" fill="#333">100</text><text x="' + (ox + 12) + '" y="66" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif" fill="#333" transform="rotate(-90 ' + (ox + 12) + ' 66)">coins kept</text>';
+    s += '<path d="' + d + '" fill="none" stroke="#2A2420" stroke-width="2"/>';
+    var cur = MECH.dialOf(p.x[i]), cy = 98 - 70 * Math.min(1, MECH.pay(p.x[i], xj) / 100), bx = ox + 34 + 116 * MECH.dialOf(best) / 10, by = 98 - 70 * Math.min(1, MECH.pay(best, xj) / 100);
+    s += '<circle cx="' + (ox + 34 + 116 * cur / 10) + '" cy="' + cy + '" r="5" fill="' + COL[i] + '" stroke="#2A2420" stroke-width="1.5"/>';
+    s += '<circle cx="' + bx + '" cy="' + by + '" r="4" fill="#E2402F" stroke="#2A2420"/><text x="' + bx + '" y="' + (by - 8) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#E2402F">best: ' + dial(best) + '</text>';
+  }
+  s += '</svg>';
+  return s;
+}
+function gazette(p, dayNo, stretchDays) {
+  var a = act(), yesterday = p.started;
+  var h = '<div class="mast">' + a.name + ' Evening Gazette</div><div class="date">Day ' + dayNo + ' · what the carts read tonight</div>';
+  h += '<table>';
+  for (var i = 0; i < 2; i++) h += '<tr><td><span class="swatch" style="background:' + COL[i] + '"></span> <b>' + NAMES[i] + ' cart</b></td><td class="n">loudness ' + dial(p.x[i]) + '</td><td class="n">' + (yesterday ? 'kept ' + r0(p.pay[i]) : 'no coins yet') + '</td></tr>';
+  h += '</table>';
+  h += '<p class="q">The Gazette always prints the table above: both carts\' loudness and coins. Print the chart too, for the next ' + stretchDays + ' days? The chart tells each cart what it would have kept at every loudness.</p>';
+  h += '<div class="toggle"><button class="btn' + (G.choice === true ? ' sel' : '') + '" id="t-yes">Print the chart</button><button class="btn' + (G.choice === false ? ' sel' : '') + '" id="t-no">No chart</button></div>';
+  if (G.choice === true) h += '<div class="chart">' + chartSvg(p) + '<p class="cap"><b>The chart</b> shows each cart what it would have kept ' + (yesterday ? 'yesterday' : 'today') + ' at every loudness, given the other cart\'s loudness. The round dot is where it is; the red dot marks the best spot (when the two sit together, the cart is already there).</p></div>';
+  else if (G.choice === false) h += '<p class="cap"><b>No chart tonight.</b> The carts see only the table above: both carts\' loudness and coins.</p>';
+  else h += '<p class="cap">Tap one to see what the carts will read.</p>';
+  $('gaz').innerHTML = h;
+  $('t-yes').onclick = function () { G.choice = true; gazette(p, dayNo, stretchDays); updateRun(); };
+  $('t-no').onclick = function () { G.choice = false; gazette(p, dayNo, stretchDays); updateRun(); };
+}
+function updateRun() {
+  var a = act(), t = a.stretches[G.k], from = stretchStart(), to = from + t - 1;
+  var b = $('b-run'); b.disabled = G.choice === null;
+  b.textContent = G.choice === null ? 'Pick one above first' : 'Run days ' + from + ' to ' + to + (G.choice ? ', with the chart' : ', no chart');
+}
+
+// ---------- flow ----------
+// the dials the player is shown before the first Gazette are the dials the carts start on (drawn from the seed, apart from the main stream)
+function peekX() { return MECH.startPair(act().key, false, MECH.makeRng(seed * 13 + G.act)).x; }
+function goIntro() {
+  var a = act();
+  $('intro-top').innerHTML = a.name + ' <small>' + a.sub + ' · ' + a.days + ' days · beach ' + (G.act + 1) + ' of 3</small>';
+  $('intro-beach').innerHTML = beachSvg('ibeach');
+  // a glimpse of the carts: for Sandy Point and Pebble Bay the dials are random and no coins yet; for the cove, old carts
+  var px = peekX();
+  bath = []; drawBeach('ibeach', px, a.key === 'cove' ? [MECH.pay(px[0], px[1]), MECH.pay(px[1], px[0])] : null, true);
+  $('intro-text').innerHTML = a.intro;
+  show('s-intro');
+}
+function startBeach() {
+  var a = act(); G.k = 0; G.logs[G.act] = []; G.choices[G.act] = []; G.choice = null;
+  // the carts are created with the first Gazette setting in hand (it decides the starting habit), so creation waits for the first run
+  G.pair = null;
+  $('beach-holder').innerHTML = beachSvg('beach'); bath = [];
+  G.peekX = peekX();
+  decide();
+}
+function decide() {
+  var a = act(), p = G.pair || { x: G.peekX, pay: [MECH.pay(G.peekX[0], G.peekX[1]), MECH.pay(G.peekX[1], G.peekX[0])], started: a.key === 'cove' };
+  var from = stretchStart(), t = a.stretches[G.k];
+  $('play-top').innerHTML = 'Day ' + from + ' of ' + a.days + ' <small>' + a.name + ' · decide what the Gazette prints for days ' + from + ' to ' + (from + t - 1) + '</small>';
+  drawBeach('beach', p.x, p.started ? p.pay : null, true);
+  drawStrips(actLog(), a.days, a.stretches);
+  $('lab-days').textContent = a.days + ' days';
+  G.choice = null; gazette(p, from, t); updateRun();
+  $('gaz').classList.remove('hidden'); $('result').innerHTML = ''; $('result').classList.add('hidden');
+  $('b-run').classList.remove('hidden'); $('b-skip').classList.add('hidden'); $('b-next').classList.add('hidden');
+  show('s-play');
+}
+function startRun() {
+  var a = act(), info = G.choice, t = a.stretches[G.k];
+  G.choices[G.act][G.k] = info;
+  if (!G.pair) {
+    G.pair = MECH.startPair(a.key, info, G.rng);
+    G.pair.x = G.peekX.slice(); // the dials the player was shown are the dials the carts start on
+  }
+  G.snap = { x: G.pair.x.slice(), pay: G.pair.started ? G.pair.pay.slice() : null }; // what the Gazette just showed: the 'from' column of the summary
+  MECH.setInfo(G.pair, info, G.rng);
+  RUN = { left: t, acc: 0, last: null, log: [] };
+  G.logs[G.act][G.k] = RUN.log;
+  $('gaz').classList.add('hidden'); $('b-run').classList.add('hidden'); $('b-skip').classList.remove('hidden'); $('b-skip').textContent = 'Skip ahead to day ' + (stretchStart() + t - 1);
+  raf = requestAnimationFrame(frame);
+}
+function rate() { var day = dayOfAct(), a = act(); if (day < 25) return 5; if (a.stretches[G.k] <= 150) return 30; return 45; }
+function frame(now) {
+  if (!RUN) return;
+  if (RUN.last == null) RUN.last = now;
+  var dt = Math.min(0.1, (now - RUN.last) / 1000); RUN.last = now; RUN.acc += dt * rate();
+  while (RUN.acc >= 1 && RUN.left > 0) { RUN.acc -= 1; RUN.log.push(MECH.stepPair(G.pair, G.rng)); RUN.left--; }
+  var a = act(), log = actLog(), rec = log[log.length - 1];
+  if (rec) { drawBeach('beach', rec.x, rec.pay, false); drawStrips(log, a.days, a.stretches); }
+  $('play-top').innerHTML = 'Day ' + Math.max(1, log.length) + ' of ' + a.days + ' <small>' + a.name + ' · the carts read tonight\'s Gazette and turn their dials</small>';
+  if (RUN.left > 0) raf = requestAnimationFrame(frame); else rest();
+}
+function skip() { if (!RUN) return; while (RUN.left > 0) { RUN.log.push(MECH.stepPair(G.pair, G.rng)); RUN.left--; } cancelAnimationFrame(raf); var a = act(), log = actLog(), rec = log[log.length - 1]; drawBeach('beach', rec.x, rec.pay, true); drawStrips(log, a.days, a.stretches); rest(); }
+function habitWords(h) { return { IMITATE: 'we turned it up whenever the other cart took more than us', BR: 'we did what the chart said: the best spot, every day', LEARN: 'we matched each other, and kept nudging the dial whichever way paid last', HOLD: 'the chart was gone, so we left the dial where it was' }[h]; }
+// the habits a cart followed during a stretch, in order, keeping those it held for at least a tenth of the days
+function habitStory(log, i) {
+  var runs = [], n = log.length;
+  for (var t = 0; t < n; t++) { var h = log[t].h[i]; if (runs.length && runs[runs.length - 1].h === h) runs[runs.length - 1].n++; else runs.push({ h: h, n: 1 }); }
+  var kept = runs.filter(function (r) { return r.n >= n / 10; }), seen = {}, seq = [];
+  kept.forEach(function (r) { if (!seen[r.h]) { seen[r.h] = true; seq.push(r.h); } });
+  if (!seq.length) seq = [runs.sort(function (a, b) { return b.n - a.n; })[0].h];
+  if (seq.length === 1) return cap(habitWords(seq[0])) + '.';
+  var parts = seq.map(function (h, k) { return (k === 0 ? 'At first ' : k === seq.length - 1 ? 'in the end ' : 'then ') + habitWords(h); });
+  return cap(parts.join('; ')) + '.';
+}
+function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+function rest() {
+  RUN = null; var a = act(), log = G.logs[G.act][G.k], from = stretchStart(), to = from + log.length - 1, s = MECH.summarise(log), snap = G.snap, last = log[log.length - 1], info = G.choices[G.act][G.k];
+  var h = '<h2>Days ' + from + ' to ' + to + ', ' + (info ? 'with the chart' : 'no chart') + '</h2>';
+  h += '<table><tr><th></th><th>loudness<br>day ' + from + ' → day ' + to + '</th><th>coins kept<br>day ' + from + ' → day ' + to + '</th></tr>';
+  for (var i = 0; i < 2; i++) h += '<tr><td><span class="swatch" style="background:' + COL[i] + '"></span> <b>' + NAMES[i] + '</b></td><td class="n">' + dial(snap.x[i]) + ' → ' + dial(last.x[i]) + '</td><td class="n">' + (snap.pay ? r0(snap.pay[i]) : '–') + ' → ' + r0(last.pay[i]) + '</td></tr>';
+  h += '</table>';
+  var d0 = dial(last.x[0]) - dial(snap.x[0]), d1 = dial(last.x[1]) - dial(snap.x[1]), word = function (d) { return d > 0 ? 'louder' : d < 0 ? 'quieter' : 'about the same'; }, move;
+  if (d0 > 0 && d1 > 0) move = 'Both carts got louder.'; else if (d0 < 0 && d1 < 0) move = 'Both carts went quieter.'; else if (d0 === 0 && d1 === 0) move = 'Neither cart moved.'; else move = 'Pink ended ' + word(d0) + ', Mint ' + word(d1) + '.';
+  var endLoud = (MECH.dialOf(last.x[0]) + MECH.dialOf(last.x[1])) / 2, waste = endLoud >= 4 ? ' At that loudness, about half of what they take from the beach goes on shouting.' : endLoud <= 2 ? ' At that loudness, hardly any of what they take goes on shouting.' : ' At that loudness, a fair share of what they take goes on shouting.';
+  var endPay = (last.pay[0] + last.pay[1]) / 2, money = snap.pay ? ((endPay > (snap.pay[0] + snap.pay[1]) / 2 + 4) ? ' Together they ended keeping more than they began with.' : (endPay < (snap.pay[0] + snap.pay[1]) / 2 - 4) ? ' Together they ended keeping less than they began with.' : ' Together they ended keeping about what they began with.') : '';
+  var sameDial = dial(last.x[0]) === dial(last.x[1]) && Math.abs(last.pay[0] - last.pay[1]) >= 5, note = sameDial ? ' (' + (last.x[0] > last.x[1] ? 'Pink' : 'Mint') + ' is a touch louder, within the same notch, so it sold a touch more.)' : '';
+  h += '<p><b>' + move + '</b>' + money + waste + note + '</p>';
+  h += '<p>Averaged over these ' + log.length + ' days: <b>' + r0(s.perDayEach) + ' coins a day each</b>.</p>';
+  var P = MECH.payParts(last.x[0], last.x[1]);
+  var dl1 = MECH.dialOf(last.x[0]).toFixed(1);
+  h += '<div class="sum">Pink, day ' + to + ': sold ' + r0(P.beach) + ' of the beach\'s 120 ice creams, a coin each, + 10 from the regulars − ' + r0(P.shouting) + ' for shouting at ' + dl1 + ' on the dial (6 a notch) = ' + r0(P.kept) + ' kept</div>';
+  var s0 = habitStory(log, 0), s1 = habitStory(log, 1);
+  if (s0 === s1) h += '<div class="bubble"><b class="pinkt">Pink</b> and <b class="mintt">Mint</b>: “' + s0 + '”</div>';
+  else h += '<div class="bubble"><b class="pinkt">Pink</b>: “' + s0 + '”</div><div class="bubble"><b class="mintt">Mint</b>: “' + s1 + '”</div>';
+  $('result').innerHTML = h; $('result').classList.remove('hidden');
+  $('play-top').innerHTML = 'Day ' + to + ' of ' + a.days + ' <small>' + a.name + ' · here is what happened; then press on</small>';
+  $('b-skip').classList.add('hidden'); var nb = $('b-next'); nb.classList.remove('hidden');
+  if (G.k + 1 < a.stretches.length) nb.textContent = 'Day ' + (to + 1) + ': decide the Gazette again';
+  else if (G.act + 1 < ACTS.length) nb.textContent = 'On to ' + ACTS[G.act + 1].name + ', beach ' + (G.act + 2) + ' of 3';
+  else nb.textContent = 'The verdict';
+}
+function next() {
+  var a = act();
+  if (G.k + 1 < a.stretches.length) { G.k++; decide(); }
+  else if (G.act + 1 < ACTS.length) { G.act++; goIntro(); }
+  else verdict();
+}
+
+// ---------- the verdict ----------
+// the twin beach: the other Gazette, run on many beaches and averaged day by day, so the comparison is representative and not one draw
+var TWIN_RUNS = 60;
+function twin(i) {
+  var a = ACTS[i], ch = G.choices[i], never = ch.every(function (c) { return !c; }), opp = never; // a summer without the chart is compared with one with it, and any other summer with the one that never had it
+  var rng = MECH.makeRng(seed * 31 + i + 7), mean = null;
+  for (var r = 0; r < TWIN_RUNS; r++) {
+    var log = [].concat.apply([], MECH.runBeach(a.key, a.stretches.map(function (t) { return { tides: t, info: opp }; }), rng));
+    if (!mean) mean = log.map(function (d) { return { x: [0, 0], pay: [0, 0], h: ['', ''] }; });
+    for (var t = 0; t < log.length; t++) for (var c = 0; c < 2; c++) { mean[t].x[c] += log[t].x[c] / TWIN_RUNS; mean[t].pay[c] += log[t].pay[c] / TWIN_RUNS; }
+  }
+  return { info: opp, log: mean };
+}
+function perDay(log) { return MECH.summarise(log).perDayEach; }
+function lastQuarter(log) { return log.slice(Math.floor(log.length * 0.75)); }
+function verdict() {
+  var ch = G.choices[0].map(function (c) { return c ? '1' : '0'; }).join(''), wk = G.choices[1][0], cv = G.choices[2][0];
+  var sandy = G.logs[0].reduce(function (acc, l) { return acc.concat(l); }, []), tw = twin(0), q = lastQuarter(sandy), tq = lastQuarter(tw.log);
+  var yours = perDay(q), theirs = perDay(tq), yd = dial(MECH.summarise(q).meanX), td = dial(MECH.summarise(tq).meanX);
+  var fate = yours >= 50 ? 'rich' : yours >= 36 ? 'mid' : 'poor', head; // how the last stretch went: sharing, the middle, or still shouting
+  if (ch === '0000') head = { rich: 'You let Sandy Point learn the hard way, and it paid.', mid: 'You let Sandy Point learn the hard way, and they learned only half of it.', poor: 'You let Sandy Point learn the hard way, and this summer they never did.' }[fate];
+  else if (ch === '1111') head = { rich: 'You gave Sandy Point the chart all summer, and the carts still found their way down.', mid: 'You gave Sandy Point the chart all summer, and the carts never left the middle.', poor: 'You gave Sandy Point the chart all summer, and the carts never left the middle.' }[fate];
+  else if (ch === '0001') head = { rich: 'You gave quiet carts the chart, and they mostly kept quiet anyway.', mid: 'You gave quiet carts the chart, and they shouted again.', poor: 'You gave quiet carts the chart, and they shouted again.' }[fate];
+  else if (/^0+1+$/.test(ch)) head = { rich: 'You stopped a poor spell with the chart, and the carts still found their way down.', mid: 'You stopped a poor spell with the chart, and bought a middling summer.', poor: 'You stopped a poor spell with the chart, and it did not take.' }[fate];
+  else if (/^1+0+$/.test(ch)) head = { rich: 'You gave them the chart to start, then took it away. They found their way, slowly.', mid: 'You gave them the chart to start, then took it away. They are still finding their way.', poor: 'You gave them the chart to start, then took it away, and they lost their way.' }[fate];
+  else head = { rich: 'You switched the chart on and off, and the carts found their way down regardless.', mid: 'You switched the chart on and off. The carts followed it whenever it was there.', poor: 'You switched the chart on and off, and the carts never settled.' }[fate];
+  var h = '<div class="verdict">' + head + '</div>';
+  h += '<div class="beachv"><h3>Sandy Point, 600 days</h3>';
+  h += '<p>Your Gazette: ' + describeChoices(G.choices[0], ACTS[0]) + ' Over the last ' + q.length + ' days your carts averaged loudness ' + yd + ', keeping <b>about ' + r0(yours) + ' coins a day each</b>.</p>';
+  h += '<p class="ghost">The twin beach is the same summer run many times with the other Gazette, averaged. On the twin beach, where the Gazette ' + (tw.info ? 'printed the chart every evening' : 'never printed the chart') + ', the carts averaged loudness ' + td + ' over those days, keeping about ' + r0(theirs) + ' a day each. The dashed grey line below is the twin beach\'s loudness.</p>';
+  h += '<div class="strips"><div class="strip"><div class="lab"><span>loudness, 0 to 10 · your carts in colour, the twin beach dashed</span></div><svg id="end-strip-x" viewBox="0 0 360 60"></svg></div><div class="strip"> <div class="lab"><span>coins kept a day, 0 to 80, averaged over a week</span></div><svg id="end-strip-p" viewBox="0 0 360 60"></svg></div></div>';
+  h += '<p class="small">In the scientific study this game is built from, pairs who never saw the chart ended well below the middle; pairs who saw it stayed at the middle; in the last third of the session the first group earned about half again as much as the second.</p></div>';
+  var pb = G.logs[1][0], pbt = twin(1);
+  h += '<div class="beachv"><h3>Pebble Bay, the Regatta month</h3><p>' + (wk ? 'You printed the chart.' : 'You printed no chart.') + ' Your carts kept <b>about ' + r0(perDay(pb)) + ' a day each</b>; with ' + (wk ? 'no chart' : 'the chart') + ' they would have kept about ' + r0(perDay(pbt.log)) + ' (the average of many such months).</p>';
+  h += '<p class="small">Thirty days is too short for carts to drop a bad habit. The chart\'s quick fix, the middle, wins over a month. In the study, too, the pairs with the chart did better in the opening rounds. The month itself is the game\'s invention.</p></div>';
+  var cl = G.logs[2][0], clt = twin(2), cq = lastQuarter(cl), ctq = lastQuarter(clt.log);
+  h += '<div class="beachv"><h3>Quiet Cove, 300 days from carts that shared</h3><p>' + (cv ? 'You printed the chart.' : 'You printed no chart.') + ' Over the last ' + cq.length + ' days your carts averaged loudness ' + dial(MECH.summarise(cq).meanX) + ', keeping <b>about ' + r0(perDay(cq)) + ' a day each</b>; with ' + (cv ? 'no chart' : 'the chart') + ' they would have averaged loudness ' + dial(MECH.summarise(ctq).meanX) + ', keeping about ' + r0(perDay(ctq)) + ' (the average of many such coves).</p>';
+  h += '<p class="small">The chart tells each quiet cart, truthfully, that a little more shouting would have paid. Each follows it, and the beach ends up where the chart always leads. The cove is the game\'s invention; the pull back to the middle is the study\'s mechanism.</p></div>';
+  h += '<div class="paper"><h3>What the study found</h3><p>This game is built from a scientific paper. In it, thirty-six pairs of people played this contest for 600 rounds. Pairs shown the chart of what they could have earned settled on the middle within a few rounds and stayed there. Pairs not shown it first copied whoever earned more, which made both worse off; then they dropped that habit, matched each other and nudged their way down, and ended far below the middle, earning about half again as much in the long run. <b>More information about their own payoffs made people worse off in the long run</b>, because the habit it handed them paid well enough that nobody dropped it. In the short run it helped.</p><p class="small">Huck, Leutgeb &amp; Oprea (2017), Nature Communications. The carts\' habits in this game are a model built on the paper\'s; the Regatta month, the cove and the mid-summer switches are the game\'s own.</p></div>';
+  h += '<p class="seedline">Seed ' + seed + '. Add ?seed=' + seed + ' to the address to replay this summer.</p>';
+  $('end-body').innerHTML = h;
+  drawStrips(sandy, ACTS[0].days, ACTS[0].stretches, tw.log, 'end-');
+  show('s-end');
+}
+function describeChoices(ch, a) {
+  var parts = [], from = 1;
+  for (var k = 0; k < ch.length; k++) { parts.push('days ' + from + '–' + (from + a.stretches[k] - 1) + ' ' + (ch[k] ? 'with the chart' : 'no chart')); from += a.stretches[k]; }
+  return parts.join(', ') + '.';
+}
+
+// ---------- wiring ----------
+function wire() {
+  $('b-start').onclick = function () { G.act = 0; goIntro(); };
+  $('b-intro-go').onclick = startBeach;
+  $('b-run').onclick = startRun;
+  $('b-skip').onclick = skip;
+  $('b-next').onclick = next;
+  $('b-again').onclick = function () { newGame(); show('s-start'); };
+  ['start', 'play', 'end'].forEach(function (k) { $('b-help-' + k).onclick = function () { show('s-help'); }; });
+  ['start', 'end'].forEach(function (k) { $('b-about-' + k).onclick = function () { show('s-about'); }; });
+  $('b-help-back').onclick = function () { show(G.cur); };
+  $('b-about-back').onclick = function () { show(G.cur); };
+  $('seed-about').textContent = seed;
+}
+newGame(); wire();
+window.__game = function () { return G; };
+})();
+</script>
+</body>
+</html>
