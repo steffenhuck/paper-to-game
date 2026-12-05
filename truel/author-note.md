@@ -30,3 +30,11 @@ This game has had the builder's review (screenshots, two scripted browser sessio
 - **Calibration:** 51 checks, all passing, including the saloon rules (acceptance frequencies, round for the house, replay from the seed, landscape against brute force).
 - **Things to look at when you play:** the refusal chances shown on the buttons (50% for a man on one glass); whether five orders feels right; whether the "best evening assumes every drink was taken" caveat is enough; the reckoning table on a phone.
 - session-test.js and the session logs still predate the new screens.
+
+## Revision 5 (5 Dec 2026): a pool of nine towns, High Noon
+
+- **Why:** with pros who take drinks, getting them drunk too always tops up the self-impairment play (once nobody aims at you, any whiskey in a pro means fewer men to share with). So the paper's pure case, where becoming the buffoon yourself is the best you can do, needs pros who won't drink. That is the paper's own setting: their betas are given.
+- **Pool:** nine towns, each with a `kind` that calibration checks. Paper's case, pros won't drink: Dry Gulch, Cold Spring, Red Mesa (best is 3–4 glasses for yourself, and you are the favourite). Pro buffoon: Rattlesnake Ridge, Fort Grace. Poor shots: Sleepy Creek. Steady hand: Eagle Pass. Drinking pros: Bottle Hill, Coyote Wells.
+- **Draw:** five towns per game from the seed. A paper's-case town is always first, at least one pro-buffoon town is in, and the rest are random in random order. `?seed=` replays towns and dice.
+- **Wording:** band "HIGH NOON IN FIVE TOWNS". Every saloon scene is in the morning, and every quarrel starts at noon. "Evening" became "morning" throughout. In dry towns the pro buttons say "won't touch a drop before noon", and the reckoning adds a line saying this is the paper's own case and the buffoon is the favourite.
+- **Calibration:** 64 checks, all passing, including each town's lesson and the draw rules.

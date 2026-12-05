@@ -14,16 +14,27 @@
     ACCEPT_BASE: 0.40,        // our choice: a pro offered a glass takes it with probability ACCEPT_BASE + ACCEPT_STEP per glass he already has in him
     ACCEPT_STEP: 0.10,
     ACCEPT_MAX: 0.95,
-    // The five towns. pros[0] is the better shot (the paper's X), pros[1] the other (Y); the player is Z. Every man starts the evening with some glasses
-    // already in him: his implosion probability beta is GLASS_STEP per glass. Precisions are the game's own, chosen from the numbers table (memo);
-    // none is a paper treatment (Table 2 uses 0.5/0.3/0.6).
+    // The pool of towns; each game draws five (drawTowns). pros[0] is the better shot (the paper's X), pros[1] the other (Y); the player is Z.
+    // Every man arrives with some glasses in him: his implosion probability beta is GLASS_STEP per glass. dry: the pros will not drink before the
+    // fight, so the stranger's only lever is his own glass (the paper's own setting: the pros' betas are given). kind: what the town is there to show;
+    // calibration.js checks each town against its kind. Precisions are the game's own, chosen from numbers-result.txt; none is a paper treatment.
     TOWNS: [
-      { name: 'Dry Gulch',         you: 0.40, youGlasses: 1, pros: [{ name: 'Hank',  hit: 0.70, glasses: 1 }, { name: 'Doc',   hit: 0.60, glasses: 1 }] },
-      { name: 'Rattlesnake Ridge', you: 0.50, youGlasses: 1, pros: [{ name: 'Hank',  hit: 0.70, glasses: 1 }, { name: 'Doc',   hit: 0.30, glasses: 6 }] },    // Prop. 1 with a pro as the buffoon
-      { name: 'Sleepy Creek',      you: 0.40, youGlasses: 1, pros: [{ name: 'Pete',  hit: 0.20, glasses: 1 }, { name: 'Lou',   hit: 0.15, glasses: 1 }] },    // Corollary 2 fails: poor shots
-      { name: 'Fort Grace',        you: 0.70, youGlasses: 1, pros: [{ name: 'Vance', hit: 0.60, glasses: 1 }, { name: 'Boone', hit: 0.15, glasses: 6 }] },    // a steady hand, and a pro buffoon
-      { name: 'Bottle Hill',       you: 0.40, youGlasses: 1, pros: [{ name: 'Jesse', hit: 0.70, glasses: 3 }, { name: 'Amos',  hit: 0.60, glasses: 3 }] }     // Section 4.4, generalised implosion probabilities
-    ]
+      // the paper's case: sober pros, and becoming the buffoon yourself is the best you can do (Prop. 1, Corollaries 1 and 2)
+      { name: 'Dry Gulch',         kind: 'paper', dry: true, you: 0.40, youGlasses: 1, pros: [{ name: 'Hank',  hit: 0.70, glasses: 1 }, { name: 'Doc',   hit: 0.60, glasses: 1 }] },
+      { name: 'Cold Spring',       kind: 'paper', dry: true, you: 0.30, youGlasses: 1, pros: [{ name: 'Eli',   hit: 0.90, glasses: 0 }, { name: 'Jonah', hit: 0.80, glasses: 1 }] },
+      { name: 'Red Mesa',          kind: 'paper', dry: true, you: 0.40, youGlasses: 1, pros: [{ name: 'Ward',  hit: 0.80, glasses: 1 }, { name: 'Cutter', hit: 0.80, glasses: 0 }] },
+      // a pro is the buffoon: nobody shoots him, and when you stay sober he is the favourite
+      { name: 'Rattlesnake Ridge', kind: 'probuffoon', you: 0.50, youGlasses: 1, pros: [{ name: 'Hank',  hit: 0.70, glasses: 1 }, { name: 'Doc',   hit: 0.30, glasses: 6 }] },
+      { name: 'Fort Grace',        kind: 'probuffoon', you: 0.70, youGlasses: 1, pros: [{ name: 'Vance', hit: 0.60, glasses: 1 }, { name: 'Boone', hit: 0.15, glasses: 6 }] },
+      // poor shots (Corollary 2 fails): being left alone is worth little, do not drink yourself
+      { name: 'Sleepy Creek',      kind: 'poorshots', you: 0.40, youGlasses: 1, pros: [{ name: 'Pete',  hit: 0.20, glasses: 1 }, { name: 'Lou',   hit: 0.15, glasses: 1 }] },
+      // a steady hand: you are the best shot in the room, and whiskey in you would only waste it
+      { name: 'Eagle Pass',        kind: 'steady', you: 0.80, youGlasses: 1, pros: [{ name: 'Clay',  hit: 0.60, glasses: 1 }, { name: 'Wes',   hit: 0.50, glasses: 1 }] },
+      // pros who drink: becoming the buffoon takes more glasses (Section 4.4), and the best morning also pours for a rival
+      { name: 'Bottle Hill',       kind: 'drinkers', you: 0.40, youGlasses: 1, pros: [{ name: 'Jesse', hit: 0.70, glasses: 3 }, { name: 'Amos',  hit: 0.60, glasses: 3 }] },
+      { name: 'Coyote Wells',      kind: 'drinkers', you: 0.50, youGlasses: 1, pros: [{ name: 'Brody', hit: 0.80, glasses: 1 }, { name: 'Finn',  hit: 0.60, glasses: 1 }] }
+    ],
+    DRAW: 5                   // towns per game: one 'paper' town first, at least one 'probuffoon' town, the rest from the pool, in random order
   };
 
   // ---- the truel (Section 4) -------------------------------------------------------------------------------------
@@ -129,7 +140,7 @@
       expectedGold: o.expectedGold, walkAway: o.walkAway, alone: o.alone, favourite: o.survival[P] > o.survival[0] && o.survival[P] > o.survival[1],
       deviation: a.deviation, n: a.n };
   }
-  // The whole map of one town: every evening the stranger could have had, as glasses added to each man (0 .. ORDERS each; with ORDERS orders and no
+  // The whole map of one town: every morning the stranger could have had at the bar, as glasses added to each man (0 .. ORDERS each; with ORDERS orders and no
   // refusals any such vector can be bought, since one order gives one glass to each man named). For each, the expected gold at the better aim.
   var cache = {};
   function landscape(town) {
@@ -139,9 +150,10 @@
       var add = [a, b, c], a0 = arrangement(town, add, 0), a1 = arrangement(town, add, 1);
       var aim = a1.expectedGold > a0.expectedGold + 1e-9 ? 1 : 0, ar = aim ? a1 : a0;
       var row = { add: add, aim: aim, gold: ar.expectedGold, walkAway: ar.walkAway, alone: ar.alone, goldByAim: [a0.expectedGold, a1.expectedGold], drinks: a + b + c };
+      row.possible = !(town.dry && (a || b));     // in a dry town only the stranger's own glasses can be added
       rows.push(row);
-      // the best evening; on a tie the one with fewer drinks
-      if (!best || row.gold > best.gold + 1e-9 || (Math.abs(row.gold - best.gold) <= 1e-9 && row.drinks < best.drinks)) best = row;
+      // the best morning; on a tie the one with fewer drinks
+      if (row.possible && (!best || row.gold > best.gold + 1e-9 || (Math.abs(row.gold - best.gold) <= 1e-9 && row.drinks < best.drinks))) best = row;
     }
     return (cache[town.name] = { rows: rows, best: best, sober: rows[0] });
   }
@@ -153,11 +165,12 @@
   // One order: a glass for each man named (men: indices, 0 and 1 the pros, 2 the stranger). The stranger always drinks his own. A round for the house
   // (all three named) is taken by everybody; a glass for one or two pros is taken with acceptChance. have: glasses in each man before the order.
   // Returns who drank; the dice are drawn only for pros who might refuse, in order of index.
-  function pour(have, men, rng) {
+  // In a dry town the pros take nothing, not even a round for the house; the stranger still drinks his own.
+  function pour(have, men, rng, dry) {
     var house = men.length === 3, took = [];
     men.slice().sort().forEach(function (m) {
-      var chance = (m === P || house) ? 1 : acceptChance(have[m]);
-      took.push({ man: m, chance: chance, took: chance >= 1 ? true : rng() < chance });
+      var chance = m === P ? 1 : dry ? 0 : house ? 1 : acceptChance(have[m]);
+      took.push({ man: m, chance: chance, took: chance >= 1 ? true : chance <= 0 ? false : rng() < chance });
     });
     return { house: house, took: took };
   }
@@ -195,10 +208,11 @@
 
   // ---- the verdict's arithmetic ----------------------------------------------------------------------------------
   // choices: [{add: [glasses added to X, Y, you], aim}] per town. Returns what the evenings are worth on average (over the dice) vs the best, town by town.
-  function ledger(choices) {
+  function ledger(choices, towns) {
+    towns = towns || CONFIG.TOWNS;
     var rows = [], worth = 0, best = 0;
-    for (var t = 0; t < CONFIG.TOWNS.length && t < choices.length; t++) {
-      var town = CONFIG.TOWNS[t], c = choices[t], a = arrangement(town, c.add, c.aim), L = landscape(town), here = evening(town, c.add);
+    for (var t = 0; t < towns.length && t < choices.length; t++) {
+      var town = towns[t], c = choices[t], a = arrangement(town, c.add, c.aim), L = landscape(town), here = evening(town, c.add);
       rows.push({ town: town.name, add: c.add, aim: c.aim, gold: a.expectedGold, alone: a.alone, walkAway: a.walkAway, guns: a.guns,
         best: L.best, sober: L.sober, bestAimHere: here.aim, goldByAimHere: here.goldByAim, goldHereBestAim: here.gold });
       worth += a.expectedGold; best += L.best.gold;
@@ -206,11 +220,25 @@
     return { rows: rows, best: best, worth: worth };
   }
 
+  // ---- the five towns of one game ------------------------------------------------------------------------------
+  // From the seed: a 'paper' town always first (the paper's own lesson lands before the twists), then at least one 'probuffoon' town, and the rest
+  // drawn from what is left of the pool; towns 2..5 in random order.
+  function drawTowns(seed) {
+    var rng = mulberry32((seed * 2654435761 + 97) >>> 0), pool = CONFIG.TOWNS.slice();
+    function take(list) { var x = list[Math.floor(rng() * list.length)]; pool.splice(pool.indexOf(x), 1); return x; }
+    var first = take(pool.filter(function (t) { return t.kind === 'paper'; }));
+    var rest = [take(pool.filter(function (t) { return t.kind === 'probuffoon'; }))];
+    while (rest.length < CONFIG.DRAW - 1) rest.push(take(pool));
+    for (var i = rest.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)), s = rest[i]; rest[i] = rest[j]; rest[j] = s; }
+    return [first].concat(rest);
+  }
+  function townByName(name) { return CONFIG.TOWNS.filter(function (t) { return t.name === name; })[0]; }
+
   return {
     CONFIG: CONFIG, P: P,
     survivalProbs: survivalProbs, counterfactualExit: counterfactualExit, bestResponse: bestResponse, isEquilibrium: isEquilibrium,
     expectedShare: expectedShare, guns: guns, betaOf: betaOf, baseGlasses: baseGlasses, haveGlasses: haveGlasses, equilibria: equilibria, settle: settle,
     arrangement: arrangement, optionDetail: optionDetail, landscape: landscape, evening: evening, acceptChance: acceptChance, pour: pour,
-    mulberry32: mulberry32, townRng: townRng, saloonRng: saloonRng, resolve: resolve, ledger: ledger
+    mulberry32: mulberry32, townRng: townRng, saloonRng: saloonRng, resolve: resolve, ledger: ledger, drawTowns: drawTowns, townByName: townByName
   };
 }));

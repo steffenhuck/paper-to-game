@@ -4,6 +4,7 @@
 // build.py refuses to build then.
 var M = require('./mechanism.js');
 var C = M.CONFIG;
+function TW(name) { var x = M.townByName(name); if (!x) throw new Error('no town ' + name); return x; }
 var fails = 0, n = 0;
 function check(name, value, target, tol, note) {
   n++;
@@ -120,7 +121,7 @@ for (r = 0; r < 6000; r++) {
 }
 assert('condition (4) holds in each of ' + cnt + ' equilibria where Z is left alone', bad === 0, bad + ' violations');
 
-console.log('== I. The game\'s selection rule on every town, every evening (0..5 glasses added to each man) and aim ==');
+console.log('== I. The game\'s selection rule on every town, every morning (0..5 glasses added to each man) and aim ==');
 bad = 0; var cellsN = 0, several = 0, deviationN = 0;
 C.TOWNS.forEach(function (tw) {
   for (var a0 = 0; a0 <= C.ORDERS; a0++) for (var a1 = 0; a1 <= C.ORDERS; a1++) for (var a2 = 0; a2 <= C.ORDERS; a2++) for (var aim = 0; aim < 2; aim++) {
@@ -140,11 +141,11 @@ C.TOWNS.forEach(function (tw) {
   }
 });
 assert('every option is an equilibrium the stranger\'s aim fits (or any equilibrium if none fits); the pros\' printed reckoning picks their target; expected gold is the mean over options (' + cellsN + ' cells, ' + several + ' with the dice, ' + deviationN + ' off the equilibrium path)', bad === 0, bad + ' problems');
-assert('in Rattlesnake Ridge the pros leave Doc alone and the stranger is shown the favourite (Corollary 2)', (function () { var a = M.arrangement(C.TOWNS[1], [0, 0, 0], 0), o = a.options[0]; return o.targets[0] !== 1 && o.targets[2] !== 1 && o.survival[1] > o.survival[0] && o.survival[1] > o.survival[2]; })());
+assert('in Rattlesnake Ridge the pros leave Doc alone and the stranger is shown the favourite (Corollary 2)', (function () { var a = M.arrangement(TW('Rattlesnake Ridge'), [0, 0, 0], 0), o = a.options[0]; return o.targets[0] !== 1 && o.targets[2] !== 1 && o.survival[1] > o.survival[0] && o.survival[1] > o.survival[2]; })());
 
 console.log('== J. The dice: frequencies over 3000 seeds against the probabilities ==');
-function sim(ti, add, aim, N) {
-  var tw = C.TOWNS[ti], stand = [0, 0, 0], gold = 0, picks = {};
+function sim(name, add, aim, N) {
+  var tw = TW(name), ti = C.TOWNS.indexOf(tw), stand = [0, 0, 0], gold = 0, picks = {};
   for (var s = 1; s <= N; s++) {
     var res = M.resolve(tw, add, aim, M.townRng(s, ti));
     for (var i = 0; i < 3; i++) if (res.standing[i]) stand[i]++;
@@ -152,16 +153,16 @@ function sim(ti, add, aim, N) {
   }
   return { stand: stand.map(function (x) { return x / N; }), gold: gold / N, picks: picks };
 }
-var s1 = sim(0, [0, 0, 3], 0, 3000), e1 = M.arrangement(C.TOWNS[0], [0, 0, 3], 0);
+var s1 = sim('Dry Gulch', [0, 0, 3], 0, 3000), e1 = M.arrangement(TW('Dry Gulch'), [0, 0, 3], 0);
 check('Dry Gulch, you drink 3 more: you stand', s1.stand[2], e1.survival[2], 0.03); check('Hank stands', s1.stand[0], e1.survival[0], 0.03);
 check('your gold on average', s1.gold, e1.expectedGold, 12);
-var s2 = sim(1, [0, 0, 4], 0, 3000), e2 = M.arrangement(C.TOWNS[1], [0, 0, 4], 0);
+var s2 = sim('Rattlesnake Ridge', [0, 0, 4], 0, 3000), e2 = M.arrangement(TW('Rattlesnake Ridge'), [0, 0, 4], 0);
 assert('Rattlesnake Ridge, you drink 4 more, shoot Hank: the dice settle two ways', e2.n === 2, 'n = ' + e2.n);
 check('  the dice choose the first way about half the time', (s2.picks[0] || 0) / 3000, 0.5, 0.03);
 check('  you stand (mean over both ways)', s2.stand[2], e2.survival[2], 0.03); check('  Doc stands', s2.stand[1], e2.survival[1], 0.03); check('  your gold on average', s2.gold, e2.expectedGold, 12);
-var s4 = sim(4, [0, 0, 4], 0, 3000), e4 = M.arrangement(C.TOWNS[4], [0, 0, 4], 0);
+var s4 = sim('Bottle Hill', [0, 0, 4], 0, 3000), e4 = M.arrangement(TW('Bottle Hill'), [0, 0, 4], 0);
 check('Bottle Hill, you drink 4 more: you stand', s4.stand[2], e4.survival[2], 0.03); check('Bottle Hill: Jesse stands', s4.stand[0], e4.survival[0], 0.03);
-assert('a seed replays the same showdown', JSON.stringify(M.resolve(C.TOWNS[1], [0, 1, 3], 0, M.townRng(77, 1))) === JSON.stringify(M.resolve(C.TOWNS[1], [0, 1, 3], 0, M.townRng(77, 1))));
+assert('a seed replays the same showdown', JSON.stringify(M.resolve(TW('Rattlesnake Ridge'), [0, 1, 3], 0, M.townRng(77, 1))) === JSON.stringify(M.resolve(TW('Rattlesnake Ridge'), [0, 1, 3], 0, M.townRng(77, 1))));
 
 console.log('== K. The saloon: glasses, refusals, orders ==');
 assert('every town\'s glass counts give beta in tenths, as the posters show', C.TOWNS.every(function (tw) { return M.baseGlasses(tw).every(function (g) { return Number.isInteger(g) && g >= 0 && Math.abs(M.betaOf(g) - g / 10) < 1e-9; }); }));
@@ -179,15 +180,42 @@ check('Hank (1 glass in him) takes a glass for himself about half the time', too
 check('Doc (6 glasses in him) takes it about 95% of the time', tookDoc / orders, M.acceptChance(6), 0.02);
 assert('a pour is replayable from its seed', JSON.stringify(M.pour([1, 6, 1], [0, 1], M.saloonRng(9, 1))) === JSON.stringify(M.pour([1, 6, 1], [0, 1], M.saloonRng(9, 1))));
 assert('landscape covers (ORDERS+1)^3 evenings; the sober evening is the first; evening() finds the same row', C.TOWNS.every(function (tw) { var L = M.landscape(tw); return L.rows.length === Math.pow(C.ORDERS + 1, 3) && L.sober.drinks === 0 && M.evening(tw, [2, 4, 1]) === L.rows[(2 * 6 + 4) * 6 + 1]; }));
-assert('the best evening is the maximum over every evening and every aim, checked against arrangement()', C.TOWNS.every(function (tw) {
-  var L = M.landscape(tw), m = -1; L.rows.forEach(function (r) { [0, 1].forEach(function (aim) { m = Math.max(m, M.arrangement(tw, r.add, aim).expectedGold); }); });
+assert('the best morning is the maximum over every morning the stranger can buy (only his own glasses in a dry town) and every aim, checked against arrangement()', C.TOWNS.every(function (tw) {
+  var L = M.landscape(tw), m = -1; L.rows.forEach(function (r) { if (tw.dry && (r.add[0] || r.add[1])) return; [0, 1].forEach(function (aim) { m = Math.max(m, M.arrangement(tw, r.add, aim).expectedGold); }); });
   return Math.abs(m - L.best.gold) < 1e-9;
 }));
-check('Dry Gulch sober, best aim (the old game\'s sober figure)', M.landscape(C.TOWNS[0]).sober.gold, 139, 1);
-check('Dry Gulch, drink 4 yourself and nothing else (the old game\'s best, shown for comparison)', M.evening(C.TOWNS[0], [0, 0, 4]).gold, 233, 1);
+check('Dry Gulch sober, best aim (the old game\'s sober figure)', M.landscape(TW('Dry Gulch')).sober.gold, 139, 1);
+check('Dry Gulch, drink 4 yourself and nothing else', M.evening(TW('Dry Gulch'), [0, 0, 4]).gold, 233, 1);
 assert('a round for the house never pays: adding one glass to all three does not beat the same evening without it, in any town, from sober', C.TOWNS.every(function (tw) { return M.evening(tw, [1, 1, 1]).gold <= M.landscape(tw).sober.gold + 1e-9; }));
 assert('the best evening differs across towns, and in at least two towns it involves getting a pro drunk', (function () { var s = {}, pros = 0; C.TOWNS.forEach(function (tw) { var b = M.landscape(tw).best; s[b.add.join()] = 1; if (b.add[0] + b.add[1] > 0) pros++; }); return Object.keys(s).length >= 3 && pros >= 2; })());
-assert('a pro who has been drinking is the favourite in Rattlesnake Ridge and Fort Grace when nothing is added', [1, 3].every(function (ti) { var a = M.arrangement(C.TOWNS[ti], [0, 0, 0], M.landscape(C.TOWNS[ti]).sober.aim); return a.survival[1] > a.survival[0] && a.survival[1] > a.survival[2]; }));
+assert('a pro who has been drinking is the favourite in Rattlesnake Ridge and Fort Grace when nothing is added', ['Rattlesnake Ridge', 'Fort Grace'].every(function (nm) { var tw = TW(nm), a = M.arrangement(tw, [0, 0, 0], M.landscape(tw).sober.aim); return a.survival[1] > a.survival[0] && a.survival[1] > a.survival[2]; }));
+
+console.log('== M. The pool: every town shows what it is there to show ==');
+function kindOK(tw) {
+  var L = M.landscape(tw), b = L.best, ab = M.arrangement(tw, b.add, b.aim), s = ab.survival;
+  var so = M.arrangement(tw, [0, 0, 0], L.sober.aim), s0 = so.survival;
+  var selfBest = 0; for (var k = 0; k <= C.ORDERS; k++) selfBest = Math.max(selfBest, M.evening(tw, [0, 0, k]).gold);
+  if (tw.kind === 'paper') return tw.dry && b.add[0] === 0 && b.add[1] === 0 && b.add[2] > 0 && b.alone && s[2] > s[0] && s[2] > s[1] && b.gold > L.sober.gold * 1.4;
+  if (tw.kind === 'probuffoon') { var drunk = tw.pros[1]; return drunk.glasses / 10 > drunk.hit && so.options.every(function (o) { return o.targets.indexOf(1) < 0; }) && s0[1] > s0[0] && s0[1] > s0[2]; }
+  if (tw.kind === 'poorshots' || tw.kind === 'steady') return b.add[2] === 0 && selfBest <= L.sober.gold + 1e-9;
+  if (tw.kind === 'drinkers') return b.add[2] > 0 && b.alone && s[2] > s[0] && s[2] > s[1] && b.add[0] + b.add[1] > 0 && b.gold > selfBest + 5;
+  return false;
+}
+C.TOWNS.forEach(function (tw) { assert(tw.name + ' (' + tw.kind + ') shows its lesson', kindOK(tw)); });
+assert('in a dry town the pros never drink, not even a round for the house; the stranger still drinks his own', (function () {
+  var r = M.mulberry32(3); for (var i = 0; i < 500; i++) { var p = M.pour([1, 1, 1], [0, 1, 2], r, true); if (p.took[0].took || p.took[1].took || !p.took[2].took) return false; } return true; })());
+assert('in a dry town the best morning adds nothing to the pros', C.TOWNS.filter(function (t) { return t.dry; }).every(function (t) { var b = M.landscape(t).best; return b.add[0] === 0 && b.add[1] === 0; }));
+var drawOK = true, seen = {}, firstPaper = true, hasBuff = true, distinct = true;
+for (var sd = 1; sd <= 3000; sd++) {
+  var d = M.drawTowns(sd);
+  if (d.length !== C.DRAW) drawOK = false;
+  if (d[0].kind !== 'paper') firstPaper = false;
+  if (!d.some(function (t) { return t.kind === 'probuffoon'; })) hasBuff = false;
+  if (new Set(d.map(function (t) { return t.name; })).size !== d.length) distinct = false;
+  d.forEach(function (t) { seen[t.name] = 1; });
+}
+assert('every draw has five different towns, a paper\'s-case town first and a pro-buffoon town among them, and every town of the pool turns up', drawOK && firstPaper && hasBuff && distinct && Object.keys(seen).length === C.TOWNS.length);
+assert('a seed always draws the same towns', JSON.stringify(M.drawTowns(4242).map(function (t) { return t.name; })) === JSON.stringify(M.drawTowns(4242).map(function (t) { return t.name; })));
 
 console.log('== L. The ledger ==');
 var L = M.ledger(C.TOWNS.map(function (tw) { var b = M.landscape(tw).best; return { add: b.add, aim: b.aim }; }));

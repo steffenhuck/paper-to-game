@@ -140,12 +140,12 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
 
 <!-- START -->
 <section id="s-start" class="poster">
-  <div class="band">AN EVENING IN FIVE TOWNS</div>
+  <div class="band">HIGH NOON IN FIVE TOWNS</div>
   <h1 class="title">Three Guns,<br>Whiskey,<br>and a Box of Gold</h1>
   <p class="acts">Buy a round. Pick a man to shoot. Then fire.</p>
   <p class="aim" id="aim-start">Walk out of five towns with as much of the gold as you can.</p>
   <p>Three guns, one box with $600 of gold in every town, and a saloon bar between you and the street. You are the stranger. The other two men are pros.</p>
-  <p>Before the fight you can buy drinks: for yourself, for either pro, or for the whole house. Every man who drinks is likelier to keel over afterwards. Then all three of you walk out into the street, everyone fires one bullet at the same moment, and the gold goes to whoever is still standing.</p>
+  <p>Before the fight you can buy drinks: for yourself, for either pro, or for the whole house. Every man who drinks is likelier to keel over afterwards. At noon all three of you walk out into the street, everyone fires one bullet at the same moment, and the gold goes to whoever is still standing.</p>
   <button class="btn red" id="b-start">RIDE INTO TOWN</button>
   <div class="links"><button id="b-help-start">How to play</button> · <button id="b-about-start">About</button></div>
   <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
@@ -172,7 +172,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
   </div>
   <div class="bar" id="bar">
     <p class="left" id="ordersLeft"></p>
-    <p class="small" style="margin:0 0 6px;text-align:center">Tap the men who get a glass. Tap all three, or THE HOUSE, for a round everybody drinks. Amber glasses were in them when you walked in. Red glasses are yours.</p>
+    <p class="small" id="barHint" style="margin:0 0 6px;text-align:center">Tap the men who get a glass. Tap all three, or THE HOUSE, for a round everybody drinks. Amber glasses were in them when you walked in. Red glasses are yours.</p>
     <div class="chips" id="chips"></div>
     <button class="btn" id="b-order">CHOOSE WHO GETS A DRINK</button>
     <div class="barlog" id="barLog"></div>
@@ -231,11 +231,11 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
   <div class="poster">
     <div class="band">HOW TO PLAY</div>
     <p class="aim">Walk out of five towns with as much of the gold as you can.</p>
-    <h3>The evening</h3>
+    <h3>The morning</h3>
     <ul>
       <li>Three men, one box with $600 of gold in the back room. You are the stranger. The other two are pros.</li>
       <li>First you are in the saloon. Every man already has some glasses in him, and every glass makes him 10% likelier to keel over later. The posters show how many each man has had.</li>
-      <li>Then the quarrel starts and all three walk out into the street. Everyone fires one bullet at the same moment. Each poster says how often that man hits.</li>
+      <li>At noon the quarrel starts and all three walk out into the street. Everyone fires one bullet at the same moment. Each poster says how often that man hits.</li>
       <li>Then the whiskey: a man keels over as often as his poster says. A man on the ground gets no gold.</li>
       <li>The $600 is split evenly between whoever is still standing. If nobody is, the bank keeps it.</li>
     </ul>
@@ -245,6 +245,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
       <li><b>A round for the house</b> (all three men, or the button THE HOUSE) is drunk by everybody, every time.</li>
       <li><b>A drink for yourself</b> you always drink.</li>
       <li><b>A drink for a pro</b> he may refuse. The more glasses a man already has in him, the likelier he says yes. The button shows the chance. A refused drink is lost.</li>
+      <li>In some towns the pros won’t touch a drop before noon. There the only glass you can buy is your own.</li>
       <li>When you are done, press STEP OUTSIDE. You cannot go back to the bar.</li>
     </ul>
     <h3>In the street</h3>
@@ -261,7 +262,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
     </ul>
     <h3>At the end</h3>
     <ul>
-      <li>Five towns, no going back. The reckoning shows what you took home, what your evenings would have brought you on average, and what the best evening would have been in every town.</li>
+      <li>Every game draws five towns from nine, so the next game will be different. Five towns, no going back. The reckoning shows what you took home, what your mornings at the bar would have brought you on average, and what the best morning would have been in every town.</li>
     </ul>
     <button class="btn" id="b-help-close">BACK</button>
   </div>
@@ -282,7 +283,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
 </script>
 <script>
 (function () {
-  var M = MECH, C = M.CONFIG, T = C.TOWNS;
+  var M = MECH, C = M.CONFIG, T;
   var $ = function (id) { return document.getElementById(id); };
   var qs = new URLSearchParams(location.search);
   var seed = parseInt(qs.get('seed'), 10); if (!(seed > 0)) seed = Math.floor(Math.random() * 90000) + 1000;
@@ -296,33 +297,52 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
   function glassesWord(n) { return (NUM[n] || n) + (n === 1 ? ' glass' : ' glasses'); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
-  // The evening in each town: the saloon scene and the quarrel that sends the three men into the street. The glass counts come from the rules file.
-  var STORY = [
-    { open: function (tw) { var p = tw.pros;
-        return ['Dry Gulch, a little before noon. The Dust Devil saloon is nearly empty. ' + p[0].name + ', the best shot in the county, sits at one end of the bar. ' + p[1].name + ', who is nearly as good, sits at the other. ' + p[0].name + ' has ' + glassesWord(p[0].glasses) + ' in front of him and ' + p[1].name + ' has ' + glassesWord(p[1].glasses) + ', the first of the day. You had ' + glassesWord(tw.youGlasses) + ' yourself on the way in.',
-          'The box of gold is in the back room: $600, and all three of you have come for it. The barkeep taps the bottle and looks at you.']; },
-      fight: ['Hank says the box is his. Doc says it is not. Somebody kicks a chair over, and then all three of you are out on the street. The box of gold waits in the back room for whoever walks back in.'] },
-    { open: function (tw) { var p = tw.pros;
-        return ['Rattlesnake Ridge, a little before noon. The Silver Spur is nearly empty. ' + p[0].name + ' is at the end of the bar with ' + glassesWord(p[0].glasses) + ' in front of him, still on his first. ' + p[1].name + ' has been here since sunrise. ' + cap(glassesWord(p[1].glasses)) + ', and he has stopped counting. You had ' + glassesWord(tw.youGlasses) + ' on the way in.',
+  // The morning in each town: the saloon scene and the quarrel that sends the three men into the street at noon. Keyed by town name; the glass counts
+  // come from the rules file. A dry town's scene says that the pros will not drink.
+  function had(n) { return n === 0 ? 'not touched a drop' : 'had ' + glassesWord(n); }
+  var STORY = {
+    'Dry Gulch': { open: function (tw) { var p = tw.pros;
+        return ['Dry Gulch, a quarter to eleven in the morning. The Dust Devil saloon is nearly empty. ' + p[0].name + ', the best shot in the county, sits at one end of the bar. ' + p[1].name + ', who is nearly as good, sits at the other. Each of them had ' + glassesWord(p[0].glasses) + ' with his breakfast, and now each of them has turned his glass upside down. “Not before noon,” says ' + p[0].name + '. “Not before a job.” You had ' + glassesWord(tw.youGlasses) + ' yourself on the way in.',
+          'The box of gold is in the back room: $600, and all three of you have come for it. The barkeep taps the bottle and looks at you. He does not bother looking at them.']; },
+      fight: ['The clock over the bar strikes twelve. ' + 'Hank puts his hat on. Doc puts his hat on. Nobody needs to say what happens next. All three of you walk out into the noon sun, and the box of gold waits in the back room for whoever walks back in.'] },
+    'Cold Spring': { open: function (tw) { var p = tw.pros;
+        return ['Cold Spring, ten in the morning. The Bluebell is clean and quiet, the kind of saloon where men talk in low voices. ' + p[0].name + ' and ' + p[1].name + ' are brothers, and the two finest shots in the territory. ' + p[0].name + ' has ' + had(p[0].glasses) + ' and ' + p[1].name + ' has ' + had(p[1].glasses) + '. Neither of them will drink another drop before noon. You are not much of a shot, and you had ' + glassesWord(tw.youGlasses) + ' on the way in.',
+          'The box of gold is in the back room: $600. The brothers want it, and so do you. The barkeep slides the bottle towards you, and only you.']; },
+      fight: ['At noon the church bell rings. Eli stands up, then Jonah. “Stranger,” says Eli, “it is time.” The three of you walk out into the street, and the brothers do not look at each other.'] },
+    'Red Mesa': { open: function (tw) { var p = tw.pros;
+        return ['Red Mesa, eleven in the morning. The Last Chance is hot already, and the fan on the ceiling does nothing. ' + p[0].name + ' and ' + p[1].name + ' are hired guns, each as good as the other, and each of them knows it. ' + p[0].name + ' has ' + had(p[0].glasses) + ' and ' + p[1].name + ' has ' + had(p[1].glasses) + '. Both of them wave the barkeep away. You had ' + glassesWord(tw.youGlasses) + ' on the way in.',
+          'The box of gold is in the back room: $600, and the three of you are waiting for the same thing. The barkeep holds up the bottle and looks at you.']; },
+      fight: ['Noon. Ward checks his watch and snaps it shut. Cutter is already standing in the doorway. Nobody says a word. The three of you walk out into the red dust.'] },
+    'Rattlesnake Ridge': { open: function (tw) { var p = tw.pros;
+        return ['Rattlesnake Ridge, a little before eleven. The Silver Spur is nearly empty. ' + p[0].name + ' is at the end of the bar with ' + glassesWord(p[0].glasses) + ' in front of him, still on his first. ' + p[1].name + ' has been here since sunrise. ' + cap(glassesWord(p[1].glasses)) + ', and he has stopped counting. You had ' + glassesWord(tw.youGlasses) + ' on the way in.',
           'The box of gold is in the back room: $600, and the three of you have the same idea about it. The barkeep holds up the bottle and looks at you.']; },
-      fight: ['Chairs scrape. Somebody has said something about somebody’s mother. Nobody remembers who. All three of you are out on the street, and the first one to reach for his gun will not be the last.'] },
-    { open: function (tw) { var p = tw.pros;
-        return ['Sleepy Creek, mid-afternoon. The Rusty Spur has more flies than customers. ' + p[0].name + ' and ' + p[1].name + ' sit over a checkers board that neither of them is winning. ' + p[0].name + ' has ' + glassesWord(p[0].glasses) + ' in front of him, and ' + p[1].name + ' has ' + glassesWord(p[1].glasses) + '. You had ' + glassesWord(tw.youGlasses) + ' yourself on the way in.',
-          'They are the sort of men who could miss a barn from the inside. But the box of gold is in the back room, $600, and every man in the Rusty Spur knows it. The barkeep shrugs at you and reaches for the bottle.']; },
-      fight: ['Pete knocks over the checkers. Lou says he did it on purpose. In a town with this little to do, a fight is the best entertainment on offer, and all three of you take it out onto the street.'] },
-    { open: function (tw) { var p = tw.pros;
-        return ['Fort Grace, early evening. The bar of the Union Hotel smells of leather and old smoke. ' + p[0].name + ', a quiet and careful man, has ' + glassesWord(p[0].glasses) + ' in front of him and has barely touched it. ' + p[1].name + ' is slumped in the corner with ' + glassesWord(p[1].glasses) + ' behind him and one hand on the bar to keep the room still. You had ' + glassesWord(tw.youGlasses) + ' on the way in, and your hand is steady today.',
+      fight: ['The clock strikes twelve. Chairs scrape. Somebody has said something about somebody’s mother. Nobody remembers who. All three of you are out on the street, and the first one to reach for his gun will not be the last.'] },
+    'Fort Grace': { open: function (tw) { var p = tw.pros;
+        return ['Fort Grace, eleven in the morning. The bar of the Union Hotel smells of leather and old smoke. ' + p[0].name + ', a quiet and careful man, has ' + glassesWord(p[0].glasses) + ' in front of him and has barely touched it. ' + p[1].name + ' is slumped in the corner with ' + glassesWord(p[1].glasses) + ' behind him and one hand on the bar to keep the room still. You had ' + glassesWord(tw.youGlasses) + ' on the way in, and your hand is steady today.',
           'The box of gold is in the back room: $600. The barkeep lifts the bottle and raises an eyebrow at you.']; },
-      fight: ['Vance says the box of gold has his name on it. Boone wakes up long enough to say that it has his. A glass breaks, then a chair. Then all three of you are out in the street.'] },
-    { open: function (tw) { var p = tw.pros;
-        return ['Bottle Hill, noon. The bottle has been going round since breakfast. ' + p[0].name + ' and ' + p[1].name + ' have each had ' + glassesWord(p[0].glasses) + ' and are loud about it. You have had ' + glassesWord(tw.youGlasses) + '.',
+      fight: ['At noon the bugle sounds from the fort. Vance says the box of gold has his name on it. Boone wakes up long enough to say that it has his. A glass breaks, then a chair. Then all three of you are out in the street.'] },
+    'Sleepy Creek': { open: function (tw) { var p = tw.pros;
+        return ['Sleepy Creek, half past ten in the morning. The Rusty Spur has more flies than customers. ' + p[0].name + ' and ' + p[1].name + ' sit over a checkers board that neither of them is winning. ' + p[0].name + ' has ' + glassesWord(p[0].glasses) + ' in front of him, and ' + p[1].name + ' has ' + glassesWord(p[1].glasses) + '. You had ' + glassesWord(tw.youGlasses) + ' yourself on the way in.',
+          'They are the sort of men who could miss a barn from the inside. But the box of gold is in the back room, $600, and every man in the Rusty Spur knows it. The barkeep shrugs at you and reaches for the bottle.']; },
+      fight: ['At noon Pete knocks over the checkers. Lou says he did it on purpose. In a town with this little to do, a fight is the best entertainment on offer, and all three of you take it out onto the street.'] },
+    'Eagle Pass': { open: function (tw) { var p = tw.pros;
+        return ['Eagle Pass, eleven in the morning. The Grand Central is the only saloon for fifty miles. ' + p[0].name + ' and ' + p[1].name + ' are good, and they know it, but they have heard of you. You are the best shot in this room by a distance. ' + p[0].name + ' and ' + p[1].name + ' have each had ' + glassesWord(p[0].glasses) + '. You had ' + glassesWord(tw.youGlasses) + ' on the way in.',
+          'The box of gold is in the back room: $600. ' + p[1].name + ' keeps glancing at your gun hand. The barkeep holds up the bottle.']; },
+      fight: ['Noon. Clay says, quietly, that a man with a reputation should be prepared to defend it. You are. All three of you walk out into the street.'] },
+    'Bottle Hill': { open: function (tw) { var p = tw.pros;
+        return ['Bottle Hill, half past ten. The bottle has been going round since breakfast. ' + p[0].name + ' and ' + p[1].name + ' have each had ' + glassesWord(p[0].glasses) + ' and are loud about it. You have had ' + glassesWord(tw.youGlasses) + '.',
           'The box of gold is in the back room: $600. The way these two keep looking at the door, you are not the only one who has come for it. The barkeep waits, bottle in hand.']; },
-      fight: ['Somebody says the word cheat. Somebody else says the word gold. Nobody agrees which came first. A bottle breaks, and all three of you are out on the street.'] }
-  ];
+      fight: ['At noon somebody says the word cheat. Somebody else says the word gold. Nobody agrees which came first. A bottle breaks, and all three of you are out on the street.'] },
+    'Coyote Wells': { open: function (tw) { var p = tw.pros;
+        return ['Coyote Wells, ten in the morning. The Lucky Dog is the kind of place where nobody asks your name. ' + p[0].name + ', who once shot the hat off a sheriff at sixty paces, is playing cards with ' + p[1].name + ', who was the sheriff. Each of them has ' + glassesWord(p[0].glasses) + ' in front of him. Neither of them says no to a free one. You had ' + glassesWord(tw.youGlasses) + ' on the way in.',
+          'The box of gold is in the back room: $600. The barkeep lines up three clean glasses and looks at you.']; },
+      fight: ['At noon Finn lays down four aces. Brody says there were only three in the deck when he last looked. The table goes over, and all three of you are out on the street.'] }
+  };
   var SIPS = ['{N} downs it in one go.', '{N} lifts the glass to you and drinks.', '{N} says nothing and drinks.'];
   var NOPES = ['{N} looks at the glass, looks at you, and pushes it back. “Not today, stranger.” The barkeep drinks it himself.', '{N} puts his hand over the glass. “I know what a free drink costs.” The barkeep drinks it himself.', '{N} shakes his head and slides the glass away. The barkeep drinks it himself.'];
 
   function newGame() {
+    T = M.drawTowns(seed);
     S = { t: 0, bag: 0, add: [0, 0, 0], spent: 0, refused: [0, 0, 0], sel: [false, false, false], aim: -1, phase: 'bar', choices: [], outcomes: [], stood: 0 };
     show('s-play'); renderTown();
   }
@@ -337,7 +357,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
     $('townN').textContent = 'TOWN ' + (S.t + 1) + ' OF ' + T.length;
     $('townName').textContent = tw.name;
     $('bag').textContent = money(S.bag);
-    $('scene').innerHTML = STORY[S.t].open(tw).map(function (x) { return '<p>' + x + '</p>'; }).join('');
+    $('scene').innerHTML = STORY[tw.name].open(tw).map(function (x) { return '<p>' + x + '</p>'; }).join('');
     $('youHit').textContent = pct(tw.you);
     var row = $('prosRow'); row.innerHTML = '';
     tw.pros.forEach(function (p, i) {
@@ -382,14 +402,16 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
   function renderBar() {
     var tw = town(), h = have(), left = ordersLeft(), nm = [tw.pros[0].name, tw.pros[1].name, 'You'];
     $('ordersLeft').textContent = left > 0 ? 'Drinks you can still buy: ' + left + ' of ' + C.ORDERS : 'Your purse is empty.';
+    $('barHint').textContent = tw.dry ? tw.pros[0].name + ' and ' + tw.pros[1].name + ' won’t touch a drop before noon, so the only glass you can buy is your own. Amber glasses were in them when you walked in. Red glasses are yours.' : 'Tap the men who get a glass. Tap all three, or THE HOUSE, for a round everybody drinks. Amber glasses were in them when you walked in. Red glasses are yours.';
     var allOn = S.sel[0] && S.sel[1] && S.sel[2];
     [0, 1, 2].forEach(function (i) {
       var c = $('chip' + i);
-      c.classList.toggle('on', S.sel[i]); c.disabled = left <= 0;
-      c.innerHTML = '<b>' + nm[i] + '</b><span>' + (i === 2 ? 'you always drink yours' : 'says yes ' + pct(M.acceptChance(h[i])) + ' of the time') + '</span>';
+      var dry = tw.dry && i < 2;
+      c.classList.toggle('on', S.sel[i]); c.disabled = left <= 0 || dry;
+      c.innerHTML = '<b>' + nm[i] + '</b><span>' + (i === 2 ? 'you always drink yours' : dry ? 'won’t touch a drop before noon' : 'says yes ' + pct(M.acceptChance(h[i])) + ' of the time') + '</span>';
     });
-    var c3 = $('chip3'); c3.classList.toggle('on', allOn); c3.disabled = left <= 0;
-    c3.innerHTML = '<b>THE HOUSE</b><span>a round: everybody drinks</span>';
+    var c3 = $('chip3'); c3.classList.toggle('on', allOn); c3.disabled = left <= 0 || tw.dry;
+    c3.innerHTML = '<b>THE HOUSE</b><span>' + (tw.dry ? 'the pros won’t drink' : 'a round: everybody drinks') + '</span>';
     var m = selection(), b = $('b-order');
     var who = m.map(function (i) { return i === 2 ? 'yourself' : tw.pros[i].name; });
     if (left <= 0) { b.textContent = 'THE BOTTLE IS PUT AWAY'; b.disabled = true; }
@@ -402,7 +424,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
     var m = selection(); if (!m.length) return;
     var tw = town(), nm = [tw.pros[0].name, tw.pros[1].name, 'you'], rng = S.saloon || (S.saloon = {});
     if (!rng[S.t]) rng[S.t] = M.saloonRng(seed, S.t);
-    var res = M.pour(have(), m, rng[S.t]);
+    var res = M.pour(have(), m, rng[S.t], tw.dry);
     S.spent++;
     var lines = [], head;
     if (res.house) head = 'You buy a round for the house. Three glasses on the bar, three men, and nobody turns it down.';
@@ -428,7 +450,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
     if (S.phase !== 'bar') return;
     S.phase = 'street';
     $('bar').classList.add('hidden'); $('rule').classList.remove('hidden');
-    $('scene').innerHTML = STORY[S.t].fight.map(function (x) { return '<p>' + x + '</p>'; }).join('');
+    $('scene').innerHTML = STORY[town().name].fight.map(function (x) { return '<p>' + x + '</p>'; }).join('');
     $('do').textContent = 'Tap the one man you will shoot. Then press LOCK IN.';
     for (var i = 0; i < 2; i++) $('pro' + i).querySelector('.pick').textContent = 'TAP TO SHOOT ' + town().pros[i].name.toUpperCase();
     renderAim();
@@ -725,15 +747,15 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
     var nm = [tw.pros[0].name, tw.pros[1].name, 'You'], base = M.baseGlasses(tw), h = '<table class="plan"><tr><th></th>' + nm.map(function (n) { return '<th>' + n + '</th>'; }).join('') + '</tr>';
     h += '<tr><td class="lab">Glasses in them when you walked in</td>' + base.map(function (b) { return '<td>' + b + '</td>'; }).join('') + '</tr>';
     h += '<tr><td class="lab">Glasses you added</td>' + r.add.map(function (a, i) { return '<td>+' + a + (refused[i] ? '<br><span class="small">(' + refused[i] + ' refused)</span>' : '') + '</td>'; }).join('') + '</tr>';
-    h += '<tr class="best"><td class="lab">Added in the best evening</td>' + r.best.add.map(function (a) { return '<td>+' + a + '</td>'; }).join('') + '</tr></table>';
+    h += '<tr class="best"><td class="lab">Added in the best morning</td>' + r.best.add.map(function (a) { return '<td>+' + a + '</td>'; }).join('') + '</tr></table>';
     return h;
   }
   function caption(tw, r, refused) {
     var nm = [tw.pros[0].name, tw.pros[1].name, 'you'], L = M.landscape(tw), b = r.best, out = [];
     var same = b.add.join() === r.add.join();
-    if (same) out.push('You had the best evening there was to have here' + (r.aim === b.aim ? '.' : ', but your bullet went to ' + tw.pros[r.aim].name + '; ' + tw.pros[b.aim].name + ' was the better target.'));
+    if (same) out.push('You had the best morning there was to have here' + (r.aim === b.aim ? '.' : ', but your bullet went to ' + tw.pros[r.aim].name + '; ' + tw.pros[b.aim].name + ' was the better target.'));
     else {
-      out.push('The best evening here ' + addWords(tw, b.add) + '. It would have brought you ' + money(b.gold) + ' on average, against ' + money(r.gold) + ' for yours.');
+      out.push('The best morning here ' + addWords(tw, b.add) + '. It would have brought you ' + money(b.gold) + ' on average, against ' + money(r.gold) + ' for yours.');
       var ba = M.arrangement(tw, b.add, b.aim).options[0], unshot = [0, 1, 2].filter(function (x) { return ba.targets.indexOf(x) < 0; });
       if (b.alone) out.push('At those glass counts no pro aims at you: each of them prefers the man who is likelier to go down anyway.');
       else if (unshot.length && unshot[0] < 2) out.push('At those glass counts nobody shoots ' + nm[unshot[0]] + ', who is likelier to go down by himself than the others are.');
@@ -741,8 +763,12 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
       if (b.add[2] > 0 && r.add[2] < b.add[2] && !r.alone && b.alone) out.push('Drinking enough yourself is what would have made the pros leave you alone.');
     }
     if (same !== true && r.aim !== r.bestAimHere) out.push('Your bullet went to ' + tw.pros[r.aim].name + '. With the glasses you had, shooting ' + tw.pros[r.bestAimHere].name + ' would have brought ' + money(r.goldByAimHere[r.bestAimHere]) + ' on average instead of ' + money(r.goldByAimHere[r.aim]) + '.');
+    if (tw.kind === 'paper') {
+      var pb = M.arrangement(tw, b.add, b.aim).survival;
+      out.push('This is the paper’s own case. The pros were sober, so the only man you could make likely to fall over was yourself. With ' + (M.baseGlasses(tw)[2] + b.add[2]) + ' glasses in you, neither pro wastes a bullet on you, and you end up standing ' + pct(pb[2]) + ' of the time, more often than ' + tw.pros[0].name + ' (' + pct(pb[0]) + ') or ' + tw.pros[1].name + ' (' + pct(pb[1]) + '). The buffoon is the favourite.');
+    }
     var rf = [0, 1].filter(function (i) { return refused[i] > 0; }).map(function (i) { return nm[i] + ' turned down ' + (refused[i] === 1 ? 'one of your drinks' : refused[i] + ' of your drinks'); });
-    if (rf.length) out.push('Luck had a hand in your evening: ' + rf.join(', and ') + '.');
+    if (rf.length) out.push('Luck had a hand in your morning: ' + rf.join(', and ') + '.');
     [0, 1].forEach(function (p) {
       var pr = tw.pros[p], g = pr.glasses / 10;
       if (!(g > pr.hit)) return;
@@ -754,7 +780,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
   }
 
   function reckon() {
-    var L = M.ledger(S.choices), bag = S.bag;
+    var L = M.ledger(S.choices, T), bag = S.bag;
     var sober = T.reduce(function (a, tw) { return a + M.landscape(tw).sober.gold; }, 0);
     $('fate').textContent = money(bag) + ' in your saddlebag';
     var fate;
@@ -762,9 +788,9 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
     else if (S.stood === 0) fate = 'You were carried out of all five towns. The undertaker has your measurements by heart.';
     else fate = 'You walked out of ' + S.stood + ' of the five towns and were carried out of ' + (T.length - S.stood) + '.';
     var v = '<p>' + fate + '</p>';
-    v += '<p>The dice decided who drank, who hit and who fell. What you chose decided your odds. <b>Played out a hundred times, your evenings would have brought you ' + money(L.worth / T.length) + ' a town on average. The best evenings would have brought you ' + money(L.best / T.length) + ' a town.</b> Buying nobody a drink and only choosing your target would have brought ' + money(sober / T.length) + ' a town.</p>';
+    v += '<p>The dice decided who drank, who hit and who fell. What you chose decided your odds. <b>Played out a hundred times, your mornings would have brought you ' + money(L.worth / T.length) + ' a town on average. The best mornings would have brought you ' + money(L.best / T.length) + ' a town.</b> Buying nobody a drink and only choosing your target would have brought ' + money(sober / T.length) + ' a town.</p>';
     var aloneTowns = L.rows.filter(function (r) { return r.alone; }).length;
-    v += '<p>' + (aloneTowns === 0 ? 'In every town at least one pro aimed at you.' : aloneTowns === T.length ? 'In every town no pro aimed at you.' : 'In ' + aloneTowns + ' of the five towns no pro aimed at you.') + ' Below, town by town: what you did at the bar and what the best evening would have been. The best evening assumes every drink you offered was taken. The shaded row is the best evening.</p>';
+    v += '<p>' + (aloneTowns === 0 ? 'In every town at least one pro aimed at you.' : aloneTowns === T.length ? 'In every town no pro aimed at you.' : 'In ' + aloneTowns + ' of the five towns no pro aimed at you.') + ' Below, town by town: what you did at the bar and what the best morning would have been. The best morning assumes every drink you offered was taken. The shaded row is the best morning.</p>';
     $('verdict').innerHTML = v;
     var ch = '';
     L.rows.forEach(function (r, t) { ch += '<div class="chart"><h4>' + T[t].name + '</h4>' + plan(T[t], r, S.choices[t].refused) + '<p class="cap">' + caption(T[t], r, S.choices[t].refused) + '</p></div>'; });

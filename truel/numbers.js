@@ -18,7 +18,7 @@ ways.forEach(function (w) {
   T.forEach(function (t) { var a = w.add(t), r = ev(t, a); total += r.gold; cells.push(Math.round(r.gold) + ' (+' + a.join('/+') + ')'); });
   console.log('| ' + [w.name].concat(cells).concat([Math.round(total)]).join(' | ') + ' |');
 });
-console.log('\nBest evening per town (glasses added to the better pro / the other pro / you), whether no pro aims at you (*), and the dice cells among the 432 evenings x aims:');
+console.log('\nBest morning per town (glasses added to the better pro / the other pro / you), whether no pro aims at you (*), and the dice cells among the 432 mornings x aims:');
 T.forEach(function (t) {
   var L = M.landscape(t), b = L.best, dice = 0;
   L.rows.forEach(function (r) { [0, 1].forEach(function (a) { if (M.arrangement(t, r.add, a).n > 1) dice++; }); });

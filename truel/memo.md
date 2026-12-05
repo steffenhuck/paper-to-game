@@ -138,3 +138,7 @@ The design in section 9 is superseded. Towns: Dry Gulch, Rattlesnake Ridge, Slee
 ## 11. Revision 4: the saloon (supersedes the controls in sections 9 and 10)
 
 Title now *Three Guns, Whiskey, and a Box of Gold*. Each town opens in a saloon; every man arrives with glasses in him (1 glass = beta 10%). The stranger has five orders: a glass for each man named, a round for the house taken by all, his own always drunk, a pro's glass taken with 40% + 10 points per glass he has (max 95%). Then the street, the pros' equilibrium choice (aim-fitting, dice when several), the dice, the split. Best evening = best of the 216 glass vectors (0..5 each) at the better aim, every drink assumed taken. Results in `numbers-result.txt`; rules and checks in `mechanism.js` and `calibration.js`.
+
+## 12. Revision 5: pool of nine towns, five drawn per game
+
+See author-note.md, revision 5. Paper's-case towns (pros won't drink) make pure self-impairment the strict best; one is always drawn first. Numbers per town in numbers-result.txt.
