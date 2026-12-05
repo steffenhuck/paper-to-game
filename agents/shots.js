@@ -18,15 +18,13 @@ const path = require('path');
   await page.click('#btnAbout'); await page.waitForTimeout(200); await shot('about', true); await page.click('#btnBackAbout');
   await page.click('#btnStart'); await page.waitForTimeout(300);
   await shot('week1-set'); await shot('week1-set-full', true); await noHScroll();
-  const plan = [[5, 4], [0, 3], [3, 3], [3, 3], [0, 2], [0, 1], [0, 0], [9, 3]];
-  for (let w = 0; w < 8; w++) {
+  const plan = [[5, 4], [2, 3], [3, 3], [1, 2], [2, 2]];
+  for (let w = 0; w < 5; w++) {
     const [d, l] = plan[w];
     for (let i = 0; i < d; i++) await page.click('#raidPlus');
     for (let i = 0; i < l; i++) await page.click('#keepPlus');
     if (w === 0) { await shot('week1-set-promised'); }
-    if (w === 4) { await shot('week5-set'); }
-    if (w === 6) { await shot('week7-set'); }
-    if (w === 7) { await shot('week8-set'); await shot('week8-set-full', true); }
+    await shot('week' + (w + 1) + '-set-full', true);
     await page.click('#btnWhistle'); await page.waitForTimeout(200);
     if (w === 0) await shot('week1-result-0');
     await page.waitForTimeout(1900);
@@ -44,7 +42,7 @@ const path = require('path');
   await page.click('#btnStart'); await page.waitForTimeout(200);
   const wl = await page.evaluate(() => document.getElementById('weekline').innerText + ' | ' + document.getElementById('larderN').innerText);
   console.log('RETRY: ' + seed2 + ' -> ' + wl);
-  if (!/Week 1 of 8/.test(wl) || !/Larder 0/.test(wl)) errors.push('retry did not restart cleanly');
+  if (!/Week 1 of 5/.test(wl) || !/Larder 0/.test(wl)) errors.push('retry did not restart cleanly');
   console.log(errors.length ? 'ERRORS:\n' + errors.join('\n') : 'no errors, no horizontal scroll');
   await browser.close();
 })();

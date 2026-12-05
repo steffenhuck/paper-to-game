@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sausage Diplomacy</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:'Uncial';src:url(data:font/woff2;base64,/*__F_UNCIAL__*/) format('woff2');font-display:block}
+@font-face{font-family:'Alegreya';font-weight:400;src:url(data:font/woff2;base64,/*__F_A400__*/) format('woff2');font-display:block}
+@font-face{font-family:'Alegreya';font-weight:700;src:url(data:font/woff2;base64,/*__F_A700__*/) format('woff2');font-display:block}
+@font-face{font-family:'Cinzel';font-weight:700;src:url(data:font/woff2;base64,/*__F_C700__*/) format('woff2');font-display:block}
+:root{--linen:#EADFC4;--linen2:#E2D5B5;--madder:#9E3A2B;--woad:#3C5A86;--weld:#C9A227;--moss:#6E7B3A;--moss2:#5E6B30;--wool:#3A2A1E;--pink:#D98C7A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--linen);background-image:repeating-linear-gradient(0deg,rgba(58,42,30,.045) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(58,42,30,.045) 0 1px,transparent 1px 3px);color:var(--wool);font-family:'Alegreya',sans-serif;font-size:17px;line-height:1.3;min-height:100vh}
+#app{max-width:400px;margin:0 auto;padding:8px 8px 24px}
+.hidden{display:none!important}
+.cloth{position:relative;border:3px solid var(--wool);outline:2px dashed var(--linen);outline-offset:-6px;padding:14px 12px 14px;margin:0 0 10px;background:var(--linen)}
+h1.title{font-family:'Uncial',serif;font-weight:400;font-size:40px;line-height:1;margin:4px 0 8px;text-align:center;color:var(--madder);letter-spacing:.01em}
+.band{font-family:'Uncial',serif;font-size:15px;text-align:center;color:var(--wool);margin:0 0 6px;letter-spacing:.04em}
+.weekline{font-family:'Uncial',serif;font-size:22px;line-height:1.05;margin:0 0 2px;color:var(--madder);padding-right:44px}
+.weekline .grass{color:var(--moss2)}
+.do{font-weight:700;font-size:19px;line-height:1.15;margin:0 0 8px;color:var(--woad)}
+p{margin:6px 0}
+.small{font-size:15px}
+.acts{text-align:center;font-size:18px;margin:6px 0}
+.aim{font-family:'Uncial',serif;font-size:19px;line-height:1.2;text-align:center;margin:12px 0;padding:8px 6px;border-top:3px double var(--wool);border-bottom:3px double var(--wool);color:var(--wool)}
+.btn{display:block;width:100%;font-family:'Uncial',serif;font-size:21px;letter-spacing:.03em;color:var(--woad);background:var(--linen);border:3px solid var(--woad);outline:2px dashed var(--woad);outline-offset:-7px;padding:12px 10px;margin:10px 0 0;cursor:pointer;line-height:1.1;min-height:54px}
+.btn:active{color:var(--madder);border-color:var(--madder);outline-color:var(--madder)}
+.btn.quiet{font-size:16px;min-height:44px;padding:8px;border-width:2px;outline-offset:-6px}
+.btn.red{color:var(--madder);border-color:var(--madder);outline-color:var(--madder)}
+.btn[disabled]{opacity:.45}
+.row2{display:flex;gap:8px}
+.row2 .btn{flex:1}
+.help{position:absolute;top:8px;right:8px;width:34px;height:34px;border:2px solid var(--wool);border-radius:50%;background:var(--linen);font-family:'Uncial',serif;font-size:20px;line-height:28px;text-align:center;cursor:pointer;color:var(--wool);z-index:2}
+/* the four grass panels */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px}
+.panel{border:2px solid var(--wool);padding:4px 6px 4px;display:flex;align-items:center;gap:6px;background:var(--linen2)}
+.panel svg{width:46px;height:30px;flex:none}
+.panel .lab{font-size:13px;line-height:1.05;flex:1}
+.panel svg{width:40px}
+.panel .nums{font-family:'Cinzel',serif;font-size:16px;line-height:1.15;text-align:right;white-space:nowrap}
+.panel .nums small{font-family:'Alegreya',sans-serif;font-size:12px;font-weight:700}
+.you{color:var(--woad)} .mar{color:var(--madder)}
+.panel.hit{background:var(--weld);border-color:var(--wool)}
+.legend{font-size:14px;margin:0 0 4px;text-align:center}
+/* scene */
+.scene{display:block;width:100%;height:auto;margin:4px 0 2px}
+.dog{transition:transform 1.1s ease-in-out}
+/* steppers */
+.step{display:flex;align-items:center;gap:8px;margin:6px 0}
+.step .lab{flex:1;font-size:17px;line-height:1.1}
+.step .lab b{display:block;font-size:18px}
+.step button{width:52px;height:52px;font-family:'Cinzel',serif;font-size:28px;color:var(--woad);background:var(--linen);border:3px solid var(--woad);outline:2px dashed var(--woad);outline-offset:-6px;cursor:pointer;line-height:1;padding:0}
+.step button:active{color:var(--madder);border-color:var(--madder);outline-color:var(--madder)}
+.step button[disabled]{opacity:.35}
+.step .num{font-family:'Cinzel',serif;font-size:32px;width:50px;text-align:center;color:var(--wool)}
+.pocket{text-align:center;font-size:16px;margin:4px 0 0}
+.pocket b{font-family:'Cinzel',serif}
+/* count tag */
+.tag{border:3px solid var(--wool);outline:2px dashed var(--wool);outline-offset:-6px;padding:10px 12px;margin:8px 0;background:var(--linen2);font-size:17px}
+.tag .line{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.tag .line b{font-family:'Cinzel',serif;font-weight:700}
+.tag .sum{border-top:2px solid var(--wool);margin-top:4px;padding-top:4px;font-weight:700}
+.said{font-size:17px;margin:6px 0}
+.said.raid{color:var(--madder);font-weight:700}
+.said.home{color:var(--moss2);font-weight:700}
+.note{font-size:16px;margin:6px 0;padding:6px 8px;border-left:4px solid var(--weld)}
+.banner{background:var(--woad);color:var(--linen);padding:8px 10px;margin:0 0 8px;font-size:16px}
+.banner b{font-family:'Uncial',serif;font-weight:400;font-size:18px;display:block}
+.banner.truffle{background:var(--madder)}
+/* larder string */
+.larder{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+.larder .n{font-family:'Cinzel',serif;font-size:20px;white-space:nowrap}
+.larder svg{flex:1;height:18px}
+/* end */
+.big{font-family:'Uncial',serif;font-size:30px;line-height:1.05;color:var(--madder);text-align:center;margin:4px 0 8px}
+.big small{display:block;font-family:'Alegreya',sans-serif;font-size:17px;color:var(--wool);margin-top:4px}
+h2{font-family:'Uncial',serif;font-weight:400;font-size:19px;margin:14px 0 4px;color:var(--woad);border-bottom:2px dashed var(--woad);padding-bottom:2px}
+.cmp{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:16px;margin:6px 0}
+.cmp .who{font-weight:700;white-space:nowrap}
+.cmp svg{width:100%;height:30px}
+footer.sig{text-align:center;margin:14px 0 0;font-style:italic;font-size:15px;color:#7a6a58}
+footer.sig a{color:inherit;text-decoration:none}
+.about p,.howto p{font-size:16px}
+.about h3{font-family:'Uncial',serif;font-weight:400;font-size:17px;margin:14px 0 2px;color:var(--madder)}
+.about ul{padding-left:18px;font-size:15px}
+.seed{text-align:center;font-size:13px;color:#7a6a58;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- START -->
+<section id="start" class="cloth">
+  <h1 class="title">Sausage Diplomacy</h1>
+  <div class="band">a season on an island that runs on sausages</div>
+  <svg class="scene" viewBox="0 0 360 150" id="startScene" aria-hidden="true"></svg>
+  <p class="small" style="text-align:center;margin:0 0 6px">You are a farmer. Biscuit is your dog. Next door lives Marlow, with his dog Gravy. Both of you make promises to both dogs.</p>
+  <p class="acts">You promise sausages to the two dogs.<br>You whistle, and each dog goes where the bigger promise is.<br>You count what you got and what you paid.</p>
+  <div class="aim">End the season with the fullest larder you can.</div>
+  <button class="btn" id="btnStart">OPEN THE GATE</button>
+  <div class="row2">
+    <button class="btn quiet" id="btnHow">HOW TO PLAY</button>
+    <button class="btn quiet" id="btnAbout">ABOUT</button>
+  </div>
+  <div class="seed" id="seedLine"></div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="cloth hidden">
+  <button class="help" id="helpBtn" aria-label="How to play">?</button>
+  <div class="weekline" id="weekline"></div>
+  <div class="do" id="doline"></div>
+  <div class="larder"><span class="n" id="larderN"></span><svg id="larderString" viewBox="0 0 300 18" preserveAspectRatio="xMinYMid meet"></svg></div>
+  <div id="banner" class="banner hidden"></div>
+  <div class="legend" id="legend"></div>
+  <div class="grid4" id="grid4"></div>
+  <svg class="scene" viewBox="0 0 360 215" id="scene"></svg>
+  <div id="setPart">
+    <p class="small" id="ruleText"></p>
+    <div class="step" id="stepRaid">
+      <div class="lab"><b>Biscuit, to raid</b><span id="raidHint"></span></div>
+      <button id="raidMinus" aria-label="fewer">−</button><div class="num" id="raidNum">0</div><button id="raidPlus" aria-label="more">+</button>
+    </div>
+    <div class="step" id="stepKeep">
+      <div class="lab"><b>Gravy, to stay</b><span id="keepHint"></span></div>
+      <button id="keepMinus" aria-label="fewer">−</button><div class="num" id="keepNum">0</div><button id="keepPlus" aria-label="more">+</button>
+    </div>
+    <p class="pocket" id="pocketLine"></p>
+    <p class="small" id="lastMarlow"></p>
+    <button class="btn" id="btnWhistle">WHISTLE</button>
+  </div>
+  <div id="resultPart" class="hidden">
+    <div id="said"></div>
+    <div class="tag" id="countTag"></div>
+    <p id="marlowLine"></p>
+    <div class="note" id="noteLine"></div>
+    <button class="btn" id="btnNext">NEXT WEEK</button>
+  </div>
+</section>
+
+<!-- END -->
+<section id="end" class="cloth hidden">
+  <button class="help" id="helpBtn2" aria-label="How to play">?</button>
+  <div class="band">the season is over</div>
+  <div class="big" id="endBig"></div>
+  <svg class="scene" viewBox="0 0 360 150" id="endScene"></svg>
+  <div id="endBody"></div>
+  <button class="btn" id="btnAgain">PLAY ANOTHER SEASON</button>
+  <button class="btn quiet" id="btnAbout2">ABOUT THE PAPER</button>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- HOW TO PLAY -->
+<section id="howto" class="cloth howto hidden">
+  <h1 class="title" style="font-size:28px">How to play</h1>
+  <p><b>End the season with the fullest larder you can.</b></p>
+  <p>You are a farmer. Next door lives Marlow. You each have a meadow and a dog: your dog is <b>Biscuit</b> (brown), his is <b>Gravy</b> (grey). On this island everything is counted in sausages: the grass a meadow gives is counted in sausages, and the dogs are paid in sausages.</p>
+  <p>Every week each dog does one of two things: it stays home, or it raids the other meadow and eats the grass there. What the two dogs do decides how much grass you and Marlow each get that week. The four small pictures at the top of each week show the four ways it can go, with the grass for you in blue and the grass for Marlow in red.</p>
+  <p><b>Dogs obey sausages.</b> Each dog does whatever it was promised more sausages for, your promise against Marlow's. You may promise Biscuit sausages to raid, and Gravy sausages to stay home. Marlow may promise Biscuit sausages to stay home, and Gravy sausages to raid. The dog takes the bigger promise. If the two promises are the same, the dog stays home.</p>
+  <p><b>You pay only for what the dog does.</b> If Biscuit raids, you pay him what you promised. If Gravy stays, you pay her what you promised. A promise for a thing the dog did not do is simply not paid. The same holds for Marlow.</p>
+  <p><b>The larder.</b> Every sausage of grass you get goes into your larder; every sausage you pay a dog comes out of it. The larder is the season's running total, and the aim is to end with it as full as you can.</p>
+  <p><b>Each week:</b> set your two promises with the − and + buttons (the two together cannot be more than the week's limit, which the screen states), then press WHISTLE. Marlow's promises are revealed, the dogs move, and the count shows the grass you got, what you paid, what was promised but not paid, and your larder. Press NEXT WEEK.</p>
+  <p>Marlow's promises are sealed before you set yours; he cannot see yours. On the same grass he remembers what happened last week. The grass changes three times in the season; the four pictures and the week's limit change with it, and Marlow starts afresh.</p>
+  <p>At the end you see how you did, and what the paper this game is built from found.</p>
+  <button class="btn" id="btnBackHow">BACK</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="cloth about hidden">
+  /*__ABOUT__*/
+  <button class="btn" id="btnBackAbout">BACK</button>
+</section>
+
+</div>
+
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function () {
+  var M = MECHANISM, CFG = M.CONFIG;
+  var $ = function (id) { return document.getElementById(id); };
+  var season, stage, bids, lastRec, returnTo = 'start', timers = [];
+  var seenReturn = false, seenPeace = false, seenRaided = false;
+
+  function seedFromUrl() { var m = /[?&]season=(\d+)/.exec(location.search); return m ? parseInt(m[1], 10) : null; }
+  function newSeed() { return 1000 + Math.floor(Math.random() * 9000); }
+
+  // ---------- embroidery pictures ----------
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function stitch(parent, d, color, w) { el('path', { d: d, fill: 'none', stroke: color, 'stroke-width': w || 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent); el('path', { d: d, fill: 'none', stroke: '#EADFC4', 'stroke-width': 1, 'stroke-dasharray': '3 3', 'stroke-linecap': 'round' }, parent); }
+  function meadow(parent, x, w, y, h, truffles) {
+    el('rect', { x: x, y: y, width: w, height: h, fill: '#6E7B3A' }, parent);
+    for (var r = y + 10; r < y + h; r += 14) for (var c = x + 8 + ((r / 14) % 2) * 7; c < x + w - 6; c += 16) stitch(parent, 'M' + c + ' ' + (r + 5) + ' l3 -6 l3 6', '#5E6B30', 2);
+    if (truffles) for (var i = 0; i < 6; i++) { var tx = x + 14 + i * (w - 28) / 5, ty = y + 18 + (i % 3) * 14; el('circle', { cx: tx, cy: ty, r: 5, fill: '#3A2A1E', stroke: '#C9A227', 'stroke-width': 2 }, parent); }
+  }
+  function fence(parent, x, y, h) {
+    for (var i = 0; i < 3; i++) stitch(parent, 'M' + (x + i * 10) + ' ' + y + ' v' + h, '#3A2A1E', 4);
+    stitch(parent, 'M' + (x - 4) + ' ' + (y + h * .35) + ' h28', '#3A2A1E', 3); stitch(parent, 'M' + (x - 4) + ' ' + (y + h * .7) + ' h28', '#3A2A1E', 3);
+  }
+  // a stitched dog in profile, facing right, about 70 wide, origin at its feet-centre
+  function dog(parent, color, collar, id) {
+    var g = el('g', { 'class': 'dog', id: id }, parent);
+    function shape(tag, attrs) { attrs.fill = attrs.fill || color; attrs.stroke = '#3A2A1E'; attrs['stroke-width'] = attrs['stroke-width'] || 3; attrs['stroke-linejoin'] = 'round'; var e = el(tag, attrs, g); var a2 = {}; for (var k in attrs) a2[k] = attrs[k]; a2.fill = 'none'; a2.stroke = '#EADFC4'; a2['stroke-width'] = 1; a2['stroke-dasharray'] = '3 3'; el(tag, a2, g); return e; }
+    shape('path', { d: 'M-30 -34 q-12 -4 -14 -18 q-1 -6 4 -4 q2 8 10 12 z', 'stroke-width': 2.5 }); // tail
+    [-26, -15, 6, 16].forEach(function (x) { shape('rect', { x: x, y: -16, width: 8, height: 16, rx: 2, 'stroke-width': 2.5 }); }); // legs
+    shape('rect', { x: -32, y: -40, width: 56, height: 26, rx: 11 }); // body
+    shape('path', { d: 'M18 -36 q4 -14 16 -14 h18 q9 0 10 8 l12 2 q4 2 0 5 l-12 2 q-2 9 -10 9 h-14 q-10 0 -14 -8 z' }); // head and snout
+    shape('path', { d: 'M28 -50 q-6 -2 -8 8 q-1 6 4 6 q6 -2 8 -10 z', 'stroke-width': 2.5 }); // ear
+    el('circle', { cx: 44, cy: -44, r: 2.4, fill: '#3A2A1E' }, g); // eye
+    el('circle', { cx: 62, cy: -40, r: 2.2, fill: '#3A2A1E' }, g); // nose
+    el('rect', { x: 20, y: -42, width: 6, height: 14, fill: collar, stroke: '#3A2A1E', 'stroke-width': 1.5 }, g); // collar
+    return g;
+  }
+  // n sausages in a row of the given width: the icons shrink as the row fills, every sausage drawn
+  function sausageRow(parent, x, y, n, color, width) {
+    if (n <= 0) return;
+    var w = Math.min(9, width / n), bw = Math.max(2.5, w - 2);
+    for (var i = 0; i < n; i++) { el('rect', { x: x + i * w, y: y, width: bw, height: 13, rx: bw / 2, fill: color, stroke: '#3A2A1E', 'stroke-width': 1.3 }, parent); }
+  }
+  function tagText(parent, x, y, txt, color, size, anchor) { var t = el('text', { x: x, y: y, 'font-family': 'Alegreya', 'font-weight': 700, 'font-size': size || 12, fill: color || '#3A2A1E', 'text-anchor': anchor || 'start' }, parent); t.textContent = txt; return t; }
+  // one promise line: "who, what  N" and a short row of sausages
+  function promiseLine(parent, x, y, who, what, n, color, sealed) {
+    var t = tagText(parent, x, y, who + ', ' + what, color, 13);
+    var num = el('text', { x: x + 76, y: y + 1, 'font-family': 'Cinzel', 'font-weight': 700, 'font-size': 17, fill: color }, parent);
+    num.textContent = sealed ? '?' : n;
+    if (sealed) tagText(parent, x + 94, y, 'sealed', color, 12);
+    else sausageRow(parent, x + 96, y - 11, n, '#D98C7A', 72);
+  }
+  // the main scene: two meadows, a fence, two dogs, promises as sausages and tags
+  function drawScene(svg, week, opts) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var truff = week && week.key === 'truffle', snow = week && week.key === 'snow';
+    el('rect', { x: 0, y: 0, width: 360, height: 215, fill: snow ? '#D9D4C7' : '#EADFC4' }, svg);
+    meadow(svg, 0, 172, 40, 110, false); meadow(svg, 188, 172, 40, 110, truff);
+    if (snow) { el('rect', { x: 0, y: 40, width: 360, height: 110, fill: 'rgba(240,240,235,.75)' }, svg); for (var i = 0; i < 40; i++) el('circle', { cx: (i * 37) % 360, cy: 48 + ((i * 53) % 95), r: 2.2, fill: '#FFFFFF', stroke: '#3A2A1E', 'stroke-width': .6 }, svg); }
+    fence(svg, 170, 40, 110);
+    tagText(svg, 86, 30, 'YOUR MEADOW', '#3C5A86', 12, 'middle'); tagText(svg, 274, 30, "MARLOW'S MEADOW", '#9E3A2B', 12, 'middle');
+    var o = opts || {};
+    var bisc = dog(svg, '#8B5A2B', '#3C5A86', 'dogBiscuit'); bisc.setAttribute('transform', dogPose('biscuit', !!o.biscuitRaids));
+    var grav = dog(svg, '#8A8A86', '#9E3A2B', 'dogGravy'); grav.setAttribute('transform', dogPose('gravy', !!o.gravyRaids));
+    tagText(svg, 86, 164, 'Biscuit, yours', '#3A2A1E', 13, 'middle'); tagText(svg, 274, 164, "Gravy, Marlow's", '#3A2A1E', 13, 'middle');
+    // promises under each dog: yours (woad) and Marlow's (madder)
+    if (o.you) { promiseLine(svg, 4, 184, 'you', 'raid', o.you[0], '#3C5A86', false); promiseLine(svg, 190, 184, 'you', 'stay', o.you[1], '#3C5A86', false); }
+    if (o.marlow) { promiseLine(svg, 4, 206, 'Marlow', 'stay', o.marlow[0], '#9E3A2B', false); promiseLine(svg, 190, 206, 'Marlow', 'raid', o.marlow[1], '#9E3A2B', false); }
+    else if (o.sealed) { promiseLine(svg, 4, 206, 'Marlow', 'stay', 0, '#9E3A2B', true); promiseLine(svg, 190, 206, 'Marlow', 'raid', 0, '#9E3A2B', true); }
+  }
+  // where a dog stands: at home in front, or raiding in the back of the other meadow
+  function dogPose(which, raids) {
+    if (which === 'biscuit') return raids ? 'translate(296 100) scale(0.78)' : 'translate(80 128)';
+    return raids ? 'translate(64 100) scale(-0.78 0.78)' : 'translate(280 128) scale(-1 1)';
+  }
+  function drawSmallScene(svg, biscuitRaids, gravyRaids) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    el('rect', { x: 0, y: 0, width: 360, height: 150, fill: '#EADFC4' }, svg);
+    meadow(svg, 0, 172, 14, 112, false); meadow(svg, 188, 172, 14, 112, false); fence(svg, 170, 14, 112);
+    var b = dog(svg, '#8B5A2B', '#3C5A86', 'sb'); b.setAttribute('transform', biscuitRaids ? 'translate(296 76) scale(0.78)' : 'translate(80 104)');
+    var g = dog(svg, '#8A8A86', '#9E3A2B', 'sg'); g.setAttribute('transform', gravyRaids ? 'translate(64 76) scale(-0.78 0.78)' : 'translate(280 104) scale(-1 1)');
+    tagText(svg, 86, 142, 'Biscuit, yours', '#3A2A1E', 13, 'middle'); tagText(svg, 274, 142, "Gravy, Marlow's", '#3A2A1E', 13, 'middle');
+  }
+  // a tiny picture of one of the four outcomes: two squares and two dots
+  function miniPic(biscuitRaids, gravyRaids) {
+    var s = el('svg', { viewBox: '0 0 46 30' });
+    el('rect', { x: 1, y: 3, width: 20, height: 24, fill: '#6E7B3A', stroke: '#3A2A1E', 'stroke-width': 1.5 }, s);
+    el('rect', { x: 25, y: 3, width: 20, height: 24, fill: '#6E7B3A', stroke: '#3A2A1E', 'stroke-width': 1.5 }, s);
+    el('circle', { cx: biscuitRaids ? 35 : 11, cy: biscuitRaids ? 11 : 11, r: 4.5, fill: '#8B5A2B', stroke: '#3C5A86', 'stroke-width': 2 }, s);
+    el('circle', { cx: gravyRaids ? 11 : 35, cy: gravyRaids ? 20 : 20, r: 4.5, fill: '#8A8A86', stroke: '#9E3A2B', 'stroke-width': 2 }, s);
+    return s;
+  }
+  function larderString(svg, n) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    el('line', { x1: 0, y1: 3, x2: 300, y2: 3, stroke: '#3A2A1E', 'stroke-width': 1.5 }, svg);
+    if (n > 0) sausageRow(svg, 2, 4, n, '#D98C7A', 296);
+    if (n < 0) tagText(svg, 4, 15, 'empty, and ' + (-n) + ' owed', '#9E3A2B', 12);
+  }
+
+  // ---------- screens ----------
+  function show(id) { ['start', 'play', 'end', 'howto', 'about'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0, 0); }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  function startSeason(seed) {
+    season = M.newSeason(seed); stage = 'set'; bids = [0, 0]; lastRec = null;
+    seenReturn = false; seenPeace = false; seenRaided = false;
+    $('seedLine').textContent = 'Season ' + season.seed;
+    history.replaceState(null, '', location.pathname + '?season=' + season.seed);
+  }
+  function weekNames(w) { return { rich: 'rich grass', dry: 'dry summer', snow: 'snow', truffle: 'truffles' }[w.key]; }
+  function bannerFor(w, i) {
+    var prev = i > 0 ? CFG.WEEKS[i - 1] : null;
+    if (prev && prev.key === w.key) return null;
+    if (w.key === 'rich') return null;
+    if (w.key === 'dry') return { cls: '', t: 'New grass: a dry summer.', s: 'A raid brings less grass now, whichever dog raids. Look at the four pictures again. You may promise less in all, too.' };
+    if (w.key === 'snow') return { cls: '', t: 'New grass: snow.', s: 'A dog that raids finds nothing to eat, and its own meadow gives nothing that week either. Look at the four pictures again.' };
+    if (w.key === 'truffle') return { cls: 'truffle', t: "Truffles on Marlow's meadow!", s: 'A raid by Biscuit gets you 20 of grass this week. Look at the four pictures again. You may promise more in all, too.' };
+    return null;
+  }
+  function renderWeek() {
+    clearTimers();
+    var i = stage === 'result' ? lastRec.week : season.week, w = CFG.WEEKS[i], t = M.weekTable(w), P = M.pocketS(w);
+    $('weekline').innerHTML = 'Week ' + (i + 1) + ' of ' + CFG.WEEKS.length + ' <span class="grass">· ' + weekNames(w) + '</span>';
+    $('larderN').textContent = 'Larder ' + season.larder;
+    larderString($('larderString'), season.larder);
+    var b = bannerFor(w, i);
+    $('banner').classList.toggle('hidden', !b || stage !== 'set');
+    if (b) { $('banner').className = 'banner ' + b.cls; $('banner').innerHTML = '<b>' + b.t + '</b>' + b.s; }
+    $('legend').innerHTML = 'The four ways a week can go, and the grass each brings, counted in sausages.';
+    var g = $('grid4'); g.innerHTML = '';
+    var cells = [
+      ['Both dogs stay home', false, false, t.stayStay], ['Biscuit raids', true, false, t.biscuitRaids],
+      ['Gravy raids', false, true, t.gravyRaids], ['Both raid', true, true, t.bothRaid]
+    ];
+    cells.forEach(function (c) {
+      var d = document.createElement('div'); d.className = 'panel';
+      if (stage === 'result' && lastRec && (!!lastRec.raid) === c[1] && (!lastRec.keep) === c[2]) d.className += ' hit';
+      d.appendChild(miniPic(c[1], c[2]));
+      var lab = document.createElement('div'); lab.className = 'lab'; lab.textContent = c[0]; d.appendChild(lab);
+      var nums = document.createElement('div'); nums.className = 'nums'; nums.innerHTML = '<span class="you">' + c[3][0] + '<small> you</small></span><br><span class="mar">' + c[3][1] + '<small> Marlow</small></span>'; d.appendChild(nums);
+      g.appendChild(d);
+    });
+    var rw = M.raidWorth(w);
+    if (stage === 'set') {
+      $('doline').textContent = 'Set your two promises, then whistle.';
+      $('setPart').classList.remove('hidden'); $('resultPart').classList.add('hidden');
+      drawScene($('scene'), w, { you: bids, sealed: true });
+      $('ruleText').innerHTML = 'Each week a dog either stays home or raids: crosses the fence and eats the other meadow. Each dog does what it is promised more sausages for, your promise against Marlow\'s. Promised the same by both, it stays home. <b>You pay only for what the dog does.</b> A promise for a thing the dog did not do is simply not paid. <b>Every sausage you pay comes out of your larder</b>; every sausage of grass goes into it.';
+      $('raidHint').textContent = rw.you > 0 ? 'A raid gets you ' + rw.you + ' more grass than staying. Marlow may promise him to stay instead.' : 'A raid would get you ' + t.biscuitRaids[0] + ' instead of ' + t.stayStay[0] + ': there is nothing to eat over there this week.';
+      $('keepHint').textContent = rw.marlow > 0 ? 'Her raid would cost you ' + rw.yourLoss + ' of grass, with Biscuit at home, and get Marlow ' + rw.marlow + ' more. Marlow may promise her to raid.' : 'Her raid would cost you ' + rw.yourLoss + ' of grass and get Marlow nothing: ' + t.gravyRaids[1] + ' instead of ' + t.stayStay[1] + '.';
+      $('raidNum').textContent = bids[0]; $('keepNum').textContent = bids[1];
+      $('raidPlus').disabled = bids[0] + bids[1] >= P; $('keepPlus').disabled = bids[0] + bids[1] >= P;
+      $('raidMinus').disabled = bids[0] <= 0; $('keepMinus').disabled = bids[1] <= 0;
+      $('pocketLine').innerHTML = 'This week you may promise up to <b>' + P + '</b> sausages in all; so may Marlow. Promised so far: <b>' + (bids[0] + bids[1]) + '</b>.';
+      var last = season.history.length ? season.history[season.history.length - 1] : null;
+      if (last && last.key === w.key) $('lastMarlow').innerHTML = 'Last week Marlow promised Biscuit <b>' + last.marlowS[0] + '</b> to stay and Gravy <b>' + last.marlowS[1] + '</b> to raid. He may move his promises after what happened; this week\'s are sealed again.';
+      else $('lastMarlow').innerHTML = (season.history.length ? 'New grass, so Marlow starts afresh: what he promised last week tells you nothing now. ' : '') + 'Marlow has already sealed his two promises for this week. You see them after the whistle.';
+    } else {
+      $('doline').textContent = i + 1 < CFG.WEEKS.length ? 'Read the count, then go on to next week.' : 'Read the count, then see the whole season.';
+      $('setPart').classList.add('hidden'); $('resultPart').classList.remove('hidden');
+      renderResult(w, lastRec, rw);
+    }
+  }
+  function renderResult(w, r, rw) {
+    // step one: Marlow's tags appear; step two: the dogs move; the words are there from the start
+    drawScene($('scene'), w, { you: r.playerS, marlow: r.marlowS });
+    timers.push(setTimeout(function () {
+      var b = $('dogBiscuit'), g = $('dogGravy');
+      if (b) b.setAttribute('transform', dogPose('biscuit', !!r.raid));
+      if (g) g.setAttribute('transform', dogPose('gravy', !r.keep));
+    }, 700));
+    var s = '';
+    s += '<p class="said">Marlow promised Biscuit <b class="mar">' + r.marlowS[0] + '</b> to stay and Gravy <b class="mar">' + r.marlowS[1] + '</b> to raid.</p>';
+    if (r.raid) s += '<p class="said raid">Biscuit raids! Your ' + r.playerS[0] + ' beats Marlow\'s ' + r.marlowS[0] + '.</p>';
+    else if (r.playerS[0] === r.marlowS[0]) s += '<p class="said home">Biscuit stays home. ' + r.playerS[0] + ' and ' + r.marlowS[0] + ': the same, so he stays.</p>';
+    else s += '<p class="said home">Biscuit stays home. Marlow\'s ' + r.marlowS[0] + ' beats your ' + r.playerS[0] + '.</p>';
+    if (!r.keep) s += '<p class="said raid">Gravy raids! Marlow\'s ' + r.marlowS[1] + ' beats your ' + r.playerS[1] + '.</p>';
+    else if (r.playerS[1] === r.marlowS[1]) s += '<p class="said home">Gravy stays home. ' + r.playerS[1] + ' and ' + r.marlowS[1] + ': the same, so she stays.</p>';
+    else s += '<p class="said home">Gravy stays home. Your ' + r.playerS[1] + ' beats Marlow\'s ' + r.marlowS[1] + '.</p>';
+    $('said').innerHTML = s;
+    var paidWhat = [];
+    if (r.raid) paidWhat.push(r.playerS[0] + ' to Biscuit'); if (r.keep) paidWhat.push(r.playerS[1] + ' to Gravy');
+    var backWhat = [];
+    if (!r.raid && r.playerS[0]) backWhat.push(r.playerS[0] + ' for Biscuit'); if (!r.keep && r.playerS[1]) backWhat.push(r.playerS[1] + ' for Gravy');
+    var c = '';
+    c += '<div class="line"><span>Grass you got</span><b>' + r.grassS + '</b></div>';
+    c += '<div class="line"><span>Sausages you paid' + (paidWhat.length ? ' (' + paidWhat.join(', ') + ')' : '') + '</span><b>' + r.paidS + '</b></div>';
+    c += '<div class="line"><span>Promised but not paid, because the dog did not do it' + (backWhat.length ? ' (' + backWhat.join(', ') + ')' : '') + '</span><b>' + r.returnedS + '</b></div>';
+    c += '<div class="line sum"><span>This week: ' + r.grassS + ' − ' + r.paidS + '</span><b>' + (r.netS >= 0 ? '+' : '') + r.netS + '</b></div>';
+    c += '<div class="line sum"><span>Larder: ' + (r.larderS - r.netS) + ' ' + (r.netS >= 0 ? '+ ' + r.netS : '− ' + (-r.netS)) + '</span><b>' + r.larderS + '</b></div>';
+    $('countTag').innerHTML = c;
+    var mp = [];
+    if (!r.raid && r.marlowS[0]) mp.push(r.marlowS[0] + ' to Biscuit for staying'); if (!r.keep && r.marlowS[1]) mp.push(r.marlowS[1] + ' to Gravy for raiding');
+    $('marlowLine').innerHTML = 'Marlow: grass <b>' + r.marlowGrassS + '</b>, paid <b>' + r.marlowPaidS + '</b>' + (mp.length ? ' (' + mp.join(', ') + ')' : '') + ', this week <b>' + (r.marlowNetS >= 0 ? '+' : '') + r.marlowNetS + '</b>.';
+    // one line on what that means, in the game's own voice
+    var note = '';
+    if (!r.raid && r.keep) {
+      var yp = r.playerS[1] > 0, mp2 = r.marlowS[0] > 0;
+      if (yp && mp2) note = 'Both dogs at home. You paid Gravy, Marlow\'s dog; Marlow paid Biscuit, yours. Each of you paid the other\'s dog to stay.';
+      else if (yp && !mp2) note = 'Both dogs at home. You paid Gravy ' + r.playerS[1] + '. Marlow paid Biscuit nothing and still kept him home: promised the same by both, a dog stays.';
+      else if (!yp && mp2) note = 'Both dogs at home. Marlow paid Biscuit ' + r.marlowS[0] + '. You paid Gravy nothing and still kept her home: promised the same by both, a dog stays.';
+      else note = 'Both dogs at home, and nobody paid anybody: promised the same by both, a dog stays.';
+    }
+    else if (r.raid && r.keep) note = 'Biscuit\'s raid got you ' + rw.you + ' more grass than staying and cost you ' + r.playerS[0] + ' in sausages.' + (w.key === 'snow' ? ' In snow a raid eats nothing.' : '');
+    else if (!r.raid && !r.keep) note = 'Gravy\'s raid cost you ' + rw.yourLoss + ' of grass; your promise to her came back unpaid. It cost Marlow ' + r.marlowS[1] + ' in sausages for ' + rw.marlow + ' more grass.';
+    else note = 'Both dogs raided: both meadows trampled. ' + (w.key === 'snow' ? '' : 'You paid Biscuit ' + r.playerS[0] + ' for ' + r.grassS + ' of grass.');
+    if (!seenReturn && r.returnedS > 0) { seenReturn = true; note += ' Your ' + r.returnedS + ' promised for what did not happen cost you nothing.'; }
+    $('noteLine').textContent = note;
+    $('btnNext').textContent = season.week < CFG.WEEKS.length ? 'NEXT WEEK' : 'SEE THE SEASON';
+  }
+
+  function renderEnd() {
+    var H = season.history, L = season.larder;
+    var th = M.benchmarkSeason(season.seed, 'theory'), be = M.benchmarkSeason(season.seed, 'berlin');
+    var peaceW = H.filter(function (r) { return !r.raid && r.keep; }).length;
+    var raidedW = H.filter(function (r) { return !r.keep; }).length, raidsW = H.filter(function (r) { return r.raid; }).length;
+    $('endBig').innerHTML = 'Larder: ' + L + ' sausages<small>Marlow\'s larder: ' + season.marlowLarder + '</small>';
+    drawSmallScene($('endScene'), false, false);
+    function avg(key, k) { var xs = H.filter(function (r) { return r.key === key; }); return xs.reduce(function (a, r) { return a + r.playerS[k]; }, 0) / xs.length; }
+    function r1(x) { var h = Math.round(x * 2) / 2; return h % 1 ? Math.floor(h) + '\u00BD' : String(h); }
+    var fate;
+    if (L >= 40) fate = 'A fat winter. The sausages hang from every beam.';
+    else if (L >= 30) fate = 'A comfortable winter. Nobody goes hungry, not even the dogs.';
+    else if (L >= 18) fate = 'A thin winter. The dogs eat better than you do.';
+    else if (L >= 0) fate = 'A hungry winter. The larder is more string than sausage.';
+    else fate = 'A winter in debt. You owe sausages to dogs.';
+    var s = '<p><b>' + fate + '</b></p>';
+    var youPaidGravy = H.filter(function (r) { return r.keep && r.playerS[1] > 0; }).length, marPaidBisc = H.filter(function (r) { return !r.raid && r.marlowS[0] > 0; }).length;
+    s += '<p class="tag"><b>Both of you wanted a raid. Both dogs stayed home in ' + peaceW + ' of ' + H.length + ' weeks. You paid Gravy to stay in ' + youPaidGravy + ' weeks; Marlow paid Biscuit to stay in ' + marPaidBisc + '. Each of you paid the other\'s dog.</b> That is what the study behind this game found: peace, bought by each side from the other\'s dog, between two sides that both wanted war.</p>';
+    s += '<h2>What you did</h2>';
+    s += '<p>Both dogs stayed home in <b>' + peaceW + '</b> of ' + H.length + ' weeks. Biscuit raided in <b>' + raidsW + '</b>, Gravy raided you in <b>' + raidedW + '</b>.</p>';
+    var ar = avg('rich', 0), ak = avg('rich', 1), ln = M.labNumbers('rich');
+    s += '<p>On the rich grass you promised Gravy about <b>' + r1(ak) + '</b> a week to stay, and Biscuit about <b>' + r1(ar) + '</b> to raid.';
+    var richH = H.filter(function (r) { return r.key === 'rich'; }), paidRaid = richH.filter(function (r) { return r.raid && r.playerS[0] > 0; }).length;
+    s += paidRaid ? ' Your raid promise was paid in ' + paidRaid + ' of 4 rich weeks.' : ' Your raid promise was never paid: a sausage promised to Biscuit for a raid that never came costs nothing.';
+    s += '</p>';
+    var dryK = avg('dry', 1), snowP = H[6].playerS[0] + H[6].playerS[1], tr = H[7];
+    s += '<p>In the dry summer you promised Gravy about <b>' + r1(dryK) + '</b>; in the snow you promised <b>' + snowP + '</b> in all' + (snowP ? ', when a raid ate nothing' : '') + '.</p>';
+    s += '<h2>What the paper found</h2>';
+    s += '<p>This game is built from a study in which 264 students in Berlin played exactly this: two rivals promising money to two people who decide, who take the bigger promise and are paid only for what they then do. Three things came out of it.</p>';
+    s += '<p><b>Peace, most of the time.</b> On the rich grass both dogs stayed home in about <b>half</b> the weeks, and in about three weeks of four each dog stayed home, which is what the farmer next door was paying it for. Both players wanted a raid; almost nobody got one. The theory behind the study says why: a raid gets the raider ' + M.raidWorth(CFG.WEEKS[0]).you + ' more grass but costs the other farmer ' + M.raidWorth(CFG.WEEKS[0]).yourLoss + ', so the one who would lose is always willing to pay more to stop it. The cheapest peace costs each farmer what a raid is worth to the <i>other</i> one: <b>' + ln.theoryKeepS + '</b> sausages to the other\'s dog on rich grass, <b>' + M.labNumbers('dry').theoryKeepS + '</b> on dry grass, <b>0</b> in snow.</p>';
+    s += '<p><b>Cheaper when raiding pays less.</b> From rich grass to dry grass to snow, people promised less and less, as the theory says.</p>';
+    s += '<p><b>Right where it is dear, stingy where it is free.</b> On rich grass the theory says promise the same to both dogs, 4 and 4. People promised the other\'s dog about <b>' + r1(ln.keepS) + '</b> on rich grass, close to the theory\'s ' + ln.theoryKeepS + ', but their own dog only about <b>' + r1(ln.raidS) + '</b> to raid. A mistake on the other\'s dog costs ' + M.raidWorth(CFG.WEEKS[0]).yourLoss + ' of grass; a mistake on your own raid promise costs nothing, because it is almost never paid. People make mistakes where mistakes are cheap, and a model of exactly that fits what they did very closely.</p>';
+    s += '<h2>Where your promises sat, rich grass</h2>';
+    s += '<div class="cmp">' + cmpRow('You', r1(ak), r1(ar)) + cmpRow('The theory', ln.theoryKeepS, ln.theoryRaidS) + cmpRow('Berlin', r1(ln.keepS), r1(ln.raidS)) + '</div>';
+    s += '<p>Left: to Gravy, to stay. Right: to Biscuit, to raid. Berlin: what the typical player in the study promised, in sausages.</p>';
+    s += '<h2>Against this same Marlow</h2>';
+    s += '<p>Marlow starts every season from the same two sealed promises and reacts to whoever he plays. A farmer who promised what the theory says every week (rich grass ' + ln.theoryKeepS + ' and ' + ln.theoryRaidS + ', dry ' + M.labNumbers('dry').theoryKeepS + ' and ' + M.labNumbers('dry').theoryRaidS + ', snow 0, truffles 9 and 4): larder <b>' + th.larder + '</b>. A farmer who promised like the Berlin players: larder <b>' + be.larder + '</b>. You: <b>' + L + '</b>.</p>';
+    s += '<h2>The truffle week is ours</h2>';
+    s += '<p>The study never ran a week like it. We added it to see the theory\'s rule from the other side: when a raid gets you ' + M.raidWorth(CFG.WEEKS[7]).you + ' more grass than staying and costs Marlow only ' + M.raidWorth(CFG.WEEKS[7]).marlowLoss + ', you can always outbid him, so the raid is the outcome: his promise to Biscuit comes back to him unpaid, and his grass is gone. ';
+    s += tr.raid ? 'That is what happened: Biscuit raided for ' + tr.playerS[0] + ' sausages against Marlow\'s ' + tr.marlowS[0] + '.' : 'This season it did not happen: you promised Biscuit ' + tr.playerS[0] + ' and Marlow promised him ' + tr.marlowS[0] + ' to stay.';
+    s += ' The theory calls the raid the efficient outcome, because ' + M.weekTable(CFG.WEEKS[7]).biscuitRaids[0] + ' is more grass than ' + M.weekTable(CFG.WEEKS[7]).stayStay[0] + ' and ' + M.weekTable(CFG.WEEKS[7]).stayStay[1] + ' together. Marlow would call it something else.</p>';
+    s += '<p>Marlow is not a person. His promises come from a model of the study\'s players, built from what they did, and between weeks he adjusts the way the study found its players adjusting. Details under ABOUT THE PAPER.</p>';
+    $('endBody').innerHTML = s;
+  }
+  function cmpRow(who, keep, raid) {
+    var s = '<div class="who">' + who + '</div><div><svg viewBox="0 0 300 30">';
+    var i, n1 = Math.round(parseFloat(keep)), n2 = Math.round(parseFloat(raid));
+    for (i = 0; i < Math.min(n1, 10); i++) s += '<rect x="' + (i * 11) + '" y="6" width="8" height="18" rx="4" fill="#D98C7A" stroke="#3C5A86" stroke-width="1.8"/>';
+    s += '<text x="' + (Math.min(n1, 10) * 11 + 4) + '" y="22" font-family="Cinzel" font-size="16" fill="#3C5A86">' + keep + '</text>';
+    for (i = 0; i < Math.min(n2, 10); i++) s += '<rect x="' + (160 + i * 11) + '" y="6" width="8" height="18" rx="4" fill="#D98C7A" stroke="#9E3A2B" stroke-width="1.8"/>';
+    s += '<text x="' + (160 + Math.min(n2, 10) * 11 + 4) + '" y="22" font-family="Cinzel" font-size="16" fill="#9E3A2B">' + raid + '</text>';
+    return s + '</svg></div>';
+  }
+
+  // ---------- wiring ----------
+  function go(id) { if (id === 'play') renderWeek(); if (id === 'end') renderEnd(); show(id); }
+  $('btnStart').onclick = function () { stage = 'set'; bids = [0, 0]; go('play'); };
+  $('btnAgain').onclick = function () { startSeason(newSeed()); go('start'); };
+  $('btnHow').onclick = function () { returnTo = 'start'; show('howto'); };
+  $('helpBtn').onclick = function () { returnTo = 'play'; show('howto'); };
+  $('helpBtn2').onclick = function () { returnTo = 'end'; show('howto'); };
+  $('btnBackHow').onclick = function () { show(returnTo); };
+  $('btnAbout').onclick = function () { returnTo = 'start'; show('about'); };
+  $('btnAbout2').onclick = function () { returnTo = 'end'; show('about'); };
+  $('btnBackAbout').onclick = function () { show(returnTo); };
+  function setBid(k, d) { var P = M.pocketS(M.currentWeek(season)); var nb = bids.slice(); nb[k] = Math.max(0, nb[k] + d); if (nb[0] + nb[1] > P) return; bids = nb; renderWeek(); }
+  $('raidMinus').onclick = function () { setBid(0, -1); }; $('raidPlus').onclick = function () { setBid(0, +1); };
+  $('keepMinus').onclick = function () { setBid(1, -1); }; $('keepPlus').onclick = function () { setBid(1, +1); };
+  $('btnWhistle').onclick = function () { lastRec = M.whistle(season, bids.slice()); stage = 'result'; renderWeek(); };
+  $('btnNext').onclick = function () { if (M.seasonOver(season)) { go('end'); return; } stage = 'set'; bids = [0, 0]; renderWeek(); };
+
+  startSeason(seedFromUrl() || newSeed());
+  drawSmallScene($('startScene'), false, false);
+  show('start');
+  window.SD = { season: function () { return season; }, M: M };
+})();
+</script>
+</body>
+</html>

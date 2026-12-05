@@ -1,0 +1,31 @@
+<h1 class="title" style="font-size:28px">About</h1>
+<p><b>Game built from this paper; the paper is the authority where the two disagree.</b></p>
+<p>Ludwig Ensthaler, Steffen Huck &amp; Johannes Leutgeb (2020), <i>Games played through agents in the laboratory — a test of Prat &amp; Rustichini's model</i>, Games and Economic Behavior 119:30–55. <a href="https://doi.org/10.1016/j.geb.2019.09.013">doi:10.1016/j.geb.2019.09.013</a></p>
+
+<h3>What the paper is about</h3>
+<p>Often the people who decide something are not the people who care about it: members of parliament vote on a law that a company lives or dies by; a sports body sets rules that decide which team wins. The ones who care can only promise the deciders something for deciding their way, and a rival can promise too. Prat and Rustichini (2003) worked out what happens when two rivals bid for two deciders at once, with every promise paid only if the decider does the thing promised for. Their answer: the deciders end up doing whatever gives everybody together the most, and each rival pays to keep the <i>other</i> side's decider in line. The paper tested this in a laboratory with 264 students and computerised deciders, over five payoff tables, and found that it holds: the predicted actions came out about three times in four, promises fell when the temptation to cheat fell, and the promises people made for the action they would win were close to the theory's, while the promises for the action they would lose anyway were far below it. A model in which people make mistakes in proportion to how little they cost (quantal response equilibrium) fits the pattern closely and predicted a further table out of sample.</p>
+
+<h3>What is what</h3>
+<ul>
+<li><b>You and Marlow</b> are the paper's two principals; <b>Biscuit and Gravy</b> are its two agents (computerised in the lab, as the dogs are here); stay home and raid are the agents' two actions; the four small pictures are the principals' payoff table.</li>
+<li><b>Rich grass</b> is the paper's PD High table (8, 12, 0, 2 in sausages = 4, 6, 0, 1 in euros); <b>dry summer</b> is PD Low (4, 5, 0, 1); <b>snow</b> is COORD (3, 0, 0, 1). A sausage is half a euro: the paper's bidding grid of half-euro steps becomes whole sausages. Your pocket each week is the paper's budget, the largest grass count of the week.</li>
+<li><b>The dogs' rule</b> is the paper's exactly: the bigger promise wins, a tie keeps the dog home (U and L in the paper), and a promise is paid only for the action taken.</li>
+<li><b>Marlow</b> is a reconstruction of the study's players. On fresh grass his promises are a draw from the paper's own fitted quantal response equilibrium for that table (its Appendix B, at its fitted precision). Between weeks of the same grass he adjusts by learning direction theory as the paper applies it (Section 3.3.2), moving one sausage up or down with the frequencies the paper reports in its Table 4.</li>
+<li><b>The theory farmer</b> on the end screen promises the paper's lowest-transfer equilibrium each week (Section 3.1). <b>The Berlin farmer</b> is a draw each week from the same fitted model, for your side.</li>
+</ul>
+
+<h3>What the game made up</h3>
+<ul>
+<li>The island, the sausages, the farmers, the dogs, the meadows and the season are ours. The structure underneath is the paper's.</li>
+<li><b>The truffle week</b> is ours: a payoff table the paper did not run, in which a raid is worth 20 to you and still costs Marlow 8, so that the raid is the outcome with the most grass in total. The theory's answer for it (promise the raid at least 8, Gravy at least 4, nine for the raid because a tie keeps the dog home) is worked out from the paper's conditions; the precision of Marlow's draw that week is a guess of ours.</li>
+<li>One Marlow who adjusts to you, instead of a new rival drawn at random every round; a step of one sausage for his adjustments; a larder that sums every week, instead of two rounds paid at random.</li>
+</ul>
+
+<h3>Claims</h3>
+<p><b>The game demonstrates</b> how Prat and Rustichini's auction-through-agents behaves against a rival who bids the way the study's players bid, including the asymmetry the paper found, and what the same rule does in a week the paper never ran.</p>
+<p><b>The game assumes or invents</b> everything in the list above: the sausage unit, the season, the truffle table and its precision, Marlow as one adjusting rival with a one-sausage step. Where the end screen says what happened "against this same Marlow", it means against this reconstruction, not against people.</p>
+<p><b>The paper establishes</b> the theory's predictions for its five tables, the laboratory results on which actions were implemented and what was offered, the fitted quantal response equilibria and their out-of-sample test, and the fit of learning direction theory in the early rounds. It does not establish anything about truffles.</p>
+<p>Mechanism kind: ported (the auction rule, the three tables, the equilibria, the quantal response equilibrium at the paper's precision, learning direction theory with the paper's frequencies) and extended (the truffle week, one adjusting rival). Every number sits in the config block at the top of <code>mechanism.js</code> in the source, tagged with the table or section it comes from or marked as ours.</p>
+
+<h3>The design, in short</h3>
+<p>The paper's discovery is a counterintuitive result: two rivals who both want to cheat, and who can only act by bribing the people who decide, end up with the cooperative outcome, each paying to keep the other's decider honest, nobody paying for a cheat that never happens. The game puts you in the rival's seat on a tapestry, with the paper's rule in the dogs and the paper's players in Marlow, and lets you find the two halves of the result by playing: that the other's dog is the one to pay, and that the least that keeps him home is what a raid is worth to the other farmer. The grass changes to show the theory's comparative statics, and the truffle week shows the same rule from the other side. The full design memo, the calibration check against the paper's tables, and the ways-of-playing table are in the repository: <a href="https://github.com/steffenhuck/paper-to-game/tree/main/agents">github.com/steffenhuck/paper-to-game/agents</a>.</p>

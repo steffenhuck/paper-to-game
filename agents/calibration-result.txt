@@ -1,32 +1,39 @@
-== 1. The auction rule (Section 2 and the instructions, Appendix D)
-ok   example: Biscuit stays (U): 0
-ok   example: Gravy stays (L): 1
+== 1. The auction rule (Section 2 and the instructions, Appendix D), on Fox week = PD High
+ok   example: Bruno goes to the river (U): 0
+ok   example: Pip goes to the hill (L): 1
 ok   example: your net (budget 6 added in the paper): got 7.000, paper 7 (tol 0)
 ok   example: opponent net: got 7.500, paper 7.5 (tol 0)
-ok   test: U: 0
-ok   test: L: 1
+ok   comprehension test: U: 0
+ok   comprehension test: L: 1
 ok   test: your net: got 6.500, paper 6.5 (tol 1e-9)
 ok   test: opponent net: got 8.270, paper 8.27 (tol 1e-9)
-ok   test Q4: a tie keeps Gravy home (L): 1
-ok   tie on the row keeps Biscuit home (U): 0
-== 2. Lowest-transfer equilibria (Section 3.1, Appendix C): no profitable deviation on the paper's grid, and the outcome is the efficient one
-ok   PD High (2,2) is an equilibrium on the grid: true
-ok   PD High (2,2) outcome is U,L (both home): true
-ok   PD Low (1,1) is an equilibrium on the grid: true
-ok   PD Low (1,1) outcome is U,L (both home): true
-ok   COORD (0,0) is an equilibrium on the grid: true
-ok   COORD (0,0) outcome is U,L (both home): true
-ok   truffles: theory bids (4.5, 2) vs Marlow (4, 2) is an equilibrium on the grid: true
-ok   truffles: outcome is the raid, D,L (the efficient one: 10 > 8): true
-ok   truffles: (4, 2) against Marlow (4, 2) would keep Biscuit home (tie), so the half step is needed: 0
+ok   test Q4: a tie sends Pip to the hill (L): 1
+ok   a tie sends Bruno to the river (U): 0
+ok   DOM: ties go to U and L, your places: 2
+== 2. Lowest-transfer equilibria (Section 3.1, Appendix C): no profitable deviation on the paper's grid; the efficient outcome
+ok   pdhigh: theory (2,2) against Marlow (2,2) is an equilibrium on the grid: true
+ok   pdhigh: its outcome has the largest sum of payoffs: true
+ok   pdlow: theory (1,1) against Marlow (1,1) is an equilibrium on the grid: true
+ok   pdlow: its outcome has the largest sum of payoffs: true
+ok   coord: theory (0,0) against Marlow (0,0) is an equilibrium on the grid: true
+ok   coord: its outcome has the largest sum of payoffs: true
+ok   dom: theory (1,1) against Marlow (1,1) is an equilibrium on the grid: true
+ok   dom: its outcome has the largest sum of payoffs: true
+ok   bos: theory (1,1) against Marlow (1,1) is an equilibrium on the grid: true
+ok   bos: its outcome has the largest sum of payoffs: true
+ok   truffle: theory (4.5,2) against Marlow (4,2) is an equilibrium on the grid: true
+ok   truffle: its outcome has the largest sum of payoffs: true
+ok   hunt: theory (2,2) against Marlow (2,2) is an equilibrium on the grid: true
+ok   hunt: its outcome has the largest sum of payoffs: true
+ok   truffle: (4, 2) against (4, 2) would send Bruno to the river (tie), so the half step is needed: 0
 == 3. Quantal response equilibrium (Appendix B) against Table 9 (symmetric), Table 11 (DOM), Table 10 (BoS)
-ok   PD High mean offer U/L (keep): got 1.706, paper 1.71 (tol 0.03)
-ok   PD High mean offer D/R (raid): got 1.127, paper 1.13 (tol 0.03)
+ok   PD High mean offer U/L (Pip): got 1.706, paper 1.71 (tol 0.03)
+ok   PD High mean offer D/R (Bruno): got 1.127, paper 1.13 (tol 0.03)
 ok   PD High QRE outcome UL: got 0.588, paper 0.59 (tol 0.02)
-ok   PD High UR: got 0.184, paper 0.18 (tol 0.02)
-ok   PD High DL: got 0.184, paper 0.18 (tol 0.02)
-ok   PD High DR: got 0.043, paper 0.04 (tol 0.02)
-ok   PD High symmetry: Marlow's keep-bid mean = your keep-bid mean: got 1.706, paper 1.7056284111631592 (tol 0.000001)
+ok   UR: got 0.184, paper 0.18 (tol 0.02)
+ok   DL: got 0.184, paper 0.18 (tol 0.02)
+ok   DR: got 0.043, paper 0.04 (tol 0.02)
+ok   PD High symmetry: Marlow's Bruno mean = your Pip mean: got 1.706, paper 1.7056284111631592 (tol 0.000001)
 ok   PD Low mean offer U/L: got 1.353, paper 1.42 (tol 0.1)
 ok   PD Low mean offer D/R: got 0.750, paper 0.81 (tol 0.1)
 ok   PD Low UL: got 0.715, paper 0.71 (tol 0.02)
@@ -47,41 +54,29 @@ ok   BoS A mean total offer: got 1.806, paper 1.81 (tol 0.03)
 ok   BoS B mean total offer: got 0.917, paper 0.92 (tol 0.03)
 ok   BoS UL: got 0.771, paper 0.77 (tol 0.02)
 ok   BoS DR: got 0.081, paper 0.08 (tol 0.02)
-== 4. Learning direction theory (Section 3.3.2): the prescriptions on cases the text describes
-ok   won, could have won with less → down: down
-ok   won with the least that wins → no prescription: na
-ok   won but paid more than it was worth → down: down
-ok   lost, could have won at a profit → up: up
-ok   lost, the rival is above your value → no prescription: na
-ok   lost by a tie on the raid (a tie keeps the dog home), winning one step up would still pay → up: up
-ok   lost by a tie on the raid, winning needs more than it is worth → no prescription: na
-ok   PD High: keeping Biscuit home is worth 4 to Marlow when Gravy stays: got 4.000, paper 4 (tol 0)
-ok   PD High: Gravy's raid is worth 2 to Marlow when Biscuit stays: got 2.000, paper 2 (tol 0)
-ok   PD High: keeping Biscuit home is worth 5 to Marlow when Gravy raids: got 5.000, paper 5 (tol 0)
-ok   PD High: Gravy's raid is worth 1 to Marlow when Biscuit raids: got 1.000, paper 1 (tol 0)
-   Table 4 move frequencies (CONFIG.LDT) are read off the table and used as given; the step of one sausage is ours.
-   simulated: on the keep-bid, Marlow moved with the prescription 55% and against it 9% of prescribed cases (Table 4, U/L PD High: 47% with, 14% against, rest stayed)
-ok      Marlow moves with the prescription about as often as the lab did: got 0.550, paper 0.47 (tol 0.1)
-== 5. The draw: Marlow's fresh-grass promises over many seeds have the QRE's shape (Appendix B), in sausages
-ok   mean keep-bid of the draw (paper units): got 1.695, paper 1.7056283859950616 (tol 0.03)
-ok   mean raid-bid of the draw: got 1.121, paper 1.127487896766176 (tol 0.03)
-ok   two lab-like farmers, week one: both dogs home (UL) share: got 0.582, paper 0.59 (tol 0.02)
-   (the lab itself: UL 51% in PD High over all periods, Table 3; the QRE fit is to periods 15–28)
+ok   truffle (invented): Marlow's QRE is a distribution: got 1.000, paper 1 (tol 0.000001)
+ok   hunt (invented): Marlow's QRE is a distribution: got 1.000, paper 1 (tol 0.000001)
+== 4. The draw: Marlow's promises over many seeds have the QRE's shape (Appendix B)
+ok   mean of Marlow's Bruno promise in the draw (paper units): got 1.695, paper 1.7056283859950616 (tol 0.03)
+ok   mean of his Pip promise: got 1.121, paper 1.127487896766176 (tol 0.03)
+ok   two lab-like farmers: share of UL (Bruno at the river, Pip on the hill): got 0.582, paper 0.59 (tol 0.02)
+== 5. The season: five different tables, the first a simple symmetric one; Marlow drawn once per week
+ok   first week always from FIRST_FROM: 2000
+ok   five distinct tables every season: 2000
+ok   all seven tables appear across seasons: 7
+ok   a season holds one Marlow draw per week: 5
 == 6. Sausages: the screen's numbers are the paper's times two
-ok   rich week, both home: 8 and 8: 8,8
-ok   rich week, Biscuit raids: 12 and 0: 12,0
-ok   rich week, both raid: 2 and 2: 2,2
-ok   rich week pocket: 12: 12
-ok   dry week pocket: 10: 10
-ok   snow pocket: 6: 6
-ok   truffle pocket: 20: 20
-ok   rich: a raid is worth 4 more to Marlow than staying (12 against 8): 4
-ok   rich: a raid by Biscuit costs Marlow 8: 8
-ok   lab median keep-bid in sausages (1.80 × 2): got 3.600, paper 3.6 (tol 1e-9)
-ok   lab median raid-bid in sausages (1.02 × 2): got 2.040, paper 2.04 (tol 1e-9)
+ok   Fox week, both dogs on your hill: 12 and 0: 12,0
+ok   Pip on the hill, Bruno at the river (UL): 8 and 8: 8,8
+ok   Bruno on the hill, Pip at the river (DR): 2 and 2: 2,2
+ok   Fox week limit 12: 12
+ok   Wolf week limit 6: 6
+ok   Truffle week limit 20: 20
+ok   Fox week: Bruno on the hill is worth 4 more to you with Pip on the hill: 4
+ok   Fox week: keeping Bruno off the hill is worth 8 to Marlow with Pip on the hill: 8
 == 7. A whole season runs, and the larder is the sum of the weeks
-ok   8 weeks played: 8
-ok   larder = sum of weekly nets: got 10.000, paper 10 (tol 0)
-ok   a week's returned pile = promises not paid: 0
+ok   5 weeks played: 5
+ok   larder = sum of weekly nets: got 12.000, paper 12 (tol 0)
+ok   the theory farmer meets the same tables and the same Marlow: true
 
-ALL 76 CHECKS PASSED
+ALL 74 CHECKS PASSED
