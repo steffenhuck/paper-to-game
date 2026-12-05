@@ -12,4 +12,7 @@
 - The cove unravels on most seeds with the chart but not all (one in five carts does not take the chart up at once, and a pair with one holdout can stay quiet).
 - A third Gazette that prints each cart's own takings only (the zero-knowledge world of your earlier work) was cut: in the model it reaches sharing without the poor spell and would make the paper's own baseline a dead option. It is one line in `startHabit` if you want to try it.
 
-The game has had the builder's review and a cold read by a fresh agent (`cold-read.txt`), and has not been played by people.
+- Both cold readers called the two strips thin and unreadable on a phone, with no side scale. They show shape only; the numbers are in the table, the jars and the summary. A side scale or a taller strip would help if you have the room.
+- A cart that holds its dial when the chart goes, then starts nudging a hundred days later, moves "for no stated reason" (reader 2). The cause is the switching rule; the screen gives only the cart's quote.
+
+The game has had the builder's review and two cold reads by fresh agents (`cold-read.txt`), and has not been played by people.
