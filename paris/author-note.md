@@ -11,3 +11,5 @@
 - The first site screen is long: three rule boxes above the guide, the buttons below the fold on a phone.
 - The verdict is one long screen.
 - No cold read and no human play on this build.
+
+**Added 5 Dec.** The guide is now written by chefs and sommeliers who mirror the player (`MIRROR_START`, `MIRROR_NOISE`, `MIRROR_MIN` in the config; the rule is `mirrorNext`). Least sure about: whether a player notices or believes that the guide follows them; the size of the swings (one opening on a 5 can take the next edition from very rosy to nearly honest); and the long "You and the others" list on the verdict screen.

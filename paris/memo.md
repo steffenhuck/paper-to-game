@@ -49,3 +49,13 @@ The author's points: the game hid the paper's three types (the third die was a "
 - Noise: each printed edition is fifty restaurants per kind of street drawn from that year's record.
 - The looks behind the guide (after years 3 and 6) now show the lines the chefs and sommeliers used in each edition and say why they moved. The street people's own path is told on the verdict screen.
 - Not done: the player's own restaurants do not enter any record; the populations move on the expected record, not on the printed draw.
+
+## 8. Revision of 5 Dec 2026, later: one guide, and the others mirror the player
+
+Talked through with the author first. He found the look-behind screen unclear ("the chefs' kitchens and the sommeliers' cellars scored", the list of the player's own six numbers), Madame Perrin a complication, and the street people's book at the end doubtful; he agreed to play only the first and central result. His worry was quick convergence of the simulated chefs and sommeliers, and his idea was to use the player's own last choice as a proxy for what they do, with noise, after a brutally conservative start.
+
+- Nine years with Le Guide only. No Madame Perrin, no street people's book, no screens between years but opening night. Both cut results are told in the verdict's account of the study.
+- The mirror (`mirrorNext`): the first edition is written at 10. After each year the writers' line moves to the value nearest to where it was that fits what the player did (at most the street opened on, at least one above the best street turned down), then one down or one up with a chance of a quarter each. Said to the player on the first screen in the story's words; shown year by year on the verdict screen ("You and the others").
+- Checked (`calibration.js`): a reader who takes each printed edition at its word brings the writers to about 6 by the last years (the Selected steady state); a reader at 9 keeps them near 9.
+- A line on the site screen gives the player's own tally ("Your own restaurants so far: 1 of 4 lasted").
+- The simulated world of the morning (`worldPath`) stays in the mechanism only as the check that naive play reaches Table 1's steady states.

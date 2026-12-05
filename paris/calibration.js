@@ -48,6 +48,12 @@ check('the record of chefs and sommeliers together equals the record of one of t
 var own = M.table(0, [[0, 5]], false);
 check('the record of one\'s own kind is the truth wherever it has entries', [5,6,7,8,9,10].every(function (v) { return near(own[v].rate, M.pSuccess(v), 1e-12); }) && !own[4].has, '');
 var pg = M.yearGuide(0, 7); check('a printed guide lists ' + C.GUIDE_N + ' restaurants per kind of street', pg.slice(1).every(function (e) { return e.n === C.GUIDE_N && e.lasted + e.closed === e.n; }), '');
+// the mirror: a reader who takes each printed edition at face value drags the chefs and sommeliers down to about 6; a careful one keeps them high
+function mirrorRun(seed, rule) { var g = M.newGame(seed); for (var i = 0; i < C.YEARS; i++) { var y = M.startYear(g); while (!y.done) { if (rule(y, y.sites[y.at])) M.openSite(g); else M.passSite(g); } } M.startYear(g); return g.lines; }
+var endN = 0, endR = 0, firstOk = true, MS = 2000;
+for (var ms = 1; ms <= MS; ms++) { var ln = mirrorRun(ms, function (y, s) { return y.guide[s].above; }), lr = mirrorRun(ms, function (y, s) { return s >= 9; }); endN += (ln[7] + ln[8] + ln[9]) / 3; endR += (lr[7] + lr[8] + lr[9]) / 3; if (ln[0] !== C.MIRROR_START) firstOk = false; }
+check('the mirror: the first edition is written at ' + C.MIRROR_START + '; facing a face-value reader the writers end near 6 (Table 1, Selected)', firstOk && endN / MS > 5.2 && endN / MS < 6.8, (endN / MS).toFixed(2));
+check('the mirror: facing a reader who opens only on 9 or 10 the writers stay at 8 or above on average', endR / MS >= 8, (endR / MS).toFixed(2));
 var seeds = 20000, cnt = {}, lastN = {}, drawnNet = 0, moneyOk = true, cap = true;
 for (var seed = 1; seed <= seeds; seed++) {
   var g = M.newGame(seed);

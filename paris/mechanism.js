@@ -23,10 +23,13 @@
     SITE_WEIGHTS: [0, 0, 0, 0, 0, 2, 2, 2, 2, 1, 1], // our choice (index = street score): the agent shows streets of 5 to 8 twice as often as a 9 or a 10; one site in five is a 9 or a 10, as with a fair die
     LEASE_EUR: 100,       // our choice of unit: the paper's cost of 1 is a lease of 100 (thousand euros); a lasting restaurant pays PAYBACK x that
     SAVINGS_EUR: 500,     // our choice: savings of five leases; when less than one lease is left the game is over
-    YEARS: 9,             // our choice: nine years
+    YEARS: 9,             // our choice: nine years, all with Le Guide (the record of the two other kinds: the paper's Selected scenario)
     YEARS_PER_GUIDE: 3,   // our choice: three years with each guide: the cooks' guide, the guide with the star in it, the club's book
     SOURCES: ['cooks', 'star', 'club'],   // Scenario 1, Scenario 3, Scenario 2, in the order the player meets them
-    START_T: 9,           // our choice: in year 1 every kind of restaurateur opens only on a 9 or a 10 of what they can judge
+    START_T: 9,           // our choice, for the simulated world of worldPath only (the check that play reaches Table 1's steady states)
+    MIRROR_START: 10,     // our choice: in the first edition chefs and sommeliers opened only with a 10 of what they can judge
+    MIRROR_NOISE: 0.25,   // our choice: each year their line also moves one down, or one up, with this chance each
+    MIRROR_MIN: 3,        // our choice: their line never goes below this
     STEP: 2,              // our choice: from one year to the next a kind moves its line by at most two towards what its guide suggests
     // --- what the paper found, for the verdict (read off Fig. 3, last five rounds; Table 2 constants) ---
     STUDY: { control: 0.28, selected: 0.36, externality: 0.43, correlated: 0.29 }, // Fig. 3, read off the figure
@@ -145,8 +148,25 @@
       return { v: e.v, n: n, lasted: l, closed: n - l, star: sN, rate: n ? l / n : 0, trueRate: e.rate, has: e.has, above: n > 0 && l / n > line() };
     });
   }
+  // ---------- the mirror (the game's own): chefs and sommeliers are as bold or as careful as the player has shown themselves to be ----------
+  // After a year, their line moves to the value nearest to where it was that fits what the player did:
+  // no higher than the street the player opened on, no lower than one above the best street the player turned down.
+  function mirrorNext(old, y, seed) {
+    var hi = y.opened ? y.opened.street : N, lo = y.passed.length ? Math.min(N, Math.max.apply(null, y.passed) + 1) : 1;
+    if (lo > hi) lo = hi; // the player turned down a better street earlier in the year and then opened on a worse one: the opening counts
+    var t = Math.max(lo, Math.min(hi, old)), u = rng((seed || 1) * 131 + y.i * 7 + 11)();
+    if (u < CONFIG.MIRROR_NOISE) t -= 1; else if (u > 1 - CONFIG.MIRROR_NOISE) t += 1;
+    return Math.max(CONFIG.MIRROR_MIN, Math.min(N, t));
+  }
+  function printGuide(t, i, seed) { // the edition of year i when chefs and sommeliers open at t and up: GUIDE_N restaurants per kind of street, drawn
+    var tb = table(0, [[1, t], [2, t]], false), r = rng((seed || 1) * 31 + i * 977 + 5);
+    return tb.map(function (e) { if (!e) return e; var l = 0; for (var k = 0; k < CONFIG.GUIDE_N; k++) if (r() < e.rate) l++;
+      return { v: e.v, n: CONFIG.GUIDE_N, lasted: l, closed: CONFIG.GUIDE_N - l, rate: l / CONFIG.GUIDE_N, trueRate: e.rate, has: true, above: l / CONFIG.GUIDE_N > line() }; });
+  }
   function startYear(game) {
-    var i = game.years.length, y = { i: i, source: sourceOf(i), guide: yearGuide(i, game.seed), sites: yearSites(game.seed, i), at: 0, passed: [], opened: null, done: false, before: game.savings };
+    var i = game.years.length; if (!game.lines) game.lines = [CONFIG.MIRROR_START];
+    if (i > 0 && game.lines.length <= i) game.lines.push(mirrorNext(game.lines[i - 1], game.years[i - 1], game.seed));
+    var y = { i: i, source: 'cooks', line: game.lines[i], guide: printGuide(game.lines[i], i, game.seed), sites: yearSites(game.seed, i), at: 0, passed: [], opened: null, done: false, before: game.savings };
     game.years.push(y); return y;
   }
   function passSite(game) {
@@ -199,7 +219,7 @@
   var M = { CONFIG: CONFIG, success: success, pSuccess: pSuccess, line: line, bayesThreshold: bayesThreshold, propensity: propensity,
     guide: guide, printed: printed, naiveThreshold: naiveThreshold, naivePlan: naivePlan, thresholdPlan: thresholdPlan, rng: rng,
     siteProb: siteProb, evOpen: evOpen, contValue: contValue, bestThreshold: bestThreshold, ruleValue: ruleValue, yearSites: yearSites, siteDice: siteDice,
-    newGame: newGame, sourceOf: sourceOf, canOpen: canOpen, yearGuide: yearGuide, table: table, naiveLine: naiveLine, streetTable: streetTable, craftTable: craftTable, worldPath: worldPath, world: world, startYear: startYear, passSite: passSite, openSite: openSite, verdict: verdict, scenarioRates: scenarioRates, bestResponse: bestResponse,
+    mirrorNext: mirrorNext, printGuide: printGuide, newGame: newGame, sourceOf: sourceOf, canOpen: canOpen, yearGuide: yearGuide, table: table, naiveLine: naiveLine, streetTable: streetTable, craftTable: craftTable, worldPath: worldPath, world: world, startYear: startYear, passSite: passSite, openSite: openSite, verdict: verdict, scenarioRates: scenarioRates, bestResponse: bestResponse,
     fixedPoints: fixedPoints, mixedIndifference: mixedIndifference };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.MECH = M;
 })(typeof window !== 'undefined' ? window : this);

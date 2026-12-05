@@ -1,7 +1,7 @@
 // Drives the built HTML through headless Chromium at phone width. Usage: node shots.js [seed] [thresholds e.g. 7,5,9] [tag]
-// The thresholds are a way of playing: in year i, open on the first site that scores at least that much.
+// The thresholds are a way of playing, one per three years: open on the first site that scores at least that much. 'guide' in their place: open on the first site whose printed column is above the line.
 var { chromium } = require('playwright'), path = require('path');
-var seed = +(process.argv[2] || 17), plan = (process.argv[3] || '7,5,9').split(',').map(Number), tag = process.argv[4] || '', log = [];
+var seed = +(process.argv[2] || 17), byGuide = process.argv[3] === 'guide', plan = (process.argv[3] || '7,5,9').split(',').map(Number), tag = process.argv[4] || '', log = [];
 function out(s) { log.push(s); console.log(s); }
 (async function () {
   var browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 380, height: 700 }, deviceScaleFactor: 2 }), errors = [];
@@ -16,10 +16,10 @@ function out(s) { log.push(s); console.log(s); }
   for (var i = 0; i < 9; i++) {
     var first = true;
     for (;;) {
-      var st = await page.evaluate(function () { var y = window.__game().year; return { s: y.sites[y.at], at: y.at }; });
+      var st = await page.evaluate(function () { var y = window.__game().year; return { s: y.sites[y.at], at: y.at, above: y.guide[y.sites[y.at]].above }; });
       out('\nY' + (i + 1) + ' SITE ' + (st.at + 1) + ': ' + await text('#s-year .body'));
       if (first) { if (i % 3 === 0 || i === 1) await shot('year' + (i + 1) + '-site'); first = false; }
-      if (st.s >= plan[Math.floor(i / 3)]) { await page.click('#b-open'); await page.waitForSelector('#b-why:not(.hidden)', { timeout: 15000 }); break; }
+      if (byGuide ? st.above : st.s >= plan[Math.floor(i / 3)]) { await page.click('#b-open'); await page.waitForSelector('#b-why:not(.hidden)', { timeout: 15000 }); break; }
       await page.click('#b-pass'); await page.waitForTimeout(150);
       if (await page.evaluate(function () { return window.__game().year.done; })) break;
     }
@@ -27,7 +27,6 @@ function out(s) { log.push(s); console.log(s); }
     await page.click('#b-why'); await page.waitForTimeout(250);
     var cur = await page.evaluate(function () { return window.__game().cur; });
     if (cur === 's-end') break;
-    if (cur === 's-reveal') { await shot('reveal-after-year' + (i + 1)); out('  REVEAL: ' + await text('#s-reveal .body')); await page.click('#b-next'); await page.waitForTimeout(250); cur = await page.evaluate(function () { return window.__game().cur; }); }
     if (cur === 's-name') { out('  NAME: ' + await text('#s-name .body')); await shot('name'); await page.click('#n-again .chip:nth-child(2)'); await page.click('#b-named'); await page.waitForTimeout(250); }
   }
   await shot('end'); out('\nEND: ' + await text('#s-end .body'));
