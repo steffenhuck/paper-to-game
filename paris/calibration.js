@@ -39,6 +39,15 @@ var ks = []; for (var k = 0; k < C.SITES_PER_YEAR; k++) ks.push(M.bestThreshold(
 check('with ' + C.SITES_PER_YEAR + ' sites a year the best rule is "9 or 10, else nothing" at every site (optimal stopping)', ks.every(function (t) { return t === 9; }), ks.join(','));
 check('one site in five is a 9 or a 10, as with a fair die', near(M.siteProb(9) + M.siteProb(10), 0.2, 1e-12), '');
 check('the right rule beats every other threshold rule over a year', [1,2,3,4,5,6,7,8,10,11].every(function (t) { return M.ruleValue(9, C.SITES_PER_YEAR) > M.ruleValue(t, C.SITES_PER_YEAR); }), M.ruleValue(9, C.SITES_PER_YEAR).toFixed(1));
+var P = M.worldPath(), blk = function (b) { return P.slice(b * C.YEARS_PER_GUIDE, (b + 1) * C.YEARS_PER_GUIDE).map(function (p) { return p.tC + '/' + p.tS; }).join(' '); };
+check('the world, played forward: with the others\' record every kind settles at 6 (Table 1, Selected)', P[2].tC === 6 && P[2].tS === 6, blk(0));
+check('with the star in the record the kinds move between 5 and 6 (Table 1, Externality: a 5/6 mix)', P.slice(3, 6).every(function (p) { return p.tC === 5 || p.tC === 6; }) && P.slice(4, 6).some(function (p) { return p.tC === 5; }), blk(1));
+check('with their own kind\'s record they climb back to 9 (Table 1, Correlated)', P[8].tS === 9 && P[8].tC === 9, blk(2));
+var sym = M.table(0, [[1, 6], [2, 6]], false), one = M.guide('cooks', 'street');
+check('the record of chefs and sommeliers together equals the record of one of them (symmetry), 0.20 to 0.70 on streets 5 to 10', [5,6,7,8,9,10].every(function (v) { return near(sym[v].rate, one[v].rate, 1e-12); }), sym[5].rate.toFixed(2) + '..' + sym[10].rate.toFixed(2));
+var own = M.table(0, [[0, 5]], false);
+check('the record of one\'s own kind is the truth wherever it has entries', [5,6,7,8,9,10].every(function (v) { return near(own[v].rate, M.pSuccess(v), 1e-12); }) && !own[4].has, '');
+var pg = M.yearGuide(0, 7); check('a printed guide lists ' + C.GUIDE_N + ' restaurants per kind of street', pg.slice(1).every(function (e) { return e.n === C.GUIDE_N && e.lasted + e.closed === e.n; }), '');
 var seeds = 20000, cnt = {}, lastN = {}, drawnNet = 0, moneyOk = true, cap = true;
 for (var seed = 1; seed <= seeds; seed++) {
   var g = M.newGame(seed);

@@ -12,13 +12,13 @@ function out(s) { log.push(s); console.log(s); }
   async function text(sel) { return (await page.locator(sel).innerText()).replace(/\s+/g, ' ').trim(); }
   await page.fill('#n-start input', 'Chez Margot'); await shot('start'); out('START: ' + await text('#s-start .body'));
   await page.click('#b-help-start'); await shot('help'); out('HELP: ' + await text('#s-help .body')); await page.click('#b-help-back');
-  await page.click('#b-play'); await page.waitForTimeout(300);
+  await page.click('#b-play'); await page.waitForTimeout(200); await shot('intro'); out('INTRO: ' + await text('#s-intro .body')); await page.click('#b-go'); await page.waitForTimeout(300);
   for (var i = 0; i < 9; i++) {
     var first = true;
     for (;;) {
       var st = await page.evaluate(function () { var y = window.__game().year; return { s: y.sites[y.at], at: y.at }; });
       out('\nY' + (i + 1) + ' SITE ' + (st.at + 1) + ': ' + await text('#s-year .body'));
-      if (first) { if (i % 3 === 0) await shot('year' + (i + 1) + '-site'); first = false; }
+      if (first) { if (i % 3 === 0 || i === 1) await shot('year' + (i + 1) + '-site'); first = false; }
       if (st.s >= plan[Math.floor(i / 3)]) { await page.click('#b-open'); await page.waitForSelector('#b-why:not(.hidden)', { timeout: 15000 }); break; }
       await page.click('#b-pass'); await page.waitForTimeout(150);
       if (await page.evaluate(function () { return window.__game().year.done; })) break;

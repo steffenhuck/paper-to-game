@@ -112,13 +112,29 @@ footer.sig a{color:var(--ink);text-decoration:none}
   <div class="body">
     <h1 class="title">The Ones<br>That Opened</h1>
     <p class="sub">A restaurant of your own, in Paris</p>
-    <p class="acts">You have savings of €500,000 and one idea: a restaurant of your own in Paris. Each year an agent shows you sites to let. You read the guide, you pick a site, you open, and you see whether your restaurant lasts.</p>
+    <p class="acts">You have savings of €500,000 and one idea: a restaurant of your own in Paris. You know the streets of Paris. You do not know kitchens, and you do not know wine. Each year an agent shows you sites to let. You read the guide, you pick a site, you open, and you see whether your restaurant lasts.</p>
     <div class="aim">End with more money than you started with.</div>
     <p class="namelab">What will your restaurant be called? Tap a name, or type your own.</p>
     <div id="n-start"></div>
-    <button class="stamp" id="b-play">Go and look at sites</button>
+    <button class="stamp" id="b-play">Next: who opens restaurants in Paris</button>
     <div class="links"><button id="b-help-start">How to play</button><button id="b-about-start">About</button></div>
     <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+  </div>
+</section>
+
+<!-- PARIS -->
+<section class="page hidden" id="s-intro">
+  <button class="q" data-help>?</button>
+  <div class="head"><span>Before year 1</span><span class="seed">Savings €500,000</span></div>
+  <div class="body">
+    <div class="do"><small>Paris</small>Three kinds of people open restaurants</div>
+    <div class="box"><b>Street people, like you.</b> You can tell how good a street is. You cannot judge a kitchen or a wine cellar, so you hire whichever chef and whichever sommelier you can get.</div>
+    <div class="box"><b>Chefs.</b> A chef knows how good the kitchen will be. A chef cannot judge a street or a wine cellar, and takes whatever street and whatever sommelier come along.</div>
+    <div class="box"><b>Sommeliers.</b> A sommelier knows how good the cellar will be. A sommelier cannot judge a street or a kitchen, and takes whatever street and whatever chef come along.</div>
+    <p class="site">Every restaurant has three scores, each from 1 to 10: one for its <b>street</b>, one for its <b>kitchen</b>, one for its <b>cellar</b>. A restaurant lasts if the three scores add up to <b>22</b> or more. Otherwise it closes. This is the same for everybody.</p>
+    <p class="site">Nobody opens blindly. Each kind opens only when the one thing they can judge looks good enough to them. And each kind reads a guide to the restaurants that <b>the other two kinds</b> opened. Your guide, Le Guide, lists the restaurants that <b>chefs and sommeliers</b> opened, sorted by street.</p>
+    <p class="site">A lease costs <b>€100,000</b>, paid when you sign. A restaurant that lasts pays you <b>€340,000</b>. If it closes, the lease is gone.</p>
+    <button class="stamp" id="b-go">Go and look at sites</button>
   </div>
 </section>
 
@@ -132,8 +148,8 @@ footer.sig a{color:var(--ink);text-decoration:none}
     <div id="y-dice">
       <div class="dice">
         <div class="die"><small>Street</small><div class="n" id="d-street">–</div></div>
-        <div class="die luck"><small>Chef</small><div class="n" id="d-chef">?</div></div>
-        <div class="die luck"><small>Menu</small><div class="n" id="d-menu">?</div></div>
+        <div class="die luck"><small>Kitchen</small><div class="n" id="d-chef">?</div></div>
+        <div class="die luck"><small>Cellar</small><div class="n" id="d-menu">?</div></div>
         <div class="die sum"><small id="d-sumlab">Must reach</small><div class="n" id="d-sum">22</div></div>
       </div>
       <div class="dieline" id="d-line"></div>
@@ -202,15 +218,19 @@ footer.sig a{color:var(--ink);text-decoration:none}
   <div class="head" style="padding-left:14px"><span>How to play</span></div>
   <div class="body">
     <div class="aim">End with more money than you started with.</div>
+    <h3>Paris</h3>
+    <p>Three kinds of people open restaurants. Street people, like you, can judge a street and nothing else. Chefs know how good their kitchen will be and nothing else. Sommeliers know how good their cellar will be and nothing else.</p>
+    <p>Every restaurant has three scores from 1 to 10: street, kitchen and cellar. It lasts if the three add up to 22 or more. You can see the street before you sign. Your kitchen and your cellar are luck: you only find out how good they are on opening night.</p>
+    <p>Each kind opens only when the one thing they can judge looks good enough to them, and each kind reads a guide to the restaurants that the other two kinds opened.</p>
     <h3>Your restaurant</h3>
     <p>You start with savings of €500,000 and you choose a name for your restaurant. If it closes and you try again, you can keep the name or choose a new one. The game runs for nine years. In each year you can open one restaurant, or none. If you have less than one lease left, the game is over.</p>
-    <p>A restaurant lasts if its street, its chef and its menu add up to 22 or more. Each is a score from 1 to 10. The street you can see before you sign. The chef and the menu are luck: you only find out how good they are on opening night.</p>
     <p>The lease costs €100,000, paid when you sign. If the restaurant lasts, it pays you €340,000. If it closes, the lease is gone.</p>
     <h3>Each year</h3>
     <p>An agent shows you 5 sites, one after the other. For each site you see how busy its street is, as a score out of 10. You either sign the lease and open there, or you keep looking. If you say no to a site, it is gone. About one site in five is on a street that scores 9 or 10.</p>
-    <p>Under the site is this year's guide. It has ten columns, one for each kind of street, from quiet (1) to busy (10). Each column shows the restaurants the guide lists on that kind of street: red for those still open, grey for those that closed. The line above the guide says who opened those restaurants.</p>
+    <p>Under the site is this year's guide. It has ten columns, one for each kind of street, from quiet (1) to busy (10). Each column shows fifty restaurants on that kind of street: red for those still open, grey for those that closed. The line above the guide says who opened those restaurants. A new edition comes out every year, so the columns change from year to year.</p>
     <p>The dashed line is at 3 in 10. Where more than 3 in 10 restaurants last, opening pays on average, because 3 lasting restaurants pay back more than 10 leases cost.</p>
-    <p>When you sign, it is opening night: the chef and the menu get their scores, the three scores are added up, and your restaurant lasts or closes. Then the next year starts.</p><p>The same guide is used for three years. Then a new guide comes out, and before you open it you get a look behind the old one: what it never printed.</p>
+    <p>When you sign, it is opening night: the kitchen and the cellar get their scores, the three scores are added up, and your restaurant lasts or closes. Then the next year starts.</p>
+    <p>Every three years the guide changes hands. Before that happens you get a look behind the old one.</p>
     <h3>At the end</h3>
     <p>After nine years you see what you have left, how each of your choices would do on average, and how much of your result was luck. You also see what the study behind the game found.</p>
     <button class="stamp" id="b-help-back">Back</button>
@@ -253,15 +273,15 @@ footer.sig a{color:var(--ink);text-decoration:none}
   function pickedName(key) { var st = picker[key]; return st.typed ? esc(st.typed) : st.chosen; }
   function freshNames(k) { var pool = NAMES.filter(function (n) { return used.indexOf(n) < 0; }), out = []; while (out.length < k && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); return out; }
   var SRC = {
-    cooks: { name: 'Le Guide', who: 'Restaurants opened by cooks who went into business for themselves. A cook can tell how good a chef is, and nothing else. Fifty restaurants are listed for each kind of street.' },
-    star: { name: 'Le Guide, new edition', who: 'The cooks’ restaurants, plus the forty that Madame Perrin opened this year. She can judge the street, the chef and the menu, and none of hers has ever closed. Fifty restaurants are listed for each kind of street.' },
-    club: { name: 'The street-watchers’ book', who: 'Restaurants opened by people who can judge the street and nothing else, like you. They never opened on a street that scores under 5. Fifty restaurants are listed for each kind of street they opened on.' }
+    cooks: { name: 'Le Guide', who: 'Restaurants that chefs and sommeliers opened last year. A chef knows the kitchen, a sommelier knows the cellar, and neither can judge a street. Fifty restaurants are listed for each kind of street.' },
+    star: { name: 'Le Guide, with Madame Perrin', who: 'Restaurants that chefs and sommeliers opened last year, plus the restaurants of Madame Perrin. She can judge the street, the kitchen and the cellar, and none of hers has ever closed. Fifty restaurants are listed for each kind of street.' },
+    club: { name: 'The street people’s book', who: 'Restaurants that street people like you opened last year. They can judge the street and nothing else. Fifty restaurants are listed for each kind of street they opened on.' }
   };
   var STREET = [null, 'a dead end behind the gasworks', 'a lane nobody walks down twice', 'a side street with one street lamp', 'a quiet street by the canal',
     'a street with a bakery and a bus stop', 'a corner by the covered market', 'a lively street near the station', 'a busy street just off the boulevard', 'the grand boulevard', 'the square in front of the opera'];
   var TRUTH = [null, 'no restaurants last', 'hardly any restaurants last', 'hardly any restaurants last', 'fewer than 1 in 10 restaurants last', 'about 1 in 10 restaurants last', 'only 1 or 2 in 10 restaurants last', 'about 2 in 10 restaurants last', 'not quite 3 in 10 restaurants last', 'about 4 in 10 restaurants last', 'a bit less than half of all restaurants last'];
   function seedFromUrl() { var m = /[?&]seed=(\d+)/.exec(location.search); return m ? +m[1] : 1 + Math.floor(Math.random() * 9000); }
-  function show(id) { ['s-start', 's-year', 's-name', 's-reveal', 's-end', 's-help', 's-about'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); cur = id; window.scrollTo(0, 0); }
+  function show(id) { ['s-start', 's-intro', 's-year', 's-name', 's-reveal', 's-end', 's-help', 's-about'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); cur = id; window.scrollTo(0, 0); }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function eur(k) { return '€' + Math.round(Math.abs(k) * 1000).toLocaleString('en-US'); } // k in thousand euros
   function eurK(k) { return '€' + (Math.round(Math.abs(k)) * 1000).toLocaleString('en-US'); } // rounded to the thousand
@@ -276,7 +296,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
   // one or two sentences on where the player stands: a new guide, and the restaurant so far
   function story(i) {
     var prev = openBefore(i), n = prev.length, alive = aliveBefore(i), s = '';
-    if (i && i % C.YEARS_PER_GUIDE === 0) s = 'A new guide is out this year. ';
+    if (i && i % C.YEARS_PER_GUIDE === 0) s = M.sourceOf(i) === 'star' ? 'From this year, Le Guide also lists Madame Perrin’s restaurants. ' : 'Le Guide is gone. From this year there is a book of restaurants that street people like you opened. ';
     if (!n) return s + (i ? name + ' has not opened yet. ' : '');
     if (alive) return s + name + ' is open in ' + NUM[alive] + '. This would be another one, under the same name. ';
     var last = prev[n - 1].name;
@@ -310,7 +330,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     s += '<text class="gt halo" x="3" y="' + (lineY - 4) + '">3 in 10: pays above this line</text>';
     s += '<text class="gt cap" x="2" y="' + capY + '">quiet street</text>';
     s += '<text class="gt cap" x="' + (W - 2) + '" y="' + capY + '" text-anchor="end">busy street</text>';
-    s += '<text class="gt cap" x="' + (W / 2) + '" y="' + capY + '" text-anchor="middle">' + (opts.truth ? 'red: the share that lasts' : (opts.gold ? 'gold: hers · red: cooks’, open · grey: closed' : 'red: still open · grey: closed')) + '</text>';
+    s += '<text class="gt cap" x="' + (W / 2) + '" y="' + capY + '" text-anchor="middle">' + (opts.truth ? 'red: the share that lasts' : (opts.gold ? 'gold: hers · red: others, open · grey: closed' : 'red: still open · grey: closed')) + '</text>';
     s += '</svg>';
     return s;
   }
@@ -342,17 +362,12 @@ footer.sig a{color:var(--ink);text-decoration:none}
     $('y-site').innerHTML = story(year.i) + 'The agent shows you a site on <b>' + STREET[s] + '</b>. For how busy it is, this street scores <b>' + s + ' out of 10</b>.';
     $('d-street').textContent = s; ['d-chef', 'd-menu'].forEach(function (id) { $(id).textContent = '?'; $(id).parentNode.classList.remove('set'); });
     $('d-sumlab').textContent = 'Must reach'; $('d-sum').textContent = C.SUCCESS_SUM; $('d-sum').parentNode.classList.remove('lasts', 'closes'); $('d-line').textContent = '';
-    if (!firstSiteShown) {
-      $('y-rules').innerHTML = '<div class="box">Your restaurant lasts if <b>street + chef + menu</b> reach <b>22</b>. Each is a score from 1 to 10. The street you can see before you sign. The chef and the menu are luck: you only find out how good they are on opening night.</div>' +
-        '<div class="box">The lease costs <b>€100,000</b>, paid when you sign. If the restaurant lasts, it pays you <b>€340,000</b>. If it closes, the lease is gone.</div>' +
-        '<div class="box">Each year the agent shows you <b>5 sites</b>, one after the other. If you say no to a site, it is gone. You can open one restaurant a year, or none. About one site in five is on a street that scores 9 or 10.</div>';
-    } else {
-      $('y-rules').innerHTML = '<div class="box">Lasts if <b>street + chef + menu</b> reach <b>22</b>; chef and menu are luck. The lease costs €100,000; a restaurant that lasts pays you €340,000. A site you say no to is gone. About one site in five scores 9 or 10.</div>';
-    }
+    $('y-rules').innerHTML = '<div class="box">Lasts if <b>street + kitchen + cellar</b> reach <b>22</b>. You see the street; your kitchen and your cellar are luck. The lease costs €100,000; a restaurant that lasts pays you €340,000.</div>' +
+      '<div class="box">The agent shows you <b>5 sites</b> a year, one after the other. A site you say no to is gone. You can open one restaurant a year, or none. About one site in five is on a street that scores 9 or 10.</div>';
     firstSiteShown = true;
-    $('y-byline').innerHTML = 'This year’s guide: ' + SRC[year.source].name + '<span>' + SRC[year.source].who + '</span>';
+    $('y-byline').innerHTML = 'This year’s edition: ' + SRC[year.source].name + '<span>' + SRC[year.source].who + '</span>';
     $('y-guide').innerHTML = guideSvg(g, { site: s });
-    $('y-read').innerHTML = e.has ? 'Streets that score <b>' + s + '</b>, as this guide lists them: <b>' + e.lasted + ' of ' + e.n + '</b> restaurants are still open.' : 'This book lists no restaurants on streets that score <b>' + s + '</b>.';
+    $('y-read').innerHTML = e.has ? 'Streets that score <b>' + s + '</b>, in this year’s edition: <b>' + e.lasted + ' of ' + e.n + '</b> restaurants are still open.' : 'This year’s book lists no restaurants on streets that score <b>' + s + '</b>: no street people opened there last year.';
     $('y-linenote').innerHTML = 'The dashed line is at 3 in 10. Where more than 3 in 10 restaurants last, opening pays on average, because 3 lasting restaurants pay back more than 10 leases cost.';
     $('y-passed').innerHTML = year.passed.length ? 'Sites you said no to this year: streets that score <b>' + year.passed.join(', ') + '</b>.' : '';
     $('y-rules').classList.remove('hidden'); $('y-guidewrap').classList.remove('hidden'); $('y-site').classList.remove('hidden'); $('y-dice').classList.remove('hidden');
@@ -376,7 +391,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
   function over() { return year.i + 1 >= C.YEARS || !M.canOpen(game); }
   function whyLabel() {
     if (over()) return 'The verdict';
-    if (blockEnd()) return year.source === 'cooks' ? 'A new guide is coming. First, look behind the old one' : 'A new book is coming. First, see what Madame Perrin did';
+    if (blockEnd()) return year.source === 'cooks' ? 'Le Guide is changing. First, look behind these three editions' : 'Le Guide is closing. First, see what Madame Perrin did to it';
     return 'On to year ' + (year.i + 2);
   }
   function afterYear() { if (over()) endGame(); else if (blockEnd()) reveal(); else proceed(); }
@@ -401,7 +416,7 @@ footer.sig a{color:var(--ink);text-decoration:none}
     $('b-open').classList.add('hidden'); $('b-pass').classList.add('hidden');
     $('y-rules').classList.add('hidden'); $('y-guidewrap').classList.add('hidden');
     $('y-do').innerHTML = '<small>' + yearLine() + '</small>Opening night at ' + name;
-    $('y-site').innerHTML = 'The lease is signed and <b>€100,000</b> is paid. The street scores <b>' + o.street + '</b>. Now the chef and the menu show how good they are. Each can be anything from 1 to 10.';
+    $('y-site').innerHTML = 'The lease is signed and <b>€100,000</b> is paid. The street scores <b>' + o.street + '</b>. Now the kitchen and the cellar show how good they are. Each can be anything from 1 to 10.';
     $('y-sav').textContent = 'Savings ' + eur(before - C.LEASE_EUR);
     $('d-sumlab').textContent = 'Must reach'; window.scrollTo(0, 0);
     await wait(700);
@@ -422,26 +437,28 @@ footer.sig a{color:var(--ink);text-decoration:none}
     busy = false;
   }
   // ---------- the reveal ----------
+  function bandRow(lab, from) { return '<div class="scale"><div class="lab">' + lab + '</div>' + scaleSvg('band', { from: from, to: N }) + '</div>'; }
   function reveal() {
-    var src = year.source, pic = '', voice = '', head = '', doLine = '';
-    var mineYears = game.years.filter(function (y) { return y.source === src && y.opened; }), chefs = mineYears.map(function (y) { return y.opened.chef; });
+    var src = year.source, pic = '', voice = '', head = '', doLine = '', b = Math.floor(year.i / C.YEARS_PER_GUIDE), y0 = b * C.YEARS_PER_GUIDE;
+    var mine = game.years.filter(function (y) { return y.source === src && y.opened; }), ks = [];
+    mine.forEach(function (y) { ks.push(y.opened.chef); ks.push(y.opened.concept); });
+    var mineRow = ks.length ? '<div class="scale"><div class="lab">Your own kitchens and cellars in these three years: ' + ks.join(', ') + '</div>' + scaleSvg('dots', { values: ks }) + '</div>' : '';
+    var lines = [0, 1, 2].map(function (k) { return M.world(y0 + k).tC; });
     if (src === 'cooks') {
-      head = 'What the guide never printed';
-      doLine = '<small>Three years with Le Guide</small>The chefs behind the guide';
-      pic = '<div class="scale"><div class="lab">Chefs of the restaurants in the guide: every one between 6 and 10</div>' + scaleSvg('band', { from: C.WRITER_T, to: N }) + '</div>';
-      if (chefs.length) pic += '<div class="scale"><div class="lab">' + (chefs.length === 1 ? 'Your chef in these three years: ' : 'Your chefs in these three years: ') + chefs.join(', ') + '</div>' + scaleSvg('dots', { values: chefs }) + '</div>';
-      voice = '<p>For three years you read Le Guide. It lists restaurants that cooks opened. A cook can tell a good chef from a bad one, and a cook only opens with a good chef: a chef who scores <b>6 or more</b>. A good chef is a long way towards 22. That is why so many of the guide’s restaurants are still open, on quiet streets too.</p>' +
-        '<p>You cannot judge a chef. Your chef is whoever answers the advertisement: anything from 1 to 10.</p>' +
-        '<p>So the guide’s counts tell you how restaurants with good chefs did. They do not tell you how your restaurant will do on the same street.</p>';
+      head = 'Behind Le Guide';
+      doLine = '<small>Years 1 to 3</small>What the chefs and sommeliers knew';
+      pic = [0, 1, 2].map(function (k) { return bandRow('Edition of year ' + (y0 + k + 1) + ': the chefs’ kitchens and the sommeliers’ cellars scored ' + lines[k] + ' to 10', lines[k]); }).join('') + mineRow;
+      voice = '<p>A chef opens only when the kitchen is good, and a chef knows that before opening. A sommelier opens only when the cellar is good. So every restaurant in Le Guide had one high score in it before the street was even chosen. A high score is a long way towards 22. That is why so many of the guide’s restaurants were still open, on quiet streets too.</p>' +
+        '<p>You cannot pick a good kitchen or a good cellar. Yours can be anything from 1 to 10. So the guide’s counts tell you how restaurants with one sure high score did. They do not tell you how your restaurant will do on the same street.</p>' +
+        '<p>The editions changed because chefs and sommeliers read a guide too: a guide to restaurants opened by people unlike them. It looked good to them, so each year they opened with a little less: first only with a 9 or a 10, then with 7 and up, then with 6 and up.</p>';
     } else {
-      head = 'Madame Perrin’s forty';
-      doLine = '<small>Three years with the new edition</small>Her restaurants, in gold';
-      var gs = M.guide('star', 'street'), gc = M.guide('cooks', 'street'), gold = [null];
-      for (var u = 1; u <= N; u++) gold.push({ lasted: Math.round(C.GUIDE_N * (gs[u].lasted - gc[u].lasted) / gs[u].opened) });
-      pic = '<div class="byline">Le Guide, new edition<span>Gold: Madame Perrin’s restaurants, all still open. Red: the cooks’ restaurants that are still open. Grey: the cooks’ restaurants that closed.</span></div>' + guideSvg(year.guide, { gold: gold });
-      voice = '<p>For three years you read the new edition, with Madame Perrin’s restaurants in it. She can judge the street, the chef and the menu. She opens a restaurant only when the three reach 22, so every restaurant of hers lasts. She even opens on quiet streets, when the chef and the menu are good enough to make up for the street.</p>' +
-        '<p>Her restaurants sit in the guide beside the cooks’ restaurants. Every one of hers is still open, so she lifts every bar. The new edition looked safer than the old guide. Nothing about the streets had changed.</p>' +
-        '<p>The better she is at picking, the safer the guide looks, and the less it tells you about your own chances.</p>';
+      head = 'Madame Perrin’s restaurants';
+      doLine = '<small>Years 4 to 6</small>Her restaurants, in gold';
+      var gold = [null]; for (var u = 1; u <= N; u++) gold.push({ lasted: year.guide[u].star });
+      pic = '<div class="byline">Le Guide, this year’s edition<span>Gold: Madame Perrin’s restaurants, all still open. Red: restaurants of chefs and sommeliers that are still open. Grey: restaurants of chefs and sommeliers that closed.</span></div>' + guideSvg(year.guide, { gold: gold }) + mineRow;
+      voice = '<p>Madame Perrin can judge the street, the kitchen and the cellar. She opens a restaurant only when the three reach 22, so every restaurant of hers lasts. She even opens on quiet streets, when the kitchen and the cellar are good enough to make up for the street.</p>' +
+        '<p>Her restaurants sat in the guide beside those of the chefs and sommeliers. Every one of hers is still open, so she lifted every column. The guide looked safer than before. Nothing about the streets had changed.</p>' +
+        '<p>Everybody read her into their guide. Chefs and sommeliers got bolder still, and opened with kitchens and cellars of ' + Math.min.apply(null, lines) + ' and up. The better she is at picking, the safer every guide looks, and the less it tells anybody about their own chances.</p>';
     }
     $('b-next').textContent = 'On to year ' + (year.i + 2);
     $('rv-head').textContent = head; $('rv-sav').textContent = savText(); $('rv-do').innerHTML = doLine; $('rv-pic').innerHTML = pic; $('rv-voice').innerHTML = voice;
@@ -466,16 +483,16 @@ footer.sig a{color:var(--ink);text-decoration:none}
     if (!o) {
       if (code === 'none') return s + 'No restaurant. None of the five sites scored 9 or 10, so nothing worth a lease came up. Keeping your money was right.';
       var good = y.sites.filter(function (x) { return x >= 9; });
-      return s + 'No restaurant. But one of the five sites scored ' + good[0] + ', and that one was worth a lease: on such a street ' + TRUTH[good[0]] + ', even when the chef and the menu are luck.';
+      return s + 'No restaurant. But one of the five sites scored ' + good[0] + ', and that one was worth a lease: on such a street ' + TRUTH[good[0]] + ', even when the kitchen and the cellar are luck.';
     }
     var st = o.street, ev = M.evOpen(st);
-    s += cap(label(y.i, y.name)) + ' on ' + STREET[st] + ', a street that scores ' + st + '. Street ' + st + ' + chef ' + o.chef + ' + menu ' + o.concept + ' = ' + o.sum + ': it ' + (o.lasted ? '<b>lasted</b>' : '<b>closed</b>') + '. ';
+    s += cap(label(y.i, y.name)) + ' on ' + STREET[st] + ', a street that scores ' + st + '. Street ' + st + ' + kitchen ' + o.chef + ' + cellar ' + o.concept + ' = ' + o.sum + ': it ' + (o.lasted ? '<b>lasted</b>' : '<b>closed</b>') + '. ';
     if (code === 'rosy') {
-      if (y.source === 'club') s += 'The book showed this kind of street under the line, and the book was honest: ';
-      else s += 'The guide showed ' + in10(g[st].rate) + ' still open on such streets. But when the chef and the menu are luck, ';
+      if (y.source === 'club') s += (g[st].has ? 'The book showed ' + g[st].lasted + ' of ' + g[st].n + ' still open on such streets, and the book was honest: ' : 'The book listed nothing on such streets. In truth ');
+      else s += 'That year’s guide showed ' + g[st].lasted + ' of ' + g[st].n + ' still open on such streets. But when the kitchen and the cellar are luck, ';
       s += TRUTH[st] + ' there. On average, opening on such a street <b>loses ' + eurK(ev) + '</b>.' + (o.lasted ? ' That yours lasted was good luck.' : '');
     } else {
-      s += 'On such a street ' + TRUTH[st] + ', even when the chef and the menu are luck. On average, opening there <b>makes ' + eurK(ev) + '</b>.' + (o.lasted ? '' : ' That yours closed was bad luck.');
+      s += 'On such a street ' + TRUTH[st] + ', even when the kitchen and the cellar are luck. On average, opening there <b>makes ' + eurK(ev) + '</b>.' + (o.lasted ? '' : ' That yours closed was bad luck.');
     }
     return s;
   }
@@ -486,11 +503,11 @@ footer.sig a{color:var(--ink);text-decoration:none}
     if (early) head = 'In year ' + ys.length + ' the money ran out.';
     else if (!v.opened) head = name + ' never opened.';
     else if (any(0, 'rosy') && any(1, 'rosy') && any(2, 'rosy')) head = 'Three guides, and you took each one at its word.';
-    else if (any(0, 'rosy') && any(1, 'rosy')) head = 'The guide fooled you, and Madame Perrin’s edition fooled you again.';
+    else if (any(0, 'rosy') && any(1, 'rosy')) head = 'The guide fooled you, and with Madame Perrin in it, it fooled you again.';
     else if (any(2, 'careful') && (any(0, 'rosy') || any(1, 'rosy'))) head = 'Burned, you stopped believing books, the honest one too.';
     else if (any(2, 'rosy')) head = 'The honest book said no, and you opened anyway.';
     else if (any(0, 'rosy')) head = 'Fooled at first. Then you asked who wrote the guide.';
-    else if (any(1, 'rosy')) head = 'Madame Perrin’s edition got you.';
+    else if (any(1, 'rosy')) head = 'Madame Perrin got you.';
     else if (c.indexOf('careful') >= 0) head = 'So careful that a good site went by.';
     else head = 'You never took a guide at its word.';
     $('e-head').textContent = early ? 'After ' + ys.length + ' years' : 'After nine years';
@@ -502,8 +519,8 @@ footer.sig a{color:var(--ink);text-decoration:none}
     var j = '';
     if (v.opened) {
       var em = Math.round(v.expectedMine), luck = Math.round(v.net) - em;
-      j += '<p>Take the streets you opened on, and play them over and over with new chefs and new menus. On average they ' + (em >= 0 ? '<b>make ' + eurK(em) + '</b>' : '<b>lose ' + eurK(em) + '</b>') + '. That part was your judgement.</p>';
-      j += '<p>In this game you ' + (v.net >= 0 ? 'made ' : 'lost ') + eur(v.net) + '. The difference, ' + eurK(luck) + ', was ' + (luck >= 0 ? '<b>good luck</b>' : '<b>bad luck</b>') + ' with chefs and menus.</p>';
+      j += '<p>Take the streets you opened on, and play them over and over with new kitchens and new cellars. On average they ' + (em >= 0 ? '<b>make ' + eurK(em) + '</b>' : '<b>lose ' + eurK(em) + '</b>') + '. That part was your judgement.</p>';
+      j += '<p>In this game you ' + (v.net >= 0 ? 'made ' : 'lost ') + eur(v.net) + '. The difference, ' + eurK(luck) + ', was ' + (luck >= 0 ? '<b>good luck</b>' : '<b>bad luck</b>') + ' with kitchens and cellars.</p>';
     } else j += '<p>You opened nothing, so you risked nothing and luck had no part in it.</p>';
     j += '<p>The best way to hunt is to open only on a street that scores 9 or 10, and to open nothing in a year when no such site comes up. Over nine years that makes about <b>' + eurK(v.expectedBest) + '</b> on average. In any one game luck moves the result a long way: one restaurant that lasts pays for three that close.</p>';
     var h = '<div class="entry"><h3>Judgement and luck</h3>' + j + '</div>';
@@ -515,18 +532,23 @@ footer.sig a{color:var(--ink);text-decoration:none}
     $('e-entries').innerHTML = h;
     var tg = [null]; for (var s = 1; s <= N; s++) tg.push({ v: s, has: true, rate: M.pSuccess(s), n: 100 });
     $('e-truth').innerHTML = guideSvg(tg, { truth: true, mark: [9, 10] });
-    $('e-truthline').innerHTML = '<p>This is how many restaurants last on each kind of street when the chef and the menu are luck, as they are for you. Only streets that score <b>9 or 10</b> are above the line.</p><p>Le Guide made streets of 7 and up look safe, and 6 a close call. Madame Perrin’s edition made 5 and up look safe.</p><p>Only the street-watchers’ book showed the truth. The street-watchers can judge the street and nothing else, like you. They took whatever chef and whatever menu came along, like you. A record of other people’s restaurants tells you your own chances only if those people chose the way you choose.</p>';
+    var sp = [6, 7, 8].map(function (k) { return M.world(k).tS; });
+    $('e-truthline').innerHTML = '<p>This is how many restaurants last on each kind of street when the kitchen and the cellar are luck, as they are for you. Only streets that score <b>9 or 10</b> are above the line.</p>' +
+      '<p>Le Guide never showed this. Its restaurants were opened by chefs and sommeliers, each with one sure high score, and later by Madame Perrin, who opens only winners. Every edition made more streets look safe than are safe.</p>' +
+      '<p>The street people’s book showed the truth, wherever it had restaurants to show. Street people take whatever kitchen and whatever cellar come along, like you. And they read their own book: in year 7 they opened on streets of ' + sp[0] + ' and up, in year 8 on ' + sp[1] + ' and up, in year 9 only on ' + sp[2] + ' and 10. A record of other people’s restaurants tells you your own chances only if those people chose the way you choose.</p>';
     $('e-paper').innerHTML = '<p>Kai Barron, Steffen Huck and Philippe Jehiel (2024) ran this as an experiment with dice. A project was three dice, and it succeeded if they added up to 22 or more. Each person saw one of the three dice and decided whether to invest. Everybody was told exactly how the dice worked.</p>' +
-      '<p>People were also shown a list of projects that other people had invested in, and how those had turned out. The other people had seen a different die, and they had invested only when their own die looked good. They were the cooks.</p>' +
+      '<p>People were also shown a list of projects that other people had invested in, and how those had turned out. The other people had seen one of the other two dice, and they had invested only when their own die looked good. They are the chefs and the sommeliers of the game.</p>' +
       '<p>The right thing was to invest only on a 9 or a 10: on <b>two</b> values of the die out of ten. People who read such a list invested on between <b>three and four</b> values out of ten. They took the list at its word.</p>' +
-      '<p>When a computer that backs only winners added its projects to the list (Madame Perrin), people invested on <b>more than four</b> values out of ten. When the list was made by people who had seen the same die as the reader (the street-watchers), the extra optimism went away.</p>' +
+      '<p>When a computer that backs only winners added its projects to the list (Madame Perrin), people invested on <b>more than four</b> values out of ten. When the list was made by people who had seen the same die as the reader (the street people’s book), the extra optimism went away.</p>' +
+      '<p>In the experiment the lists were not made up. They came from what the other participants had really done in earlier rounds, so everybody’s choices shaped everybody else’s lists. The game does the same: each year’s edition comes from what the three kinds of people did, having read last year’s.</p>' +
       '<p>The paper calls this selection neglect. You see the ones that opened. You forget why they were opened. And you end up more hopeful than you should be.</p>';
     show('s-end');
   }
   // ---------- wiring ----------
   function drawStartNames() { used = []; drawNames('start', $('n-start'), freshNames(3)); }
   drawStartNames();
-  $('b-play').addEventListener('click', function () { var s = nextSeed || seedFromUrl(); nextSeed = null; start(s); });
+  $('b-play').addEventListener('click', function () { show('s-intro'); });
+  $('b-go').addEventListener('click', function () { var s = nextSeed || seedFromUrl(); nextSeed = null; start(s); });
   $('b-open').addEventListener('click', openHere);
   $('b-pass').addEventListener('click', pass);
   $('b-why').addEventListener('click', afterYear);

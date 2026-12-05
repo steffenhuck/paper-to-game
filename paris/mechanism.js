@@ -8,7 +8,7 @@
   'use strict';
   var CONFIG = {
     // --- the paper's data-generating process (Sec. II, III.A) ---
-    SIDES: 10,            // Sec. II: three fair ten-sided dice; the game calls them street, chef, menu
+    SIDES: 10,            // Sec. II: three fair ten-sided dice; the game calls them street, kitchen, cellar (in the code: a street, b chef, c concept)
     SUCCESS_SUM: 22,      // Sec. II: a project succeeds if the three dice sum to 22 or more
     LEASE: 1,             // Fig. 1, high stakes: investing costs €1 (the game's unit: one lease)
     PAYBACK: 3.4,         // Fig. 1, high stakes: a successful project pays €3.40 (3.4 leases)
@@ -26,6 +26,8 @@
     YEARS: 9,             // our choice: nine years
     YEARS_PER_GUIDE: 3,   // our choice: three years with each guide: the cooks' guide, the guide with the star in it, the club's book
     SOURCES: ['cooks', 'star', 'club'],   // Scenario 1, Scenario 3, Scenario 2, in the order the player meets them
+    START_T: 9,           // our choice: in year 1 every kind of restaurateur opens only on a 9 or a 10 of what they can judge
+    STEP: 2,              // our choice: from one year to the next a kind moves its line by at most two towards what its guide suggests
     // --- what the paper found, for the verdict (read off Fig. 3, last five rounds; Table 2 constants) ---
     STUDY: { control: 0.28, selected: 0.36, externality: 0.43, correlated: 0.29 }, // Fig. 3, read off the figure
     STUDY_NAIVE_INDEX: -0.09 // Experiment 2, 3-Dice PastData: mu^n = -0.09 (0 = fully naive, 1 = Bayesian)
@@ -96,10 +98,55 @@
   function siteDice(seed, i, k) { var r = rng(seed * 7919 + i * 104729 + (k + 1) * 1009 + 17); return { chef: die(r), concept: die(r) }; }
   function newGame(seed) { return { seed: seed, years: [], savings: CONFIG.SAVINGS_EUR }; }
   function sourceOf(i) { return CONFIG.SOURCES[Math.floor(i / CONFIG.YEARS_PER_GUIDE)]; }
-  function yearGuide(i) { return printed(guide(sourceOf(i), 'street')); }
   function canOpen(game) { return game.savings >= CONFIG.LEASE_EUR; } // no lease, no restaurant: the game ends when this fails
+
+  // ---------- the world: three kinds of restaurateurs, each reading the others' record (Sec. II.A, the paper's steady states reached by play) ----------
+  // Dice index: 0 street, 1 kitchen, 2 cellar. A kind judges one die and opens when it is at or above its line.
+  // table(lens, writers, star): for each value v of the reader's die, the record of restaurants opened by the writers
+  // (a list of [die, line]; each kind contributes equally) plus, with star, the omniscient opener's winners.
+  function table(lens, writers, star) {
+    var out = [null], others = [0, 1, 2].filter(function (i) { return i !== lens; }), w = CONFIG.STAR_PROJECTS / CONFIG.HUMAN_PROJECTS;
+    for (var v = 1; v <= N; v++) {
+      var opened = 0, lasted = 0, starN = 0;
+      for (var x = 1; x <= N; x++) for (var y = 1; y <= N; y++) {
+        var d = [0, 0, 0]; d[lens] = v; d[others[0]] = x; d[others[1]] = y;
+        var ok = success(d[0], d[1], d[2]);
+        writers.forEach(function (wr) { if (d[wr[0]] >= wr[1]) { opened += 1 / writers.length; if (ok) lasted += 1 / writers.length; } });
+        if (star && ok) { opened += w; lasted += w; starN += w; }
+      }
+      out.push({ v: v, opened: opened, lasted: lasted, star: starN, rate: opened ? lasted / opened : 0, has: opened > 1e-9 });
+    }
+    return out;
+  }
+  function naiveLine(t) { var th = N + 1; for (var v = N; v >= 1; v--) { if (t[v].has && t[v].rate > line()) th = v; else break; } return th; }
+  // What each kind reads in year i. Years with 'cooks' and 'star': the record of the two other kinds (plus the star's winners).
+  // Years with 'club': the record of one's own kind. Symmetry: chefs and sommeliers share one line, tC; street people have tS.
+  function streetTable(i, st) { var src = sourceOf(i); return src === 'club' ? table(0, [[0, st.tS]], false) : table(0, [[1, st.tC], [2, st.tC]], src === 'star'); }
+  function craftTable(i, st) { var src = sourceOf(i); return src === 'club' ? table(1, [[1, st.tC]], false) : table(1, [[0, st.tS], [2, st.tC]], src === 'star'); }
+  // The lines of the two populations year by year: each reads its record naively and moves at most STEP towards what it suggests.
+  function worldPath() {
+    var st = { tS: CONFIG.START_T, tC: CONFIG.START_T }, path = [];
+    for (var i = 0; i < CONFIG.YEARS; i++) {
+      path.push({ tS: st.tS, tC: st.tC });
+      var nS = naiveLine(streetTable(i, st)), nC = naiveLine(craftTable(i, st)), k = CONFIG.STEP;
+      st = { tS: st.tS + Math.max(-k, Math.min(k, nS - st.tS)), tC: st.tC + Math.max(-k, Math.min(k, nC - st.tC)) };
+    }
+    return path;
+  }
+  var PATH = null;
+  function world(i) { if (!PATH) PATH = worldPath(); return PATH[i]; }
+  // The guide as printed in year i for a game: GUIDE_N restaurants per kind of street, drawn from that year's record (so the counts wobble).
+  function yearGuide(i, seed) {
+    var t = streetTable(i, world(i)), r = rng((seed || 1) * 31 + i * 977 + 5);
+    return t.map(function (e) {
+      if (!e) return e;
+      var n = e.has ? CONFIG.GUIDE_N : 0, l = 0, sN = 0, pStar = e.opened ? e.star / e.opened : 0;
+      for (var k = 0; k < n; k++) { var u = r(); if (u < e.rate) { l++; if (u < pStar) sN++; } }
+      return { v: e.v, n: n, lasted: l, closed: n - l, star: sN, rate: n ? l / n : 0, trueRate: e.rate, has: e.has, above: n > 0 && l / n > line() };
+    });
+  }
   function startYear(game) {
-    var i = game.years.length, y = { i: i, source: sourceOf(i), guide: yearGuide(i), sites: yearSites(game.seed, i), at: 0, passed: [], opened: null, done: false, before: game.savings };
+    var i = game.years.length, y = { i: i, source: sourceOf(i), guide: yearGuide(i, game.seed), sites: yearSites(game.seed, i), at: 0, passed: [], opened: null, done: false, before: game.savings };
     game.years.push(y); return y;
   }
   function passSite(game) {
@@ -152,7 +199,7 @@
   var M = { CONFIG: CONFIG, success: success, pSuccess: pSuccess, line: line, bayesThreshold: bayesThreshold, propensity: propensity,
     guide: guide, printed: printed, naiveThreshold: naiveThreshold, naivePlan: naivePlan, thresholdPlan: thresholdPlan, rng: rng,
     siteProb: siteProb, evOpen: evOpen, contValue: contValue, bestThreshold: bestThreshold, ruleValue: ruleValue, yearSites: yearSites, siteDice: siteDice,
-    newGame: newGame, sourceOf: sourceOf, canOpen: canOpen, yearGuide: yearGuide, startYear: startYear, passSite: passSite, openSite: openSite, verdict: verdict, scenarioRates: scenarioRates, bestResponse: bestResponse,
+    newGame: newGame, sourceOf: sourceOf, canOpen: canOpen, yearGuide: yearGuide, table: table, naiveLine: naiveLine, streetTable: streetTable, craftTable: craftTable, worldPath: worldPath, world: world, startYear: startYear, passSite: passSite, openSite: openSite, verdict: verdict, scenarioRates: scenarioRates, bestResponse: bestResponse,
     fixedPoints: fixedPoints, mixedIndifference: mixedIndifference };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.MECH = M;
 })(typeof window !== 'undefined' ? window : this);

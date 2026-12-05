@@ -39,3 +39,13 @@ Calibration 39 of 39. Three headless sessions at 380 px (naive line, the right l
 - The name is a choice: three names to tap or one to type on the start screen, and again whenever a restaurant closes and none is open.
 - After play: too much feedback between rounds, and three rounds too few. Now nine years, three with each guide, savings of €500,000, and the game is over when less than one lease is left. The look behind a guide comes once, when its three years are over and the next guide is about to come out; there is none after the street-watchers' book, whose point is made on the verdict screen. Between ordinary years the only screen is opening night.
 - Numbers at nine years (`numbers-log.txt`): right play makes about €228,000 on average and ends ahead in 68 percent of games; reading the guides naively is about even on average, ends ahead in 45 percent and runs out of money in about 3 games in 10.
+
+## 7. Revision of 5 Dec 2026: three kinds of people, and guides that move
+
+The author's points: the game hid the paper's three types (the third die was a "menu" that sounded like the chef again; only cooks wrote the guide, where an A type in the model sees the projects of both B and C types); this has to be explained at the outset; and the game needs true dynamics or noise so that it does not boil down too easily.
+
+- Three kinds, said on a screen of their own before year 1: street people (the player), chefs (know the kitchen), sommeliers (know the cellar). Scores: street, kitchen, cellar. Le Guide lists the restaurants of chefs and sommeliers.
+- True dynamics (`worldPath` in `mechanism.js`): every kind starts at 9, reads its record naively each year and moves at most two towards what it suggests. The path is 9, 7, 6 with the others' record; 6, 5, 6 with Madame Perrin in it; 5, 7, 9 with the own kind's record: the three steady states of Table 1, reached by play. A new edition every year.
+- Noise: each printed edition is fifty restaurants per kind of street drawn from that year's record.
+- The looks behind the guide (after years 3 and 6) now show the lines the chefs and sommeliers used in each edition and say why they moved. The street people's own path is told on the verdict screen.
+- Not done: the player's own restaurants do not enter any record; the populations move on the expected record, not on the printed draw.
