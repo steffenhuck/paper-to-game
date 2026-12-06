@@ -39,14 +39,14 @@ var CONFIG = {
     { name: 'Berti', flows: { eye: 4, grip: 3 },              river: [2, 3], mills: 1, fading: [],       // invented: a strong looking component and a gift (one mill)
       note: 'This valley has one mill.' },
     { name: 'Resi',  flows: { mouth: 3, swing: 3 },           river: [1, 2], mills: 1, fading: [],       // Summary p.47: constitutional weakness of the genital zone; invented sizes
-      note: 'The river will come thin. One mill.' },
+      note: 'The river will come thin. One mill for two springs.' },
     { name: 'Mitzi', flows: { grip: 4, swing: 3, eye: 1 },    river: [2, 3], mills: 1, fading: ['grip'], // Summary p.48–49: temporal factors; the fierce early stream fades
-      note: 'The Grip runs fierce and early. By the time the river comes it will have faded to half. One mill.' },
+      note: 'One mill. The Grip runs fierce and early: by the time the river comes it will have faded to half. What it holds in a pond does not fade.' },
     { name: 'Poldi', flows: { mouth: 4, grip: 4 },            river: [1, 3], mills: 1, fading: [],       // invented: two strong components, a river nobody can guess; nothing clean
-      note: 'Two strong springs. The river could come 1, 2 or 3 wide. One mill.' }
+      note: 'Two wide springs, one mill, and a river that could come 1, 2 or 3 wide.' }
   ],
   RANDOM: {                 // the sixth valley, drawn from the seed (invented throughout)
-    name: 'Your valley',
+    name: 'Fritzi',          // the sixth child, drawn anew each game
     springs: [2, 4],        // how many springs run
     flow: [1, 5],           // buckets per running spring
     riverLo: [1, 2],        // the range's low end
@@ -92,8 +92,8 @@ function randomValley(seed) {
   if (flows[widest] <= lo) flows[widest] = lo + 1 + intBetween(r, 0, 1);
   var fading = [];
   if (r() < R.fadeChance && flows[widest] >= 2) fading = [widest];
-  var note = (mills === 0 ? 'This valley has no mill.' : mills === 1 ? 'One mill.' : 'Two mills.');
-  if (fading.length) note = 'The ' + CONFIG.SPRINGS[fading[0]].name + ' runs fierce and early: by the time the river comes it will have faded to half. ' + note;
+  var note = 'This valley is drawn anew each game. ' + (mills === 0 ? 'It has no mill.' : mills === 1 ? 'One mill.' : 'Two mills.');
+  if (fading.length) note += ' The ' + CONFIG.SPRINGS[fading[0]].name + ' runs fierce and early: by the time the river comes it will have faded to half. What it holds in a pond does not fade.';
   return { name: R.name, flows: flows, river: [lo, hi], mills: mills, fading: fading, note: note, random: true };
 }
 
@@ -193,15 +193,20 @@ function bestSettlement(valley) {
 // ---- the verdict's words (end screen) ----
 function engineerKind(history) {
   // history: [{valley, settled, grown}] ; classify by what the player did with springs that could have taken the river
-  var walls = 0, opens = 0, justEnough = 0, milled = 0, n = 0;
+  // for each spring that could have taken the river: a wall (all held), open (nothing held), just enough (arrives at the narrowest river), more than enough, or less than enough
+  var walls = 0, opens = 0, justEnough = 0, more = 0, less = 0, milled = 0, n = 0;
   history.forEach(function (h) {
     springsOf(h.valley).forEach(function (id) {
-      var s = h.settled[id];
-      if (s.flow <= h.valley.river[0] && !isFading(h.valley, id)) return; // a trickle the river carries: no decision there
+      var s = h.settled[id], fading = isFading(h.valley, id), lo = h.valley.river[0];
+      var openArrives = fading ? Math.ceil(s.flow / CONFIG.FADE_DIVISOR) : s.flow;
+      if (openArrives <= lo) return; // a trickle the river carries: no decision there
       n++;
+      var minimal = 0; for (var k = 0; k <= s.flow; k++) { var arr = fading ? Math.ceil((s.flow - k) / CONFIG.FADE_DIVISOR) : s.flow - k; if (arr <= lo) { minimal = k; break; } }
       if (s.hold === s.flow) walls++;
       else if (s.hold === 0) opens++;
-      else justEnough++;
+      else if (s.hold === minimal) justEnough++;
+      else if (s.hold > minimal) more++;
+      else less++;
       if (s.milled) milled++;
     });
   });
@@ -209,7 +214,9 @@ function engineerKind(history) {
   if (walls / n >= 0.5) return { kind: 'walls', line: 'You built walls more than anything: the harsh master. Freud expected swamps from that, and said harsh masters do not rule long.' };
   if (opens / n >= 0.5) return { kind: 'open', line: 'You mostly let the springs run: the permissive keeper. Freud expected one of them to take the river, and said the strongest component does, when the river cannot carry it.' };
   if (milled / n >= 0.5) return { kind: 'mills', line: 'You put the water to work wherever you could: the mill-builder. Freud called that sublimation, the source of art and character, and said it costs the river what it takes.' };
-  return { kind: 'weirs', line: 'You held each spring just as much as the river needed: the weir-builder. That is the settlement Freud called normal, and he thought it the hardest to come by.' };
+  if ((justEnough + less) / n >= 0.5 && less > justEnough) return { kind: 'gambler', line: 'You held back less than the narrowest river asked, and let the river decide: the gambler. Freud said the strongest spring takes the river when the river cannot carry it, and that nobody can know its width in advance.' };
+  if (more > justEnough) return { kind: 'cautious', line: 'You held back more than the narrowest river asked, and some of it had nowhere to go: the cautious keeper. Freud said what is held back without an outlet comes up again as an ailment.' };
+  return { kind: 'weirs', line: 'You held each spring about as much as the river needed and no more: the weir-builder (a weir is a low dam that lets most of the water through). That is the settlement Freud called normal, and he thought it the hardest to come by.' };
 }
 
 function verdictCounts(history) {

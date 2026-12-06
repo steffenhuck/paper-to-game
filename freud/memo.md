@@ -152,7 +152,7 @@ The anal zone (one of the paper's three erogenous zones; its fates work exactly 
 - **The capture rule: a spring arriving wider than the river takes it.** The paper: if the genital zone is constitutionally weak "the summation demanded in puberty must fail and the strongest of the other sexual components continues its activity as a perversion"; also the danger of fore-pleasure, where the preparatory act takes the place of the aim. The comparison with the river's own width is the game's; ties going to the river is the game's.
 - **The river's random width, shown as a range.** The paper: the genital constitution can be established "only through its later manifestations". The range and the uniform draw are the game's.
 - **The fading spring arrives at half.** The paper: "the strivings of childhood which manifest themselves most impetuously ... disappear ... Harsh masters do not rule long." Half is the game's number.
-- **Six children with names.** The game's; the names are not case names.
+- **Six children with names (the sixth, Fritzi, drawn anew each game).** The game's; the names are not case names.
 - **No score.** The paper ranks neurosis and fixed perversion as morbid and treats sublimation and the normal as two good issues without ranking them; the aim counts only the two morbid outcomes and the verdict describes the rest.
 - **The clock.** Latency and puberty are two presses; the paper's years are the seconds between them.
 

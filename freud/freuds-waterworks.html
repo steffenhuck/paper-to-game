@@ -30,8 +30,8 @@ p{margin:6px 0}
 .screen{position:relative}
 .topline{font-family:'Fredoka',sans-serif;font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--hill);margin:2px 44px 0 0}
 .do{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;line-height:1.1;margin:0 44px 4px 0;color:var(--ink)}
-.aimline{font-size:14px;color:var(--muted);margin:0 0 6px;font-style:italic}
-.rule{font-size:14.5px;line-height:1.27;margin:3px 0}
+.aimline{font-size:13.5px;color:var(--muted);margin:0 0 4px;font-style:italic}
+.rule{font-size:14px;line-height:1.25;margin:2px 0}
 .rule b{font-weight:800}
 .pic{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;background:#EAF4FF;margin:6px 0 6px}
 .cards{display:flex;gap:6px;margin:0 0 6px}
@@ -159,7 +159,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   <p><b>Let the years pass.</b> The dams harden and each gives the grown-up a trait. Each mill turns and makes its work. A pond with no mill has nowhere to go: it seeps, and comes up again lower down as a swamp. A swamp is as wide as the pond was, and it is something that ails the grown-up for life.</p>
   <p><b>The river comes.</b> Its width is drawn. If no spring arrives wider, the river reaches the sea, as wide as the river plus everything that arrived. If one does, it takes the river.</p>
   <p>A spring marked "fades to half" runs fierce early and arrives at half of what runs on (rounded up) by the time the river comes. What it held in a pond does not fade.</p>
-  <p>After each valley you see who grew up: their traits, their works, their swamps named as the ailments they are, and whether a river reached the sea. After six valleys, the verdict. Every valley starts with every spring let run and no mill placed.</p>
+  <p>After each valley you see who grew up: their traits, their works, their swamps named as the ailments they are, and whether a river reached the sea. After six valleys, the verdict. The sixth valley is drawn anew each game. Every valley starts with every spring let run and no mill placed.</p>
   <button class="btn" id="b-helpback">Back</button>
 </section>
 
@@ -231,14 +231,14 @@ var CONFIG = {
     { name: 'Berti', flows: { eye: 4, grip: 3 },              river: [2, 3], mills: 1, fading: [],       // invented: a strong looking component and a gift (one mill)
       note: 'This valley has one mill.' },
     { name: 'Resi',  flows: { mouth: 3, swing: 3 },           river: [1, 2], mills: 1, fading: [],       // Summary p.47: constitutional weakness of the genital zone; invented sizes
-      note: 'The river will come thin. One mill.' },
+      note: 'The river will come thin. One mill for two springs.' },
     { name: 'Mitzi', flows: { grip: 4, swing: 3, eye: 1 },    river: [2, 3], mills: 1, fading: ['grip'], // Summary p.48–49: temporal factors; the fierce early stream fades
-      note: 'The Grip runs fierce and early. By the time the river comes it will have faded to half. One mill.' },
+      note: 'One mill. The Grip runs fierce and early: by the time the river comes it will have faded to half. What it holds in a pond does not fade.' },
     { name: 'Poldi', flows: { mouth: 4, grip: 4 },            river: [1, 3], mills: 1, fading: [],       // invented: two strong components, a river nobody can guess; nothing clean
-      note: 'Two strong springs. The river could come 1, 2 or 3 wide. One mill.' }
+      note: 'Two wide springs, one mill, and a river that could come 1, 2 or 3 wide.' }
   ],
   RANDOM: {                 // the sixth valley, drawn from the seed (invented throughout)
-    name: 'Your valley',
+    name: 'Fritzi',          // the sixth child, drawn anew each game
     springs: [2, 4],        // how many springs run
     flow: [1, 5],           // buckets per running spring
     riverLo: [1, 2],        // the range's low end
@@ -284,8 +284,8 @@ function randomValley(seed) {
   if (flows[widest] <= lo) flows[widest] = lo + 1 + intBetween(r, 0, 1);
   var fading = [];
   if (r() < R.fadeChance && flows[widest] >= 2) fading = [widest];
-  var note = (mills === 0 ? 'This valley has no mill.' : mills === 1 ? 'One mill.' : 'Two mills.');
-  if (fading.length) note = 'The ' + CONFIG.SPRINGS[fading[0]].name + ' runs fierce and early: by the time the river comes it will have faded to half. ' + note;
+  var note = 'This valley is drawn anew each game. ' + (mills === 0 ? 'It has no mill.' : mills === 1 ? 'One mill.' : 'Two mills.');
+  if (fading.length) note += ' The ' + CONFIG.SPRINGS[fading[0]].name + ' runs fierce and early: by the time the river comes it will have faded to half. What it holds in a pond does not fade.';
   return { name: R.name, flows: flows, river: [lo, hi], mills: mills, fading: fading, note: note, random: true };
 }
 
@@ -385,15 +385,20 @@ function bestSettlement(valley) {
 // ---- the verdict's words (end screen) ----
 function engineerKind(history) {
   // history: [{valley, settled, grown}] ; classify by what the player did with springs that could have taken the river
-  var walls = 0, opens = 0, justEnough = 0, milled = 0, n = 0;
+  // for each spring that could have taken the river: a wall (all held), open (nothing held), just enough (arrives at the narrowest river), more than enough, or less than enough
+  var walls = 0, opens = 0, justEnough = 0, more = 0, less = 0, milled = 0, n = 0;
   history.forEach(function (h) {
     springsOf(h.valley).forEach(function (id) {
-      var s = h.settled[id];
-      if (s.flow <= h.valley.river[0] && !isFading(h.valley, id)) return; // a trickle the river carries: no decision there
+      var s = h.settled[id], fading = isFading(h.valley, id), lo = h.valley.river[0];
+      var openArrives = fading ? Math.ceil(s.flow / CONFIG.FADE_DIVISOR) : s.flow;
+      if (openArrives <= lo) return; // a trickle the river carries: no decision there
       n++;
+      var minimal = 0; for (var k = 0; k <= s.flow; k++) { var arr = fading ? Math.ceil((s.flow - k) / CONFIG.FADE_DIVISOR) : s.flow - k; if (arr <= lo) { minimal = k; break; } }
       if (s.hold === s.flow) walls++;
       else if (s.hold === 0) opens++;
-      else justEnough++;
+      else if (s.hold === minimal) justEnough++;
+      else if (s.hold > minimal) more++;
+      else less++;
       if (s.milled) milled++;
     });
   });
@@ -401,7 +406,9 @@ function engineerKind(history) {
   if (walls / n >= 0.5) return { kind: 'walls', line: 'You built walls more than anything: the harsh master. Freud expected swamps from that, and said harsh masters do not rule long.' };
   if (opens / n >= 0.5) return { kind: 'open', line: 'You mostly let the springs run: the permissive keeper. Freud expected one of them to take the river, and said the strongest component does, when the river cannot carry it.' };
   if (milled / n >= 0.5) return { kind: 'mills', line: 'You put the water to work wherever you could: the mill-builder. Freud called that sublimation, the source of art and character, and said it costs the river what it takes.' };
-  return { kind: 'weirs', line: 'You held each spring just as much as the river needed: the weir-builder. That is the settlement Freud called normal, and he thought it the hardest to come by.' };
+  if ((justEnough + less) / n >= 0.5 && less > justEnough) return { kind: 'gambler', line: 'You held back less than the narrowest river asked, and let the river decide: the gambler. Freud said the strongest spring takes the river when the river cannot carry it, and that nobody can know its width in advance.' };
+  if (more > justEnough) return { kind: 'cautious', line: 'You held back more than the narrowest river asked, and some of it had nowhere to go: the cautious keeper. Freud said what is held back without an outlet comes up again as an ailment.' };
+  return { kind: 'weirs', line: 'You held each spring about as much as the river needed and no more: the weir-builder (a weir is a low dam that lets most of the water through). That is the settlement Freud called normal, and he thought it the hardest to come by.' };
 }
 
 function verdictCounts(history) {
@@ -561,8 +568,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
         if (v.mills > 0) {
           if (s.milled) html += '<button class="millbtn on" data-act="mill" data-id="' + id + '">Mill here. Tap to take it away</button>';
           else if (s.pond > 0 && millsLeft() > 0) html += '<button class="millbtn" data-act="mill" data-id="' + id + '">Put the mill here</button>';
-          else if (s.pond > 0) html += '<button class="millbtn" disabled>No mill left</button>';
-          else if (s.hold >= 1) html += '<button class="millbtn" disabled>No pond to mill</button>';
+          else if (s.pond > 0) html += '<div class="sum">No mill left for this pond: it will seep into a swamp.</div>';
+          else if (s.hold >= 1) html += '<div class="sum">No pond here, so nothing to mill.</div>';
         }
       } else {
         html += '<div class="sum">hold ' + s.hold + ': ' + sum + (s.milled ? ' Mill here.' : '') + '</div>';
@@ -575,8 +582,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
   function renderRules() {
     var v = valley(), txt = '';
     if (G.stage === 'settle') {
-      txt += '<p class="rule">The river will come <b>' + rangeWords(v) + ' wide</b>; nobody can tell which until it comes. <b>A spring that arrives wider than the river takes the river.</b></p>';
-      txt += '<p class="rule">Each + holds one more of a spring back with a dam: the first held builds the dam, the rest waits in a pond. ' + v.note + (v.mills > 0 ? ' A mill puts pond water to work; left to place: <b>' + millsLeft() + '</b>.' : '') + '</p>';
+      txt += '<p class="rule"><b>' + v.note + '</b> The river will come <b>' + rangeWords(v) + ' wide</b>; nobody can tell which until it comes.</p>';
+      txt += '<p class="rule"><b>A spring that arrives wider than the river takes the river</b>, and nothing reaches the sea. As wide as the river is safe.</p>';
+      txt += '<p class="rule">+ holds one more back. The first held builds the dam, which becomes a trait of the grown-up; the rest waits in a pond. <b>A pond with no mill seeps into a swamp</b>, an ailment for life; a mill turns it into a work. What is held never reaches the sea.' + (v.mills > 0 ? ' Mills left to place: <b>' + millsLeft() + '</b>.' : '') + '</p>';
     } else txt = '';
     $('rules').innerHTML = txt;
   }
@@ -584,7 +592,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
   function render() {
     var v = valley();
     $('topline').textContent = 'Valley ' + (G.i + 1) + ' of ' + Mechanism.valleyCount() + ' · ' + v.name;
-    $('doline').textContent = G.stage === 'settle' ? 'Settle each spring, then let the years pass.' : G.stage === 'years' ? 'The years have passed. Now let the river come.' : 'See who grew up, then go on.';
+    $('doline').textContent = G.stage === 'settle' ? 'Settle each spring. Then the years pass; then the river comes.' : G.stage === 'years' ? 'The years have passed. Now let the river come.' : 'See who grew up, then go on.';
     renderRules(); draw(); renderCards();
     // while settling, the button sits under the cards; afterwards, under the report, with the cards below as a record
     if (G.stage === 'settle') $('cards').after($('btns')); else $('cards').before($('btns'));
@@ -606,7 +614,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     ids().forEach(function (id) {
       var s = st[id], nm = S[id].name;
       if (s.hold === 0) { lines.push('<p><span class="tag">' + nm + ':</span> no dam. All ' + s.flow + ' run on' + (Mechanism.isFading(v, id) ? ', and fade to ' + s.arrives + ' before the river comes' : '') + '.</p>'); return; }
-      var t = '<p><span class="tag">' + nm + ':</span> the dam hardened, built from the 1 it stopped. Trait: <b>' + S[id].trait + '</b>. ';
+      var t = '<p><span class="tag">' + nm + ':</span> the dam hardened, built from the 1 it stopped, and became a trait of the grown-up: <b>' + S[id].trait + '</b>. ';
       if (s.pond > 0 && s.milled) t += 'The mill turned the pond’s ' + s.pond + ' into <b>' + S[id].work + '</b>. ';
       else if (s.pond > 0) t += 'The pond held ' + s.pond + ' and had nowhere to go. It seeped, and came up lower down as <b>a swamp, ' + s.pond + ' wide</b>. ';
       else t += 'No pond. ';
@@ -636,9 +644,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     var ps = [];
     if (g.traits.length) ps.push('<p><b>Traits:</b> ' + g.traits.map(function (id) { return S[id].trait; }).join(', ') + '.</p>');
     if (g.works.length) ps.push('<p><b>Works:</b> ' + g.works.map(function (id) { return S[id].work; }).join('; ') + '.</p>');
-    if (g.swamps.length) ps.push('<p><b>Swamp' + (g.swamps.length > 1 ? 's' : '') + ':</b> ' + g.swamps.map(function (id) { return S[id].symptom + (st[id].swamp >= 3 ? ' (a bad one)' : st[id].swamp === 1 ? ' (a little)' : ''); }).join('; ') + '.</p>');
+    if (g.swamps.length) ps.push('<p><b>Swamp' + (g.swamps.length > 1 ? 's' : '') + ':</b> ' + g.swamps.map(function (id) { return S[id].symptom + ' (the ' + S[id].name + ' pond, ' + st[id].swamp + ' wide)'; }).join('; ') + '.</p>');
     if (g.captured) ps.push('<p><b>The river:</b> taken by the ' + S[g.captured].name + '. For ' + v.name + ', ' + S[g.captured].capture + '.</p>');
-    else ps.push('<p><b>The river:</b> ' + Mechanism.seaWords(g.toSea) + '.</p>');
+    else ps.push('<p><b>The river:</b> ' + Mechanism.seaWords(g.toSea) + ', ' + g.toSea + ' wide.</p>');
     ps.push('<p class="yard">This valley: ' + (g.captured ? 'the river was taken' : 'the river reached the sea') + ' · ' + (g.swamps.length === 0 ? 'no swamp' : g.swamps.length === 1 ? 'one swamp' : g.swamps.length + ' swamps') + '.</p>');
     $('grown').innerHTML = who + ps.join(''); $('grown').classList.remove('hidden');
     G.history.push({ valley: v, settled: st, grown: g });
@@ -669,14 +677,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     h.forEach(function (x, i) {
       var v = x.valley, g = x.grown, st = x.settled;
       gal += '<div class="g"><div class="who">' + (i + 1) + '. ' + v.name + '</div>';
-      gal += '<p>' + (g.captured ? 'The river was taken by the ' + S[g.captured].name + ': ' + S[g.captured].capture + '.' : cap1(Mechanism.seaWords(g.toSea)) + '.') + '</p>';
+      gal += '<p>' + (g.captured ? 'The river was taken by the ' + S[g.captured].name + ': ' + S[g.captured].capture + '.' : cap1(Mechanism.seaWords(g.toSea)) + ', ' + g.toSea + ' wide.') + '</p>';
       if (g.traits.length) gal += '<p>' + cap1(g.traits.map(function (id) { return S[id].trait; }).join(', ')) + '.</p>';
       if (g.works.length) gal += '<p>Made: ' + g.works.map(function (id) { return S[id].work; }).join('; ') + '.</p>';
       if (g.swamps.length) gal += '<p>Ails them: ' + g.swamps.map(function (id) { return S[id].symptom; }).join('; ') + '. Behind the ' + g.swamps.map(function (id) { return S[id].name; }).join(' and ') + ' dam' + (g.swamps.length > 1 ? 's' : '') + ', the same water that, let run, would have taken the river.</p>';
       gal += '</div>';
     });
     $('gallery').innerHTML = gal;
-    $('seedline').textContent = 'Rivers drawn from seed ' + G.seed + '. Play again draws new ones.';
+    $('seedline').textContent = 'The river widths were drawn from the number ' + G.seed + '; the same number draws the same rivers. Play again draws new ones.';
     show('end');
   }
 
