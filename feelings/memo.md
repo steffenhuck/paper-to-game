@@ -63,7 +63,7 @@ A travelling seller knocks on doors with a case that holds one policy and two wa
 
 | Way of playing | Lightning | Pipe | Storm | River | Meteor | Paris | Total |
 |---|---|---|---|---|---|---|---|
-| Best (right voice, best price) | 45 | 50 | 100 | 64 | 45 | 36 | **340** |
+| Best (right voice, best price) | 45 | 54 | 104 | 64 | 45 | 36 | **348** |
 | Always the Ledger, best price | 10 | 50 | 100 | 10 | 0 | 2 | 172 |
 | Always the Picture, best price | 45 | 10 | 63 | 64 | 45 | 36 | 263 |
 | Economist: Ledger, price = head's number | 10 | 36 | 80 | 10 | 0 | 2 | 138 |
@@ -93,7 +93,7 @@ Six towns, one knock each, in the order the paper's determinants come most clear
 ## 12. Controls, mechanism, feedback, moment
 
 - **Controls:** two pitch cards (Ledger, Picture), tap to choose; a price tag with − and + (1 to 20 crowns, starting at 10 every town); one button, Knock.
-- **Mechanism:** head = 20 × weighted odds; gut = dread × (0.73 + 0.23 × odds) × 1.5 if this week; the pitch blends them 19:1; each of ten houses pays its own share (0.64 to 1.36) of the blend; a door opens if that is at least the price; revenue = price × doors.
+- **Mechanism:** head = 20 × weighted odds; gut = dread × (0.7 + 0.3 × odds) × 1.5 if this week; the pitch picks which voice talks (the Ledger the head, the Picture the gut); each of ten houses pays its own share (0.64 to 1.36) of the talking voice's price; a door opens if that is at least the price; revenue = price × doors.
 - **Feedback:** the race (two bars, head and gut, in the town), then the doors (ten, opening one at a time), then the sum in words, then the drop (a strip of the towns so far, each with its head bar and gut bar over its odds).
 - **Moment:** the first reveal of the gut's 7 against the head's 1; the storm's head 16 against gut 10.
 
@@ -116,8 +116,8 @@ Defensive avoidance (too much fear closes the door): no third pitch, because no 
 - **The seller and the towns** are the game's. The marketer is the paper's; the sample case, the crowns, the six hazards and their odds are ours, chosen so each town shows one determinant.
 - **The policy pays 20 crowns always**, as Rottenstreich & Hsee held the stake at $20; what differs between towns is the odds and how dreadful the thing is. A raffle ticket for 20 crowns in the last town mirrors their positive-outcome replication (the Paris trip coupon against the tuition coupon).
 - **The head's weighting** (Prelec 1998, which the paper cites, exponent 0.65) is a reconstruction: the paper gives the $1 and $18 endpoints, not the curve.
-- **The gut's line** (0.73 + 0.23 × odds, times the dread) is a reconstruction set so that the Picture's blended value lands on R&H's $7 and $10; its flatness is the paper's, the straight line between is ours. Dread values (10 for fire, storm, flood, meteor; 2 for a burst pipe; 8 for the Paris hope) are ours; only "shock-level" and "$20-level" are the paper's.
-- **The 19:1 blend** is ours: the paper says behaviour comes from the interplay of the two and gives no weights.
+- **The gut's line** (0.7 + 0.3 × odds, times the dread) is a reconstruction set so that the gut's price lands on R&H's $7 and $10; its flatness is the paper's, the straight line between is ours. Dread values (10 for fire, storm, flood, meteor; 2 for a burst pipe; 8 for the Paris hope) are ours; only "shock-level" and "$20-level" are the paper's.
+- **One voice at a time** is ours: the paper says behaviour comes from the interplay of the two and gives no weights. The build first blended them 19:1, but the blend leaked onto the Why screen as a sum the player could not follow, so the pitch now picks one voice outright; `V_PICTURE` and `V_LEDGER` in the config block put the whisper back.
 - **Nearness × 1.5** is ours: the paper reports that fear rises as the moment nears (Breznitz, Monat, Welch) and gives no ratio.
 - **Ten houses from 0.64 to 1.36 of the town's number** are ours: the paper reports means.
 - **Revenue as the score** is ours; the paper ranks nothing.
@@ -128,7 +128,7 @@ Defensive avoidance (too much fear closes the door): no third pitch, because no 
 **Kind: extended** (with a reconstructed core). The game runs past what the paper measured: Rottenstreich & Hsee's four points are reconstructed into two curves and a blend, and the curves are carried into four towns the paper never visited (the near-certain storm, the flood this week, the meteor, the Paris ticket) plus hope.
 
 - **Demonstrates:** what a two-voice household, built as described, would pay for a 20-crown policy under a typed pitch and a painted one, at six odds; and that a seller who pitches to the louder voice earns more.
-- **Assumes or invents:** the seller, the towns, the crowns, the ten families and their spread, revenue as the score; the head's Prelec curve (exponent 0.65, scale 0.95); the gut's straight line (0.73 + 0.23 p) and the dread values (10 fire/storm/flood/meteor, 2 wet floor, 8 Paris hope); the 19:1 blend; the 1.5 nearness lift; that hope takes the same line as fear.
+- **Assumes or invents:** the seller, the towns, the crowns, the ten families and their spread, revenue as the score; the head's Prelec curve (exponent 0.65, scale 0.95); the gut's straight line (0.7 + 0.3 p) and the dread values (10 fire/storm/flood/meteor, 2 wet floor, 8 Paris hope); the 19:1 blend; the 1.5 nearness lift; that hope takes the same line as fear.
 - **The paper establishes:** $1 and $18 (dull loss), $7 and $10 (shock), at 1 in 100 and 99 in 100, as reported from Rottenstreich & Hsee; that fear rises as the moment nears; that arousal does not track stated odds except at zero; that vivid outcomes flatten the weighting and the same holds for positive outcomes; and nothing finer.
 
 Of the discoveries the game stages: the gut's flatness in the odds, the head beating the gut at the top of the odds, the gut's silence for a dull loss, the lift when the thing is this week, and hope selling like fear are the paper's (the first three with numbers, the last two without). That a seller profits by choosing the voice, and by how much, is the game's. Re-run under a 9:1 blend and under a gut slope of 0.3 (the first draft), the ordering of the twelve ways of playing was unchanged, so the staged discoveries do not rest on the blend's exact weight.
@@ -139,13 +139,14 @@ The writing inside the game says "in this game's world" or "this game's" for wha
 
 Plan: check `mechanism.js` in Node against (1) the four R&H dollar figures on a 20-crown stake, with the Picture-on-dread blend within a quarter crown of $7 and $10, the Ledger-on-dull blend within half a crown of $1 and within one crown of $18, and the gut alone within half a crown of 7 and 10; (2) the paper's two ratio statements (vivid value grows by less than 1.5×, pallid by more than 10× across the 99× odds change); (3) the qualitative claims: the head rises with the odds; the gut is within a crown across 1 in 10,000 and 1 in 100; the gut is zero at zero odds; nearness lifts the gut and not the head; a dull loss moves the gut little; hope beats the head at 1 in 1,000; the head beats the gut at 19 in 20 even for a dread; (4) the game's own rules for sense: the ten shares, specific knocks, doors opening in order of share, the best path in every town using the louder voice. No seeds: the game has no randomness.
 
-Result: `calibration-result.txt`, 27 of 27 checks passed; `build.py` refuses to build on any failure and verifies the embedded mechanism byte for byte. One failure during the build (the vivid ratio, 1.67 at a 9:1 blend) led to the 19:1 blend and the re-set gut line; recorded in section 9.
+Result: `calibration-result.txt`, 28 of 28 checks passed; `build.py` refuses to build on any failure and verifies the embedded mechanism byte for byte. One failure during the build (the vivid ratio, 1.67 at a 9:1 blend) led to the 19:1 blend and the re-set gut line; recorded in section 9.
 
 ## Appendix C. Build log
 
 - Paper read whole; the PDF's Table 1 and figures are captions only, so Welch's film-clip table is not used.
 - Numbers test written before the pick (`numbers.js`); it moved the pipe to 1 in 2, the storm to 19 in 20, and the starting tag to 10.
 - Mechanism written headless; calibration failed one check (vivid ratio); blend and gut line re-set; 27 of 27 pass.
+- After the author read the game: the 19:1 blend and "the town's number" taken off every screen; the blend set to one voice (V_PICTURE 1, V_LEDGER 0) and the gut line to 0.7 + 0.3p so that the bars and the family's price are one set of books; 28 of 28 pass; best total 348.
 - Interface built on the mechanism verbatim; scripted session at 380×700 (`shots.js`, `session-log.txt`): a plausible stranger (Ledger at 3, Picture at 6, then learning), help opened mid-play and returned from, a retry; no page errors, no horizontal scroll.
 - Screenshots reviewed: the Ledger card's price row was clipped and the price is on the tag anyway, so the card shows Event, Odds, Pays, Term; the rule line shortened so the tag and the Knock button sit on one screen with the pitch cards; the Paris town's captions say "ticket" and "prize", not "policy" and "bad thing".
 - Cold read 1: the reader found the finding and the price as its decision, and five screen defects (families differing unstated, rounding beside zero doors, Knock showing a valuation not doors, the doors a foregone conclusion, small grey type). Fixed: doors now come first and the voices after, as the reveal; the families rule on the knock screen; half-crown rounding; a family never pays more than the payout.
