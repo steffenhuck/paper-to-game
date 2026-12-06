@@ -142,7 +142,7 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
   <div class="townname" id="townName">Lightning Hollow</div>
   <div id="hazard"></div>
   <div id="knockPhase">
-    <p class="rule" id="ruleLine">Behind each door: a <b>head</b> that does sums and a <b>gut</b> that feels; your pitch picks which one talks. Families differ: the keenest pays a third more than the town's number, the least keen a third less. A door opens if that family would pay your price.</p>
+    <p class="rule" id="ruleLine">Behind each door: a <b>head</b> that does sums and a <b>gut</b> that feels; your pitch picks which one talks. Families differ: the keenest pays a third more than a middling family (the town's number), the least keen a third less. A door opens if that family would pay your price.</p>
     <div class="label">Your pitch · tap one</div>
     <div class="pitches">
       <button class="pitch" id="pitchLedger"><div class="face" id="ledgerFace"></div><div class="cap"><b>The Ledger</b>Odds and crowns, typed. The head does 19 parts in 20 of the talking.</div></button>
@@ -293,7 +293,7 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     var h = '<p class="hazard"><b>' + t.thing + ':</b> ' + t.what + '. ';
     h += (t.kind === 'ticket' ? '<b>' + t.oddsText.charAt(0).toUpperCase() + t.oddsText.slice(1) + '</b>. ' : 'It happens to <b>' + t.oddsText + '</b>. ');
     h += (t.kind === 'ticket' ? 'The ticket pays <b>' + C.PAYOUT + ' crowns</b> if it wins.' : 'The policy pays <b>' + C.PAYOUT + ' crowns</b> to a house it happens to.') + '</p>';
-    if (t.near) h += '<p class="hazard"><span class="stamp">This week</span> The water is at the step already. Same odds as ever; not the same day.</p>';
+    if (t.near) h += '<p class="hazard"><span class="stamp">This week</span> The water is at the step already. Same odds as ever, but it is this week, not someday.</p>';
     if (t.kind === 'ticket') h += '<p class="hazard small">No bad thing here: today you sell a raffle ticket, and the Picture shows the prize.</p>';
     $('hazard').innerHTML = h;
     $('ledgerFace').innerHTML = ledgerSheet(t);
@@ -350,7 +350,7 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     $('doorPhase').classList.add('hidden');
     var vp = $('voicePhase'); vp.classList.remove('hidden'); vp.classList.add('fade');
     $('doline').textContent = 'The families thought it over with a head and a gut.';
-    $('headLabel').textContent = t.oddsText.replace(' houses a year', '').replace(' tickets wins', '') + ' of ' + C.PAYOUT + ' crowns';
+    $('headLabel').textContent = t.oddsText.replace(' houses a year', '').replace(' tickets wins', '') + ' of ' + C.PAYOUT + ' crowns, as people sum it';
     $('gutLabel').textContent = GUTWORDS[t.key];
     $('headNum').textContent = ''; $('gutNum').textContent = '';
     $('headBar').style.width = '0'; $('gutBar').style.width = '0';
@@ -363,8 +363,8 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
       var loud = state.pitch === 'picture' ? 'gut' : 'head', quiet = loud === 'gut' ? 'head' : 'gut';
       var vLoud = loud === 'gut' ? r.gut : r.head, vQuiet = loud === 'gut' ? r.head : r.gut;
       var parts = Math.round((state.pitch === 'picture' ? C.V_PICTURE : 1 - C.V_LEDGER) * 20);
-      $('blendSum').innerHTML = 'Under ' + pitchName(state.pitch) + ' the <b>' + loud + '</b> did ' + parts + ' parts in 20 of the talking, the ' + quiet + ' 1.<br>' +
-        parts + ' parts of ' + half(vLoud) + ' + 1 part of ' + (vQuiet < 0.3 ? 'under ½' : half(vQuiet)) + ' = <b>' + aboutH(r.value) + '</b>: the town\'s number.<br>' +
+      $('blendSum').innerHTML = 'The head sums the odds and the 20 crowns the way people do: a small chance counted a little heavy, a big one a little light. The gut sizes up the picture and asks no odds.<br>Under ' + pitchName(state.pitch) + ' the <b>' + loud + '</b> did ' + parts + ' parts in 20 of the talking, the ' + quiet + ' 1: ' +
+        parts + ' parts of ' + half(vLoud) + ' + 1 part of ' + (vQuiet < 0.3 ? 'under ½' : half(vQuiet)) + ' = <b>' + aboutH(r.value) + '</b>, the town\'s number. ' +
         'The keenest family pays a third more, ' + aboutH(M.familyPays(r.value, M.shares()[C.HOUSES - 1])) + (M.familyPays(r.value, M.shares()[C.HOUSES - 1]) >= C.PAYOUT ? ' (never more than the 20 it pays out)' : '') + '; the least keen a third less, ' + aboutH(M.familyPays(r.value, M.shares()[0])) + '.';
       $('btnNext').disabled = false;
       $('doline').textContent = 'Head ' + half(r.head < 0.3 ? 0 : r.head).replace(/^0$/, 'under ½') + ', gut ' + half(r.gut) + '. ' + (state.i + 1 < T.length ? 'On to the next town.' : 'Now count the case.');
@@ -388,23 +388,22 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
   function renderEnd() {
     var tot = total(), best = M.bestTotal();
     $('verdictBig').textContent = 'You brought home ' + crowns(tot) + '.';
-    var frac = tot / best, line;
-    if (frac >= 0.95) line = 'The best any seller could bring home from these six towns is ' + best + '. You are that seller, or as near as makes no odds.';
-    else if (frac >= 0.8) line = 'The best any seller could bring home from these six towns is ' + best + '. You are within a town of it.';
-    else if (frac >= 0.55) line = 'The best any seller could bring home from these six towns is ' + best + '. You sold to the wrong voice, or at the wrong price, in a town or two.';
-    else line = 'The best any seller could bring home from these six towns is ' + best + '. Most of the towns were sold to the voice that was not listening, or at a price it would not pay.';
+    var short = state.results.filter(function (r) { return r.earned < M.bestIn(r.town).earned; }).length, wrongVoice = state.results.filter(function (r) { return r.pitch !== M.louder(r.town); }).length, line;
+    line = 'The best any seller could bring home from these six towns is ' + best + '. ';
+    if (short === 0) line += 'You are that seller.';
+    else line += 'You fell short in ' + (short === 6 ? 'every town' : short + ' of the six towns') + ': ' + (wrongVoice ? wrongVoice + (wrongVoice === 1 ? ' town' : ' towns') + ' sold to the voice that was not talking' + (short > wrongVoice ? ', the rest' : '') : 'each') + (short > wrongVoice ? ' at a price that shut too many doors.' : '.');
     $('verdictBest').textContent = line;
     var out = '';
     state.results.forEach(function (r) {
       var v = M.townVerdict(r), t = r.town;
-      out += '<div class="townv"><b>' + t.name + '</b> · ' + t.oddsText + (t.near ? ', this week' : '') + '. Head ' + about(v.head) + ', gut ' + about(v.gut) + ': the <b>' + voiceName(v.louder) + '</b> was the voice to sell to. ';
+      out += '<div class="townv"><b>' + t.name + '</b> · ' + t.oddsText + (t.near ? ', this week' : '') + '. Head ' + half(v.head < 0.3 ? 0 : v.head).replace(/^0$/, 'under ½') + ', gut ' + half(v.gut) + ': the <b>' + voiceName(v.louder) + '</b> was the louder voice. ';
       out += 'You showed ' + pitchName(v.pitch) + ' at ' + v.price + ': ' + v.sold + ' doors, ' + crowns(v.earned) + '. ';
       if (v.earned >= v.best) out += '<span class="ok">The best possible here.</span>';
       else if (v.right) out += '<span class="ok">Right voice.</span> ' + (v.price > v.bestPrice ? 'A lower price' : 'A higher price') + ' (' + v.bestPrice + ') would have brought ' + v.best + '.';
       else out += '<span class="no">Wrong voice.</span> ' + pitchName(v.bestPitch).replace('the ', 'The ') + ' at ' + v.bestPrice + ' would have brought ' + v.best + '.';
       out += '</div>';
     });
-    out += '<p class="small" style="margin-top:8px">Read down the gut column: ' + about(M.gut(T[0].p, M.dreadOf(T[0]), false)) + ' at 1 in 100, ' + about(M.gut(T[4].p, M.dreadOf(T[4]), false)) + ' at 1 in 10,000, ' + about(M.gut(T[2].p, M.dreadOf(T[2]), false)) + ' at 19 in 20; ' + about(M.gut(T[3].p, M.dreadOf(T[3]), true)) + ' when the water is at the step; ' + about(M.gut(T[1].p, M.dreadOf(T[1]), false)) + ' for a wet floor however likely. The head column runs from under 1 to ' + Math.round(M.head(T[2].p)) + ' with the odds.</p>';
+    out += '<p class="small" style="margin-top:8px">Read down the gut numbers: ' + half(M.gut(T[0].p, M.dreadOf(T[0]), false)) + ' at 1 in 100, ' + half(M.gut(T[4].p, M.dreadOf(T[4]), false)) + ' at 1 in 10,000, ' + half(M.gut(T[2].p, M.dreadOf(T[2]), false)) + ' at 19 in 20; ' + half(M.gut(T[3].p, M.dreadOf(T[3]), true)) + ' when the water is at the step; ' + half(M.gut(T[1].p, M.dreadOf(T[1]), false)) + ' for a wet floor however likely. The head\'s numbers run from under ½ to ' + half(M.head(T[2].p)) + ' with the odds.</p>';
     $('verdictTowns').innerHTML = out;
     show('end');
   }
