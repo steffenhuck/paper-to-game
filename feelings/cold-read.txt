@@ -132,3 +132,98 @@ Bugs or contradictions: (a) "HEAD 1 in 100 of 20 crowns" labelled 1½, "1 in 2 o
 - The 19:1 blend is off every screen. The pitch cards say "The head talks" and "The gut talks"; the Why box says "Under the Picture the gut talks, so a middling family here pays what the gut says: about 7 crowns", with no sum.
 - "The town's number" is gone; every screen says "a middling family" instead, and the Why box ends with the door rule.
 - So that the bars and the family's price are one set of books, the mechanism now lets one voice talk outright (V_PICTURE 1, V_LEDGER 0) and the gut line is 0.7 + 0.3p; all 28 calibration checks pass; the best total is 348.
+
+## Read 3 (the build with the damage: every town names its cost, the head is fair price plus safety money; a different fresh agent)
+
+COLD READ: loewensteins-sample-case.html. Played once, headless Chromium, 380x700, start screen to final screen. Did not open How to play, About, or the "?" button. Console on every load: "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED" (some outside resource; the page still worked).
+
+SCREEN BY SCREEN, IN ORDER
+
+1. START SCREEN. "PEACE OF MIND & LUCKY DREAMS / Loewenstein's Sample Case". Text: "You sell one policy, door to door, in six towns. It pays what the bad thing costs to put right, up to 20 crowns; head office pays, you only sell. Your case holds two ways to sell it: a typed sheet of odds, and a picture of the bad thing. Pick a pitch. Set a price. Knock on ten doors. Sell the policy in six towns and bring home the most crowns." Buttons: Open the case / How to play / About the paper.
+- Undefined words here: "Loewenstein" (a name in the title, never explained until the last screen), "crowns" (I took it as money), "pitch" (guessable from "two ways to sell it"), "LUCKY DREAMS" (title says it, nothing on screen says what it is; it only made sense at town 6).
+- Prediction before pressing "Open the case": the game starts and shows the first town. Hoping for a screen that says plainly what to do. Result: yes, exactly that.
+
+2. TOWN 1 SETUP (Lightning Hollow). Header "? / 0 crowns / TOWN 1 OF 6 / Pick a pitch and a price, then knock." Event: "Lightning fire: a bolt sets the roof alight. It happens to 1 in 100 houses a year and costs 20 crowns to put right. The policy pays all of it." Then: "Behind each door: a head that does sums and a gut that feels; your pitch picks which one talks. Families differ: the keenest pays a third more than a middling family, the least keen a third less. A door opens if that family would pay your price." Two cards: "The Ledger / Odds and crowns, typed. The head talks." and "The Picture / The bad thing, painted. The gut talks." Price row "YOUR PRICE · A POLICY · STARTS AT 10 EACH TOWN", − 10 CROWNS +. "Knock on ten doors" greyed out until a pitch is tapped.
+- The sentence "the keenest pays a third more than a middling family, the least keen a third less" invites arithmetic (a third of what?). I did not compute; I just took it as "some families pay more, some less". Flag: this sentence reads as a rule I am supposed to work with but gives no number to work it on.
+- Prediction before tapping "The Picture": the card gets marked as chosen and Knock lights up; hoping a painted fire scares people. Result: card got a red frame, header changed to "The Picture is out. Set your price, then knock.", Knock button enabled. As expected.
+- Prediction before "−": price goes down by 1 per press. Result: 10 -> 7 after three presses. As expected.
+- Choice: Picture at 7 (10 felt steep for something that hits 1 in 100).
+- Screenshot needed here to see what the cards looked like. In the Ledger card the typed table is small monospace type; the innerText has four rows (Event/Odds/Cost/Pays) but on screen only three rows are visible in the card; the "Pays" row is clipped off. Minor.
+
+3. TOWN 1 KNOCK. Prediction before "Knock on ten doors": ten doors tried one by one, each opens or not, 7 crowns per open door; hoping for about half. Result: ten little houses appear; some get a "SOLD" tag; header "35 crowns go in the case. Now hear why."; "5 of 10 doors opened. 35 crowns." As expected.
+- Dotted box in small monospace type (had to look closely): "5 doors × 7 crowns = 35 crowns. The 5 that stayed shut would pay less than 7 for it; the keenest would have paid about NaN crowns."
+- BUG: "about NaN crowns". This happened on EVERY town's result screen (all six). Visible on screen, not just in the DOM.
+- "Why? Hear them think" button is greyed for a moment during the animation, then becomes live — nothing says why it was grey.
+
+4. TOWN 1 WHY. Prediction before "Why? Hear them think": a family explains with head or gut; hoping it tells me whether 7 was too low or high. Result: header "Head 1, gut 7. On to the next town." Two bars: "HEAD fair price + safety money  1" and "GUT a roof on fire  7". Dotted box (small monospace again): "Fair price: 1 in 100 of the 20 crowns the policy pays is a fifth of a crown. Safety money, what a careful family adds to be rid of a 20-crown hole: about ¾ of a crown. Head: about 1 crown. The gut sizes up the picture and asks neither the odds nor the cost: a roof on fire, about 7 crowns." Then: "Under the Picture the gut talks, so a middling family here pays what the gut says: about 7 crowns. The keenest family pays a third more, about 9½; the least keen a third less, about 4½ crowns. A door opens if that family would pay your price."
+- Undefined on this screen: "safety money" is defined inline ("what a careful family adds to be rid of a 20-crown hole") — ok. "fair price" is defined by its example. "middling family" is used as if defined; it was explained two screens back on the setup screen, so on this screen it is undefined.
+- Contradiction with the previous screen: previous screen said "the keenest would have paid about NaN crowns"; this one says "about 9½".
+- Had to look closely: the fractions "¾", "9½", "4½" in small monospace; the chart strip at the bottom "YOUR TOWNS SO FAR · WHAT THE HEAD AND THE GUT SAID, IN CROWNS" is tiny: two small bars, a dashed horizontal line across the strip that is never explained (I guessed it is the 20-crown top but nothing says so), a label "Lightning / 1/100" in small type, a legend "head gut" in small type, and five lone dots "·" for towns not yet played.
+- Screen needed scrolling (scrollH 886 vs 700 viewport) to reach "Next town".
+- Prediction before "Next town": town 2 with another bad thing, price back at 10. Result: exactly that.
+
+5. TOWN 2 SETUP (Pipe Row). "Burst pipe: a pipe bursts and the floor gets wet. It happens to 1 in 2 houses a year and costs 10 crowns to put right. The policy pays all of it." Same boilerplate, same cards. Choice: a wet floor is not scary but "1 in 2" on paper is convincing: Ledger at 6. Prediction: Ledger card gets the frame; most doors open. Result: Ledger framed ("The Ledger is out..."), 6 of 10 opened, 36 crowns. Roughly as expected (hoped for more).
+- Result box again: "...the keenest would have paid about NaN crowns."
+
+6. TOWN 2 WHY. "Head 6½, gut 1½." "Fair price: 1 in 2 of the 10 crowns the policy pays is 5 crowns. Safety money ... about 1½ crowns. Head: about 6½ crowns. The gut ... a wet floor, about 1½ crowns." "keenest ... about 9; the least keen ... about 4 crowns." Chart now has two towns. Fine.
+
+7. TOWN 3 SETUP (Storm Point). "Winter storm: the winter storm tears the roof off. It happens to 19 in 20 houses a year and costs 30 crowns to put right. The policy pays 20 of it." Choice: Ledger, and raise the price to 15. Prediction before first "+": up by 1 per press, maybe a cap somewhere. Result: 10 -> 15, no cap met. Knock: 8 of 10 opened, 120 crowns. Better than I hoped.
+- Result box: "...about NaN crowns." again.
+
+8. TOWN 3 WHY. "Head 20, gut 10." "Fair price: 19 in 20 of the 20 crowns the policy pays is 19 crowns. Safety money ... to be rid of a 30-crown hole: about 1 crown. Head: about 20 crowns." "The keenest family pays a third more, still about 20 (never more than the 20 the policy pays); the least keen a third less, about 12½ crowns."
+- "never more than the 20 the policy pays" is a new rule stated only here, in brackets, in the small monospace box.
+- Screen now needs more scrolling (927 high).
+
+9. TOWN 4 SETUP (Riverbend). "Flood: the river comes in at the door. It happens to 1 in 100 houses a year and costs 20 crowns..." plus a new boxed strip "THIS WEEK  The water is at the step already. Same odds as ever, but it is this week, not someday." Choice: that strip reads as "people are scared right now", so Picture, price left at 10. Prediction: most doors open even at 10. Result: 6 of 10, 60 crowns. A bit fewer than hoped.
+- Screenshot taken because the "THIS WEEK" strip is new: it is a small red-outlined tag; readable.
+- Result box: "NaN" again.
+
+10. TOWN 4 WHY. "Head 1, gut 10½." Gut label: "water at the step, this week". "keenest ... about 14½; the least keen ... about 6½". Chart label under this bar: "River / 1/100 / this week" in tiny type.
+
+11. TOWN 5 SETUP (Fallstone). "Meteor: a stone from the sky comes through the roof. It happens to 1 in 10,000 houses a year and costs 20 crowns..." Choice: Picture at 6 (nobody's head pays for a meteor, but the picture might). Prediction: about half. Result: 7 of 10, 42 crowns. Better than expected.
+- Result box: "NaN" again.
+
+12. TOWN 5 WHY. "Head next to nothing, gut 7." Bar shows "~0". "Fair price: 1 in 10,000 of the 20 crowns the policy pays is next to nothing. Safety money ... next to nothing. Head: next to nothing." Gut: "a stone through the roof, about 7 crowns."
+
+13. TOWN 6 SETUP (Lastgate). Different: "Paris raffle: a ticket that may win 20 crowns towards a trip to Paris. 1 in 1,000 tickets wins. The ticket pays 20 crowns if it wins." Grey line: "No bad thing here: today you sell a raffle ticket, and the Picture shows the prize." Card now headed "LUCKY DREAMS TICKET" with rows Event/Odds/Prize; Picture card shows an Eiffel tower with a "PARIS" tag; "The prize, painted. The gut talks." Price row says "A TICKET". Choice: Picture at 4 (sell the dream, cheap). Prediction: this is the last town, so after Why the button should not say Next town. Result: 9 of 10 opened, 36 crowns; the Why screen header said "Now count the case." and the button read "Count the case". As expected.
+- Result box: "NaN" again.
+
+14. TOWN 6 WHY. "Head next to nothing, gut 5½." "Fair price: 1 in 1,000 of 20 crowns is next to nothing. Safety money: none, there is nothing to lose. Head: next to nothing." Gut label "Paris!" — "Paris!, about 5½ crowns" has an exclamation mark followed by a comma, reads oddly. Chart has six bars; still small; dashed line still unexplained; labels tiny.
+- Prediction before "Count the case": a totals screen. Result: yes.
+
+15. FINAL SCREEN "THE CASE, COUNTED". "You brought home 329 crowns. The best any seller could bring home from these six towns is 356. You fell short in 5 of the six towns: each at a price that shut too many doors." Then one paragraph per town, e.g. "Lightning Hollow · 1 in 100 houses a year. Head 1, gut 7: the gut was the louder voice. You showed the Picture at 7: 5 doors, 35 crowns. Right voice. A lower price (5) would have brought 45." ... "Lastgate ... The best possible here." Then a grey paragraph: "Read down the gut numbers: 7 at 1 in 100, 7 at 1 in 10,000, 10 at 19 in 20; 10½ when the water is at the step; 1½ for a wet floor however likely. The head's numbers run from next to nothing at 1 in 10,000 to 20 at 19 in 20: with the odds, and with the cost." Then "What the paper found" (Loewenstein, Weber, Hsee and Welch 2001; the Rottenstreich and Hsee shock study: 7 dollars at 1 in 100, 10 dollars at 99 in 100; dull loss 1 to 18 dollars). Buttons: Play again / About the paper. Long screen (1690 px), lots of scrolling.
+- "Right voice." in blue is a verdict word that is not defined; I took it to mean "you picked the right pitch".
+- Mild contradiction in tone: "You fell short in 5 of the six towns: each at a price that shut too many doors" sounds like a scolding, but the per-town lines show the shortfalls were tiny (120 vs 126, 60 vs 64) and every voice was right. 329 of 356 reads like a good run, the headline reads like a bad one.
+- The "best any seller could" number (356) is asserted; I could not check it and did not try.
+
+ANSWERS
+1. What was I trying to do? Sell one insurance policy (and, in the last town, a raffle ticket) door to door in six towns, choosing each time whether to show a typed sheet of odds or a picture, and setting a price, so that as many of ten doors open as possible and I bring home the most crowns.
+2. Where did each thing I gained come from? Every crown came from doors that opened: doors × price (35 = 5×7, 36 = 6×6, 120 = 8×15, 60 = 6×10, 42 = 7×6, 36 = 9×4; the game printed these sums, I did not do them). I never lost anything; shut doors just gave nothing. The total 329 was shown in the top-right pill and on the final screen. The only "loss" named was the final screen's gap to 356.
+3. Was there a press I had to think about? Yes: the price in town 3 (storm, 19 in 20, costs 30, pays 20) — whether to push the price up and how far; and in town 4 whether the "THIS WEEK" strip meant I should raise the price or not (I left it at 10). Pitch choice was never hard: scary/rare → Picture, likely/boring → Ledger, which the game seemed to want.
+4. What did the game find out? That the gut's price hardly moves with the odds (about 7 for 1 in 100 and also 7 for 1 in 10,000, 10 for 19 in 20) and moves instead with how vivid or close the thing is (10½ when the water is at the step, 1½ for a wet floor), while the head's price tracks the odds and the cost from nothing up to 20.
+5. The head's number: yes, I could follow it on the Why screen without computing. It is "fair price plus safety money": the fair price is the odds' share of what the policy pays (the screen said "1 in 100 of the 20 crowns ... is a fifth of a crown", "1 in 2 of the 10 crowns ... is 5 crowns", "19 in 20 of the 20 crowns ... is 19 crowns") and the safety money is a small extra a careful family adds to be rid of the hole (about ¾, 1½, 1 crown; none for the raffle because "there is nothing to lose"). Add them: about 1, 6½, 20, 1, ~0, ~0. The sum was always printed for me, so I followed rather than computed. The one part I had to take on trust was how the safety money amounts were chosen (why ¾ here and 1½ there; it seems tied to the size of the hole and the odds but the screen does not say).
+
+LISTS
+Sentences I read twice: none deliberately. The one I was tempted to reread was "Families differ: the keenest pays a third more than a middling family, the least keen a third less" on the first setup screen, because it looked like a rule I needed to apply; I stopped and moved on (flagging it as a failure of that screen: it states a rule without a number to apply it to).
+Words met without a definition on that screen: "Loewenstein" (title; explained only on the final screen), "crowns" (start), "pitch" (start, inferable), "LUCKY DREAMS" (start; meaning only arrives at town 6), "head office" (start), "middling family" on every Why screen (defined on the setup screen two screens earlier, not here), "safety money" on the bar label "HEAD fair price + safety money" (defined a few lines lower in the box, so OK but the label comes first), "Right voice." (final screen), "the case" in "Count the case" / "35 crowns go in the case" (I took it as my sample case = my bag of money).
+Things I had to look at closely: the dotted monospace boxes on every result and Why screen (small type, fractions like ¾ 9½ 12½ 14½ 7½ 3½ are hard to read at phone size); the typed table inside the Ledger card (small, and the Pays row is clipped off); the "YOUR TOWNS SO FAR" chart strip (tiny bars, tiny labels, tiny legend "head gut", an unexplained dashed line, lone "·" dots for unplayed towns); the "THIS WEEK" tag in town 4; the grey "Read down the gut numbers" paragraph and the grey last line on the final screen.
+Things that moved or changed without a stated reason: "Knock on ten doors" is greyed until a pitch is tapped (nothing says so; the header hints at it); "Why? Hear them think" is greyed for a second after knocking then lights up; the "?" button sits top right the whole time and is never explained (I did not press it); the dashed line in the chart; the result header changes from "You knocked with the Picture at 7 crowns. Ten doors." to "35 crowns go in the case. Now hear why." mid-animation.
+Buttons whose label did not say what happened: none badly. "Why? Hear them think" promised hearing families and gave a head-and-gut breakdown with bars; close enough. "Count the case" gave a totals-plus-paper screen, more than counting. "Next town" on town 6 was correctly relabelled "Count the case".
+Points where I did not know what to do next: never stuck. The only hesitation was what price to pick, which is the game.
+Bugs / contradictions:
+- "the keenest would have paid about NaN crowns" on every result screen (6 of 6). Clear bug, user-visible.
+- The result screen's NaN contradicts the next screen, which gives the keenest's number (9½, 9, 20, 14½, 9½, 7½).
+- Ledger card clips its last table row ("Pays 20 crowns" / "Prize 20 crowns") at 380 px width.
+- "Paris!, about 5½ crowns" — punctuation glitch (exclamation mark then comma).
+- Final headline "You fell short in 5 of the six towns: each at a price that shut too many doors" vs. the body which marks every town "Right voice." and shows small gaps; the headline overstates the failure.
+- Console error on load: a resource fails to load (ERR_TUNNEL_CONNECTION_FAILED), probably an external font; no visible effect.
+
+### What changed after read 3 (builder's review only)
+- The knock screen's "about NaN crowns" was a call with the old signature after the mechanism gained the cover; fixed, and the scripted session now checks the line.
+- The Ledger card is taller and tighter, so its Pays row shows in every town.
+- "Paris!," is "Paris,".
+- "A middling family" is "the middle family of the ten" on the knock screen and the Why screen, so the Why screen defines it itself.
+- The safety money's rule is stated in a clause where its number appears: "(most when the hole is deep and the odds are even, next to nothing at one in thousands)".
+- The verdict counts as a shortfall only a town more than a few crowns off the best; a run that sold to the talking voice everywhere and priced within a few crowns reads as that.
+- The strip's unplayed towns no longer show a dashed baseline.
+- Left: the small monospace boxes and the strip's small type (the register's typed sheet; the numbers are repeated in the big bars and the header line); the Why screen's scroll on later towns; the title's author name (house rule).
