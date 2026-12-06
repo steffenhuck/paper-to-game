@@ -142,11 +142,11 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
   <div class="townname" id="townName">Lightning Hollow</div>
   <div id="hazard"></div>
   <div id="knockPhase">
-    <p class="rule" id="ruleLine">Behind each door: a <b>head</b> that does sums and a <b>gut</b> that feels; your pitch picks which one talks. Families differ: the keenest pays a third more than a middling family (the town's number), the least keen a third less. A door opens if that family would pay your price.</p>
+    <p class="rule" id="ruleLine">Behind each door: a <b>head</b> that does sums and a <b>gut</b> that feels; your pitch picks which one talks. Families differ: the keenest pays a third more than a middling family, the least keen a third less. A door opens if that family would pay your price.</p>
     <div class="label">Your pitch · tap one</div>
     <div class="pitches">
-      <button class="pitch" id="pitchLedger"><div class="face" id="ledgerFace"></div><div class="cap"><b>The Ledger</b>Odds and crowns, typed. The head does 19 parts in 20 of the talking.</div></button>
-      <button class="pitch" id="pitchPicture"><div class="face" id="pictureFace"></div><div class="cap" id="picCap"><b>The Picture</b>The bad thing, painted. The gut does 19 parts in 20 of the talking.</div></button>
+      <button class="pitch" id="pitchLedger"><div class="face" id="ledgerFace"></div><div class="cap"><b>The Ledger</b>Odds and crowns, typed. The head talks.</div></button>
+      <button class="pitch" id="pitchPicture"><div class="face" id="pictureFace"></div><div class="cap" id="picCap"><b>The Picture</b>The bad thing, painted. The gut talks.</div></button>
     </div>
     <div class="label" id="priceLabel">Your price · a policy</div>
     <div class="tagrow">
@@ -199,8 +199,8 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     <li>Each town shows one bad thing, how many houses a year it happens to, and that the policy pays 20 crowns to a house it happens to. The last town sells a raffle ticket instead: 20 crowns if it wins.</li>
     <li>Tap a pitch. <b>The Ledger</b> is a typed sheet of the odds and the crowns; it lets the head do the talking. <b>The Picture</b> shows the bad thing; it lets the gut do the talking.</li>
     <li>Set your price with − and +, from 1 to 20 crowns. The tag starts at 10 in every town. Head office pays the claims; you only sell.</li>
-    <li>Tap <b>Knock on ten doors</b>. Each door opens if that family would pay your price. What you earn is your price times the doors that opened. Families differ: the keenest pays a third more than the town's number, the least keen a third less.</li>
-    <li>Tap <b>Why? Hear them think</b>. The head's number and the gut's number appear as two bars, and a sum shows the town's number: under the Ledger the head does 19 parts in 20 of the talking, under the Picture the gut does. A strip keeps every town's two numbers.</li>
+    <li>Tap <b>Knock on ten doors</b>. Each door opens if that family would pay your price. What you earn is your price times the doors that opened. Families differ: the keenest pays a third more than a middling family, the least keen a third less.</li>
+    <li>Tap <b>Why? Hear them think</b>. The head's price and the gut's price appear as two bars. Under the Ledger the head talks, under the Picture the gut: a middling family pays the talking voice's price, the keenest a third more, the least keen a third less. A strip keeps every town's two prices.</li>
     <li>Six towns, one knock each. At the end the case is counted against the best any seller could have done, town by town.</li>
   </ol>
   <button class="btn" id="btnBackHow">Back</button>
@@ -221,7 +221,7 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
 <ul>
 <li><b>In the paper:</b> $1 and $18 for the dull loss, $7 and $10 for the shock, at 1 in 100 and 99 in 100; fear climbs as the moment nears; arousal does not follow the stated odds except at zero; vivid outcomes flatten the weighting; the same for positive outcomes.</li>
 <li><b>In this game's world:</b> everything between and beyond those points, including the whole of the storm, the river, the meteor and the Paris towns, and the idea that pitching to the louder voice earns more.</li>
-<li><b>Not in either:</b> that the gut's line is straight, that the blend is 19 to 1, that any real family pays what a town's number says.</li>
+<li><b>Not in either:</b> that the gut's line is straight, that the pitch silences the other voice outright (the paper says the two interplay and gives no weights), that any real family pays what the game's middling family pays.</li>
 </ul>
 <h2>What is left out</h2>
 <p>The paper's other evidence (Damasio's card game and the patients who cannot feel the future; Welch's volunteers who chickened out of a joke when the moment came; the taxi study where people expected others to be braver than themselves; mood; evolutionary preparedness; public panics; the policy dilemma between expert numbers and public fear) is read here and not played. A seventh town where the thing cannot happen at all (the gut goes quiet at zero) was cut because nothing sells there at any price. Too much fear closing doors (defensive avoidance) was cut because the paper gives it no number.</p>
@@ -247,15 +247,15 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     HEAD_SCALE: 0.95,      // reconstruction: so that a dull 20-crown loss at 99 in 100 is worth about 18 (R&H: $18), not 20
     PRELEC_ALPHA: 0.65,    // reconstruction: Prelec (1998) weighting w(p) = exp(-(-ln p)^alpha), cited by the paper; alpha chosen so w(.01)·19 ≈ 1 (R&H: $1 at p = .01)
     // ---- The gut: the feeling (Figure 3; "largely insensitive to changes in probability") ----
-    GUT_BASE: 0.73,        // R&H: a 1-in-100 shock worth $7 to avoid; the gut's number = dread × (GUT_BASE + GUT_SLOPE × p); set so the Picture blend lands on $7
-    GUT_SLOPE: 0.23,       // R&H: a 99-in-100 shock worth $10; set so the Picture blend lands on $10 (gut alone 7.3 → 9.6); the straight line between is ours
+    GUT_BASE: 0.7,         // R&H: a 1-in-100 shock worth $7 to avoid; the gut's number = dread × (GUT_BASE + GUT_SLOPE × p); 10 × 0.7 = $7
+    GUT_SLOPE: 0.3,        // R&H: a 99-in-100 shock worth $10; 10 × (0.7 + 0.3) = $10; the straight line between is ours
     DREAD_SHOCK: 10,       // R&H: dread of a shock in dollars at the top of the line; the game's fires, storms, floods and meteors are given this dread (our choice)
     DREAD_DULL: 2,         // our choice: a dull loss (a wet floor; R&H's $20 fine) has a little dread; small enough that the ledger condition reproduces R&H's $1 and ~$17
     DREAD_HOPE: 8,         // our choice: R&H replicated with positive outcomes (a Paris trip coupon vs a tuition coupon) but the paper gives no dollar figures; a little below a fear
     NEAR_MULT: 1.5,        // our choice: fear rises as the moment nears (Breznitz 1971, Monat 1976, Welch 1999, as cited); the paper gives no ratio
     // ---- The pitch: which voice is loud (Figure 3: behaviour from the interplay of the two; weights are ours) ----
-    V_PICTURE: 0.95,       // our choice: the Picture gives 19 parts gut, 1 part head (odds not stated; Hogarth & Kunreuther 1995: people do not think of odds unless given them)
-    V_LEDGER: 0.05,        // our choice: the Ledger gives 19 parts head, 1 part gut (a typed sheet makes a pallid image: Nisbett & Ross's "Jack" descriptions)
+    V_PICTURE: 1,          // our choice: under the Picture the gut alone talks (odds not stated; Hogarth & Kunreuther 1995: people do not think of odds unless given them); set below 1 to let the head whisper
+    V_LEDGER: 0,           // our choice: under the Ledger the head alone talks (a typed sheet makes a pallid image: Nisbett & Ross's "Jack" descriptions); set above 0 to let the gut whisper
     // ---- The houses (ours: the paper reports means) ----
     HOUSES: 10,            // our choice: ten doors on a street
     SPREAD: 0.4,           // our choice: house i pays (1 − SPREAD) + 2·SPREAD·(i + ½)/HOUSES of the town's number: 0.64 to 1.36; never more than PAYOUT (nobody pays more than the policy pays)
@@ -404,7 +404,7 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     $('hazard').innerHTML = h;
     $('ledgerFace').innerHTML = ledgerSheet(t);
     $('pictureFace').innerHTML = picture(t.key);
-    $('picCap').innerHTML = t.kind === 'ticket' ? '<b>The Picture</b>The prize, painted. The gut does 19 parts in 20 of the talking.' : '<b>The Picture</b>The bad thing, painted. The gut does 19 parts in 20 of the talking.';
+    $('picCap').innerHTML = t.kind === 'ticket' ? '<b>The Picture</b>The prize, painted. The gut talks.' : '<b>The Picture</b>The bad thing, painted. The gut talks.';
     $('priceLabel').textContent = (t.kind === 'ticket' ? 'Your price · a ticket' : 'Your price · a policy') + ' · starts at 10 each town';
     $('pitchLedger').className = 'pitch'; $('pitchPicture').className = 'pitch';
     $('priceNum').textContent = state.price;
@@ -467,11 +467,9 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     setTimeout(function () { $('gutBar').style.width = Math.min(100, r.gut * scale) + '%'; $('gutNum').textContent = half(r.gut); }, 1000);
     setTimeout(function () {
       var loud = state.pitch === 'picture' ? 'gut' : 'head', quiet = loud === 'gut' ? 'head' : 'gut';
-      var vLoud = loud === 'gut' ? r.gut : r.head, vQuiet = loud === 'gut' ? r.head : r.gut;
-      var parts = Math.round((state.pitch === 'picture' ? C.V_PICTURE : 1 - C.V_LEDGER) * 20);
-      $('blendSum').innerHTML = 'The head sums the odds and the 20 crowns the way people do: a small chance counted a little heavy, a big one a little light. The gut sizes up the picture and asks no odds.<br>Under ' + pitchName(state.pitch) + ' the <b>' + loud + '</b> did ' + parts + ' parts in 20 of the talking, the ' + quiet + ' 1: ' +
-        parts + ' parts of ' + half(vLoud) + ' + 1 part of ' + (vQuiet < 0.3 ? 'under ½' : half(vQuiet)) + ' = <b>' + aboutH(r.value) + '</b>, the town\'s number. ' +
-        'The keenest family pays a third more, ' + aboutH(M.familyPays(r.value, M.shares()[C.HOUSES - 1])) + (M.familyPays(r.value, M.shares()[C.HOUSES - 1]) >= C.PAYOUT ? ' (never more than the 20 it pays out)' : '') + '; the least keen a third less, ' + aboutH(M.familyPays(r.value, M.shares()[0])) + '.';
+      var keen = M.familyPays(r.value, M.shares()[C.HOUSES - 1]);
+      $('blendSum').innerHTML = 'The head sums the odds and the 20 crowns the way people do: a small chance counted a little heavy, a big one a little light. The gut sizes up the picture and asks no odds.<br>Under ' + pitchName(state.pitch) + ' the <b>' + loud + '</b> talks, so a middling family here pays what the ' + loud + ' says: <b>' + aboutH(r.value) + '</b>. ' +
+        'The keenest family pays a third more, ' + (aboutH(keen) === aboutH(r.value) ? 'still ' : '') + aboutH(keen) + (keen >= C.PAYOUT ? ' (never more than the 20 it pays out)' : '') + '; the least keen a third less, ' + (aboutH(M.familyPays(r.value, M.shares()[0])) === aboutH(r.value) ? 'still ' : '') + aboutH(M.familyPays(r.value, M.shares()[0])) + '. A door opens if that family would pay your price.';
       $('btnNext').disabled = false;
       $('doline').textContent = 'Head ' + half(r.head < 0.3 ? 0 : r.head).replace(/^0$/, 'under ½') + ', gut ' + half(r.gut) + '. ' + (state.i + 1 < T.length ? 'On to the next town.' : 'Now count the case.');
       $('btnNext').textContent = state.i + 1 < T.length ? 'Next town' : 'Count the case';

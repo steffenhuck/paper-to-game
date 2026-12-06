@@ -12,15 +12,15 @@
     HEAD_SCALE: 0.95,      // reconstruction: so that a dull 20-crown loss at 99 in 100 is worth about 18 (R&H: $18), not 20
     PRELEC_ALPHA: 0.65,    // reconstruction: Prelec (1998) weighting w(p) = exp(-(-ln p)^alpha), cited by the paper; alpha chosen so w(.01)·19 ≈ 1 (R&H: $1 at p = .01)
     // ---- The gut: the feeling (Figure 3; "largely insensitive to changes in probability") ----
-    GUT_BASE: 0.73,        // R&H: a 1-in-100 shock worth $7 to avoid; the gut's number = dread × (GUT_BASE + GUT_SLOPE × p); set so the Picture blend lands on $7
-    GUT_SLOPE: 0.23,       // R&H: a 99-in-100 shock worth $10; set so the Picture blend lands on $10 (gut alone 7.3 → 9.6); the straight line between is ours
+    GUT_BASE: 0.7,         // R&H: a 1-in-100 shock worth $7 to avoid; the gut's number = dread × (GUT_BASE + GUT_SLOPE × p); 10 × 0.7 = $7
+    GUT_SLOPE: 0.3,        // R&H: a 99-in-100 shock worth $10; 10 × (0.7 + 0.3) = $10; the straight line between is ours
     DREAD_SHOCK: 10,       // R&H: dread of a shock in dollars at the top of the line; the game's fires, storms, floods and meteors are given this dread (our choice)
     DREAD_DULL: 2,         // our choice: a dull loss (a wet floor; R&H's $20 fine) has a little dread; small enough that the ledger condition reproduces R&H's $1 and ~$17
     DREAD_HOPE: 8,         // our choice: R&H replicated with positive outcomes (a Paris trip coupon vs a tuition coupon) but the paper gives no dollar figures; a little below a fear
     NEAR_MULT: 1.5,        // our choice: fear rises as the moment nears (Breznitz 1971, Monat 1976, Welch 1999, as cited); the paper gives no ratio
     // ---- The pitch: which voice is loud (Figure 3: behaviour from the interplay of the two; weights are ours) ----
-    V_PICTURE: 0.95,       // our choice: the Picture gives 19 parts gut, 1 part head (odds not stated; Hogarth & Kunreuther 1995: people do not think of odds unless given them)
-    V_LEDGER: 0.05,        // our choice: the Ledger gives 19 parts head, 1 part gut (a typed sheet makes a pallid image: Nisbett & Ross's "Jack" descriptions)
+    V_PICTURE: 1,          // our choice: under the Picture the gut alone talks (odds not stated; Hogarth & Kunreuther 1995: people do not think of odds unless given them); set below 1 to let the head whisper
+    V_LEDGER: 0,           // our choice: under the Ledger the head alone talks (a typed sheet makes a pallid image: Nisbett & Ross's "Jack" descriptions); set above 0 to let the gut whisper
     // ---- The houses (ours: the paper reports means) ----
     HOUSES: 10,            // our choice: ten doors on a street
     SPREAD: 0.4,           // our choice: house i pays (1 − SPREAD) + 2·SPREAD·(i + ½)/HOUSES of the town's number: 0.64 to 1.36; never more than PAYOUT (nobody pays more than the policy pays)
