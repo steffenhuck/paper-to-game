@@ -7,12 +7,13 @@
 //
 // Frame. Two farmers (you = principal A, Marlow = principal B) promise sausages to the village's two dogs
 // (the agents): Bruno, the big dog (the row agent), and Pip, the small dog (the column agent). Nobody owns them.
-// Each week each dog goes to one of two places, the hill or the river. In every week you may promise each dog
-// sausages for one place and Marlow may promise it sausages for the other (the paper's restriction: each
-// principal offers only for the action she prefers, Section 3.1). A dog goes where it was promised more; a tie
-// sends it to the place the week names (the paper's tie rule: U and L). A promise is paid only if the dog goes
-// there. Sausages are money on the island: the dogs are paid in them and so are the farmers (one unit, as the
-// paper's euros are one unit for transfers and payoffs).
+// Each week each dog goes to one of two places, the hill or the river. You promise each dog sausages for a place
+// of your choice (Prat & Rustichini's model lets a principal offer for any action); Marlow promises each dog for
+// the place he prefers (the lab's restriction, Section 3.1, which is where his fitted offers come from). For each
+// dog, everything promised for the hill is added up and everything promised for the river; the dog goes where the
+// bigger total is; a tie sends it to the place the week names (the paper's tie rule: U and L). A promise is paid
+// only if the dog goes to the place it was promised for. Sausages are money on the island: the dogs are paid in
+// them and so are the farmers (one unit, as the paper's euros are one unit for transfers and payoffs).
 
 var CONFIG = {
   SCALE: 2,          // our choice: the paper's 0.5-step bidding grid (Appendix B.1) becomes whole sausages
@@ -85,22 +86,29 @@ function makeRng(seed) {
 }
 
 // ---------- the auction rule ----------
-// a = your two promises [Bruno, Pip], b = Marlow's two promises [Bruno, Pip], paper units. A dog goes where you
-// promise iff your promise is bigger, or equal and the tie goes to your place.
+// General form: ag = your two promises as [[place, amount], [place, amount]] for [Bruno, Pip]; b = Marlow's two
+// amounts [Bruno, Pip], each for the place he prefers (the other place than table.you). Paper units.
+// For each dog the amounts for the hill are added up and the amounts for the river; the dog goes where the total is
+// bigger; equal totals send it to table.tie. d1/d2 = 1 if the dog went to table.you's place (the frame of PA/PB).
+function other(place) { return place === 'hill' ? 'river' : 'hill'; }
 function tiesToA(table) { return [table.tie[0] === table.you[0], table.tie[1] === table.you[1]]; }
-function outcome(table, a, b) {
-  var t = tiesToA(table);
-  var d1 = a[0] > b[0] || (a[0] === b[0] && t[0]);
-  var d2 = a[1] > b[1] || (a[1] === b[1] && t[1]);
-  return { d1: d1 ? 1 : 0, d2: d2 ? 1 : 0 };
+function resolveDog(table, k, aPlace, aAmt, bAmt) {
+  var bPlace = other(table.you[k]);
+  var tot = { hill: 0, river: 0 };
+  tot[aPlace] += aAmt; tot[bPlace] += bAmt;
+  var went = tot.hill > tot.river ? 'hill' : (tot.river > tot.hill ? 'river' : table.tie[k]);
+  return { went: went, totals: tot, paidA: went === aPlace ? aAmt : 0, paidB: went === bPlace ? bAmt : 0, d: went === table.you[k] ? 1 : 0 };
 }
-function payoffs(table, a, b) {
-  var o = outcome(table, a, b);
-  var grossA = table.PA[o.d1][o.d2], grossB = table.PB[o.d1][o.d2];
-  var paidA = (o.d1 ? a[0] : 0) + (o.d2 ? a[1] : 0);
-  var paidB = (o.d1 ? 0 : b[0]) + (o.d2 ? 0 : b[1]);
-  return { d1: o.d1, d2: o.d2, grossA: grossA, grossB: grossB, paidA: paidA, paidB: paidB, netA: grossA - paidA, netB: grossB - paidB };
+function resolve(table, ag, b) {
+  var r1 = resolveDog(table, 0, ag[0][0], ag[0][1], b[0]), r2 = resolveDog(table, 1, ag[1][0], ag[1][1], b[1]);
+  var grossA = table.PA[r1.d][r2.d], grossB = table.PB[r1.d][r2.d];
+  var paidA = r1.paidA + r2.paidA, paidB = r1.paidB + r2.paidB;
+  return { d1: r1.d, d2: r2.d, where: [r1.went, r2.went], totals: [r1.totals, r2.totals], paidEach: [r1.paidA, r2.paidA], marlowPaidEach: [r1.paidB, r2.paidB],
+           grossA: grossA, grossB: grossB, paidA: paidA, paidB: paidB, netA: grossA - paidA, netB: grossB - paidB };
 }
+// The lab's form, used by the QRE and the benchmark farmers: a = your two amounts, each for table.you's place.
+function outcome(table, a, b) { var r = resolve(table, [[table.you[0], a[0]], [table.you[1], a[1]]], b); return { d1: r.d1, d2: r.d2 }; }
+function payoffs(table, a, b) { return resolve(table, [[table.you[0], a[0]], [table.you[1], a[1]]], b); }
 
 // ---------- strategies on the grid ----------
 function strategies(G) {
@@ -164,19 +172,22 @@ function newSeason(seed) {
   return { seed: seed >>> 0, keys: keys, marlow: marlow, week: 0, larder: 0, marlowLarder: 0, history: [] };
 }
 function currentTable(season) { return tableByKey(season.keys[season.week]); }
-// playerS = your two promises in sausages [Bruno, Pip]. Returns the week's record in sausages.
-function whistle(season, playerS) {
+// playerG = your two promises in sausages as [[place, amount], [place, amount]] for [Bruno, Pip]; a plain
+// [amount, amount] means the amounts are for table.you's places. Returns the week's record in sausages.
+function whistle(season, playerG) {
   var t = currentTable(season), mp = season.marlow[season.week];
-  var a = [fromS(playerS[0]), fromS(playerS[1])];
-  var p = payoffs(t, a, mp);
+  var g = typeof playerG[0] === 'number' ? [[t.you[0], playerG[0]], [t.you[1], playerG[1]]] : playerG;
+  var ag = [[g[0][0], fromS(g[0][1])], [g[1][0], fromS(g[1][1])]];
+  var p = resolve(t, ag, mp);
   var rec = {
     week: season.week, key: t.key, name: t.name,
-    player: a, marlow: mp,
-    playerS: [playerS[0], playerS[1]], marlowS: [toS(mp[0]), toS(mp[1])],
-    d1: p.d1, d2: p.d2,
-    where: [p.d1 ? t.you[0] : other(t.you[0]), p.d2 ? t.you[1] : other(t.you[1])],
+    playerPlaces: [g[0][0], g[1][0]], marlowPlaces: [other(t.you[0]), other(t.you[1])],
+    playerS: [g[0][1], g[1][1]], marlowS: [toS(mp[0]), toS(mp[1])],
+    d1: p.d1, d2: p.d2, where: p.where,
+    totalsS: [{ hill: toS(p.totals[0].hill), river: toS(p.totals[0].river) }, { hill: toS(p.totals[1].hill), river: toS(p.totals[1].river) }],
+    paidEachS: [toS(p.paidEach[0]), toS(p.paidEach[1])], marlowPaidEachS: [toS(p.marlowPaidEach[0]), toS(p.marlowPaidEach[1])],
     gotS: toS(p.grossA), paidS: toS(p.paidA), netS: toS(p.netA),
-    unpaidS: toS((p.d1 ? 0 : a[0]) + (p.d2 ? 0 : a[1])),
+    unpaidS: g[0][1] + g[1][1] - toS(p.paidA),
     marlowGotS: toS(p.grossB), marlowPaidS: toS(p.paidB), marlowNetS: toS(p.netB)
   };
   season.larder += rec.netS; season.marlowLarder += rec.marlowNetS;
@@ -185,7 +196,6 @@ function whistle(season, playerS) {
   season.week += 1;
   return rec;
 }
-function other(place) { return place === 'hill' ? 'river' : 'hill'; }
 function seasonOver(season) { return season.week >= season.keys.length; }
 
 // The four arrangements of a table in sausages, for the screen: [you, Marlow] for each (d1, d2).
@@ -193,6 +203,8 @@ function tableS(t) {
   return { yourBoth: [toS(t.PA[1][1]), toS(t.PB[1][1])], brunoYours: [toS(t.PA[1][0]), toS(t.PB[1][0])],
            pipYours: [toS(t.PA[0][1]), toS(t.PB[0][1])], neither: [toS(t.PA[0][0]), toS(t.PB[0][0])] };
 }
+// What the week brings [you, Marlow] with Bruno at place p and Pip at place q, in sausages.
+function bringsS(t, p, q) { var d1 = p === t.you[0] ? 1 : 0, d2 = q === t.you[1] ? 1 : 0; return [toS(t.PA[d1][d2]), toS(t.PB[d1][d2])]; }
 // What winning each dog is worth to you and to Marlow, in sausages, given where the other dog goes.
 function worth(t) {
   return {
@@ -215,14 +227,16 @@ function benchmarkSeason(seed, kind, fixedS) {
     else if (kind === 'berlin') { var q = qre(t); var d = drawFrom(q.S, q.sA, rng2); bidS = [toS(d[0]), toS(d[1])]; }
     else bidS = fixedS(t, season);
     var P = pocketS(t);
-    bidS = [Math.max(0, Math.min(P, bidS[0])), Math.max(0, Math.min(P, bidS[1]))];
-    if (bidS[0] + bidS[1] > P) bidS[1] = P - bidS[0];
+    if (typeof bidS[0] === 'number') {
+      bidS = [Math.max(0, Math.min(P, bidS[0])), Math.max(0, Math.min(P, bidS[1]))];
+      if (bidS[0] + bidS[1] > P) bidS[1] = P - bidS[0];
+    }
     whistle(season, bidS);
   }
   return season;
 }
 
-var MECHANISM = { CONFIG: CONFIG, makeRng: makeRng, outcome: outcome, payoffs: payoffs, strategies: strategies, qre: qre, drawFrom: drawFrom,
+var MECHANISM = { CONFIG: CONFIG, makeRng: makeRng, outcome: outcome, payoffs: payoffs, resolve: resolve, bringsS: bringsS, strategies: strategies, qre: qre, drawFrom: drawFrom,
   tiesToA: tiesToA, drawSeason: drawSeason, newSeason: newSeason, currentTable: currentTable, whistle: whistle, seasonOver: seasonOver,
   tableS: tableS, worth: worth, other: other, tableByKey: tableByKey, benchmarkSeason: benchmarkSeason, toS: toS, fromS: fromS, pocketS: pocketS };
 if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;

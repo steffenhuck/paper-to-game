@@ -10,6 +10,19 @@ ok   test: opponent net: got 8.270, paper 8.27 (tol 1e-9)
 ok   test Q4: a tie sends Pip to the hill (L): 1
 ok   a tie sends Bruno to the river (U): 0
 ok   DOM: ties go to U and L, your places: 2
+== 1b. The general rule (any place for any dog, totals per place) agrees with the lab's form and handles the same place twice
+ok   general form, lab places: Bruno river, Pip hill: river,hill
+ok   general form: your net as before: got 1.000, paper 1 (tol 0)
+ok   wolf week: you promise Bruno the river (Marlow's place too): he goes there: river
+ok   and you pay your promise for it: got 1.000, paper 1 (tol 0)
+ok   Marlow pays his 0: got 0.000, paper 0 (tol 0)
+ok   both promise Bruno the river: totals 2 for the river, 0 for the hill: river: river
+ok   both pay: got 2.000, paper 2 (tol 0)
+ok   equal totals: ties to U (river) and L (hill): river,hill
+ok   you pay for Pip only: got 2.000, paper 2 (tol 0)
+ok   3 for the hill beats 2 for the river: hill
+ok   you pay 3 for Bruno and 2 for Pip: got 5.000, paper 5 (tol 0)
+ok   Marlow pays nothing: got 0.000, paper 0 (tol 0)
 == 2. Lowest-transfer equilibria (Section 3.1, Appendix C): no profitable deviation on the paper's grid; the efficient outcome
 ok   pdhigh: theory (2,2) against Marlow (2,2) is an equilibrium on the grid: true
 ok   pdhigh: its outcome has the largest sum of payoffs: true
@@ -76,7 +89,7 @@ ok   Fox week: Bruno on the hill is worth 4 more to you with Pip on the hill: 4
 ok   Fox week: keeping Bruno off the hill is worth 8 to Marlow with Pip on the hill: 8
 == 7. A whole season runs, and the larder is the sum of the weeks
 ok   5 weeks played: 5
-ok   larder = sum of weekly nets: got 12.000, paper 12 (tol 0)
+ok   larder = sum of weekly nets: got -12.000, paper -12 (tol 0)
 ok   the theory farmer meets the same tables and the same Marlow: true
 
-ALL 74 CHECKS PASSED
+ALL 86 CHECKS PASSED

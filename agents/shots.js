@@ -18,9 +18,10 @@ const path = require('path');
   await page.click('#btnAbout'); await page.waitForTimeout(200); await shot('about', true); await page.click('#btnBackAbout');
   await page.click('#btnStart'); await page.waitForTimeout(300);
   await shot('week1-set'); await shot('week1-set-full', true); await noHScroll();
-  const plan = [[5, 4], [2, 3], [3, 3], [1, 2], [2, 2]];
+  const plan = [[5, 4, 'hill', 'hill'], [2, 3, 'hill', 'hill'], [3, 3, 'river', 'hill'], [1, 2, 'hill', 'river'], [2, 2, 'hill', 'hill']];
   for (let w = 0; w < 5; w++) {
-    const [d, l] = plan[w];
+    const [d, l, pb, pp] = plan[w];
+    await page.click(pb === 'hill' ? '#raidHill' : '#raidRiver'); await page.click(pp === 'hill' ? '#keepHill' : '#keepRiver');
     for (let i = 0; i < d; i++) await page.click('#raidPlus');
     for (let i = 0; i < l; i++) await page.click('#keepPlus');
     if (w === 0) { await shot('week1-set-promised'); }

@@ -17,6 +17,13 @@ p = M.payoffs(T.pdhigh, [0.84, 2.5], [1.73, 2.5]); same('test Q4: a tie sends Pi
 p = M.payoffs(T.pdhigh, [2, 1], [2, 3]); same('a tie sends Bruno to the river (U)', p.d1, 0);
 p = M.payoffs(T.dom, [1, 1], [1, 1]); same('DOM: ties go to U and L, your places', p.d1 + p.d2, 2);
 
+console.log('== 1b. The general rule (any place for any dog, totals per place) agrees with the lab\'s form and handles the same place twice');
+var g = M.resolve(T.pdhigh, [['hill', 2], ['hill', 3]], [2.5, 2.7]); same('general form, lab places: Bruno river, Pip hill', g.where.join(','), 'river,hill'); check('general form: your net as before', g.netA, M.payoffs(T.pdhigh, [2, 3], [2.5, 2.7]).netA, 0);
+g = M.resolve(T.coord, [['river', 1], ['hill', 0]], [0, 0]); same('wolf week: you promise Bruno the river (Marlow\'s place too): he goes there', g.where[0], 'river'); check('and you pay your promise for it', g.paidA, 1, 0); check('Marlow pays his 0', g.paidB, 0, 0);
+g = M.resolve(T.pdhigh, [['river', 1], ['hill', 0]], [1, 0]); same('both promise Bruno the river: totals 2 for the river, 0 for the hill: river', g.where[0], 'river'); check('both pay', g.paidA + g.paidB, 2, 0);
+g = M.resolve(T.pdhigh, [['hill', 2], ['hill', 2]], [2, 2]); same('equal totals: ties to U (river) and L (hill)', g.where.join(','), 'river,hill'); check('you pay for Pip only', g.paidA, 2, 0);
+g = M.resolve(T.pdhigh, [['hill', 3], ['hill', 2]], [2, 2]); same('3 for the hill beats 2 for the river', g.where[0], 'hill'); check('you pay 3 for Bruno and 2 for Pip', g.paidA, 5, 0); check('Marlow pays nothing', g.paidB, 0, 0);
+
 console.log('== 2. Lowest-transfer equilibria (Section 3.1, Appendix C): no profitable deviation on the paper\'s grid; the efficient outcome');
 function isEq(t, a, b) {
   var S = M.strategies(t.G), base = M.payoffs(t, a, b), i;
@@ -78,7 +85,7 @@ same('Fox week: Bruno on the hill is worth 4 more to you with Pip on the hill', 
 console.log('== 7. A whole season runs, and the larder is the sum of the weeks');
 (function () {
   var s = M.newSeason(4821), sum = 0;
-  while (!M.seasonOver(s)) { var r = M.whistle(s, [3, 3]); sum += r.netS; if (r.gotS - r.paidS !== r.netS) { fails++; console.log('FAIL week arithmetic'); } }
+  while (!M.seasonOver(s)) { var r = M.whistle(s, [['hill', 3], ['river', 3]]); sum += r.netS; if (r.gotS - r.paidS !== r.netS) { fails++; console.log('FAIL week arithmetic'); } if (r.paidS + r.unpaidS !== 6) { fails++; console.log('FAIL paid + unpaid = promised'); } }
   n++; same('5 weeks played', s.history.length, 5); check('larder = sum of weekly nets', s.larder, sum, 0);
   var th = M.benchmarkSeason(4821, 'theory'); same('the theory farmer meets the same tables and the same Marlow', th.keys.join() === s.keys.join() && th.marlow.join() === s.marlow.join(), true);
 })();

@@ -16,6 +16,7 @@ var plans = {
   'Half the limit on each dog': function (t) { return [M.pocketS(t) / 2, M.pocketS(t) / 2]; },
   'All on Bruno, nothing on Pip': function (t) { return [M.pocketS(t), 0]; },
   'Nothing': function () { return [0, 0]; },
+  'Wrong place (promises the theory\'s amounts for the places Marlow wants)': function (t) { return [[M.other(t.you[0]), tf(t)[0]], [M.other(t.you[1]), tf(t)[1]]]; },
   'Watcher (best reply on the grid to the QRE\'s mean promise for Marlow)': function (t) {
     var q = M.qre(t), S = q.S, best = null, bestV = -Infinity;
     for (var i = 0; i < S.length; i++) { var v = 0; for (var j = 0; j < S.length; j++) v += q.sB[j] * M.payoffs(t, S[i], S[j]).netA; if (v > bestV + 1e-9) { bestV = v; best = S[i]; } }

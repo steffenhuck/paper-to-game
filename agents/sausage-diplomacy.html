@@ -51,6 +51,11 @@ p{margin:6px 0}
 .step button:active{color:var(--madder);border-color:var(--madder);outline-color:var(--madder)}
 .step button[disabled]{opacity:.35}
 .step .num{font-family:'Cinzel',serif;font-size:32px;width:50px;text-align:center;color:var(--wool)}
+.sw{display:flex;gap:4px;margin:4px 0 2px}
+.sw button{flex:1;font-family:'Uncial',serif;font-size:15px;padding:6px 4px;background:var(--linen);color:var(--wool);border:2px solid var(--wool);cursor:pointer;min-height:38px}
+.sw button.on{background:var(--woad);color:var(--linen);border-color:var(--woad)}
+.sw button.on.river{background:var(--water);border-color:var(--water)}
+.sw button.on.hill{background:var(--moss2);border-color:var(--moss2)}
 .pocket{text-align:center;font-size:16px;margin:4px 0 0}
 .pocket b{font-family:'Cinzel',serif}
 .tag{border:3px solid var(--wool);outline:2px dashed var(--wool);outline-offset:-6px;padding:10px 12px;margin:8px 0;background:var(--linen2);font-size:17px}
@@ -111,11 +116,11 @@ footer.sig a{color:inherit;text-decoration:none}
   <div id="setPart">
     <p class="small" id="ruleText"></p>
     <div class="step">
-      <div class="lab"><b id="raidLabel"></b><span id="raidHint"></span></div>
+      <div class="lab"><b id="raidLabel"></b><div class="sw"><button id="raidHill" class="hill">the hill</button><button id="raidRiver" class="river">the river</button></div><span id="raidHint"></span></div>
       <button id="raidMinus" aria-label="fewer">−</button><div class="num" id="raidNum">0</div><button id="raidPlus" aria-label="more">+</button>
     </div>
     <div class="step">
-      <div class="lab"><b id="keepLabel"></b><span id="keepHint"></span></div>
+      <div class="lab"><b id="keepLabel"></b><div class="sw"><button id="keepHill" class="hill">the hill</button><button id="keepRiver" class="river">the river</button></div><span id="keepHint"></span></div>
       <button id="keepMinus" aria-label="fewer">−</button><div class="num" id="keepNum">0</div><button id="keepPlus" aria-label="more">+</button>
     </div>
     <p class="pocket" id="pocketLine"></p>
@@ -147,10 +152,10 @@ footer.sig a{color:inherit;text-decoration:none}
   <p><b>End the season with the fullest larder you can.</b></p>
   <p>You are a farmer. Next door lives Marlow. The village has two dogs, <b>Bruno</b>, the big one, and <b>Pip</b>, the small one. They belong to nobody. On this island sausages are money: the dogs are paid in sausages, and so are you.</p>
   <p>Every week each dog goes to one of two places, the hill or the river. Where the two dogs go decides what the week brings you and what it brings Marlow. The four small pictures at the top of each week show the four ways it can go, with what it brings you in blue and what it brings Marlow in red. Every week is a different story with different numbers; the week's banner tells it.</p>
-  <p><b>Dogs obey sausages.</b> Each week you may promise each dog sausages for one place and Marlow may promise it sausages for the other place; the week says which is which. The dog goes where it was promised more. If the two promises are the same, the dog goes where the week says a tie sends it.</p>
-  <p><b>You pay only for what the dog does.</b> If a dog goes where you promised, you pay it what you promised. If it goes the other way, your promise is simply not paid. The same holds for Marlow.</p>
+  <p><b>Dogs obey sausages.</b> Each week you promise each dog sausages for a place of your choice, the hill or the river. Marlow promises each dog sausages for the place he wants it in. For each dog, all the sausages promised for the hill are added up, and all the sausages promised for the river; the dog goes where the bigger total is. If the two totals are the same, the dog goes where the week says equal totals send it.</p>
+  <p><b>You pay only for what the dog does.</b> If a dog goes to the place you promised, you pay it what you promised. If it goes to the other place, your promise is simply not paid. The same holds for Marlow. Promising a dog the place Marlow wants it in is allowed; it only means you pay for something that would have happened anyway, or help Marlow get his way.</p>
   <p><b>The larder.</b> Every sausage the week brings you goes into your larder; every sausage you pay a dog comes out of it. The larder is the season's running total, and the aim is to end with it as full as you can.</p>
-  <p><b>Each week:</b> read the banner and the four pictures, set your two promises with the − and + buttons (the two together cannot be more than the week's limit, which the screen states), then press WHISTLE. Marlow's promises are revealed, the dogs go, and the count shows what the week brought you, what you paid, what was promised but not paid, and your larder. Press NEXT WEEK.</p>
+  <p><b>Each week:</b> read the banner and the four pictures, choose a place for each dog and set your two promises with the − and + buttons (the two together cannot be more than the week's limit, which the screen states), then press WHISTLE. Marlow's promises are revealed, the dogs go, and the count shows what the week brought you, what you paid, what was promised but not paid, and your larder. Press NEXT WEEK.</p>
   <p>Marlow's promises are sealed before you set yours; he cannot see yours. Each week is a new story, and he makes new promises for it.</p>
   <p>At the end you see how you did, and what the paper this game is built from found.</p>
   <button class="btn" id="btnBackHow">BACK</button>
@@ -168,7 +173,7 @@ footer.sig a{color:inherit;text-decoration:none}
 <ul>
 <li><b>You and Marlow</b> are the paper's two principals; <b>Bruno and Pip</b> are its two agents (computerised in the lab, as the dogs are here, and belonging to nobody); the hill and the river are each agent's two actions; the four small pictures are the principals' payoff table for the week.</li>
 <li><b>Fox week</b> is the paper's PD High table; <b>the thinner flock</b> is PD Low; <b>wolf week</b> is COORD; <b>harvest week</b> is DOM; <b>wedding week</b> is BoS (its Tables 2, 5 and 7). A sausage is half a euro: the paper's bidding grid of half-euro steps becomes whole sausages, and the paper's payoffs are doubled. The week's limit on promises is the paper's budget, the largest payoff of the table.</li>
-<li><b>Which place you may promise each dog</b> is the paper's rule that each principal offers only for the action she prefers; <b>the tie rule</b> is the paper's (ties to U and L).</li>
+<li><b>The places.</b> In Prat and Rustichini's model a principal may offer for any action, and the game lets you promise each dog either place: for each dog the sausages promised for the hill are added up and the sausages promised for the river, and the dog goes where the total is bigger. The lab simplified this to one offer per agent, for the action the principal prefers, because offering for the rival's action is throwing money away; Marlow keeps the lab's rule, since that is what his fitted offers describe. <b>The tie rule</b> is the paper's (ties to U and L).</li>
 <li><b>Marlow</b> is a reconstruction of the study's players: each week his two promises are one draw from the paper's fitted quantal response equilibrium for that table (its Appendix B), at the precision the paper fitted for it. He is drawn for all five weeks before you start, so nothing you do moves him, and the two other farmers on the end screen play against exactly the same promises.</li>
 <li><b>The theory farmer</b> promises the paper's lowest-transfer equilibrium each week; <b>the Berlin farmer</b> is a draw each week from the same fitted model, for your side.</li>
 </ul>
@@ -204,12 +209,13 @@ footer.sig a{color:inherit;text-decoration:none}
 //
 // Frame. Two farmers (you = principal A, Marlow = principal B) promise sausages to the village's two dogs
 // (the agents): Bruno, the big dog (the row agent), and Pip, the small dog (the column agent). Nobody owns them.
-// Each week each dog goes to one of two places, the hill or the river. In every week you may promise each dog
-// sausages for one place and Marlow may promise it sausages for the other (the paper's restriction: each
-// principal offers only for the action she prefers, Section 3.1). A dog goes where it was promised more; a tie
-// sends it to the place the week names (the paper's tie rule: U and L). A promise is paid only if the dog goes
-// there. Sausages are money on the island: the dogs are paid in them and so are the farmers (one unit, as the
-// paper's euros are one unit for transfers and payoffs).
+// Each week each dog goes to one of two places, the hill or the river. You promise each dog sausages for a place
+// of your choice (Prat & Rustichini's model lets a principal offer for any action); Marlow promises each dog for
+// the place he prefers (the lab's restriction, Section 3.1, which is where his fitted offers come from). For each
+// dog, everything promised for the hill is added up and everything promised for the river; the dog goes where the
+// bigger total is; a tie sends it to the place the week names (the paper's tie rule: U and L). A promise is paid
+// only if the dog goes to the place it was promised for. Sausages are money on the island: the dogs are paid in
+// them and so are the farmers (one unit, as the paper's euros are one unit for transfers and payoffs).
 
 var CONFIG = {
   SCALE: 2,          // our choice: the paper's 0.5-step bidding grid (Appendix B.1) becomes whole sausages
@@ -282,22 +288,29 @@ function makeRng(seed) {
 }
 
 // ---------- the auction rule ----------
-// a = your two promises [Bruno, Pip], b = Marlow's two promises [Bruno, Pip], paper units. A dog goes where you
-// promise iff your promise is bigger, or equal and the tie goes to your place.
+// General form: ag = your two promises as [[place, amount], [place, amount]] for [Bruno, Pip]; b = Marlow's two
+// amounts [Bruno, Pip], each for the place he prefers (the other place than table.you). Paper units.
+// For each dog the amounts for the hill are added up and the amounts for the river; the dog goes where the total is
+// bigger; equal totals send it to table.tie. d1/d2 = 1 if the dog went to table.you's place (the frame of PA/PB).
+function other(place) { return place === 'hill' ? 'river' : 'hill'; }
 function tiesToA(table) { return [table.tie[0] === table.you[0], table.tie[1] === table.you[1]]; }
-function outcome(table, a, b) {
-  var t = tiesToA(table);
-  var d1 = a[0] > b[0] || (a[0] === b[0] && t[0]);
-  var d2 = a[1] > b[1] || (a[1] === b[1] && t[1]);
-  return { d1: d1 ? 1 : 0, d2: d2 ? 1 : 0 };
+function resolveDog(table, k, aPlace, aAmt, bAmt) {
+  var bPlace = other(table.you[k]);
+  var tot = { hill: 0, river: 0 };
+  tot[aPlace] += aAmt; tot[bPlace] += bAmt;
+  var went = tot.hill > tot.river ? 'hill' : (tot.river > tot.hill ? 'river' : table.tie[k]);
+  return { went: went, totals: tot, paidA: went === aPlace ? aAmt : 0, paidB: went === bPlace ? bAmt : 0, d: went === table.you[k] ? 1 : 0 };
 }
-function payoffs(table, a, b) {
-  var o = outcome(table, a, b);
-  var grossA = table.PA[o.d1][o.d2], grossB = table.PB[o.d1][o.d2];
-  var paidA = (o.d1 ? a[0] : 0) + (o.d2 ? a[1] : 0);
-  var paidB = (o.d1 ? 0 : b[0]) + (o.d2 ? 0 : b[1]);
-  return { d1: o.d1, d2: o.d2, grossA: grossA, grossB: grossB, paidA: paidA, paidB: paidB, netA: grossA - paidA, netB: grossB - paidB };
+function resolve(table, ag, b) {
+  var r1 = resolveDog(table, 0, ag[0][0], ag[0][1], b[0]), r2 = resolveDog(table, 1, ag[1][0], ag[1][1], b[1]);
+  var grossA = table.PA[r1.d][r2.d], grossB = table.PB[r1.d][r2.d];
+  var paidA = r1.paidA + r2.paidA, paidB = r1.paidB + r2.paidB;
+  return { d1: r1.d, d2: r2.d, where: [r1.went, r2.went], totals: [r1.totals, r2.totals], paidEach: [r1.paidA, r2.paidA], marlowPaidEach: [r1.paidB, r2.paidB],
+           grossA: grossA, grossB: grossB, paidA: paidA, paidB: paidB, netA: grossA - paidA, netB: grossB - paidB };
 }
+// The lab's form, used by the QRE and the benchmark farmers: a = your two amounts, each for table.you's place.
+function outcome(table, a, b) { var r = resolve(table, [[table.you[0], a[0]], [table.you[1], a[1]]], b); return { d1: r.d1, d2: r.d2 }; }
+function payoffs(table, a, b) { return resolve(table, [[table.you[0], a[0]], [table.you[1], a[1]]], b); }
 
 // ---------- strategies on the grid ----------
 function strategies(G) {
@@ -361,19 +374,22 @@ function newSeason(seed) {
   return { seed: seed >>> 0, keys: keys, marlow: marlow, week: 0, larder: 0, marlowLarder: 0, history: [] };
 }
 function currentTable(season) { return tableByKey(season.keys[season.week]); }
-// playerS = your two promises in sausages [Bruno, Pip]. Returns the week's record in sausages.
-function whistle(season, playerS) {
+// playerG = your two promises in sausages as [[place, amount], [place, amount]] for [Bruno, Pip]; a plain
+// [amount, amount] means the amounts are for table.you's places. Returns the week's record in sausages.
+function whistle(season, playerG) {
   var t = currentTable(season), mp = season.marlow[season.week];
-  var a = [fromS(playerS[0]), fromS(playerS[1])];
-  var p = payoffs(t, a, mp);
+  var g = typeof playerG[0] === 'number' ? [[t.you[0], playerG[0]], [t.you[1], playerG[1]]] : playerG;
+  var ag = [[g[0][0], fromS(g[0][1])], [g[1][0], fromS(g[1][1])]];
+  var p = resolve(t, ag, mp);
   var rec = {
     week: season.week, key: t.key, name: t.name,
-    player: a, marlow: mp,
-    playerS: [playerS[0], playerS[1]], marlowS: [toS(mp[0]), toS(mp[1])],
-    d1: p.d1, d2: p.d2,
-    where: [p.d1 ? t.you[0] : other(t.you[0]), p.d2 ? t.you[1] : other(t.you[1])],
+    playerPlaces: [g[0][0], g[1][0]], marlowPlaces: [other(t.you[0]), other(t.you[1])],
+    playerS: [g[0][1], g[1][1]], marlowS: [toS(mp[0]), toS(mp[1])],
+    d1: p.d1, d2: p.d2, where: p.where,
+    totalsS: [{ hill: toS(p.totals[0].hill), river: toS(p.totals[0].river) }, { hill: toS(p.totals[1].hill), river: toS(p.totals[1].river) }],
+    paidEachS: [toS(p.paidEach[0]), toS(p.paidEach[1])], marlowPaidEachS: [toS(p.marlowPaidEach[0]), toS(p.marlowPaidEach[1])],
     gotS: toS(p.grossA), paidS: toS(p.paidA), netS: toS(p.netA),
-    unpaidS: toS((p.d1 ? 0 : a[0]) + (p.d2 ? 0 : a[1])),
+    unpaidS: g[0][1] + g[1][1] - toS(p.paidA),
     marlowGotS: toS(p.grossB), marlowPaidS: toS(p.paidB), marlowNetS: toS(p.netB)
   };
   season.larder += rec.netS; season.marlowLarder += rec.marlowNetS;
@@ -382,7 +398,6 @@ function whistle(season, playerS) {
   season.week += 1;
   return rec;
 }
-function other(place) { return place === 'hill' ? 'river' : 'hill'; }
 function seasonOver(season) { return season.week >= season.keys.length; }
 
 // The four arrangements of a table in sausages, for the screen: [you, Marlow] for each (d1, d2).
@@ -390,6 +405,8 @@ function tableS(t) {
   return { yourBoth: [toS(t.PA[1][1]), toS(t.PB[1][1])], brunoYours: [toS(t.PA[1][0]), toS(t.PB[1][0])],
            pipYours: [toS(t.PA[0][1]), toS(t.PB[0][1])], neither: [toS(t.PA[0][0]), toS(t.PB[0][0])] };
 }
+// What the week brings [you, Marlow] with Bruno at place p and Pip at place q, in sausages.
+function bringsS(t, p, q) { var d1 = p === t.you[0] ? 1 : 0, d2 = q === t.you[1] ? 1 : 0; return [toS(t.PA[d1][d2]), toS(t.PB[d1][d2])]; }
 // What winning each dog is worth to you and to Marlow, in sausages, given where the other dog goes.
 function worth(t) {
   return {
@@ -412,14 +429,16 @@ function benchmarkSeason(seed, kind, fixedS) {
     else if (kind === 'berlin') { var q = qre(t); var d = drawFrom(q.S, q.sA, rng2); bidS = [toS(d[0]), toS(d[1])]; }
     else bidS = fixedS(t, season);
     var P = pocketS(t);
-    bidS = [Math.max(0, Math.min(P, bidS[0])), Math.max(0, Math.min(P, bidS[1]))];
-    if (bidS[0] + bidS[1] > P) bidS[1] = P - bidS[0];
+    if (typeof bidS[0] === 'number') {
+      bidS = [Math.max(0, Math.min(P, bidS[0])), Math.max(0, Math.min(P, bidS[1]))];
+      if (bidS[0] + bidS[1] > P) bidS[1] = P - bidS[0];
+    }
     whistle(season, bidS);
   }
   return season;
 }
 
-var MECHANISM = { CONFIG: CONFIG, makeRng: makeRng, outcome: outcome, payoffs: payoffs, strategies: strategies, qre: qre, drawFrom: drawFrom,
+var MECHANISM = { CONFIG: CONFIG, makeRng: makeRng, outcome: outcome, payoffs: payoffs, resolve: resolve, bringsS: bringsS, strategies: strategies, qre: qre, drawFrom: drawFrom,
   tiesToA: tiesToA, drawSeason: drawSeason, newSeason: newSeason, currentTable: currentTable, whistle: whistle, seasonOver: seasonOver,
   tableS: tableS, worth: worth, other: other, tableByKey: tableByKey, benchmarkSeason: benchmarkSeason, toS: toS, fromS: fromS, pocketS: pocketS };
 if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
@@ -430,6 +449,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
   var M = MECHANISM, CFG = M.CONFIG;
   var $ = function (id) { return document.getElementById(id); };
   var season, stage, bids, lastRec, returnTo = 'start', timers = [], seenUnpaid = false;
+  function freshBids() { return [['hill', 0], ['hill', 0]]; }
   function seedFromUrl() { var m = /[?&]season=(\d+)/.exec(location.search); return m ? parseInt(m[1], 10) : null; }
   function newSeed() { return 1000 + Math.floor(Math.random() * 9000); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -508,7 +528,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
     var p = dog(svg, '#8A8A86', '#C9A227', 'dogPip'); p.setAttribute('transform', pose('pip', wp, 136));
     nameTag(svg, 'bruno', wb, 136); nameTag(svg, 'pip', wp, 136);
     tagText(svg, 4, 170, 'Promises for Bruno, the big dog', '#3A2A1E', 13); tagText(svg, 356, 170, 'Promises for Pip, the small dog', '#3A2A1E', 13, 'end');
-    if (o.you) { promiseLine(svg, 4, 190, 'you', t.you[0], o.you[0], '#3C5A86', false); promiseLine(svg, 186, 190, 'you', t.you[1], o.you[1], '#3C5A86', false); }
+    if (o.you) { promiseLine(svg, 4, 190, 'you', o.you[0][0], o.you[0][1], '#3C5A86', false); promiseLine(svg, 186, 190, 'you', o.you[1][0], o.you[1][1], '#3C5A86', false); }
     if (o.marlow) { promiseLine(svg, 4, 211, 'Marlow', M.other(t.you[0]), o.marlow[0], '#9E3A2B', false); promiseLine(svg, 186, 211, 'Marlow', M.other(t.you[1]), o.marlow[1], '#9E3A2B', false); }
     else { promiseLine(svg, 4, 211, 'Marlow', M.other(t.you[0]), 0, '#9E3A2B', true); promiseLine(svg, 186, 211, 'Marlow', M.other(t.you[1]), 0, '#9E3A2B', true); }
   }
@@ -541,7 +561,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
   function show(id) { ['start', 'play', 'end', 'howto', 'about'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0, 0); }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
   function startSeason(seed) {
-    season = M.newSeason(seed); stage = 'set'; bids = [0, 0]; lastRec = null; seenUnpaid = false;
+    season = M.newSeason(seed); stage = 'set'; bids = freshBids(); lastRec = null; seenUnpaid = false;
     $('seedLine').textContent = 'Season ' + season.seed;
     history.replaceState(null, '', location.pathname + '?season=' + season.seed);
   }
@@ -560,7 +580,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
     $('larderN').textContent = 'Larder ' + season.larder;
     larderString($('larderString'), season.larder);
     $('banner').className = 'banner' + (t.lab ? '' : ' ours');
-    $('banner').innerHTML = '<b>' + t.name + '</b>' + t.story + ' You may promise Bruno the ' + t.you[0] + ' and Pip the ' + t.you[1] + '; Marlow may promise Bruno the ' + M.other(t.you[0]) + ' and Pip the ' + M.other(t.you[1]) + '.';
+    $('banner').innerHTML = '<b>' + t.name + '</b>' + t.story;
     $('legend').innerHTML = 'The four ways this week can go, and what each brings, in sausages.';
     var g = $('grid4'); g.innerHTML = '';
     ARR(t).forEach(function (a) {
@@ -575,17 +595,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
       $('doline').textContent = 'Read the week, set your two promises, then whistle.';
       $('setPart').classList.remove('hidden'); $('resultPart').classList.add('hidden');
       drawScene($('scene'), t, { you: bids });
-      $('ruleText').innerHTML = 'Each dog goes where it is promised more sausages, your promise against Marlow\'s. Promised the same by both, Bruno goes to the ' + t.tie[0] + ' and Pip to the ' + t.tie[1] + '. <b>You pay only for what the dog does</b>: a promise for a place the dog did not go to is not paid. <b>Your larder is what the weeks bring you minus what you pay the dogs</b>, and it can go below zero. In the picture the dogs stand where a tie would send them.';
-      $('raidLabel').textContent = 'Bruno → the ' + t.you[0]; $('keepLabel').textContent = 'Pip → the ' + t.you[1];
-      var ts = M.tableS(t);
+      $('ruleText').innerHTML = 'You may promise each dog sausages for the hill or for the river, your choice. Marlow promises for the places he wants. For each dog, all the sausages promised for the hill are added up and all the sausages promised for the river; <b>the dog goes where the bigger total is</b>. If the two totals are the same, Bruno goes to the ' + t.tie[0] + ' and Pip to the ' + t.tie[1] + '. <b>You pay only for what the dog does</b>: if it goes to the place you promised, you pay your promise; if it goes to the other place, your promise is not paid. <b>Your larder is what the weeks bring you minus what you pay the dogs</b>, and it can go below zero. In the picture the dogs stand where equal totals would send them.';
+      $('raidLabel').textContent = 'Bruno: sausages for which place?'; $('keepLabel').textContent = 'Pip: sausages for which place?';
       function more(a, b) { var d = a - b; return d > 0 ? d + ' more' : (d < 0 ? (-d) + ' less' : 'the same'); }
-      $('raidHint').textContent = 'With Pip at the ' + t.you[1] + ': ' + ts.yourBoth[0] + ' for you instead of ' + ts.pipYours[0] + ', ' + more(ts.yourBoth[0], ts.pipYours[0]) + '. With Pip at the ' + M.other(t.you[1]) + ': ' + ts.brunoYours[0] + ' instead of ' + ts.neither[0] + ', ' + more(ts.brunoYours[0], ts.neither[0]) + '. Marlow may promise him the ' + M.other(t.you[0]) + '.';
-      $('keepHint').textContent = 'With Bruno at the ' + t.you[0] + ': ' + ts.yourBoth[0] + ' for you instead of ' + ts.brunoYours[0] + ', ' + more(ts.yourBoth[0], ts.brunoYours[0]) + '. With Bruno at the ' + M.other(t.you[0]) + ': ' + ts.pipYours[0] + ' instead of ' + ts.neither[0] + ', ' + more(ts.pipYours[0], ts.neither[0]) + '. Marlow may promise him the ' + M.other(t.you[1]) + '.';
-      $('raidNum').textContent = bids[0]; $('keepNum').textContent = bids[1];
-      $('raidPlus').disabled = bids[0] + bids[1] >= P; $('keepPlus').disabled = bids[0] + bids[1] >= P;
-      $('raidMinus').disabled = bids[0] <= 0; $('keepMinus').disabled = bids[1] <= 0;
-      $('pocketLine').innerHTML = 'This week you may promise up to <b>' + P + '</b> sausages in all, the biggest number in the four pictures; so may Marlow. Promised so far: <b>' + (bids[0] + bids[1]) + '</b>.';
-      $('lastMarlow').innerHTML = 'Marlow has already sealed his two promises for this week. You see them after the whistle.';
+      var pb = bids[0][0], pp = bids[1][0], ob = M.other(pb), op = M.other(pp);
+      $('raidHint').textContent = 'Bruno at the ' + pb + ' instead of the ' + ob + ': with Pip at the hill, ' + M.bringsS(t, pb, 'hill')[0] + ' for you instead of ' + M.bringsS(t, ob, 'hill')[0] + ' (' + more(M.bringsS(t, pb, 'hill')[0], M.bringsS(t, ob, 'hill')[0]) + '); with Pip at the river, ' + M.bringsS(t, pb, 'river')[0] + ' instead of ' + M.bringsS(t, ob, 'river')[0] + ' (' + more(M.bringsS(t, pb, 'river')[0], M.bringsS(t, ob, 'river')[0]) + '). Marlow wants him at the ' + M.other(t.you[0]) + '.';
+      $('keepHint').textContent = 'Pip at the ' + pp + ' instead of the ' + op + ': with Bruno at the hill, ' + M.bringsS(t, 'hill', pp)[0] + ' for you instead of ' + M.bringsS(t, 'hill', op)[0] + ' (' + more(M.bringsS(t, 'hill', pp)[0], M.bringsS(t, 'hill', op)[0]) + '); with Bruno at the river, ' + M.bringsS(t, 'river', pp)[0] + ' instead of ' + M.bringsS(t, 'river', op)[0] + ' (' + more(M.bringsS(t, 'river', pp)[0], M.bringsS(t, 'river', op)[0]) + '). Marlow wants him at the ' + M.other(t.you[1]) + '.';
+      ['raid', 'keep'].forEach(function (k, i) { $(k + 'Hill').className = 'hill' + (bids[i][0] === 'hill' ? ' on' : ''); $(k + 'River').className = 'river' + (bids[i][0] === 'river' ? ' on' : ''); });
+      $('raidNum').textContent = bids[0][1]; $('keepNum').textContent = bids[1][1];
+      var tot = bids[0][1] + bids[1][1];
+      $('raidPlus').disabled = tot >= P; $('keepPlus').disabled = tot >= P;
+      $('raidMinus').disabled = bids[0][1] <= 0; $('keepMinus').disabled = bids[1][1] <= 0;
+      $('pocketLine').innerHTML = 'This week you may promise up to <b>' + P + '</b> sausages in all, the biggest number in the four pictures; so may Marlow. Promised so far: <b>' + tot + '</b>: Bruno ' + bids[0][1] + ' for the ' + bids[0][0] + ', Pip ' + bids[1][1] + ' for the ' + bids[1][0] + '.';
+      $('lastMarlow').innerHTML = 'Marlow has already sealed his two promises for this week, each for the place he wants that dog in. You see them after the whistle.';
     } else {
       $('doline').textContent = i + 1 < season.keys.length ? 'Read the count, then go on to next week.' : 'Read the count, then see the whole season.';
       $('setPart').classList.add('hidden'); $('resultPart').classList.remove('hidden');
@@ -593,24 +615,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
     }
   }
   function renderResult(t, r, w) {
-    drawScene($('scene'), t, { you: r.playerS, marlow: r.marlowS, where: [t.tie[0], t.tie[1]] });
+    drawScene($('scene'), t, { you: [[r.playerPlaces[0], r.playerS[0]], [r.playerPlaces[1], r.playerS[1]]], marlow: r.marlowS, where: [t.tie[0], t.tie[1]] });
     timers.push(setTimeout(function () {
       var b = $('dogBruno'), p = $('dogPip'), nb = $('namebruno'), np = $('namepip');
       if (b) b.setAttribute('transform', pose('bruno', r.where[0], 136)); if (p) p.setAttribute('transform', pose('pip', r.where[1], 136));
       if (nb) nb.setAttribute('transform', namePose('bruno', r.where[0], 136)); if (np) np.setAttribute('transform', namePose('pip', r.where[1], 136));
     }, 700));
-    var mo = [M.other(t.you[0]), M.other(t.you[1])];
+    var mo = r.marlowPlaces;
     var s = '<p class="said">Marlow promised Bruno <b class="mar">' + r.marlowS[0] + '</b> for the ' + mo[0] + ' and Pip <b class="mar">' + r.marlowS[1] + '</b> for the ' + mo[1] + '.</p>';
-    function line(name, mine, his, won, yourPlace, hisPlace, tiePlace) {
-      if (mine === his) return '<p class="said ' + (won ? 'yours' : 'his') + '">' + name + ' goes to the ' + (won ? yourPlace : hisPlace) + '. ' + mine + ' and ' + his + ': the same, so a tie sends ' + (name === 'Pip' ? 'him' : 'him') + ' to the ' + tiePlace + '.</p>';
-      if (won) return '<p class="said yours">' + name + ' goes to the ' + yourPlace + ': your ' + mine + ' beats Marlow\'s ' + his + '.</p>';
-      return '<p class="said his">' + name + ' goes to the ' + hisPlace + ': Marlow\'s ' + his + ' beats your ' + mine + '.</p>';
+    function line(k, name) {
+      var mine = r.playerS[k], his = r.marlowS[k], myP = r.playerPlaces[k], hisP = mo[k], went = r.where[k], tot = r.totalsS[k], paid = r.paidEachS[k] > 0;
+      var cls = paid ? 'yours' : (r.marlowPaidEachS[k] > 0 ? 'his' : 'yours');
+      var sums = myP === hisP ? ('your ' + mine + ' and Marlow\'s ' + his + ' both for the ' + myP + ', ' + tot[myP] + ' in all, nothing for the ' + M.other(myP))
+                              : ('your ' + mine + ' for the ' + myP + ' against Marlow\'s ' + his + ' for the ' + hisP);
+      if (tot.hill === tot.river) return '<p class="said ' + cls + '">' + name + ' goes to the ' + went + ': ' + sums + ', the same on both sides, so ' + name + ' goes where equal totals send him.</p>';
+      return '<p class="said ' + cls + '">' + name + ' goes to the ' + went + ': ' + sums + '.</p>';
     }
-    s += line('Bruno', r.playerS[0], r.marlowS[0], r.d1 === 1, t.you[0], mo[0], t.tie[0]);
-    s += line('Pip', r.playerS[1], r.marlowS[1], r.d2 === 1, t.you[1], mo[1], t.tie[1]);
+    s += line(0, 'Bruno'); s += line(1, 'Pip');
     $('said').innerHTML = s;
-    var paidWhat = []; if (r.d1 && r.playerS[0]) paidWhat.push(r.playerS[0] + ' to Bruno'); if (r.d2 && r.playerS[1]) paidWhat.push(r.playerS[1] + ' to Pip');
-    var backWhat = []; if (!r.d1 && r.playerS[0]) backWhat.push(r.playerS[0] + ' for Bruno'); if (!r.d2 && r.playerS[1]) backWhat.push(r.playerS[1] + ' for Pip');
+    var paidWhat = []; if (r.paidEachS[0]) paidWhat.push(r.paidEachS[0] + ' to Bruno'); if (r.paidEachS[1]) paidWhat.push(r.paidEachS[1] + ' to Pip');
+    var backWhat = []; if (!r.paidEachS[0] && r.playerS[0]) backWhat.push(r.playerS[0] + ' for Bruno'); if (!r.paidEachS[1] && r.playerS[1]) backWhat.push(r.playerS[1] + ' for Pip');
     var c = '';
     c += '<div class="line"><span>The week brings you</span><b>' + r.gotS + '</b></div>';
     c += '<div class="line"><span>Sausages you paid' + (paidWhat.length ? ' (' + paidWhat.join(', ') + ')' : '') + '</span><b>' + r.paidS + '</b></div>';
@@ -618,14 +642,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
     c += '<div class="line sum"><span>This week: ' + r.gotS + ' − ' + r.paidS + '</span><b>' + (r.netS >= 0 ? '+' : '') + r.netS + '</b></div>';
     c += '<div class="line sum"><span>Larder: ' + (r.larderS - r.netS) + ' ' + (r.netS >= 0 ? '+ ' + r.netS : '− ' + (-r.netS)) + '</span><b>' + r.larderS + '</b></div>';
     $('countTag').innerHTML = c;
-    var mp = []; if (!r.d1 && r.marlowS[0]) mp.push(r.marlowS[0] + ' to Bruno'); if (!r.d2 && r.marlowS[1]) mp.push(r.marlowS[1] + ' to Pip');
+    var mp = []; if (r.marlowPaidEachS[0]) mp.push(r.marlowPaidEachS[0] + ' to Bruno'); if (r.marlowPaidEachS[1]) mp.push(r.marlowPaidEachS[1] + ' to Pip');
     $('marlowLine').innerHTML = 'Marlow: the week brings him <b>' + r.marlowGotS + '</b>, he paid <b>' + r.marlowPaidS + '</b>' + (mp.length ? ' (' + mp.join(', ') + ')' : '') + ', this week <b>' + (r.marlowNetS >= 0 ? '+' : '') + r.marlowNetS + '</b>.';
     var maxA = Math.max(t.PA[0][0], t.PA[0][1], t.PA[1][0], t.PA[1][1]), got = t.PA[r.d1][r.d2];
     var note;
-    function paidWord(amount, who, dog) { return amount > 0 ? who + ' paid ' + amount + ' for ' + dog : who + ' paid nothing for ' + dog + ' (a tie, or a promise of 0)'; }
-    if (r.d1 && r.d2) note = 'Both dogs went your way: ' + paidWord(r.playerS[0], 'you', 'Bruno') + ', ' + paidWord(r.playerS[1], 'you', 'Pip') + '. Marlow paid nothing.';
-    else if (!r.d1 && !r.d2) note = 'Both dogs went Marlow\'s way: ' + paidWord(r.marlowS[0], 'he', 'Bruno') + ', ' + paidWord(r.marlowS[1], 'he', 'Pip') + '. You paid nothing.';
-    else note = 'One dog each: ' + paidWord(r.d1 ? r.playerS[0] : r.playerS[1], 'you', r.d1 ? 'Bruno' : 'Pip') + '; ' + paidWord(r.d1 ? r.marlowS[1] : r.marlowS[0], 'Marlow', r.d1 ? 'Pip' : 'Bruno') + '.';
+    var yp = r.paidEachS, hp = r.marlowPaidEachS;
+    function who(k, dog) {
+      if (yp[k] && hp[k]) return 'you and Marlow both paid for ' + dog + ' (you promised the same place)';
+      if (yp[k]) return 'you paid ' + yp[k] + ' for ' + dog;
+      if (hp[k]) return 'Marlow paid ' + hp[k] + ' for ' + dog;
+      return 'nobody paid for ' + dog + ' (equal totals, or promises of 0)';
+    }
+    note = cap(who(0, 'Bruno')) + '; ' + who(1, 'Pip') + '.';
     note += got === maxA ? ' That is the best arrangement there was for you this week.' : ' The best arrangement for you this week would have brought ' + M.toS(maxA) + '.';
     if (!seenUnpaid && r.unpaidS > 0) { seenUnpaid = true; note += ' The ' + r.unpaidS + ' you promised for what did not happen cost you nothing.'; }
     $('noteLine').textContent = note;
@@ -651,8 +679,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
     s += '<p class="small">Under each week: what "the theory" would have promised, meaning the answer worked out in the paper this game is built from, and what "the typical Berlin player" promised, meaning the people in that paper\'s experiment. Both are explained further down. A week marked "ours" is one the paper never ran.</p>';
     H.forEach(function (r, k) {
       var t = M.tableByKey(r.key);
-      s += '<div class="wk"><b class="t">' + (k + 1) + '. ' + t.name + '</b>' + (t.lab ? '' : ' (ours: not in the paper)') + '<br>You promised Bruno ' + r.playerS[0] + ' and Pip ' + r.playerS[1] + '; Marlow ' + r.marlowS[0] + ' and ' + r.marlowS[1] + '. ' + arrLabel({ bruno: r.where[0], pip: r.where[1] }) + ': the week brought you ' + r.gotS + ', you paid ' + r.paidS + ', <b>' + (r.netS >= 0 ? '+' : '') + r.netS + '</b>.';
-      s += '<br><span class="small">The theory\'s promises here: ' + M.toS(t.theory[0]) + ' and ' + M.toS(t.theory[1]) + (t.lab ? '. The typical Berlin player: ' + half(t.lab[0] * 2) + ' and ' + half(t.lab[1] * 2) + '.' : '. The study never ran this week; the theory\'s numbers are worked out from its rules.') + '</span></div>';
+      s += '<div class="wk"><b class="t">' + (k + 1) + '. ' + t.name + '</b>' + (t.lab ? '' : ' (ours: not in the paper)') + '<br>You promised Bruno ' + r.playerS[0] + ' for the ' + r.playerPlaces[0] + ' and Pip ' + r.playerS[1] + ' for the ' + r.playerPlaces[1] + '; Marlow ' + r.marlowS[0] + ' for the ' + r.marlowPlaces[0] + ' and ' + r.marlowS[1] + ' for the ' + r.marlowPlaces[1] + '. ' + arrLabel({ bruno: r.where[0], pip: r.where[1] }) + ': the week brought you ' + r.gotS + ', you paid ' + r.paidS + ', <b>' + (r.netS >= 0 ? '+' : '') + r.netS + '</b>.';
+      s += '<br><span class="small">The theory\'s promises here: ' + M.toS(t.theory[0]) + ' for Bruno at the ' + t.you[0] + ' and ' + M.toS(t.theory[1]) + ' for Pip at the ' + t.you[1] + (t.lab ? '. The typical Berlin player: ' + half(t.lab[0] * 2) + ' and ' + half(t.lab[1] * 2) + ', for the same places.' : '. The study never ran this week; the theory\'s numbers are worked out from its rules.') + '</span></div>';
     });
     s += '<h2>What the paper found</h2>';
     s += '<p>This game is built from a study in which 264 students in Berlin played exactly this: two rivals promising money to two people who decide, who take the bigger promise and are paid only for what they then do, in five different weeks like yours (not every season has all five). Three things came out of it.</p>';
@@ -675,7 +703,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
   }
 
   function go(id) { if (id === 'play') renderWeek(); if (id === 'end') renderEnd(); show(id); }
-  $('btnStart').onclick = function () { stage = 'set'; bids = [0, 0]; go('play'); };
+  $('btnStart').onclick = function () { stage = 'set'; bids = freshBids(); go('play'); };
   $('btnAgain').onclick = function () { startSeason(newSeed()); go('start'); };
   $('btnHow').onclick = function () { returnTo = 'start'; show('howto'); };
   $('helpBtn').onclick = function () { returnTo = 'play'; show('howto'); };
@@ -684,11 +712,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MECHANISM;
   $('btnAbout').onclick = function () { returnTo = 'start'; show('about'); };
   $('btnAbout2').onclick = function () { returnTo = 'end'; show('about'); };
   $('btnBackAbout').onclick = function () { show(returnTo); };
-  function setBid(k, d) { var P = M.pocketS(M.currentTable(season)); var nb = bids.slice(); nb[k] = Math.max(0, nb[k] + d); if (nb[0] + nb[1] > P) return; bids = nb; renderWeek(); }
+  function setBid(k, d) { var P = M.pocketS(M.currentTable(season)); var n = Math.max(0, bids[k][1] + d); if (n + bids[1 - k][1] > P) return; bids[k][1] = n; renderWeek(); }
+  function setPlace(k, p) { bids[k][0] = p; renderWeek(); }
   $('raidMinus').onclick = function () { setBid(0, -1); }; $('raidPlus').onclick = function () { setBid(0, +1); };
   $('keepMinus').onclick = function () { setBid(1, -1); }; $('keepPlus').onclick = function () { setBid(1, +1); };
-  $('btnWhistle').onclick = function () { lastRec = M.whistle(season, bids.slice()); stage = 'result'; renderWeek(); };
-  $('btnNext').onclick = function () { if (M.seasonOver(season)) { go('end'); return; } stage = 'set'; bids = [0, 0]; renderWeek(); };
+  $('raidHill').onclick = function () { setPlace(0, 'hill'); }; $('raidRiver').onclick = function () { setPlace(0, 'river'); };
+  $('keepHill').onclick = function () { setPlace(1, 'hill'); }; $('keepRiver').onclick = function () { setPlace(1, 'river'); };
+  $('btnWhistle').onclick = function () { lastRec = M.whistle(season, [[bids[0][0], bids[0][1]], [bids[1][0], bids[1][1]]]); stage = 'result'; renderWeek(); };
+  $('btnNext').onclick = function () { if (M.seasonOver(season)) { go('end'); return; } stage = 'set'; bids = freshBids(); renderWeek(); };
 
   startSeason(seedFromUrl() || newSeed());
   drawSmallScene($('startScene'));
