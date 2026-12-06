@@ -469,7 +469,7 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
       var loud = state.pitch === 'picture' ? 'gut' : 'head', quiet = loud === 'gut' ? 'head' : 'gut';
       var keen = M.familyPays(r.value, M.shares()[C.HOUSES - 1]);
       $('blendSum').innerHTML = 'The head sums the odds and the 20 crowns the way people do: a small chance counted a little heavy, a big one a little light. The gut sizes up the picture and asks no odds.<br>Under ' + pitchName(state.pitch) + ' the <b>' + loud + '</b> talks, so a middling family here pays what the ' + loud + ' says: <b>' + aboutH(r.value) + '</b>. ' +
-        'The keenest family pays a third more, ' + aboutH(keen) + (keen >= C.PAYOUT ? ' (never more than the 20 it pays out)' : '') + '; the least keen a third less, ' + aboutH(M.familyPays(r.value, M.shares()[0])) + '. A door opens if that family would pay your price.';
+        'The keenest family pays a third more, ' + (aboutH(keen) === aboutH(r.value) ? 'still ' : '') + aboutH(keen) + (keen >= C.PAYOUT ? ' (never more than the 20 it pays out)' : '') + '; the least keen a third less, ' + (aboutH(M.familyPays(r.value, M.shares()[0])) === aboutH(r.value) ? 'still ' : '') + aboutH(M.familyPays(r.value, M.shares()[0])) + '. A door opens if that family would pay your price.';
       $('btnNext').disabled = false;
       $('doline').textContent = 'Head ' + half(r.head < 0.3 ? 0 : r.head).replace(/^0$/, 'under ½') + ', gut ' + half(r.gut) + '. ' + (state.i + 1 < T.length ? 'On to the next town.' : 'Now count the case.');
       $('btnNext').textContent = state.i + 1 < T.length ? 'Next town' : 'Count the case';
