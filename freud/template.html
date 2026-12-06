@@ -383,8 +383,8 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
     var lines = ['<p><span class="tag">The river came ' + g.R + ' wide.</span> Drawn at random from ' + rangeWords(v) + '.</p>'];
     var arr = ids().map(function (id) { return S[id].name + ' arrived ' + st[id].arrives; }).join(', ');
     lines.push('<p>' + arr + '.</p>');
-    if (g.captured) lines.push('<p class="big">The ' + S[g.captured].name + ' arrived ' + st[g.captured].arrives + '; the river came ' + g.R + '. The ' + S[g.captured].name + ' took the river. Nothing reached the sea.</p>');
-    else lines.push('<p class="big">Nothing arrived wider than ' + g.R + '. The river reached the sea ' + g.toSea + ' wide: ' + g.R + ' plus everything that arrived.</p>');
+    if (g.captured) lines.push('<p class="big">The ' + S[g.captured].name + ' arrived ' + st[g.captured].arrives + '; the river came ' + g.R + '. The ' + S[g.captured].name + ' took the river: all the water ran into the ' + S[g.captured].name + '\u2019s lake, and nothing reached the sea.</p>');
+    else lines.push('<p class="big">Nothing arrived wider than ' + g.R + '. The river reached the sea ' + g.toSea + ' wide: ' + g.R + ' plus everything that arrived. The width is how much of what the child wanted reached grown-up love; it is not a score.</p>');
     $('report2').innerHTML = lines.join(''); $('report2').classList.remove('hidden');
     // the grown-up
     var who = '<div class="who">' + v.name + ' grew up</div>';

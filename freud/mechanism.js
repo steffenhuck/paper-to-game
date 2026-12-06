@@ -41,9 +41,9 @@ var CONFIG = {
     { name: 'Resi',  flows: { mouth: 3, swing: 3 },           river: [1, 2], mills: 1, fading: [],       // Summary p.47: constitutional weakness of the genital zone; invented sizes
       note: 'The river will come thin. One mill for two springs.' },
     { name: 'Mitzi', flows: { grip: 4, swing: 3, eye: 1 },    river: [2, 3], mills: 1, fading: ['grip'], // Summary p.48–49: temporal factors; the fierce early stream fades
-      note: 'One mill. The Grip runs fierce and early: by the time the river comes it will have faded to half. What it holds in a pond does not fade.' },
+      note: 'One mill. The Grip runs fierce and early: by the time the river comes it will have faded to half (rounded up). What it holds in a pond does not fade.' },
     { name: 'Poldi', flows: { mouth: 4, grip: 4 },            river: [1, 3], mills: 1, fading: [],       // invented: two strong components, a river nobody can guess; nothing clean
-      note: 'Two wide springs, one mill, and a river that could come 1, 2 or 3 wide.' }
+      note: 'Two wide springs and one mill.' }
   ],
   RANDOM: {                 // the sixth valley, drawn from the seed (invented throughout)
     name: 'Fritzi',          // the sixth child, drawn anew each game
@@ -93,7 +93,7 @@ function randomValley(seed) {
   var fading = [];
   if (r() < R.fadeChance && flows[widest] >= 2) fading = [widest];
   var note = 'This valley is drawn anew each game. ' + (mills === 0 ? 'It has no mill.' : mills === 1 ? 'One mill.' : 'Two mills.');
-  if (fading.length) note += ' The ' + CONFIG.SPRINGS[fading[0]].name + ' runs fierce and early: by the time the river comes it will have faded to half. What it holds in a pond does not fade.';
+  if (fading.length) note += ' The ' + CONFIG.SPRINGS[fading[0]].name + ' runs fierce and early: by the time the river comes it will have faded to half (rounded up). What it holds in a pond does not fade.';
   return { name: R.name, flows: flows, river: [lo, hi], mills: mills, fading: fading, note: note, random: true };
 }
 
