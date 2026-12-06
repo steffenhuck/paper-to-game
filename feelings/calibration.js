@@ -35,6 +35,7 @@ r = M.knock(C.TOWNS[2], 'ledger', 10); truth('Storm Point, Ledger at 10: all ten
 console.log('best total over six towns: ' + M.bestTotal() + ' (numbers.js was re-run on this file; see numbers-result.txt)');
 truth('the louder voice: picture, ledger, ledger, picture, picture, picture', C.TOWNS.map(M.louder).join() === 'picture,ledger,ledger,picture,picture,picture');
 var i; for (i = 0; i < C.TOWNS.length; i++) { var b = M.bestIn(C.TOWNS[i]); truth('best in ' + C.TOWNS[i].name + ' uses the louder voice (' + b.pitch + ' at ' + b.price + ' = ' + b.earned + ')', b.pitch === M.louder(C.TOWNS[i])); }
+truth('no family pays more than the policy pays (20)', (function () { var ok = true; for (var p = 1; p <= 20; p++) M.knock(C.TOWNS[2], 'ledger', p).doors.forEach(function (d) { if (d.pays > C.PAYOUT + 1e-9) ok = false; }); return ok; })());
 truth('a knock never earns more than price × houses, and doors open in order of share', (function () { var t, p, k, ok = true; for (t = 0; t < C.TOWNS.length; t++) for (p = 1; p <= 20; p++) { k = M.knock(C.TOWNS[t], 'picture', p); if (k.earned > p * 10) ok = false; for (var d = 1; d < 10; d++) if (k.doors[d - 1].open && !k.doors[d].open) ok = false; } return ok; })());
 
 console.log('\n' + (n - fails) + ' of ' + n + ' checks passed' + (fails ? '; ' + fails + ' FAILED' : ''));

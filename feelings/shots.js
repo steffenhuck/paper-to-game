@@ -28,11 +28,11 @@ const path = require('path');
     if (i === 3) { await shot('town4-set-full', true); }
     if (i === 5) { await shot('town6-set-full', true); }
     await page.click('#btnKnock'); await page.waitForTimeout(2600);
-    await shot('town' + (i + 1) + '-voices'); await noHScroll();
-    console.log('--- town', i + 1, pitch, price, '\n', await text('doline'), '\n', await text('blendSum'));
-    await page.click('#btnDoors'); await page.waitForTimeout(2600);
-    await shot('town' + (i + 1) + '-doors'); await shot('town' + (i + 1) + '-doors-full', true); await noHScroll();
-    console.log(await text('resultLine'), '|', await text('doorSum'));
+    await shot('town' + (i + 1) + '-doors'); await noHScroll();
+    console.log('--- town', i + 1, pitch, price, '\n', await text('doline'), '\n', await text('resultLine'), '|', await text('doorSum'));
+    await page.click('#btnWhy'); await page.waitForTimeout(2400);
+    await shot('town' + (i + 1) + '-voices'); await shot('town' + (i + 1) + '-voices-full', true); await noHScroll();
+    console.log(await text('doline'), '\n', await text('blendSum'));
     if (i === 1) { await page.click('#helpBtn'); await page.waitForTimeout(150); await page.click('#btnBackHow'); await page.waitForTimeout(100); await shot('town2-after-help'); }
     await page.click('#btnNext'); await page.waitForTimeout(300);
   }

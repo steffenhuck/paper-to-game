@@ -23,7 +23,7 @@
     V_LEDGER: 0.05,        // our choice: the Ledger gives 19 parts head, 1 part gut (a typed sheet makes a pallid image: Nisbett & Ross's "Jack" descriptions)
     // ---- The houses (ours: the paper reports means) ----
     HOUSES: 10,            // our choice: ten doors on a street
-    SPREAD: 0.4,           // our choice: house i pays (1 − SPREAD) + 2·SPREAD·(i + ½)/HOUSES of the town's number: 0.64 to 1.36
+    SPREAD: 0.4,           // our choice: house i pays (1 − SPREAD) + 2·SPREAD·(i + ½)/HOUSES of the town's number: 0.64 to 1.36; never more than PAYOUT (nobody pays more than the policy pays)
     // ---- The tag ----
     PRICE_MIN: 1, PRICE_MAX: 20, PRICE_START: 10,   // our choice: 1 to 20 crowns; the tag starts at 10 every town (numbers.js: at 5 a seller who never touched it took 205 of 322)
     // ---- The towns, in play order (ours; each shows one determinant the paper names) ----
@@ -63,8 +63,11 @@
   // A knock: pitch and price in, the whole reveal out.
   function knock(town, pitch, price) {
     var h = head(town.p), g = gut(town.p, dreadOf(town), town.near), val = blend(h, g, pitch), sh = shares(), doors = [], sold = 0, i;
-    for (i = 0; i < sh.length; i++) { var pays = val * sh[i], open = pays >= price - 1e-9; doors.push({ pays: pays, open: open }); if (open) sold++; }
+    for (i = 0; i < sh.length; i++) { var pays = Math.min(val * sh[i], CONFIG.PAYOUT), open = pays >= price - 1e-9; doors.push({ pays: pays, open: open }); if (open) sold++; }
     return { town: town, pitch: pitch, price: price, head: h, gut: g, value: val, doors: doors, sold: sold, earned: sold * price };
+  }
+  // What one family would pay: its share of the town's number, capped at the payout.
+  function familyPays(val, share) { return Math.min(val * share, CONFIG.PAYOUT);
   }
   // The best any seller could do in a town, and over all towns, on the integer tag.
   function bestIn(town) {
@@ -81,5 +84,5 @@
     return { key: t.key, name: t.name, pitch: result.pitch, louder: loud, right: right, earned: result.earned, best: b.earned, bestPitch: b.pitch, bestPrice: b.price, sold: result.sold, price: result.price, head: result.head, gut: result.gut };
   }
 
-  return { CONFIG: CONFIG, weight: weight, head: head, gut: gut, dreadOf: dreadOf, blend: blend, shares: shares, knock: knock, bestIn: bestIn, bestTotal: bestTotal, louder: louder, townVerdict: townVerdict };
+  return { CONFIG: CONFIG, familyPays: familyPays, weight: weight, head: head, gut: gut, dreadOf: dreadOf, blend: blend, shares: shares, knock: knock, bestIn: bestIn, bestTotal: bestTotal, louder: louder, townVerdict: townVerdict };
 }));
