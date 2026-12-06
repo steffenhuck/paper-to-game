@@ -63,7 +63,7 @@ A travelling seller knocks on doors with a case that holds one policy and two wa
 
 | Way of playing | Lightning | Pipe | Storm | River | Meteor | Paris | Total |
 |---|---|---|---|---|---|---|---|
-| Best (right voice, best price) | 45 | 54 | 104 | 64 | 45 | 36 | **348** |
+| Best (right voice, best price) | 45 | 40 | 126 | 64 | 45 | 36 | **356** |
 | Always the Ledger, best price | 10 | 50 | 100 | 10 | 0 | 2 | 172 |
 | Always the Picture, best price | 45 | 10 | 63 | 64 | 45 | 36 | 263 |
 | Economist: Ledger, price = head's number | 10 | 36 | 80 | 10 | 0 | 2 | 138 |
@@ -93,7 +93,7 @@ Six towns, one knock each, in the order the paper's determinants come most clear
 ## 12. Controls, mechanism, feedback, moment
 
 - **Controls:** two pitch cards (Ledger, Picture), tap to choose; a price tag with − and + (1 to 20 crowns, starting at 10 every town); one button, Knock.
-- **Mechanism:** head = 20 × weighted odds; gut = dread × (0.7 + 0.3 × odds) × 1.5 if this week; the pitch picks which voice talks (the Ledger the head, the Picture the gut); each of ten houses pays its own share (0.64 to 1.36) of the talking voice's price; a door opens if that is at least the price; revenue = price × doors.
+- **Mechanism:** head = fair price (odds × what the policy pays) + safety money from a CARA purse (a = 0.14 per crown), never more than the policy pays; gut = dread × (0.7 + 0.3 × odds) × 1.5 if this week; the pitch picks which voice talks (the Ledger the head, the Picture the gut); each of ten houses pays its own share (0.64 to 1.36) of the talking voice's price; a door opens if that is at least the price; revenue = price × doors.
 - **Feedback:** the race (two bars, head and gut, in the town), then the doors (ten, opening one at a time), then the sum in words, then the drop (a strip of the towns so far, each with its head bar and gut bar over its odds).
 - **Moment:** the first reveal of the gut's 7 against the head's 1; the storm's head 16 against gut 10.
 
@@ -128,7 +128,7 @@ Defensive avoidance (too much fear closes the door): no third pitch, because no 
 **Kind: extended** (with a reconstructed core). The game runs past what the paper measured: Rottenstreich & Hsee's four points are reconstructed into two curves and a blend, and the curves are carried into four towns the paper never visited (the near-certain storm, the flood this week, the meteor, the Paris ticket) plus hope.
 
 - **Demonstrates:** what a two-voice household, built as described, would pay for a 20-crown policy under a typed pitch and a painted one, at six odds; and that a seller who pitches to the louder voice earns more.
-- **Assumes or invents:** the seller, the towns, the crowns, the ten families and their spread, revenue as the score; the head's Prelec curve (exponent 0.65, scale 0.95); the gut's straight line (0.7 + 0.3 p) and the dread values (10 fire/storm/flood/meteor, 2 wet floor, 8 Paris hope); the 19:1 blend; the 1.5 nearness lift; that hope takes the same line as fear.
+- **Assumes or invents:** the seller, the towns, the crowns, the ten families and their spread, revenue as the score; the head's curve (fair price plus CARA safety money, a = 0.14); the gut's straight line (0.7 + 0.3 p) and the dread values (10 fire/storm/flood/meteor, 2 wet floor, 8 Paris hope); the 19:1 blend; the 1.5 nearness lift; that hope takes the same line as fear.
 - **The paper establishes:** $1 and $18 (dull loss), $7 and $10 (shock), at 1 in 100 and 99 in 100, as reported from Rottenstreich & Hsee; that fear rises as the moment nears; that arousal does not track stated odds except at zero; that vivid outcomes flatten the weighting and the same holds for positive outcomes; and nothing finer.
 
 Of the discoveries the game stages: the gut's flatness in the odds, the head beating the gut at the top of the odds, the gut's silence for a dull loss, the lift when the thing is this week, and hope selling like fear are the paper's (the first three with numbers, the last two without). That a seller profits by choosing the voice, and by how much, is the game's. Re-run under a 9:1 blend and under a gut slope of 0.3 (the first draft), the ordering of the twelve ways of playing was unchanged, so the staged discoveries do not rest on the blend's exact weight.
@@ -139,7 +139,7 @@ The writing inside the game says "in this game's world" or "this game's" for wha
 
 Plan: check `mechanism.js` in Node against (1) the four R&H dollar figures on a 20-crown stake, with the Picture-on-dread blend within a quarter crown of $7 and $10, the Ledger-on-dull blend within half a crown of $1 and within one crown of $18, and the gut alone within half a crown of 7 and 10; (2) the paper's two ratio statements (vivid value grows by less than 1.5×, pallid by more than 10× across the 99× odds change); (3) the qualitative claims: the head rises with the odds; the gut is within a crown across 1 in 10,000 and 1 in 100; the gut is zero at zero odds; nearness lifts the gut and not the head; a dull loss moves the gut little; hope beats the head at 1 in 1,000; the head beats the gut at 19 in 20 even for a dread; (4) the game's own rules for sense: the ten shares, specific knocks, doors opening in order of share, the best path in every town using the louder voice. No seeds: the game has no randomness.
 
-Result: `calibration-result.txt`, 28 of 28 checks passed; `build.py` refuses to build on any failure and verifies the embedded mechanism byte for byte. One failure during the build (the vivid ratio, 1.67 at a 9:1 blend) led to the 19:1 blend and the re-set gut line; recorded in section 9.
+Result: `calibration-result.txt`, 35 of 35 checks passed; `build.py` refuses to build on any failure and verifies the embedded mechanism byte for byte. One failure during the build (the vivid ratio, 1.67 at a 9:1 blend) led to the 19:1 blend and the re-set gut line; recorded in section 9.
 
 ## Appendix C. Build log
 
@@ -151,3 +151,20 @@ Result: `calibration-result.txt`, 28 of 28 checks passed; `build.py` refuses to 
 - Screenshots reviewed: the Ledger card's price row was clipped and the price is on the tag anyway, so the card shows Event, Odds, Pays, Term; the rule line shortened so the tag and the Knock button sit on one screen with the pitch cards; the Paris town's captions say "ticket" and "prize", not "policy" and "bad thing".
 - Cold read 1: the reader found the finding and the price as its decision, and five screen defects (families differing unstated, rounding beside zero doors, Knock showing a valuation not doors, the doors a foregone conclusion, small grey type). Fixed: doors now come first and the voices after, as the reveal; the families rule on the knock screen; half-crown rounding; a family never pays more than the payout.
 - Cold read 2 (a different agent): the finding again, the price again; the head's number read as a wrong multiplication, "the town's number" undefined on its first screen, the verdict's "a town or two" undercounting. Fixed with the builder's review only; the Why page runs a little past 700 px on later towns and is left so. Both reports in `cold-read.txt`.
+
+
+## Appendix D. Revision after the author's read: the damage
+
+The author played the game and could not follow the head. The head's number was "what the sum says the policy is worth", 20 crowns times a Prelec-weighted probability, and the policy paid 20 crowns whether or not anything was lost: there was no damage, so nothing on the other side of the scale, and the probability weighting was the only thing lifting the head's price off zero. A head with nothing to weigh cannot be followed.
+
+What changed:
+
+- **Every town names the damage.** The bad thing costs so many crowns to put right (fire 20, wet floor 10, storm roof 30, flood 20, meteor 20), and the policy pays the cost up to 20 crowns. Storm Point is the town the policy does not fully cover. The Ledger sheet carries Cost and Pays rows.
+- **The head is two lines the player can check.** The fair price is the odds times what the policy pays ("1 in 100 of the 20 crowns the policy pays is a fifth of a crown"); the safety money is what a careful family adds to be rid of the hole ("about ¾ of a crown"); the head's price is the two added, shown as a sum on the Why screen. Behind the screen the safety money comes from a constant-absolute-risk-aversion purse, `RISK_A` 0.14 per crown, set so that the 1-in-100 dull loss insures for about 1 crown (R&H's $1). The curve itself is never on screen; the screen states its direction (more when the hole is deeper, next to nothing at one in thousands) and asserts its size. The Prelec weighting is gone: the safety money does its work at small odds and the player can follow a sum where they could not follow "as people sum it".
+- **The gut is unchanged** and now visibly asks neither the odds nor the cost: the meteor at 1 in 10,000 frightens as much as the fire, the wet floor little however likely, and the 30-crown storm no more than the 20-crown fire.
+- **Calibration.** The 1-in-100 figures stay tight ($1 within half a crown, $7 within a quarter). A cautious head pays nearly the whole loss at 99 in 100 (19.9 against R&H's $18), so that check now has a tolerance of 2½ crowns; an extended mechanism gives roughly what the paper found where play passes through it, and the game's top town is 19 in 20. New checks: the head rises with the cost at fixed cover; safety money is positive for a loss, next to nothing at 1 in 10,000, and under fair for the Paris ticket; no family pays more than the policy pays in its town. 35 of 35 pass.
+- **Numbers.** Best total 356 (Storm Point 126, the near-certain fully-priced loss; the rest 36 to 64). The spread of the ways of playing holds: always-Ledger 176, always-Picture 263, right voice at the voice's own price 266, at four fifths of it 336; the cautious and the greedy sellers 30 to 120.
+
+- **Cold read 3** (a different agent, this build): the finding again; the head's sum followed in the reader's own words ("fair price plus safety money"); a NaN on the knock screen, the Ledger card clipping its last row, an overstating verdict, "middling family" undefined on the Why screen. Fixed with the builder's review only; report in `cold-read.txt`.
+
+What was given up: the head's two near-certain R&H figures are hit only roughly; the safety money's size is asserted on screen rather than shown as a sum. Both are in the author note.

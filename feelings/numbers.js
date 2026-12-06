@@ -2,9 +2,9 @@
 const M = require('./mechanism.js'), C = M.CONFIG, towns = C.TOWNS;
 const rev = (t, pitch, price) => M.knock(t, pitch, price).earned;
 const best = (t, pitch) => { let b = { price: 0, rev: -1 }; for (let pr = C.PRICE_MIN; pr <= C.PRICE_MAX; pr++) { const r = rev(t, pitch, pr); if (r > b.rev) b = { price: pr, rev: r }; } return b; };
-const H = t => M.head(t.p), G = t => M.gut(t.p, M.dreadOf(t), t.near);
-console.log('town | head | gut | value under Ledger | under Picture | best Ledger (price,rev) | best Picture');
-for (const t of towns) console.log(t.name.padEnd(18), H(t).toFixed(1).padStart(5), G(t).toFixed(1).padStart(5), M.blend(H(t), G(t), 'ledger').toFixed(1).padStart(6), M.blend(H(t), G(t), 'picture').toFixed(1).padStart(6), ' ', JSON.stringify(best(t, 'ledger')), JSON.stringify(best(t, 'picture')));
+const H = t => M.head(t), G = t => M.gut(t.p, M.dreadOf(t), t.near);
+console.log('town | cost | pays | fair | head (fair + safety) | gut | value under Ledger | under Picture | best Ledger (price,rev) | best Picture');
+for (const t of towns) console.log(t.name.padEnd(18), String(t.cost).padStart(4), String(M.coverOf(t)).padStart(4), M.fair(t).toFixed(2).padStart(6), H(t).toFixed(1).padStart(5), G(t).toFixed(1).padStart(5), M.blend(H(t), G(t), 'ledger').toFixed(1).padStart(6), M.blend(H(t), G(t), 'picture').toFixed(1).padStart(6), ' ', JSON.stringify(best(t, 'ledger')), JSON.stringify(best(t, 'picture')));
 const S = {
   'Best (right voice, best price)': t => Math.max(best(t, 'ledger').rev, best(t, 'picture').rev),
   'Always the Ledger, best price': t => best(t, 'ledger').rev,
@@ -23,4 +23,4 @@ const S = {
 };
 console.log('\nway of playing | per town | total');
 for (const [k, f] of Object.entries(S)) { const per = towns.map((t, i) => f(t, i)); console.log(k.padEnd(58), per.map(x => String(x).padStart(4)).join(''), ' =', per.reduce((a, b) => a + b)); }
-console.log('\nhead weight w(p):', [0.0001, 0.001, 0.01, 0.1, 0.5, 0.95, 0.99].map(p => p + ':' + M.weight(p).toFixed(3)).join(' '));
+console.log('\nhead for a fully covered 20-crown loss, by odds (fair → head):', [0.0001, 0.001, 0.01, 0.1, 0.5, 0.95, 0.99].map(p => { const t = { p, cost: 20, kind: 'policy' }; return p + ': ' + M.fair(t).toFixed(2) + ' → ' + M.head(t).toFixed(2); }).join('  '));

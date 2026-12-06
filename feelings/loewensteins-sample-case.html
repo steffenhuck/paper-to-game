@@ -43,16 +43,16 @@ p{margin:6px 0}
 .label{font-family:'Alfa',serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:7px 0 4px}
 .pitches{display:flex;gap:8px}
 .pitch{flex:1;border:2px solid var(--ink);border-radius:6px;background:#fff8e8;padding:0;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);position:relative;overflow:hidden;min-height:130px;transition:transform .12s}
-.pitch .face{height:92px;overflow:hidden;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:#fffbf0}
+.pitch .face{height:100px;overflow:hidden;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:#fffbf0}
 .pitch .face svg{width:100%;height:100%;display:block}
 .pitch .cap{padding:5px 7px 6px;font-size:13.5px;line-height:1.2}
 .pitch .cap b{font-family:'Alfa',serif;font-weight:400;font-size:15px;display:block;letter-spacing:.02em}
 .pitch.on{transform:translateY(-3px);box-shadow:0 4px 0 var(--ink);border-width:2px}
 .pitch.on .cap b{color:var(--red)}
 .pitch.off{opacity:.62}
-.ledger{font-family:'Courier Prime',monospace;font-size:11.5px;line-height:1.3;padding:7px 8px;color:#2a2622;width:100%;height:100%;background:#fffdf7;background-image:repeating-linear-gradient(0deg,transparent 0 15px,rgba(34,28,24,.08) 15px 16px)}
+.ledger{font-family:'Courier Prime',monospace;font-size:11.5px;line-height:1.25;padding:4px 8px;color:#2a2622;width:100%;height:100%;background:#fffdf7;background-image:repeating-linear-gradient(0deg,transparent 0 15px,rgba(34,28,24,.08) 15px 16px)}
 .ledger .hd{font-weight:700;letter-spacing:.06em;text-align:center;border-bottom:1px solid #2a2622;margin-bottom:4px;padding-bottom:2px}
-.ledger .ln{display:flex;justify-content:space-between;gap:4px;white-space:nowrap;margin:2px 0}
+.ledger .ln{display:flex;justify-content:space-between;gap:4px;white-space:nowrap;margin:1px 0}
 .tagrow{display:flex;align-items:center;gap:8px;margin:4px 0 0}
 .tag{position:relative;background:var(--red);color:var(--cream);border-radius:6px 30px 30px 6px;padding:4px 14px;font-family:'Alfa',serif;font-size:28px;line-height:1;flex:1;text-align:center;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px}
 .tag small{font-family:'Barlow',sans-serif;font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase;opacity:.95}
@@ -122,7 +122,7 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
 <section id="start" class="card">
   <div class="kicker">Peace of Mind &amp; Lucky Dreams</div>
   <h1 class="title">Loewenstein's Sample Case</h1>
-  <p style="text-align:center;margin:0">You sell one policy, door to door, in six towns. It pays 20 crowns if the bad thing happens; head office pays, you only sell. Your case holds two ways to sell it: a typed sheet of odds, and a picture of the bad thing.</p>
+  <p style="text-align:center;margin:0">You sell one policy, door to door, in six towns. It pays what the bad thing costs to put right, up to 20 crowns; head office pays, you only sell. Your case holds two ways to sell it: a typed sheet of odds, and a picture of the bad thing.</p>
   <div class="acts">Pick a pitch. Set a price.<br>Knock on ten doors.</div>
   <div class="aim">Sell the policy in six towns and bring home the most crowns.</div>
   <button class="btn" id="btnStart">Open the case</button>
@@ -142,7 +142,7 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
   <div class="townname" id="townName">Lightning Hollow</div>
   <div id="hazard"></div>
   <div id="knockPhase">
-    <p class="rule" id="ruleLine">Behind each door: a <b>head</b> that does sums and a <b>gut</b> that feels; your pitch picks which one talks. Families differ: the keenest pays a third more than a middling family, the least keen a third less. A door opens if that family would pay your price.</p>
+    <p class="rule" id="ruleLine">Behind each door: a <b>head</b> that does sums and a <b>gut</b> that feels; your pitch picks which one talks. Families differ: the keenest pays a third more than the middle family of the ten, the least keen a third less. A door opens if that family would pay your price.</p>
     <div class="label">Your pitch · tap one</div>
     <div class="pitches">
       <button class="pitch" id="pitchLedger"><div class="face" id="ledgerFace"></div><div class="cap"><b>The Ledger</b>Odds and crowns, typed. The head talks.</div></button>
@@ -196,11 +196,11 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
   <div class="topline">How to play</div>
   <div class="aim">Sell the policy in six towns and bring home the most crowns.</div>
   <ol>
-    <li>Each town shows one bad thing, how many houses a year it happens to, and that the policy pays 20 crowns to a house it happens to. The last town sells a raffle ticket instead: 20 crowns if it wins.</li>
+    <li>Each town shows one bad thing, how many houses a year it happens to, what it costs to put right, and what the policy pays: the cost, up to 20 crowns. The last town sells a raffle ticket instead: 20 crowns if it wins.</li>
     <li>Tap a pitch. <b>The Ledger</b> is a typed sheet of the odds and the crowns; it lets the head do the talking. <b>The Picture</b> shows the bad thing; it lets the gut do the talking.</li>
     <li>Set your price with − and +, from 1 to 20 crowns. The tag starts at 10 in every town. Head office pays the claims; you only sell.</li>
-    <li>Tap <b>Knock on ten doors</b>. Each door opens if that family would pay your price. What you earn is your price times the doors that opened. Families differ: the keenest pays a third more than a middling family, the least keen a third less.</li>
-    <li>Tap <b>Why? Hear them think</b>. The head's price and the gut's price appear as two bars. Under the Ledger the head talks, under the Picture the gut: a middling family pays the talking voice's price, the keenest a third more, the least keen a third less. A strip keeps every town's two prices.</li>
+    <li>Tap <b>Knock on ten doors</b>. Each door opens if that family would pay your price. What you earn is your price times the doors that opened. Families differ: the keenest pays a third more than the middle family of the ten, the least keen a third less.</li>
+    <li>Tap <b>Why? Hear them think</b>. The head's price and the gut's price appear as two bars. The head's price is a sum: the fair price (the odds times what the policy pays) plus safety money, what a careful family adds to be rid of a risk. The gut's price comes from the picture alone and asks neither the odds nor the cost. Under the Ledger the head talks, under the Picture the gut: a middling family pays the talking voice's price, the keenest a third more, the least keen a third less. A strip keeps every town's two prices.</li>
     <li>Six towns, one knock each. At the end the case is counted against the best any seller could have done, town by town.</li>
   </ol>
   <button class="btn" id="btnBackHow">Back</button>
@@ -215,13 +215,13 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
 <p>Nearly every theory of choice under risk assumes people weigh the odds and the outcomes and decide. The paper proposes that people answer a risk twice: with that cognitive weighing, and with a feeling at the moment of deciding (fear, worry, dread, or hope) that has determinants of its own. The feeling responds to whether the thing is possible at all rather than to how probable it is, to how vividly it can be pictured, to how close it is in time, to personal experience, to mood, and to what evolution prepared us to fear. When the feeling and the weighing diverge, the feeling often drives behaviour: people fear flying and not driving, buy flood insurance only after a flood, chicken out of a dare when the moment comes, pay more to insure against "terrorist acts" than against "all causes", and buy lottery tickets and insurance in the same week.</p>
 <p>The numbers under this game come from one study the paper reports (Rottenstreich and Hsee, 1999): the most people would pay to avoid a 1-in-100 chance of losing $20 was about $1, and about $18 at 99 in 100; to avoid a 1-in-100 chance of an electric shock, about $7, and at 99 in 100 only about $10. The odds grew 99 times; the fear price grew by less than half.</p>
 <h2>What the game does with it</h2>
-<p>You are a seller the paper mentions in passing: the marketer of insurance who sells peace of mind and never quotes odds, and the marketer of lottery tickets who sells a dream. Every family behind every door has a head and a gut (the paper's two systems). Your pitch decides which one does the talking; your price measures what it will pay. The six towns are laid out so that each shows one determinant the paper names: a rare dread (vividness against odds), a dull loss (the $20 fine), a near-certain dread (the top of the odds, where the head beats the gut), a flood this week (nearness), a meteor (possibility, not probability), and a raffle for Paris (hope works like fear).</p>
+<p>You are a seller the paper mentions in passing: the marketer of insurance who sells peace of mind and never quotes odds, and the marketer of lottery tickets who sells a dream. Every family behind every door has a head and a gut (the paper's two systems). Every town's bad thing costs something to put right, and the policy pays that cost up to 20 crowns. Your pitch decides which voice does the talking; your price measures what it will pay. The six towns are laid out so that each shows one determinant the paper names: a rare dread (vividness against odds), a dull loss (the $20 fine), a near-certain dread (the top of the odds, where the head beats the gut), a flood this week (nearness), a meteor (possibility, not probability), and a raffle for Paris (hope works like fear).</p>
 <h2>Mechanism kind: extended</h2>
-<p>The game runs past what the paper measured. It <b>demonstrates</b> what a two-voice household would pay for a 20-crown policy in six places, four of which the paper never visited. It <b>invents</b>: the seller, the towns, the crowns; the head's weighting curve (Prelec 1998, which the paper cites, with an exponent chosen to land on $1 and $18); the gut's straight line from 7 to 10; the dread of each town's loss (fire, storm, flood and meteor are given the shock's dread; a wet floor a fifth of it; the Paris hope a little less than a fear); the 19-to-1 blend of the two voices under each pitch; the 1.5 lift when the thing is this week; the ten families paying from two thirds to a third more than the town's number; and revenue as the score. The <b>paper establishes</b> the four dollar figures above and the qualitative claims (fear rises as the moment nears; the gut goes quiet at zero; a vivid outcome flattens the odds; the same holds for hopes), and nothing finer: not the shape of the curve between the measured points, not that a seller could profit as this one does. A simulated sale is no evidence for the paper's claim.</p>
+<p>The game runs past what the paper measured. It <b>demonstrates</b> what a two-voice household would pay for a policy against a priced loss in six places, four of which the paper never visited. It <b>invents</b>: the seller, the towns, the crowns, the cost of each town's damage and the 20-crown cover; the head's curve (a careful purse that pays the fair price, the odds times what the policy pays, plus safety money to be rid of the risk: constant absolute risk aversion, with its one number chosen so that a 1-in-100 chance of a 20-crown loss is worth about 1 crown to insure, the paper's $1); the gut's straight line from 7 to 10; the dread of each town's loss (fire, storm, flood and meteor are given the shock's dread; a wet floor a fifth of it; the Paris hope a little less than a fear); that each pitch lets one voice talk; the ten families and how they differ; revenue as the score. The paper <b>establishes</b> the four Rottenstreich and Hsee figures and the determinants it names, and no curve for either voice.</p>
 <ul>
 <li><b>In the paper:</b> $1 and $18 for the dull loss, $7 and $10 for the shock, at 1 in 100 and 99 in 100; fear climbs as the moment nears; arousal does not follow the stated odds except at zero; vivid outcomes flatten the weighting; the same for positive outcomes.</li>
 <li><b>In this game's world:</b> everything between and beyond those points, including the whole of the storm, the river, the meteor and the Paris towns, and the idea that pitching to the louder voice earns more.</li>
-<li><b>Not in either:</b> that the gut's line is straight, that the pitch silences the other voice outright (the paper says the two interplay and gives no weights), that any real family pays what the game's middling family pays.</li>
+<li><b>Not in either:</b> that the gut's line is straight, that the head's safety money follows one fixed curve, that the pitch silences the other voice outright (the paper says the two interplay and gives no weights), that any real family pays what the game's middling family pays.</li>
 </ul>
 <h2>What is left out</h2>
 <p>The paper's other evidence (Damasio's card game and the patients who cannot feel the future; Welch's volunteers who chickened out of a joke when the moment came; the taxi study where people expected others to be braver than themselves; mood; evolutionary preparedness; public panics; the policy dilemma between expert numbers and public fear) is read here and not played. A seventh town where the thing cannot happen at all (the gut goes quiet at zero) was cut because nothing sells there at any price. Too much fear closing doors (defensive avoidance) was cut because the paper gives it no number.</p>
@@ -243,9 +243,9 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
 
   var CONFIG = {
     // ---- The head: the cognitive evaluation (Figure 3; "probabilities and outcome values, weighed") ----
-    PAYOUT: 20,            // Rottenstreich & Hsee (1999), as cited p. 20 of the PDF: the loss at stake was $20; the policy pays 20 crowns always
-    HEAD_SCALE: 0.95,      // reconstruction: so that a dull 20-crown loss at 99 in 100 is worth about 18 (R&H: $18), not 20
-    PRELEC_ALPHA: 0.65,    // reconstruction: Prelec (1998) weighting w(p) = exp(-(-ln p)^alpha), cited by the paper; alpha chosen so w(.01)·19 ≈ 1 (R&H: $1 at p = .01)
+    COVER: 20,             // Rottenstreich & Hsee (1999), as cited p. 20 of the PDF: the loss at stake was $20; the policy pays the cost of the damage up to 20 crowns
+    RISK_A: 0.14,          // reconstruction: the head is risk-averse with a constant-absolute-risk-aversion purse, u(x) = −exp(−a·x), a per crown; a chosen so that a 1-in-100 chance of a 20-crown loss is worth about 1 crown to insure (R&H: $1); the paper gives no curve
+                           // the head's price = fair price (odds × what the policy pays) + safety money (what the curve adds); on screen the two are shown as a sum
     // ---- The gut: the feeling (Figure 3; "largely insensitive to changes in probability") ----
     GUT_BASE: 0.7,         // R&H: a 1-in-100 shock worth $7 to avoid; the gut's number = dread × (GUT_BASE + GUT_SLOPE × p); 10 × 0.7 = $7
     GUT_SLOPE: 0.3,        // R&H: a 99-in-100 shock worth $10; 10 × (0.7 + 0.3) = $10; the straight line between is ours
@@ -258,52 +258,67 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     V_LEDGER: 0,           // our choice: under the Ledger the head alone talks (a typed sheet makes a pallid image: Nisbett & Ross's "Jack" descriptions); set above 0 to let the gut whisper
     // ---- The houses (ours: the paper reports means) ----
     HOUSES: 10,            // our choice: ten doors on a street
-    SPREAD: 0.4,           // our choice: house i pays (1 − SPREAD) + 2·SPREAD·(i + ½)/HOUSES of the town's number: 0.64 to 1.36; never more than PAYOUT (nobody pays more than the policy pays)
+    SPREAD: 0.4,           // our choice: house i pays (1 − SPREAD) + 2·SPREAD·(i + ½)/HOUSES of the talking voice's price: 0.64 to 1.36; never more than the policy pays
     // ---- The tag ----
     PRICE_MIN: 1, PRICE_MAX: 20, PRICE_START: 10,   // our choice: 1 to 20 crowns; the tag starts at 10 every town (numbers.js: at 5 a seller who never touched it took 205 of 322)
     // ---- The towns, in play order (ours; each shows one determinant the paper names) ----
     TOWNS: [
-      { key: 'lightning', name: 'Lightning Hollow', thing: 'Lightning fire', what: 'a bolt sets the roof alight',
+      { key: 'lightning', cost: 20, name: 'Lightning Hollow', thing: 'Lightning fire', what: 'a bolt sets the roof alight',
         p: 1 / 100, oddsText: '1 in 100 houses a year', dread: 'DREAD_SHOCK', near: false, kind: 'policy',
         lesson: 'odds against dread' },                                                 // determinant: vividness (Effects of Vividness); R&H's shock at p = .01
-      { key: 'pipe', name: 'Pipe Row', thing: 'Burst pipe', what: 'a pipe bursts and the floor gets wet',
+        // our choice: the roof costs 20 crowns, the policy pays all of it (R&H's $20 loss)
+      { key: 'pipe', cost: 10, name: 'Pipe Row', thing: 'Burst pipe', what: 'a pipe bursts and the floor gets wet',
         p: 1 / 2, oddsText: '1 in 2 houses a year', dread: 'DREAD_DULL', near: false, kind: 'policy',
         lesson: 'a dull loss' },                                                        // determinant: a pallid outcome (R&H's $20 loss); the head counts the odds
-      { key: 'storm', name: 'Storm Point', thing: 'Winter storm', what: 'the winter storm tears the roof off',
+        // our choice: a dull, likely loss that the head can price: a wet floor costs 10 crowns, the policy pays all of it
+      { key: 'storm', cost: 30, name: 'Storm Point', thing: 'Winter storm', what: 'the winter storm tears the roof off',
         p: 19 / 20, oddsText: '19 in 20 houses a year', dread: 'DREAD_SHOCK', near: false, kind: 'policy',
         lesson: 'the top of the odds' },                                                // determinant: insensitivity to probability (R&H's shock at p = .99: only $10)
-      { key: 'river', name: 'Riverbend', thing: 'Flood', what: 'the river comes in at the door',
+        // our choice: the roof costs 30 crowns, the policy pays 20 of it: a loss the policy does not fully cover
+      { key: 'river', cost: 20, name: 'Riverbend', thing: 'Flood', what: 'the river comes in at the door',
         p: 1 / 100, oddsText: '1 in 100 houses a year', dread: 'DREAD_SHOCK', near: true, kind: 'policy',
         lesson: 'nearness' },                                                           // determinant: time interval between decision and outcome (Breznitz, Monat)
-      { key: 'meteor', name: 'Fallstone', thing: 'Meteor', what: 'a stone from the sky comes through the roof',
+        // our choice: as Lightning Hollow, so that only the nearness differs
+      { key: 'meteor', cost: 20, name: 'Fallstone', thing: 'Meteor', what: 'a stone from the sky comes through the roof',
         p: 1 / 10000, oddsText: '1 in 10,000 houses a year', dread: 'DREAD_SHOCK', near: false, kind: 'policy',
         lesson: 'the bottom of the odds' },                                             // determinant: possibility, not probability (the lottery image "about the same at 1 in 10,000,000 or 1 in 10,000")
-      { key: 'paris', name: 'Lastgate', thing: 'Paris raffle', what: 'a ticket that may win 20 crowns towards a trip to Paris',
+        // our choice: as Lightning Hollow, so that only the odds differ
+      { key: 'paris', name: 'Lastgate', thing: 'Paris raffle', cost: 0, what: 'a ticket that may win 20 crowns towards a trip to Paris',
         p: 1 / 1000, oddsText: '1 in 1,000 tickets wins', dread: 'DREAD_HOPE', near: false, kind: 'ticket',
         lesson: 'hope' }                                                                // determinant: the same for positive outcomes (R&H's Paris-and-Rome coupon; "buy a dream")
     ]
   };
 
-  // Prelec (1998) probability weighting, as the paper's cognitive model with "bias or error" (Kahneman & Tversky 1979 cited).
-  function weight(p) { if (p <= 0) return 0; if (p >= 1) return 1; return Math.exp(-Math.pow(-Math.log(p), CONFIG.PRELEC_ALPHA)); }
-  // The head's number: what the sum says the policy is worth, in crowns.
-  function head(p) { return CONFIG.PAYOUT * CONFIG.HEAD_SCALE * weight(p); }
+  // What the policy pays in a town: the cost of the damage, up to COVER; the ticket's prize is COVER.
+  function coverOf(town) { return town.kind === 'ticket' ? CONFIG.COVER : Math.min(town.cost, CONFIG.COVER); }
+  // The fair price: the odds times what the policy pays. The first line of the head's sum.
+  function fair(town) { return town.p * coverOf(town); }
+  // The head's price before the cap: what a CARA purse would pay to have the policy (for a ticket: to have the ticket). Fair price plus safety money.
+  function headRaw(town) {
+    var a = CONFIG.RISK_A, p = town.p;
+    if (town.kind === 'ticket') return -Math.log(p * Math.exp(-a * CONFIG.COVER) + 1 - p) / a;
+    var cov = coverOf(town), rest = town.cost - cov;
+    return Math.log((p * Math.exp(a * town.cost) + 1 - p) / (p * Math.exp(a * rest) + 1 - p)) / a;
+  }
+  // The head's number: fair price + safety money, never more than the policy pays.
+  function head(town) { return Math.min(headRaw(town), coverOf(town)); }
+  // The safety money: what the head adds to the fair price (for a ticket it is nothing or less: a cautious head pays under fair for a gamble).
+  function safety(town) { return head(town) - fair(town); }
   // The gut's number: dread × (0.7 + 0.3 p), nothing at p = 0 (arousal unmoved by probability "except for trials in which the probability is stated to be zero"), × 1.5 when the thing is this week.
   function gut(p, dread, near) { if (p <= 0) return 0; return dread * (CONFIG.GUT_BASE + CONFIG.GUT_SLOPE * p) * (near ? CONFIG.NEAR_MULT : 1); }
   function dreadOf(town) { return CONFIG[town.dread]; }
-  // What a town's households would pay under a pitch: the blend of the two voices.
+  // What a town's households would pay under a pitch: the voice the pitch lets talk (a blend only if the config lets the other whisper).
   function blend(h, g, pitch) { var v = pitch === 'picture' ? CONFIG.V_PICTURE : CONFIG.V_LEDGER; return (1 - v) * h + v * g; }
-  // Each house's share of the town's number, in door order (house 0 pays least).
+  // Each house's share of the talking voice's price, in door order (house 0 pays least).
   function shares() { var out = [], i; for (i = 0; i < CONFIG.HOUSES; i++) out.push((1 - CONFIG.SPREAD) + 2 * CONFIG.SPREAD * (i + 0.5) / CONFIG.HOUSES); return out; }
   // A knock: pitch and price in, the whole reveal out.
   function knock(town, pitch, price) {
-    var h = head(town.p), g = gut(town.p, dreadOf(town), town.near), val = blend(h, g, pitch), sh = shares(), doors = [], sold = 0, i;
-    for (i = 0; i < sh.length; i++) { var pays = Math.min(val * sh[i], CONFIG.PAYOUT), open = pays >= price - 1e-9; doors.push({ pays: pays, open: open }); if (open) sold++; }
-    return { town: town, pitch: pitch, price: price, head: h, gut: g, value: val, doors: doors, sold: sold, earned: sold * price };
+    var h = head(town), g = gut(town.p, dreadOf(town), town.near), val = blend(h, g, pitch), sh = shares(), doors = [], sold = 0, i;
+    for (i = 0; i < sh.length; i++) { var pays = familyPays(town, val, sh[i]), open = pays >= price - 1e-9; doors.push({ pays: pays, open: open }); if (open) sold++; }
+    return { town: town, pitch: pitch, price: price, head: h, gut: g, fair: fair(town), safety: safety(town), cover: coverOf(town), value: val, doors: doors, sold: sold, earned: sold * price };
   }
-  // What one family would pay: its share of the town's number, capped at the payout.
-  function familyPays(val, share) { return Math.min(val * share, CONFIG.PAYOUT);
-  }
+  // What one family would pay: its share of the talking voice's price, never more than the policy pays.
+  function familyPays(town, val, share) { return Math.min(val * share, coverOf(town)); }
   // The best any seller could do in a town, and over all towns, on the integer tag.
   function bestIn(town) {
     var best = null, pitches = ['ledger', 'picture'], i, pr;
@@ -312,14 +327,14 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
   }
   function bestTotal() { var t = 0, i; for (i = 0; i < CONFIG.TOWNS.length; i++) t += bestIn(CONFIG.TOWNS[i]).earned; return t; }
   // The louder voice in a town (which pitch the paper's two voices favour).
-  function louder(town) { return head(town.p) >= gut(town.p, dreadOf(town), town.near) ? 'ledger' : 'picture'; }
+  function louder(town) { return head(town) >= gut(town.p, dreadOf(town), town.near) ? 'ledger' : 'picture'; }
   // The verdict's words for one town: what the player did against what the town showed.
   function townVerdict(result) {
     var t = result.town, loud = louder(t), right = result.pitch === loud, b = bestIn(t);
     return { key: t.key, name: t.name, pitch: result.pitch, louder: loud, right: right, earned: result.earned, best: b.earned, bestPitch: b.pitch, bestPrice: b.price, sold: result.sold, price: result.price, head: result.head, gut: result.gut };
   }
 
-  return { CONFIG: CONFIG, familyPays: familyPays, weight: weight, head: head, gut: gut, dreadOf: dreadOf, blend: blend, shares: shares, knock: knock, bestIn: bestIn, bestTotal: bestTotal, louder: louder, townVerdict: townVerdict };
+  return { CONFIG: CONFIG, familyPays: familyPays, coverOf: coverOf, fair: fair, headRaw: headRaw, head: head, safety: safety, gut: gut, dreadOf: dreadOf, blend: blend, shares: shares, knock: knock, bestIn: bestIn, bestTotal: bestTotal, louder: louder, townVerdict: townVerdict };
 }));
 
 </script>
@@ -367,7 +382,8 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     return '<div class="ledger"><div class="hd">' + (t.kind === 'ticket' ? 'LUCKY DREAMS TICKET' : 'PEACE OF MIND POLICY') + '</div>' +
       '<div class="ln"><span>Event</span><span>' + t.thing + '</span></div>' +
       '<div class="ln"><span>Odds</span><span>' + t.oddsText.replace(' houses a year', '/yr').replace(' tickets wins', ' wins') + '</span></div>' +
-      '<div class="ln"><span>' + pays + '</span><span>' + C.PAYOUT + ' crowns</span></div>' +
+      (t.kind === 'ticket' ? '' : '<div class="ln"><span>Cost</span><span>' + t.cost + ' crowns</span></div>') +
+      '<div class="ln"><span>' + pays + '</span><span>' + M.coverOf(t) + ' crowns</span></div>' +
             '</div>';
   }
   function houseSvg() {
@@ -397,8 +413,8 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     $('doline').textContent = 'Pick a pitch and a price, then knock.';
     $('townName').textContent = t.name;
     var h = '<p class="hazard"><b>' + t.thing + ':</b> ' + t.what + '. ';
-    h += (t.kind === 'ticket' ? '<b>' + t.oddsText.charAt(0).toUpperCase() + t.oddsText.slice(1) + '</b>. ' : 'It happens to <b>' + t.oddsText + '</b>. ');
-    h += (t.kind === 'ticket' ? 'The ticket pays <b>' + C.PAYOUT + ' crowns</b> if it wins.' : 'The policy pays <b>' + C.PAYOUT + ' crowns</b> to a house it happens to.') + '</p>';
+    h += (t.kind === 'ticket' ? '<b>' + t.oddsText.charAt(0).toUpperCase() + t.oddsText.slice(1) + '</b>. ' : 'It happens to <b>' + t.oddsText + '</b> and costs <b>' + t.cost + ' crowns</b> to put right. ');
+    h += (t.kind === 'ticket' ? 'The ticket pays <b>' + C.COVER + ' crowns</b> if it wins.' : (t.cost > C.COVER ? 'The policy pays <b>' + M.coverOf(t) + ' of it</b>.' : 'The policy pays <b>all of it</b>.')) + '</p>';
     if (t.near) h += '<p class="hazard"><span class="stamp">This week</span> The water is at the step already. Same odds as ever, but it is this week, not someday.</p>';
     if (t.kind === 'ticket') h += '<p class="hazard small">No bad thing here: today you sell a raffle ticket, and the Picture shows the prize.</p>';
     $('hazard').innerHTML = h;
@@ -424,6 +440,13 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     $('priceNum').textContent = state.price;
   }
   function half(x) { var h = Math.round(x * 2) / 2, w = Math.floor(h), f = h - w; return (w === 0 && f ? '' : String(w)) + (f ? '½' : ''); }
+  function fairWords(v) {
+    if (v < 0.05) return 'next to nothing';
+    if (v < 1) { var fr = { 2: 'half a crown', 4: 'a quarter of a crown', 5: 'a fifth of a crown', 10: 'a tenth of a crown' }, n = Math.round(1 / v); if (fr[n] && Math.abs(v * n - 1) < 0.06) return fr[n]; return 'about ' + quarter(v) + ' of a crown'; }
+    return aboutH(v).replace('about ', '');
+  }
+  function quarter(x) { var q = Math.round(x * 4) / 4, w = Math.floor(q), f = q - w, fs = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[f] || ''; return (w === 0 && fs ? '' : String(w)) + fs; }
+  function safetyWords(v) { if (v < 0.05) return 'next to nothing'; var q = quarter(v); if (q === '1') return 'about 1 crown'; if (v < 1) return 'about ' + q + ' of a crown'; return 'about ' + q + ' crowns'; }
   function aboutH(x) { var t = half(x); return x < 0.3 ? 'under ½ a crown' : 'about ' + t + (t === '1' ? ' crown' : ' crowns'); }
   function knock() {
     if (!state.pitch) return;
@@ -441,7 +464,7 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     setTimeout(function () {
       state.results.push(r);
       $('resultLine').textContent = (r.sold === 0 ? 'No door opened.' : r.sold === C.HOUSES ? 'Every door opened.' : r.sold + ' of 10 doors opened.') + ' ' + crowns(r.earned) + '.';
-      var keen = M.familyPays(r.value, sh[C.HOUSES - 1]), least = M.familyPays(r.value, sh[0]);
+      var keen = M.familyPays(t, r.value, sh[C.HOUSES - 1]), least = M.familyPays(t, r.value, sh[0]);
       $('doorSum').innerHTML = r.sold + ' doors × ' + crowns(state.price) + ' = <b>' + crowns(r.earned) + '</b>. ' +
         (r.sold === 0 ? 'Even the keenest family here stops at ' + aboutH(keen) + ', under your ' + state.price + '.' :
          r.sold === C.HOUSES ? 'Even the least keen family here would pay ' + aboutH(least) + ', so all ten paid your ' + state.price + '.' :
@@ -456,35 +479,40 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     $('doorPhase').classList.add('hidden');
     var vp = $('voicePhase'); vp.classList.remove('hidden'); vp.classList.add('fade');
     $('doline').textContent = 'The families thought it over with a head and a gut.';
-    $('headLabel').textContent = t.oddsText.replace(' houses a year', '').replace(' tickets wins', '') + ' of ' + C.PAYOUT + ' crowns, as people sum it';
+    $('headLabel').textContent = 'fair price + safety money';
     $('gutLabel').textContent = GUTWORDS[t.key];
     $('headNum').textContent = ''; $('gutNum').textContent = '';
     $('headBar').style.width = '0'; $('gutBar').style.width = '0';
     $('blendSum').innerHTML = ''; $('btnNext').disabled = true;
     renderStrip();
-    var scale = 100 / C.PAYOUT;
-    setTimeout(function () { $('headBar').style.width = Math.min(100, r.head * scale) + '%'; $('headNum').textContent = r.head < 0.3 ? '<½' : half(r.head); }, 150);
+    var scale = 100 / C.COVER;
+    setTimeout(function () { $('headBar').style.width = Math.min(100, r.head * scale) + '%'; $('headNum').textContent = r.head < 0.25 ? '~0' : half(r.head); }, 150);
     setTimeout(function () { $('gutBar').style.width = Math.min(100, r.gut * scale) + '%'; $('gutNum').textContent = half(r.gut); }, 1000);
     setTimeout(function () {
       var loud = state.pitch === 'picture' ? 'gut' : 'head', quiet = loud === 'gut' ? 'head' : 'gut';
-      var keen = M.familyPays(r.value, M.shares()[C.HOUSES - 1]);
-      $('blendSum').innerHTML = 'The head sums the odds and the 20 crowns the way people do: a small chance counted a little heavy, a big one a little light. The gut sizes up the picture and asks no odds.<br>Under ' + pitchName(state.pitch) + ' the <b>' + loud + '</b> talks, so a middling family here pays what the ' + loud + ' says: <b>' + aboutH(r.value) + '</b>. ' +
-        'The keenest family pays a third more, ' + (aboutH(keen) === aboutH(r.value) ? 'still ' : '') + aboutH(keen) + (keen >= C.PAYOUT ? ' (never more than the 20 it pays out)' : '') + '; the least keen a third less, ' + (aboutH(M.familyPays(r.value, M.shares()[0])) === aboutH(r.value) ? 'still ' : '') + aboutH(M.familyPays(r.value, M.shares()[0])) + '. A door opens if that family would pay your price.';
+      var keen = M.familyPays(t, r.value, M.shares()[C.HOUSES - 1]);
+      var oddsShort = t.oddsText.replace(' houses a year', '').replace(' tickets wins', ''), capped = M.headRaw(t) > r.cover + 1e-9;
+      var headLine = t.kind === 'ticket'
+        ? 'Fair price: ' + oddsShort + ' of ' + r.cover + ' crowns is ' + fairWords(r.fair) + '. Safety money: none, there is nothing to lose. <b>Head: ' + (r.head < 0.25 ? 'next to nothing' : aboutH(r.head)) + '.</b>'
+        : 'Fair price: ' + oddsShort + ' of the ' + r.cover + ' crowns the policy pays is ' + fairWords(r.fair) + '. Safety money, what a careful family adds to be rid of a ' + t.cost + '-crown hole (most when the hole is deep and the odds are even, next to nothing at one in thousands): ' + safetyWords(capped ? M.headRaw(t) - r.fair : r.safety) + '. <b>Head: ' + (r.head < 0.25 ? 'next to nothing' : aboutH(r.head)) + (capped ? ', the most anyone pays for a policy that pays ' + r.cover : '') + '.</b>';
+      var gutLine = ' The gut sizes up the picture and asks neither the odds nor the cost: ' + GUTWORDS[t.key].replace('!', '') + ', <b>' + aboutH(r.gut) + '</b>.';
+      $('blendSum').innerHTML = headLine + gutLine + '<br>Under ' + pitchName(state.pitch) + ' the <b>' + loud + '</b> talks, so the middle family of the ten pays what the ' + loud + ' says: <b>' + aboutH(r.value) + '</b>. ' +
+        'The keenest family pays a third more, ' + (aboutH(keen) === aboutH(r.value) ? 'still ' : '') + aboutH(keen).replace(' crowns', '').replace(' crown', '') + (keen >= r.cover ? ' (never more than the ' + r.cover + ' the policy pays)' : '') + '; the least keen a third less, ' + (aboutH(M.familyPays(t, r.value, M.shares()[0])) === aboutH(r.value) ? 'still ' : '') + aboutH(M.familyPays(t, r.value, M.shares()[0])) + '. A door opens if that family would pay your price.';
       $('btnNext').disabled = false;
-      $('doline').textContent = 'Head ' + half(r.head < 0.3 ? 0 : r.head).replace(/^0$/, 'under ½') + ', gut ' + half(r.gut) + '. ' + (state.i + 1 < T.length ? 'On to the next town.' : 'Now count the case.');
+      $('doline').textContent = 'Head ' + half(r.head < 0.25 ? 0 : r.head).replace(/^0$/, 'next to nothing') + ', gut ' + half(r.gut) + '. ' + (state.i + 1 < T.length ? 'On to the next town.' : 'Now count the case.');
       $('btnNext').textContent = state.i + 1 < T.length ? 'Next town' : 'Count the case';
     }, 1900);
   }
   function renderStrip() {
     var s = $('strip'); s.innerHTML = '';
-    var scale = 54 / C.PAYOUT;
+    var scale = 54 / C.COVER;
     state.results.forEach(function (r, n) {
       var t = r.town, col = document.createElement('div'); col.className = 'col' + (n === state.results.length - 1 ? ' cur' : '');
       col.innerHTML = '<div class="bars"><i class="h" style="height:' + Math.max(2, Math.min(54, r.head * scale)) + 'px"></i><i class="g" style="height:' + Math.max(2, Math.min(54, r.gut * scale)) + 'px"></i></div>' +
         '<div class="t">' + SHORT[t.key] + '</div><div class="o">' + t.oddsText.replace(' houses a year', '').replace(' tickets wins', '').replace(/(\d[\d,]*) in (\d[\d,]*)/, '$1/$2') + (t.near ? '<br>this week' : '') + '</div>';
       s.appendChild(col);
     });
-    for (var k = state.results.length; k < T.length; k++) { var e = document.createElement('div'); e.className = 'col'; e.innerHTML = '<div class="bars" style="border-bottom-style:dashed"></div><div class="t" style="color:#bbb">·</div><div class="o">&nbsp;</div>'; s.appendChild(e); }
+    for (var k = state.results.length; k < T.length; k++) { var e = document.createElement('div'); e.className = 'col'; e.innerHTML = '<div class="bars" style="border-bottom-color:#cfc6b4"></div><div class="t" style="color:#bbb">·</div><div class="o">&nbsp;</div>'; s.appendChild(e); }
   }
   function next() { if (state.i + 1 < T.length) { state.i++; renderTown(); } else renderEnd(); }
 
@@ -492,22 +520,31 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
   function renderEnd() {
     var tot = total(), best = M.bestTotal();
     $('verdictBig').textContent = 'You brought home ' + crowns(tot) + '.';
-    var short = state.results.filter(function (r) { return r.earned < M.bestIn(r.town).earned; }).length, wrongVoice = state.results.filter(function (r) { return r.pitch !== M.louder(r.town); }).length, line;
+    var short = state.results.filter(function (r) { return r.earned < M.bestIn(r.town).earned; }).length,
+        far = state.results.filter(function (r) { return r.earned < 0.85 * M.bestIn(r.town).earned; }).length,
+        wrongVoice = state.results.filter(function (r) { return r.pitch !== M.louder(r.town); }).length, line;
     line = 'The best any seller could bring home from these six towns is ' + best + '. ';
     if (short === 0) line += 'You are that seller.';
-    else line += 'You fell short in ' + (short === 6 ? 'every town' : short + ' of the six towns') + ': ' + (wrongVoice ? wrongVoice + (wrongVoice === 1 ? ' town' : ' towns') + ' sold to the voice that was not talking' + (short > wrongVoice ? ', the rest' : '') : 'each') + (short > wrongVoice ? ' at a price that shut too many doors.' : '.');
+    else if (far === 0) line += 'You sold to the talking voice in every town, and your prices came within a few crowns of the best.';
+    else {
+      var priced = far - wrongVoice, how;
+      if (wrongVoice && priced) how = wrongVoice + (wrongVoice === 1 ? ' town' : ' towns') + ' sold to the voice that was not talking, the rest at a price that shut too many doors';
+      else if (wrongVoice) how = (far === 1 ? '' : 'each ') + 'sold to the voice that was not talking';
+      else how = (far === 1 ? '' : 'each ') + 'at a price that shut too many doors';
+      line += 'You fell short in ' + (far === 6 ? 'every town' : far === 1 ? 'one town' : far + ' of the six towns') + ': ' + how + (short > far ? '; the other' + (short - far === 1 ? ' town was' : ' towns were') + ' a few crowns off the best.' : '.');
+    }
     $('verdictBest').textContent = line;
     var out = '';
     state.results.forEach(function (r) {
       var v = M.townVerdict(r), t = r.town;
-      out += '<div class="townv"><b>' + t.name + '</b> · ' + t.oddsText + (t.near ? ', this week' : '') + '. Head ' + half(v.head < 0.3 ? 0 : v.head).replace(/^0$/, 'under ½') + ', gut ' + half(v.gut) + ': the <b>' + voiceName(v.louder) + '</b> was the louder voice. ';
+      out += '<div class="townv"><b>' + t.name + '</b> · ' + t.oddsText + (t.near ? ', this week' : '') + '. Head ' + half(v.head < 0.25 ? 0 : v.head).replace(/^0$/, 'next to nothing') + ', gut ' + half(v.gut) + ': the <b>' + voiceName(v.louder) + '</b> was the louder voice. ';
       out += 'You showed ' + pitchName(v.pitch) + ' at ' + v.price + ': ' + v.sold + ' doors, ' + crowns(v.earned) + '. ';
       if (v.earned >= v.best) out += '<span class="ok">The best possible here.</span>';
       else if (v.right) out += '<span class="ok">Right voice.</span> ' + (v.price > v.bestPrice ? 'A lower price' : 'A higher price') + ' (' + v.bestPrice + ') would have brought ' + v.best + '.';
       else out += '<span class="no">Wrong voice.</span> ' + pitchName(v.bestPitch).replace('the ', 'The ') + ' at ' + v.bestPrice + ' would have brought ' + v.best + '.';
       out += '</div>';
     });
-    out += '<p class="small" style="margin-top:8px">Read down the gut numbers: ' + half(M.gut(T[0].p, M.dreadOf(T[0]), false)) + ' at 1 in 100, ' + half(M.gut(T[4].p, M.dreadOf(T[4]), false)) + ' at 1 in 10,000, ' + half(M.gut(T[2].p, M.dreadOf(T[2]), false)) + ' at 19 in 20; ' + half(M.gut(T[3].p, M.dreadOf(T[3]), true)) + ' when the water is at the step; ' + half(M.gut(T[1].p, M.dreadOf(T[1]), false)) + ' for a wet floor however likely. The head\'s numbers run from under ½ to ' + half(M.head(T[2].p)) + ' with the odds.</p>';
+    out += '<p class="small" style="margin-top:8px">Read down the gut numbers: ' + half(M.gut(T[0].p, M.dreadOf(T[0]), false)) + ' at 1 in 100, ' + half(M.gut(T[4].p, M.dreadOf(T[4]), false)) + ' at 1 in 10,000, ' + half(M.gut(T[2].p, M.dreadOf(T[2]), false)) + ' at 19 in 20; ' + half(M.gut(T[3].p, M.dreadOf(T[3]), true)) + ' when the water is at the step; ' + half(M.gut(T[1].p, M.dreadOf(T[1]), false)) + ' for a wet floor however likely. The head\'s numbers run from next to nothing at 1 in 10,000 to ' + half(M.head(T[2])) + ' at 19 in 20: with the odds, and with the cost.</p>';
     $('verdictTowns').innerHTML = out;
     show('end');
   }
