@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loewenstein's Sample Case</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:'Alfa';src:url(data:font/woff2;base64,/*__F_ALFA__*/) format('woff2');font-display:block}
+@font-face{font-family:'Courier Prime';font-weight:400;src:url(data:font/woff2;base64,/*__F_CP400__*/) format('woff2');font-display:block}
+@font-face{font-family:'Courier Prime';font-weight:700;src:url(data:font/woff2;base64,/*__F_CP700__*/) format('woff2');font-display:block}
+@font-face{font-family:'Barlow';font-weight:400;src:url(data:font/woff2;base64,/*__F_B400__*/) format('woff2');font-display:block}
+@font-face{font-family:'Barlow';font-weight:600;src:url(data:font/woff2;base64,/*__F_B600__*/) format('woff2');font-display:block}
+:root{--cream:#F6EBD3;--cream2:#EDDFC0;--red:#D64B2A;--teal:#1E7B78;--mustard:#E9B53A;--ink:#221C18;--muted:#6B5F52}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--cream2);color:var(--ink);font-family:'Barlow',sans-serif;font-size:17px;line-height:1.3;min-height:100vh}
+#app{max-width:400px;margin:0 auto;padding:8px 8px 20px}
+.hidden{display:none!important}
+.card{position:relative;background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:12px 12px 12px;margin:0 0 8px;box-shadow:0 2px 0 rgba(34,28,24,.15)}
+.card.red{background:var(--red);color:var(--cream);border-color:var(--red)}
+h1.title{font-family:'Alfa',serif;font-weight:400;font-size:38px;line-height:1.02;margin:6px 0 6px;text-align:center;color:var(--red);letter-spacing:.005em}
+.kicker{font-family:'Alfa',serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--teal);margin:0 0 4px}
+.acts{font-family:'Alfa',serif;font-size:20px;line-height:1.25;text-align:center;margin:12px 0 4px;color:var(--ink)}
+.aim{font-family:'Barlow',sans-serif;font-weight:600;font-size:19px;line-height:1.25;text-align:center;margin:10px 0 12px;padding:10px 8px;border-top:3px double var(--ink);border-bottom:3px double var(--ink)}
+p{margin:6px 0}
+.small{font-size:15px;color:var(--muted)}
+.btn{display:block;width:100%;font-family:'Alfa',serif;font-weight:400;font-size:20px;letter-spacing:.02em;color:var(--cream);background:var(--red);border:0;border-radius:40px;padding:13px 14px;margin:10px 0 0;cursor:pointer;line-height:1.1;min-height:54px}
+.btn:active{background:#b83c20}
+.btn.teal{background:var(--teal)}
+.btn.quiet{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:16px;min-height:44px;padding:9px}
+.btn[disabled]{opacity:.4}
+.row2{display:flex;gap:8px}
+.row2 .btn{flex:1}
+.help{position:absolute;top:8px;right:8px;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:var(--cream);font-family:'Alfa',serif;font-size:19px;line-height:30px;text-align:center;cursor:pointer;color:var(--ink);z-index:2;padding:0}
+.topline{font-family:'Alfa',serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:2px 44px 2px 0}
+.do{font-family:'Alfa',serif;font-size:21px;line-height:1.12;margin:0 44px 8px 0;color:var(--red)}
+.townname{font-family:'Alfa',serif;font-size:24px;line-height:1.05;margin:0 0 4px;color:var(--ink)}
+.hazard{font-size:16.5px;margin:2px 0;line-height:1.28}
+.hazard b{font-weight:600}
+.stamp{display:inline-block;transform:rotate(-3deg);border:2.5px solid var(--red);color:var(--red);font-family:'Alfa',serif;font-size:12px;letter-spacing:.1em;padding:1px 6px;border-radius:4px;margin:0 4px 0 0;text-transform:uppercase;vertical-align:1px}
+.rule{font-size:14px;color:var(--muted);margin:5px 0 0;line-height:1.26}
+.label{font-family:'Alfa',serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:7px 0 4px}
+.pitches{display:flex;gap:8px}
+.pitch{flex:1;border:2px solid var(--ink);border-radius:6px;background:#fff8e8;padding:0;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);position:relative;overflow:hidden;min-height:140px;transition:transform .12s}
+.pitch .face{height:100px;overflow:hidden;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:#fffbf0}
+.pitch .face svg{width:100%;height:100%;display:block}
+.pitch .cap{padding:5px 7px 6px;font-size:13.5px;line-height:1.2}
+.pitch .cap b{font-family:'Alfa',serif;font-weight:400;font-size:15px;display:block;letter-spacing:.02em}
+.pitch.on{transform:translateY(-3px);box-shadow:0 4px 0 var(--ink);border-width:2px}
+.pitch.on .cap b{color:var(--red)}
+.pitch.off{opacity:.62}
+.ledger{font-family:'Courier Prime',monospace;font-size:11.5px;line-height:1.3;padding:7px 8px;color:#2a2622;width:100%;height:100%;background:#fffdf7;background-image:repeating-linear-gradient(0deg,transparent 0 15px,rgba(34,28,24,.08) 15px 16px)}
+.ledger .hd{font-weight:700;letter-spacing:.08em;text-align:center;border-bottom:1px solid #2a2622;margin-bottom:3px;padding-bottom:1px}
+.ledger .ln{display:flex;justify-content:space-between;gap:4px;white-space:nowrap}
+.tagrow{display:flex;align-items:center;gap:8px;margin:4px 0 0}
+.tag{position:relative;background:var(--red);color:var(--cream);border-radius:6px 30px 30px 6px;padding:6px 14px 6px 22px;font-family:'Alfa',serif;font-size:30px;line-height:1;flex:1;text-align:center;min-height:56px;display:flex;align-items:center;justify-content:center;gap:6px}
+.tag:before{content:'';position:absolute;left:8px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 2px var(--ink)}
+.tag small{font-family:'Barlow',sans-serif;font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase;opacity:.95}
+.step{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);background:var(--cream);font-family:'Alfa',serif;font-size:28px;color:var(--ink);cursor:pointer;padding:0;line-height:1}
+.step:active{background:var(--mustard)}
+.voices{margin:4px 0 0}
+.voice{display:flex;align-items:center;gap:8px;margin:6px 0}
+.voice .ico{width:40px;height:40px;flex:none}
+.voice .barwrap{flex:1}
+.voice .vl{font-family:'Alfa',serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.1;margin-bottom:2px}
+.voice .vl span{font-family:'Barlow',sans-serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:14px;color:var(--muted)}
+.voice .bar{height:22px;border:2px solid var(--ink);border-radius:4px;background:#fff8e8;position:relative;overflow:hidden}
+.voice .bar i{position:absolute;left:0;top:0;bottom:0;width:0;transition:width .9s ease-out}
+.voice.head .bar i{background:var(--teal)}
+.voice.gut .bar i{background:var(--red)}
+.voice .num{font-family:'Alfa',serif;font-size:22px;min-width:44px;text-align:right;line-height:1}
+.voice.head .num{color:var(--teal)}
+.voice.gut .num{color:var(--red)}
+.sum{font-family:'Courier Prime',monospace;font-size:14.5px;line-height:1.3;background:#fffdf7;border:1px dashed var(--ink);padding:6px 8px;margin:8px 0 0}
+.sum b{font-weight:700}
+.street{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 0}
+.house{aspect-ratio:1/1.05}
+.house svg{width:100%;height:100%;display:block}
+.house .door{fill:#3a2a1e;transition:fill .25s}
+.house .win{fill:#5a5048;transition:fill .25s}
+.house.open .door{fill:var(--mustard)}
+.house.open .win{fill:#FFE27A}
+.house .sold{opacity:0;transition:opacity .25s}
+.house.open .sold{opacity:1}
+.result{font-family:'Alfa',serif;font-size:22px;line-height:1.15;margin:8px 0 2px;color:var(--red)}
+.strip{display:flex;gap:4px;margin:6px 0 0;align-items:flex-end}
+.col{flex:1;text-align:center;min-width:0}
+.col .bars{display:flex;justify-content:center;align-items:flex-end;gap:3px;height:54px;border-bottom:2px solid var(--ink);padding:0 2px}
+.col .bars i{display:block;width:12px;border-radius:2px 2px 0 0}
+.col .bars i.h{background:var(--teal)}
+.col .bars i.g{background:var(--red)}
+.col .t{font-size:10.5px;line-height:1.1;margin-top:3px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col .o{font-size:10px;color:var(--muted);white-space:nowrap}
+.col.cur .t{font-weight:600;color:var(--red)}
+.legend{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 6px}
+.case{position:absolute;top:8px;right:48px;font-family:'Alfa',serif;font-size:13px;color:var(--ink);background:var(--mustard);border:2px solid var(--ink);border-radius:20px;padding:4px 9px;line-height:1}
+.verdict{font-family:'Alfa',serif;font-size:30px;line-height:1.08;color:var(--red);margin:4px 0 6px}
+.verdict2{font-family:'Alfa',serif;font-size:19px;line-height:1.15;color:var(--ink);margin:0 0 8px}
+.townv{border-top:1px solid rgba(34,28,24,.25);padding:7px 0 2px;font-size:15px;line-height:1.3}
+.townv b{font-family:'Alfa',serif;font-weight:400;font-size:16px}
+.townv .ok{color:var(--teal);font-weight:600}
+.townv .no{color:var(--red);font-weight:600}
+h2{font-family:'Alfa',serif;font-weight:400;font-size:20px;margin:12px 0 4px;color:var(--teal)}
+h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;color:var(--ink)}
+.sig{text-align:center;margin:14px 0 0;font-style:italic;font-size:15px;color:var(--muted)}
+.sig a{color:var(--muted);text-decoration:none}
+.about p,.about li{font-size:15px;line-height:1.35}
+.about ul{padding-left:18px;margin:4px 0}
+.about a{color:var(--teal)}
+.howto li{margin:4px 0;font-size:15.5px}
+.fade{animation:fade .35s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.heart{transform-origin:50% 55%;animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- START -->
+<section id="start" class="card">
+  <div class="kicker">Peace of Mind &amp; Lucky Dreams</div>
+  <h1 class="title">Loewenstein's Sample Case</h1>
+  <p style="text-align:center;margin:0">You sell one policy, door to door, in six towns. It pays 20 crowns if the bad thing happens. Your case holds two ways to sell it: a typed sheet of odds, and a picture of the bad thing.</p>
+  <div class="acts">Pick a pitch. Set a price.<br>Knock on ten doors.</div>
+  <div class="aim">Sell the policy in six towns and bring home the most crowns.</div>
+  <button class="btn" id="btnStart">Open the case</button>
+  <div class="row2">
+    <button class="btn quiet" id="btnHow">How to play</button>
+    <button class="btn quiet" id="btnAbout">About the paper</button>
+  </div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- TOWN -->
+<section id="town" class="card hidden">
+  <button class="help" id="helpBtn" aria-label="How to play">?</button>
+  <div class="case" id="caseTop">0 crowns</div>
+  <div class="topline" id="topline">Town 1 of 6</div>
+  <div class="do" id="doline">Pick a pitch and a price, then knock.</div>
+  <div class="townname" id="townName">Lightning Hollow</div>
+  <div id="hazard"></div>
+  <div id="knockPhase">
+    <p class="rule" id="ruleLine">Behind each door: a family with a <b>head</b> that does sums and a <b>gut</b> that feels. Your pitch picks which one listens. A door opens if the family would pay your price.</p>
+    <div class="label">Your pitch · tap one</div>
+    <div class="pitches">
+      <button class="pitch" id="pitchLedger"><div class="face" id="ledgerFace"></div><div class="cap"><b>The Ledger</b>Odds and crowns, typed. Talks to the head.</div></button>
+      <button class="pitch" id="pitchPicture"><div class="face" id="pictureFace"></div><div class="cap" id="picCap"><b>The Picture</b>The bad thing, painted. Talks to the gut.</div></button>
+    </div>
+    <div class="label" id="priceLabel">Your price · a policy</div>
+    <div class="tagrow">
+      <button class="step" id="priceMinus" aria-label="Lower the price">−</button>
+      <div class="tag"><span id="priceNum">10</span><small>crowns</small></div>
+      <button class="step" id="pricePlus" aria-label="Raise the price">+</button>
+    </div>
+    <button class="btn" id="btnKnock">Knock on ten doors</button>
+  </div>
+  <div id="voicePhase" class="hidden">
+    <div class="voices">
+      <div class="voice head"><svg class="ico" viewBox="0 0 40 40"><rect x="6" y="4" width="28" height="32" rx="3" fill="#1E7B78"/><rect x="10" y="8" width="20" height="9" fill="#F6EBD3"/><g fill="#F6EBD3"><rect x="10" y="20" width="5" height="4"/><rect x="17.5" y="20" width="5" height="4"/><rect x="25" y="20" width="5" height="4"/><rect x="10" y="26" width="5" height="4"/><rect x="17.5" y="26" width="5" height="4"/><rect x="25" y="26" width="5" height="4"/></g></svg><div class="barwrap"><div class="vl">Head <span id="headLabel"></span></div><div class="bar"><i id="headBar"></i></div></div><div class="num" id="headNum"></div></div>
+      <div class="voice gut"><svg class="ico" viewBox="0 0 40 40"><path class="heart" d="M20 35 C8 26 3 20 3 13 C3 8 7 5 11.5 5 C15 5 18 7 20 10 C22 7 25 5 28.5 5 C33 5 37 8 37 13 C37 20 32 26 20 35Z" fill="#D64B2A"/></svg><div class="barwrap"><div class="vl">Gut <span id="gutLabel"></span></div><div class="bar"><i id="gutBar"></i></div></div><div class="num" id="gutNum"></div></div>
+    </div>
+    <div class="sum" id="blendSum"></div>
+    <button class="btn teal" id="btnDoors">Open the doors</button>
+  </div>
+  <div id="doorPhase" class="hidden">
+    <div class="street" id="street"></div>
+    <div class="result" id="resultLine"></div>
+    <div class="sum" id="doorSum"></div>
+    <div class="label">Your towns so far · head and gut, in crowns</div>
+    <div class="strip" id="strip"></div>
+    <div class="legend"><i style="background:var(--teal)"></i>head <i style="background:var(--red)"></i>gut · the bars show what each voice said the policy was worth</div>
+    <button class="btn" id="btnNext">Next town</button>
+  </div>
+</section>
+
+<!-- END -->
+<section id="end" class="card hidden">
+  <button class="help" id="helpBtnEnd" aria-label="How to play">?</button>
+  <div class="topline">The case, counted</div>
+  <div class="verdict" id="verdictBig"></div>
+  <div class="verdict2" id="verdictBest"></div>
+  <div id="verdictTowns"></div>
+  <h2>What the paper found</h2>
+  <p>Loewenstein, Weber, Hsee and Welch (2001) argue that people answer a risk twice: with a head that weighs the odds and the outcome, and with a feeling (fear, dread, worry, hope) that does not. The feeling answers to whether the thing is possible at all, to how vividly it can be pictured, and to how close it is, and hardly at all to the odds. When head and gut disagree, the gut often decides what people do.</p>
+  <p>The study this game is built on (Rottenstreich and Hsee, 1999, as the paper reports it): people would pay about <b>7 dollars</b> to avoid a 1-in-100 chance of an electric shock and only about <b>10 dollars</b> to avoid a 99-in-100 chance. For a dull loss of 20 dollars the same odds spanned <b>1 dollar to 18</b>. The odds grew 99 times; the fear price grew by less than half. The paper adds that a thing which cannot happen at all leaves the gut quiet, that fear climbs as the moment nears, and that sellers of insurance and of lottery tickets rarely quote odds.</p>
+  <p class="small">The towns, the crowns, the seller and the ten houses are this game's. The About page says what else it made up.</p>
+  <button class="btn" id="btnAgain">Play again</button>
+  <button class="btn quiet" id="btnAboutEnd">About the paper</button>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- HOW TO PLAY -->
+<section id="how" class="card hidden howto">
+  <div class="topline">How to play</div>
+  <div class="aim">Sell the policy in six towns and bring home the most crowns.</div>
+  <ol>
+    <li>Each town shows one bad thing, how many houses a year it happens to, and that the policy pays 20 crowns to a house it happens to. The last town sells a raffle ticket instead: 20 crowns if it wins.</li>
+    <li>Tap a pitch. <b>The Ledger</b> is a typed sheet of the odds and the crowns; it talks to the head. <b>The Picture</b> shows the bad thing; it talks to the gut.</li>
+    <li>Set your price with − and +, from 1 to 20 crowns. The tag starts at 10 in every town.</li>
+    <li>Tap <b>Knock on ten doors</b>. The families think it over: the head's number and the gut's number appear as two bars, and a sum says what they would pay under your pitch.</li>
+    <li>Tap <b>Open the doors</b>. Every family has its own mind: some would pay a third more than the town's number, some only two thirds of it. A door opens if that family would pay your price. What you earn is your price times the doors that opened.</li>
+    <li>Six towns, one knock each. At the end the case is counted against the best any seller could have done, town by town.</li>
+  </ol>
+  <button class="btn" id="btnBackHow">Back</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="card hidden about">
+  <div class="topline">About the paper</div>
+  /*__ABOUT__*/
+  <button class="btn" id="btnBackAbout">Back</button>
+</section>
+
+</div>
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function () {
+  'use strict';
+  var M = window.MECH, C = M.CONFIG, T = C.TOWNS;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { i: 0, pitch: null, price: C.PRICE_START, results: [], from: null, phase: 'knock' };
+  var ORDER = [6, 2, 8, 0, 4, 9, 1, 7, 3, 5]; // where each house stands on the street (looks only; house 0 pays least)
+
+  // ---------- pictures (the brochure's paintings) ----------
+  var INK = '#221C18';
+  function sky(c) { return '<rect x="0" y="0" width="160" height="112" fill="' + c + '"/>'; }
+  function house(x, y, w, h, roof, wall) {
+    var r = roof || '#D64B2A', wl = wall || '#F6EBD3';
+    return '<g><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + wl + '" stroke="' + INK + '" stroke-width="3"/>' +
+      '<polygon points="' + (x - 6) + ',' + y + ' ' + (x + w / 2) + ',' + (y - h * .55) + ' ' + (x + w + 6) + ',' + y + '" fill="' + r + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="' + (x + w * .4) + '" y="' + (y + h * .45) + '" width="' + (w * .2) + '" height="' + (h * .55) + '" fill="#3a2a1e" stroke="' + INK + '" stroke-width="2"/>' +
+      '<rect x="' + (x + w * .1) + '" y="' + (y + h * .2) + '" width="' + (w * .2) + '" height="' + (h * .2) + '" fill="#E9B53A" stroke="' + INK + '" stroke-width="2"/></g>';
+  }
+  var PICS = {
+    lightning: sky('#2b2340') + '<polygon points="88,0 70,44 86,44 62,112 108,40 90,40 112,0" fill="#E9B53A" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + house(40, 62, 80, 46) +
+      '<path d="M60 56 C64 40 72 44 70 30 C80 42 86 30 84 22 C96 36 100 46 92 58 Z" fill="#D64B2A" stroke="' + INK + '" stroke-width="3"/><path d="M68 56 C70 48 76 46 74 40 C80 46 84 44 86 56 Z" fill="#E9B53A"/>',
+    pipe: sky('#CFE3E1') + '<rect x="0" y="30" width="110" height="18" fill="#8b8b8b" stroke="' + INK + '" stroke-width="3"/><rect x="104" y="26" width="14" height="26" fill="#6e6e6e" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M114 40 L150 36 L150 44 Z" fill="#8b8b8b" stroke="' + INK + '" stroke-width="3"/><path d="M98 48 L90 70 M106 48 L104 74 M112 50 L118 72" stroke="#1E7B78" stroke-width="5" stroke-linecap="round"/>' +
+      '<ellipse cx="100" cy="92" rx="48" ry="12" fill="#1E7B78" stroke="' + INK + '" stroke-width="3"/><ellipse cx="100" cy="90" rx="30" ry="5" fill="#6fb3b0"/>',
+    storm: sky('#4a5468') + '<path d="M6 30 Q40 18 70 30 T130 30 M14 50 Q50 38 80 50 T150 50 M2 70 Q36 58 66 70 T126 70" fill="none" stroke="#F6EBD3" stroke-width="4" stroke-linecap="round"/>' +
+      house(46, 66, 76, 42, '#D64B2A') + '<polygon points="112,22 150,8 158,30 124,48" fill="#D64B2A" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round" transform="rotate(18 134 28)"/>' +
+      '<polygon points="40,66 84,44 128,66" fill="#4a5468" stroke="' + INK + '" stroke-width="3"/><path d="M60 62 L70 54 L80 62 L92 52 L104 62" fill="none" stroke="#F6EBD3" stroke-width="3"/>',
+    river: sky('#CFE3E1') + house(44, 44, 72, 40) + '<path d="M0 84 Q20 72 40 84 T80 84 T120 84 T160 84 L160 112 L0 112 Z" fill="#1E7B78" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M0 96 Q20 88 40 96 T80 96 T120 96 T160 96" fill="none" stroke="#6fb3b0" stroke-width="3"/><path d="M8 72 Q28 62 48 72" fill="none" stroke="#1E7B78" stroke-width="3"/>',
+    meteor: sky('#1d1a2e') + '<circle cx="24" cy="18" r="2" fill="#F6EBD3"/><circle cx="140" cy="14" r="2" fill="#F6EBD3"/><circle cx="60" cy="10" r="1.5" fill="#F6EBD3"/>' +
+      '<path d="M150 4 L92 48" stroke="#E9B53A" stroke-width="12" stroke-linecap="round" opacity=".55"/><path d="M150 4 L92 48" stroke="#D64B2A" stroke-width="6" stroke-linecap="round"/>' +
+      '<circle cx="86" cy="52" r="14" fill="#6e6e6e" stroke="' + INK + '" stroke-width="3"/><circle cx="82" cy="48" r="3" fill="#3a3a3a"/>' + house(44, 68, 72, 40, '#D64B2A') +
+      '<path d="M70 64 L74 52 L82 64 L92 50 L98 64" fill="none" stroke="#E9B53A" stroke-width="3"/>',
+    paris: sky('#F3C9B8') + '<circle cx="128" cy="26" r="14" fill="#E9B53A" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M80 12 L62 112 M80 12 L98 112 M66 60 L94 60 M58 92 L102 92 M70 40 L90 40" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M66 60 Q80 72 94 60 M58 92 Q80 110 102 92" fill="none" stroke="' + INK + '" stroke-width="4"/>' +
+      '<rect x="8" y="70" width="48" height="26" rx="4" fill="#F6EBD3" stroke="' + INK + '" stroke-width="3"/><text x="32" y="88" font-family="Alfa,serif" font-size="12" text-anchor="middle" fill="#D64B2A">PARIS</text>'
+  };
+  function picture(key) { return '<svg viewBox="0 0 160 112" preserveAspectRatio="xMidYMid slice">' + PICS[key] + '</svg>'; }
+  function ledgerSheet(t) {
+    var pays = t.kind === 'ticket' ? 'Prize' : 'Pays';
+    return '<div class="ledger"><div class="hd">' + (t.kind === 'ticket' ? 'LUCKY DREAMS TICKET' : 'PEACE OF MIND POLICY') + '</div>' +
+      '<div class="ln"><span>Event</span><span>' + t.thing + '</span></div>' +
+      '<div class="ln"><span>Odds</span><span>' + t.oddsText.replace(' houses a year', '/yr').replace(' tickets wins', ' wins') + '</span></div>' +
+      '<div class="ln"><span>' + pays + '</span><span>' + C.PAYOUT + ' crowns</span></div>' +
+            '<div class="ln" style="margin-top:3px;border-top:1px solid #2a2622;padding-top:2px"><span>Term</span><span>one year</span></div></div>';
+  }
+  function houseSvg() {
+    return '<svg viewBox="0 0 60 64"><polygon points="2,28 30,6 58,28" fill="#D64B2A" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<rect x="8" y="28" width="44" height="32" fill="#F6EBD3" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect class="win" x="13" y="33" width="12" height="11" stroke="' + INK + '" stroke-width="2"/>' +
+      '<rect class="door" x="34" y="38" width="13" height="22" stroke="' + INK + '" stroke-width="2"/>' +
+      '<g class="sold"><rect x="4" y="12" width="36" height="13" rx="3" fill="#1E7B78" stroke="' + INK + '" stroke-width="2" transform="rotate(-8 22 18)"/><text x="22" y="22" font-family="Alfa,serif" font-size="9" text-anchor="middle" fill="#F6EBD3" transform="rotate(-8 22 18)">SOLD</text></g></svg>';
+  }
+  var GUTWORDS = { lightning: 'a roof on fire', pipe: 'a wet floor', storm: 'the roof torn off', river: 'water at the step, this week', meteor: 'a stone through the roof', paris: 'Paris!' };
+
+  // ---------- helpers ----------
+  function show(id) { ['start', 'town', 'end', 'how', 'about'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0, 0); }
+  function about(n) { var r = Math.round(n); return r < 1 ? 'under 1 crown' : 'about ' + r + (r === 1 ? ' crown' : ' crowns'); }
+  function crowns(n) { return n + (n === 1 ? ' crown' : ' crowns'); }
+  function total() { return state.results.reduce(function (a, r) { return a + r.earned; }, 0); }
+  function pitchName(p) { return p === 'ledger' ? 'the Ledger' : 'the Picture'; }
+  function voiceName(p) { return p === 'ledger' ? 'head' : 'gut'; }
+
+  // ---------- town screen ----------
+  function renderTown() {
+    var t = T[state.i];
+    state.pitch = null; state.price = C.PRICE_START; state.phase = 'knock';
+    $('caseTop').textContent = total() + ' crowns';
+    $('topline').textContent = 'Town ' + (state.i + 1) + ' of ' + T.length;
+    $('doline').textContent = 'Pick a pitch and a price, then knock.';
+    $('townName').textContent = t.name;
+    var h = '<p class="hazard"><b>' + t.thing + ':</b> ' + t.what + '. ';
+    h += (t.kind === 'ticket' ? '<b>' + t.oddsText.charAt(0).toUpperCase() + t.oddsText.slice(1) + '</b>.' : 'It happens to <b>' + t.oddsText + '</b>.') + '</p>';
+    h += '<p class="hazard">' + (t.kind === 'ticket' ? 'The ticket pays <b>' + C.PAYOUT + ' crowns</b> if it wins.' : 'The policy pays <b>' + C.PAYOUT + ' crowns</b> to a house it happens to.') + '</p>';
+    if (t.near) h += '<p class="hazard"><span class="stamp">This week</span> The water is already at the step. The odds are the same as ever; the day is not.</p>';
+    if (t.kind === 'ticket') h += '<p class="hazard small">No bad thing in this town: today the case holds a raffle ticket, and the Picture shows the prize.</p>';
+    $('hazard').innerHTML = h;
+    $('ledgerFace').innerHTML = ledgerSheet(t);
+    $('pictureFace').innerHTML = picture(t.key);
+    $('picCap').innerHTML = t.kind === 'ticket' ? '<b>The Picture</b>The prize, painted. Talks to the gut.' : '<b>The Picture</b>The bad thing, painted. Talks to the gut.';
+    $('priceLabel').textContent = t.kind === 'ticket' ? 'Your price · a ticket' : 'Your price · a policy';
+    $('pitchLedger').className = 'pitch'; $('pitchPicture').className = 'pitch';
+    $('priceNum').textContent = state.price;
+    $('btnKnock').disabled = true;
+    $('btnKnock').textContent = 'Knock on ten doors';
+    $('knockPhase').classList.remove('hidden'); $('voicePhase').classList.add('hidden'); $('doorPhase').classList.add('hidden');
+    show('town');
+  }
+  function choosePitch(p) {
+    state.pitch = p;
+    $('pitchLedger').className = 'pitch ' + (p === 'ledger' ? 'on' : 'off');
+    $('pitchPicture').className = 'pitch ' + (p === 'picture' ? 'on' : 'off');
+    $('btnKnock').disabled = false;
+    $('doline').textContent = (p === 'ledger' ? 'The Ledger is out. ' : 'The Picture is out. ') + 'Set your price, then knock.';
+  }
+  function setPrice(d) {
+    state.price = Math.max(C.PRICE_MIN, Math.min(C.PRICE_MAX, state.price + d));
+    $('priceNum').textContent = state.price;
+  }
+  function knock() {
+    if (!state.pitch) return;
+    var t = T[state.i], r = M.knock(t, state.pitch, state.price);
+    state.current = r; state.phase = 'voices';
+    $('knockPhase').classList.add('hidden');
+    var vp = $('voicePhase'); vp.classList.remove('hidden'); vp.classList.add('fade');
+    $('doline').textContent = 'You knocked with ' + pitchName(state.pitch) + ' at ' + crowns(state.price) + '. The families think it over.';
+    $('headLabel').textContent = t.oddsText.replace(' houses a year', '').replace(' tickets wins', '') + ' of ' + C.PAYOUT + ' crowns';
+    $('gutLabel').textContent = GUTWORDS[t.key];
+    $('headNum').textContent = ''; $('gutNum').textContent = '';
+    $('headBar').style.width = '0'; $('gutBar').style.width = '0';
+    $('blendSum').innerHTML = '';
+    $('btnDoors').disabled = true;
+    var scale = 100 / C.PAYOUT;
+    setTimeout(function () { $('headBar').style.width = Math.min(100, r.head * scale) + '%'; $('headNum').textContent = Math.round(r.head) < 1 ? '<1' : String(Math.round(r.head)); }, 150);
+    setTimeout(function () { $('gutBar').style.width = Math.min(100, r.gut * scale) + '%'; $('gutNum').textContent = String(Math.round(r.gut)); }, 1100);
+    setTimeout(function () {
+      var loud = state.pitch === 'picture' ? 'gut' : 'head', quiet = loud === 'gut' ? 'head' : 'gut';
+      var vLoud = loud === 'gut' ? r.gut : r.head, vQuiet = loud === 'gut' ? r.head : r.gut;
+      var parts = Math.round((state.pitch === 'picture' ? C.V_PICTURE : 1 - C.V_LEDGER) * 20);
+      $('blendSum').innerHTML = 'Under ' + pitchName(state.pitch) + ' the <b>' + loud + '</b> does ' + parts + ' parts in 20 of the talking, the ' + quiet + ' ' + (20 - parts) + '.<br>' +
+        parts + ' parts of ' + fmt(vLoud) + ' + ' + (20 - parts) + ' part of ' + fmt(vQuiet) + ' = <b>' + about(r.value) + '</b>.<br>That is what a family here would pay for it.';
+      $('btnDoors').disabled = false;
+      $('doline').textContent = 'Head ' + about(r.head).replace(' crowns', '').replace(' crown', '') + ', gut ' + about(r.gut).replace(' crowns', '').replace(' crown', '') + '. Now open the doors.';
+    }, 2100);
+  }
+  function fmt(x) { return x < 0.95 ? (Math.round(x * 10) / 10).toString() : String(Math.round(x)); }
+  function openDoors() {
+    var r = state.current, t = T[state.i]; state.phase = 'doors';
+    $('voicePhase').classList.add('hidden');
+    var dp = $('doorPhase'); dp.classList.remove('hidden'); dp.classList.add('fade');
+    $('doline').textContent = 'Ten doors. Each opens if that family would pay ' + crowns(state.price) + '.';
+    var st = $('street'); st.innerHTML = '';
+    var cells = [];
+    for (var k = 0; k < C.HOUSES; k++) { var d = document.createElement('div'); d.className = 'house'; d.innerHTML = houseSvg(); st.appendChild(d); cells.push(d); }
+    $('resultLine').textContent = ''; $('doorSum').innerHTML = ''; $('btnNext').disabled = true;
+    // doors open one at a time, the keenest family first
+    var order = []; for (var i = C.HOUSES - 1; i >= 0; i--) order.push(i);
+    order.forEach(function (idx, n) { setTimeout(function () { if (r.doors[idx].open) cells[ORDER[idx]].classList.add('open'); }, 200 + n * 180); });
+    setTimeout(function () {
+      state.results.push(r);
+      $('resultLine').textContent = (r.sold === 0 ? 'No door opened.' : r.sold === C.HOUSES ? 'Every door opened.' : r.sold + ' of 10 doors opened.') + ' ' + crowns(r.earned) + '.';
+      $('doorSum').innerHTML = r.sold + ' doors × ' + crowns(state.price) + ' = <b>' + crowns(r.earned) + '</b>. ' +
+        (r.sold === 0 ? 'Even the keenest family here would pay only ' + about(r.value * M.shares()[C.HOUSES - 1]) + '.' :
+         r.sold === C.HOUSES ? 'Even the least keen family here would pay ' + about(r.value * M.shares()[0]) + '.' :
+         'The families that stayed shut would pay less than ' + crowns(state.price) + ' for it.');
+      $('caseTop').textContent = total() + ' crowns';
+      $('doline').textContent = r.sold === 0 ? 'Nothing sold here. ' : (r.earned + ' crowns go in the case. ');
+      $('doline').textContent += (state.i + 1 < T.length ? 'On to the next town.' : 'Now count the case.');
+      renderStrip();
+      $('btnNext').textContent = state.i + 1 < T.length ? 'Next town' : 'Count the case';
+      $('btnNext').disabled = false;
+    }, 200 + C.HOUSES * 180 + 300);
+  }
+  function renderStrip() {
+    var s = $('strip'); s.innerHTML = '';
+    var scale = 54 / C.PAYOUT;
+    state.results.forEach(function (r, n) {
+      var t = r.town, col = document.createElement('div'); col.className = 'col' + (n === state.results.length - 1 ? ' cur' : '');
+      col.innerHTML = '<div class="bars"><i class="h" style="height:' + Math.max(2, Math.min(54, r.head * scale)) + 'px"></i><i class="g" style="height:' + Math.max(2, Math.min(54, r.gut * scale)) + 'px"></i></div>' +
+        '<div class="t">' + t.name.split(' ')[0] + '</div><div class="o">' + t.oddsText.replace(' houses a year', '').replace(' tickets wins', '').replace(/(\d[\d,]*) in (\d[\d,]*)/, '$1/$2') + (t.near ? ' now' : '') + '</div>';
+      s.appendChild(col);
+    });
+    for (var k = state.results.length; k < T.length; k++) { var e = document.createElement('div'); e.className = 'col'; e.innerHTML = '<div class="bars" style="border-bottom-style:dashed"></div><div class="t" style="color:#bbb">·</div><div class="o">&nbsp;</div>'; s.appendChild(e); }
+  }
+  function next() { if (state.i + 1 < T.length) { state.i++; renderTown(); } else renderEnd(); }
+
+  // ---------- verdict ----------
+  function renderEnd() {
+    var tot = total(), best = M.bestTotal();
+    $('verdictBig').textContent = 'You brought home ' + crowns(tot) + '.';
+    var frac = tot / best, line;
+    if (frac >= 0.95) line = 'The best any seller could bring home from these six towns is ' + best + '. You are that seller, or as near as makes no odds.';
+    else if (frac >= 0.8) line = 'The best any seller could bring home from these six towns is ' + best + '. You are within a town of it.';
+    else if (frac >= 0.55) line = 'The best any seller could bring home from these six towns is ' + best + '. You sold to the wrong voice, or at the wrong price, in a town or two.';
+    else line = 'The best any seller could bring home from these six towns is ' + best + '. Most of the towns were sold to the voice that was not listening, or at a price it would not pay.';
+    $('verdictBest').textContent = line;
+    var out = '';
+    state.results.forEach(function (r) {
+      var v = M.townVerdict(r), t = r.town;
+      out += '<div class="townv"><b>' + t.name + '</b> · ' + t.oddsText + (t.near ? ', this week' : '') + '. Head ' + about(v.head) + ', gut ' + about(v.gut) + ': the <b>' + voiceName(v.louder) + '</b> was the voice to sell to. ';
+      out += 'You showed ' + pitchName(v.pitch) + ' at ' + v.price + ': ' + v.sold + ' doors, ' + crowns(v.earned) + '. ';
+      if (v.earned >= v.best) out += '<span class="ok">The best possible here.</span>';
+      else if (v.right) out += '<span class="ok">Right voice.</span> ' + (v.price > v.bestPrice ? 'A lower tag' : 'A higher tag') + ' (' + v.bestPrice + ') would have brought ' + v.best + '.';
+      else out += '<span class="no">Wrong voice.</span> ' + pitchName(v.bestPitch).replace('the ', 'The ') + ' at ' + v.bestPrice + ' would have brought ' + v.best + '.';
+      out += '</div>';
+    });
+    out += '<p class="small" style="margin-top:8px">Read down the gut column: ' + about(M.gut(T[0].p, M.dreadOf(T[0]), false)) + ' at 1 in 100, ' + about(M.gut(T[4].p, M.dreadOf(T[4]), false)) + ' at 1 in 10,000, ' + about(M.gut(T[2].p, M.dreadOf(T[2]), false)) + ' at 19 in 20; ' + about(M.gut(T[3].p, M.dreadOf(T[3]), true)) + ' when the water is at the step; ' + about(M.gut(T[1].p, M.dreadOf(T[1]), false)) + ' for a wet floor however likely. The head column runs from under 1 to ' + Math.round(M.head(T[2].p)) + ' with the odds.</p>';
+    $('verdictTowns').innerHTML = out;
+    show('end');
+  }
+
+  // ---------- wiring ----------
+  $('btnStart').onclick = function () { state.i = 0; state.results = []; renderTown(); };
+  $('btnAgain').onclick = function () { state.i = 0; state.results = []; renderTown(); };
+  $('pitchLedger').onclick = function () { choosePitch('ledger'); };
+  $('pitchPicture').onclick = function () { choosePitch('picture'); };
+  $('priceMinus').onclick = function () { setPrice(-1); };
+  $('pricePlus').onclick = function () { setPrice(1); };
+  $('btnKnock').onclick = knock;
+  $('btnDoors').onclick = openDoors;
+  $('btnNext').onclick = next;
+  function openHow(from) { state.from = from; show('how'); }
+  function openAbout(from) { state.from = from; show('about'); }
+  $('btnHow').onclick = function () { openHow('start'); };
+  $('helpBtn').onclick = function () { openHow('town'); };
+  $('helpBtnEnd').onclick = function () { openHow('end'); };
+  $('btnAbout').onclick = function () { openAbout('start'); };
+  $('btnAboutEnd').onclick = function () { openAbout('end'); };
+  $('btnBackHow').onclick = function () { show(state.from || 'start'); };
+  $('btnBackAbout').onclick = function () { show(state.from || 'start'); };
+  show('start');
+})();
+</script>
+</body>
+</html>
