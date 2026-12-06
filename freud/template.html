@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freud's Waterworks</title>
+<script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:'Fredoka';font-weight:300 700;src:url(data:font/woff2;base64,/*__F_FREDOKA__*/) format('woff2');font-display:block}
+@font-face{font-family:'Nunito';font-weight:200 1000;src:url(data:font/woff2;base64,/*__F_NUNITO__*/) format('woff2');font-display:block}
+:root{--page:#F7EEDC;--ink:#2A2420;--water:#2E7FD6;--pale:#A9CFF2;--meadow:#7CB352;--hill:#4E8A33;--swamp:#8B8A3C;--stone:#A49B8C;--sun:#F2B134;--sea:#1F5FA8;--muted:#6E6457}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:'Nunito',sans-serif;font-weight:500;font-size:16.5px;line-height:1.32;min-height:100vh}
+#app{max-width:400px;margin:0 auto;padding:8px 10px 24px}
+.hidden{display:none!important}
+h1.title{font-family:'Fredoka',sans-serif;font-weight:700;font-size:44px;line-height:1;margin:4px 0 6px;text-align:center;color:var(--water);letter-spacing:-.01em}
+.kicker{font-family:'Fredoka',sans-serif;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--hill);margin:4px 0 0}
+.acts{font-family:'Fredoka',sans-serif;font-weight:500;font-size:21px;line-height:1.25;text-align:center;margin:10px 0 2px;color:var(--ink)}
+.aim{font-family:'Fredoka',sans-serif;font-weight:600;font-size:21px;line-height:1.2;text-align:center;margin:10px 0 12px;padding:10px 6px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);color:var(--ink)}
+p{margin:6px 0}
+.small{font-size:14px;color:var(--muted)}
+.btn{display:block;width:100%;font-family:'Fredoka',sans-serif;font-weight:600;font-size:21px;color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:40px;padding:11px 14px;margin:8px 0 0;cursor:pointer;line-height:1.1;min-height:52px}
+.btn:active{background:#d99c22}
+.btn.quiet{background:transparent;font-size:17px;min-height:44px;padding:8px;border-width:2px}
+.btn[disabled]{opacity:.35}
+.row2{display:flex;gap:8px}
+.row2 .btn{flex:1}
+.help{position:absolute;top:6px;right:6px;width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;background:var(--page);font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;line-height:32px;text-align:center;cursor:pointer;color:var(--ink);z-index:2;padding:0}
+.screen{position:relative}
+.topline{font-family:'Fredoka',sans-serif;font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--hill);margin:2px 44px 0 0}
+.do{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;line-height:1.1;margin:0 44px 4px 0;color:var(--ink)}
+.aimline{font-size:13.5px;color:var(--muted);margin:0 0 4px;font-style:italic}
+.rule{font-size:14px;line-height:1.25;margin:2px 0}
+.rule b{font-weight:800}
+.pic{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;background:#EAF4FF;margin:6px 0 6px}
+.cards{display:flex;gap:6px;margin:0 0 6px}
+.cards.n4{flex-wrap:wrap}
+.cards.n4 .sc{flex:0 0 calc(50% - 3px)}
+.sc{flex:1;border:2px solid var(--ink);border-radius:12px;background:#FFF9EC;padding:6px 6px 7px;min-width:0}
+.sc .nm{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;line-height:1.1;color:var(--water)}
+.sc .what{font-size:11.5px;line-height:1.2;color:var(--muted);margin:1px 0 3px}
+.sc .runs{font-size:13.5px;font-weight:700;margin:0 0 4px}
+.stepper{display:flex;align-items:center;gap:4px;margin:2px 0}
+.stepper button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--page);font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px;color:var(--ink);cursor:pointer;padding:0;line-height:1;flex:0 0 40px}
+.stepper button:active{background:var(--sun)}
+.stepper button[disabled]{opacity:.3}
+.stepper .hv{flex:1;text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;line-height:1.05}
+.stepper .hv b{display:block;font-size:22px}
+.sum{font-size:12.5px;line-height:1.25;margin:3px 0 0}
+.millbtn{display:block;width:100%;margin:5px 0 0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13.5px;border:2px solid var(--ink);border-radius:20px;background:var(--page);padding:5px 4px;cursor:pointer;color:var(--ink);line-height:1.1}
+.millbtn.on{background:var(--stone);color:#fff}
+.millbtn[disabled]{opacity:.35}
+.report{border:2px solid var(--ink);border-radius:12px;background:#FFF9EC;padding:8px 10px;margin:6px 0}
+.report p{margin:4px 0;font-size:15px;line-height:1.3}
+.report .big{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.15;color:var(--ink)}
+.report .tag{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--water)}
+.grown{border:3px solid var(--ink);border-radius:14px;background:var(--sun);padding:9px 12px;margin:6px 0}
+.grown .who{font-family:'Fredoka',sans-serif;font-weight:700;font-size:22px;line-height:1.05;margin:0 0 4px}
+.grown p{margin:3px 0;font-size:15.5px;line-height:1.3}
+.yard{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;margin:4px 0 0;color:var(--ink)}
+.verdict{font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px;line-height:1.18;margin:6px 0 8px;color:var(--ink)}
+.claim{border:3px solid var(--ink);border-radius:14px;background:#FFF9EC;padding:10px 12px;margin:8px 0}
+.claim h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--hill);margin:0 0 4px}
+.claim p{margin:5px 0;font-size:15.5px;line-height:1.32}
+.gal .g{border:2px solid var(--ink);border-radius:12px;background:#FFF9EC;padding:7px 10px;margin:6px 0}
+.gal .g .who{font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;color:var(--water);margin:0 0 2px}
+.gal .g p{margin:2px 0;font-size:14.5px;line-height:1.3}
+.sig{text-align:center;margin:16px 0 0;font-style:italic;font-size:15px;color:var(--muted)}
+.sig a{color:var(--muted);text-decoration:none}
+.page h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;color:var(--water);margin:14px 0 4px}
+.page h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;margin:10px 0 2px}
+.page p,.page li{font-size:15px;line-height:1.38}
+.page ul{padding-left:20px;margin:4px 0}
+.page a{color:var(--water)}
+/* water moves; mills turn */
+.flow{stroke:#fff;stroke-opacity:.55;stroke-width:2;fill:none;stroke-dasharray:6 10;animation:run 1.2s linear infinite}
+@keyframes run{to{stroke-dashoffset:-16}}
+.wheel.turning{animation:spin 2.4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reed{stroke:#4E5A1E;stroke-width:2;stroke-linecap:round}
+svg text{font-family:'Fredoka',sans-serif;font-weight:600}
+.fade-in{animation:appear .6s ease-out}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- START -->
+<section id="start" class="screen">
+  <p class="kicker">A game from a paper by Sigmund Freud</p>
+  <h1 class="title">Freud's Waterworks</h1>
+  <svg class="pic" viewBox="0 0 360 150" aria-hidden="true" id="startpic"></svg>
+  <p class="acts">Hold back a spring.<br>Place a mill.<br>Let the years pass.</p>
+  <p class="aim">Let no spring take the river, and leave no swamp.</p>
+  <button class="btn" id="b-play">Play</button>
+  <div class="row2">
+    <button class="btn quiet" id="b-help0">How to play</button>
+    <button class="btn quiet" id="b-about0">About</button>
+  </div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="screen hidden">
+  <button class="help" id="b-help1" aria-label="How to play">?</button>
+  <p class="topline" id="topline"></p>
+  <p class="do" id="doline"></p>
+  <p class="aimline">Let no spring take the river, and leave no swamp.</p>
+  <div id="rules"></div>
+  <svg class="pic" viewBox="0 0 360 254" id="valley"></svg>
+  <div id="report2" class="report hidden"></div>
+  <div id="grown" class="grown hidden"></div>
+  <div id="report" class="report hidden"></div>
+  <div id="cards" class="cards"></div>
+  <div id="btns">
+    <button class="btn" id="b-years">Let the years pass</button>
+    <button class="btn hidden" id="b-river">The river comes</button>
+    <button class="btn hidden" id="b-next">Next valley</button>
+  </div>
+</section>
+
+<!-- END -->
+<section id="end" class="screen hidden">
+  <button class="help" id="b-help2" aria-label="How to play">?</button>
+  <p class="topline">Six valleys grew up</p>
+  <div id="verdict" class="verdict"></div>
+  <p id="engineer" class="rule"></p>
+  <div class="claim">
+    <h3>What Freud's paper says</h3>
+    <p>Grown-up wanting is not born whole. It is put together in childhood from several springs: the mouth, the eye, the muscles, the love of being rocked and thrown. Each can be let run, held back, or put to work.</p>
+    <p>A dam does not make the water go away. What is held back with nowhere to go comes up again, lower down, as an ailment. Freud's phrase: the ailment is the negative of the vice. One spring; two settings.</p>
+    <p>A spring left to run can take the whole river, and then it is the whole of what the grown-up wants.</p>
+    <p>Pictures, answers, songs, character: these are milled from the same water, and the river is thinner by what the mill takes.</p>
+    <p>And the dams themselves (shame, disgust, pity) are built from the water they stop. That is where the virtues come from.</p>
+  </div>
+  <div id="gallery" class="gal"></div>
+  <p class="small" id="seedline"></p>
+  <button class="btn" id="b-again">Play again, with new rivers</button>
+  <div class="row2">
+    <button class="btn quiet" id="b-help3">How to play</button>
+    <button class="btn quiet" id="b-about1">About</button>
+  </div>
+  <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
+</section>
+
+<!-- HELP -->
+<section id="helpscreen" class="screen page hidden">
+  <h2>How to play</h2>
+  <p><b>Let no spring take the river, and leave no swamp.</b></p>
+  <p>A valley is a child growing up. There are six. Each has two, three or four springs at the top: Mouth, Eye, Grip, Swing. A spring is a thing the child wants, and its blue stream is as wide as the wanting is strong: a stream that "runs 3" is 3 wide.</p>
+  <p>At the bottom is the river, which is grown-up love. It comes when the child grows up. Before it comes, the screen tells you only how wide it might be ("2 or 3 wide"); the width is drawn when it comes, and nobody can tell it in advance.</p>
+  <h3>The one rule that can take the river</h3>
+  <p>When the river comes, every spring's water runs into it. If any one spring arrives wider than the river, that spring takes the river: all the water runs into that spring's lake, and nothing reaches the sea. A spring exactly as wide as the river does not take it.</p>
+  <h3>What your hands do</h3>
+  <p><b>Hold back a spring.</b> Under each spring is a card with − and +. Each + holds back one more of the spring's width behind a dam. The first one held goes into the dam itself. The rest waits behind the dam in a pond. What is not held runs on to the river. The card says the sum: "1 into the dam, 1 in the pond, 2 run on."</p>
+  <p><b>Place a mill.</b> Some valleys have a mill, or two. "Put the mill here" on a card sets the mill on that spring's pond. A mill puts pond water to work: it turns out pictures, songs, answers, or an engine driver's cap. A mill needs a pond to turn; on a card with no pond there is nothing to mill. Tap the button again to take the mill away.</p>
+  <p><b>Let the years pass.</b> The dams harden and each gives the grown-up a trait. Each mill turns and makes its work. A pond with no mill has nowhere to go: it seeps, and comes up again lower down as a swamp. A swamp is as wide as the pond was, and it is something that ails the grown-up for life.</p>
+  <p><b>The river comes.</b> Its width is drawn. If no spring arrives wider, the river reaches the sea, as wide as the river plus everything that arrived. If one does, it takes the river.</p>
+  <p>A spring marked "fades to half" runs fierce early and arrives at half of what runs on (rounded up) by the time the river comes. What it held in a pond does not fade.</p>
+  <p>After each valley you see who grew up: their traits, their works, their swamps named as the ailments they are, and whether a river reached the sea. After six valleys, the verdict. The sixth valley is drawn anew each game. Every valley starts with every spring let run and no mill placed.</p>
+  <button class="btn" id="b-helpback">Back</button>
+</section>
+
+<!-- ABOUT -->
+<section id="aboutscreen" class="screen page hidden">
+  /*__ABOUT__*/
+  <button class="btn" id="b-aboutback">Back</button>
+</section>
+
+</div>
+<script>
+/*__MECHANISM__*/
+</script>
+<script>
+(function () {
+  var C = Mechanism.CONFIG, S = C.SPRINGS;
+  var $ = function (id) { return document.getElementById(id); };
+  var G = { seed: 0, i: 0, holds: {}, mills: [], stage: 'settle', history: [], back: 'start', R: null };
+
+  function pickSeed() {
+    var m = /[?&]seed=(\d+)/.exec(location.search);
+    return m ? +m[1] : 1000 + Math.floor(Math.random() * 9000);
+  }
+  function show(id) { ['start', 'play', 'end', 'helpscreen', 'aboutscreen'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0, 0); }
+  function valley() { return Mechanism.valleyAt(G.i, G.seed); }
+  function ids() { return Mechanism.springsOf(valley()); }
+  function settled() { return Mechanism.settle(valley(), G.holds, G.mills); }
+  function millsLeft() { return valley().mills - G.mills.length; }
+  function rangeWords(v) { var lo = v.river[0], hi = v.river[1]; var w = []; for (var r = lo; r <= hi; r++) w.push(r); return w.length === 2 ? w[0] + ' or ' + w[1] : w.slice(0, -1).join(', ') + ' or ' + w[w.length - 1]; }
+  function nameOf(id) { return S[id].name; }
+
+  // ---------- the picture ----------
+  var PX = 6;      // one unit of width = 6 px, for streams and the river alike
+  var TOP = 42, DAMY = 100, BED = 210, SEA_X = 304, H = 254;
+  function xOf(k, n) { return 36 + (k + 0.5) * (240 / n); }
+  function sign(x, y, t, anchor) { // a small cream sign with ink text, so no water line runs through a word
+    var w = t.length * 5.9 + 10, ax = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+    return '<rect x="' + ax + '" y="' + (y - 11) + '" width="' + w + '" height="15" rx="5" fill="#FFF9EC" fill-opacity=".92" stroke="#2A2420" stroke-width="1"/><text x="' + (ax + w / 2) + '" y="' + y + '" font-size="10.5" fill="#2A2420" text-anchor="middle">' + t + '</text>';
+  }
+  function draw() {
+    var v = valley(), list = ids(), st = settled(), n = list.length, g = G.grown, out = [];
+    out.push('<rect x="0" y="0" width="360" height="' + H + '" fill="#EAF4FF"/>');
+    out.push('<path d="M0 60 Q60 20 120 50 T240 46 T360 60 V' + H + ' H0Z" fill="#7CB352"/>');
+    out.push('<path d="M0 100 Q90 70 180 96 T360 92 V' + H + ' H0Z" fill="#8BC25E"/>');
+    out.push('<rect x="0" y="' + (BED - 40) + '" width="360" height="' + (H - BED + 40) + '" fill="#B9A77E"/>'); // the river bed, sand
+    out.push('<rect x="' + SEA_X + '" y="' + (BED - 56) + '" width="56" height="' + (H - BED + 56) + '" rx="6" fill="#1F5FA8"/><path d="M' + SEA_X + ' ' + (BED - 42) + ' q7 -5 14 0 t14 0 t14 0 t14 0" stroke="#fff" stroke-opacity=".6" fill="none" stroke-width="2"/><text x="' + (SEA_X + 28) + '" y="' + (BED + 12) + '" font-size="14" fill="#fff" text-anchor="middle">sea</text>');
+    out.push('<text x="8" y="14" font-size="11" fill="#2A2420">springs: what this child wants</text>');
+    var labels = [];
+    // river bed with its range, or the river itself
+    if (!g) {
+      var lo = v.river[0] * PX, hi = v.river[1] * PX;
+      out.push('<rect x="20" y="' + (BED - hi / 2) + '" width="' + (SEA_X - 20) + '" height="' + hi + '" fill="none" stroke="#2E7FD6" stroke-width="1.5" stroke-dasharray="4 4"/>');
+      out.push('<rect x="20" y="' + (BED - lo / 2) + '" width="' + (SEA_X - 20) + '" height="' + lo + '" fill="#A9CFF2" fill-opacity=".5" stroke="#2E7FD6" stroke-width="1.5" stroke-dasharray="4 4"/>');
+      labels.push('<text x="24" y="' + (BED + hi / 2 + 14) + '" font-size="11" fill="#2A2420">the river: grown-up love. It will come ' + rangeWords(v) + ' wide</text>');
+    } else {
+      var R = g.R, x = 20, w = R, cap = g.captured;
+      list.forEach(function (id) {
+        var xs = xOf(list.indexOf(id), n);
+        out.push('<rect x="' + x + '" y="' + (BED - w * PX / 2) + '" width="' + (xs - x) + '" height="' + (w * PX) + '" fill="#2E7FD6" class="fade-in"/>');
+        if (cap === id) {
+          out.push('<ellipse cx="' + xs + '" cy="' + (BED - 4) + '" rx="' + (48 + st[id].arrives * 4) + '" ry="' + (14 + w * 2) + '" fill="#2E7FD6" class="fade-in"/>');
+          labels.push('<text x="' + xs + '" y="' + (BED + 2) + '" font-size="11" fill="#fff" text-anchor="middle">the ' + nameOf(id) + "'s lake</text>");
+          x = xs; w = 0;
+        } else { x = xs; w += st[id].arrives; }
+      });
+      if (!cap) out.push('<rect x="' + x + '" y="' + (BED - w * PX / 2) + '" width="' + (SEA_X - x) + '" height="' + (w * PX) + '" fill="#2E7FD6" class="fade-in"/>');
+
+      labels.push('<text x="24" y="' + (BED + 36) + '" font-size="11" fill="#2A2420">the river came ' + R + ' wide' + (cap ? '' : '; ' + g.toSea + ' wide at the sea') + '</text>');
+    }
+    // springs and streams
+    list.forEach(function (id, k) {
+      var x = xOf(k, n), s = st[id], fw = s.flow * PX, pw = s.pass * PX, aw = s.arrives * PX, fading = Mechanism.isFading(v, id);
+      var afterYears = G.stage !== 'settle';
+      var damTop = s.hold >= 1 ? DAMY : BED - 40;
+      var pd = s.pond * 8;
+      // stream above the dam (full width)
+      out.push('<rect x="' + (x - fw / 2) + '" y="' + TOP + '" width="' + fw + '" height="' + (damTop - TOP) + '" fill="#2E7FD6"/>');
+      if (s.hold === 0 && fading) {
+        out.push('<polygon points="' + (x - fw / 2) + ',' + (BED - 110) + ' ' + (x + fw / 2) + ',' + (BED - 110) + ' ' + (x + aw / 2) + ',' + (BED - 40) + ' ' + (x - aw / 2) + ',' + (BED - 40) + '" fill="#2E7FD6"/>');
+      }
+      if (s.pond > 0) {
+        out.push('<rect x="' + (x - fw / 2 - 6) + '" y="' + (DAMY - 10 - pd) + '" width="' + (fw + 12) + '" height="' + (pd + 10) + '" rx="6" fill="' + (afterYears && !s.milled ? '#8B8A3C' : '#A9CFF2') + '" stroke="#2E7FD6" stroke-width="1.5"/>');
+      }
+      if (s.hold >= 1) {
+        out.push('<rect x="' + (x - fw / 2 - 8) + '" y="' + (DAMY - 6) + '" width="' + (fw + 16) + '" height="12" rx="3" fill="#A49B8C" stroke="#2A2420" stroke-width="1.5"/>');
+        out.push('<line x1="' + (x - fw / 2 - 2) + '" y1="' + DAMY + '" x2="' + (x + fw / 2 + 2) + '" y2="' + DAMY + '" stroke="#2A2420" stroke-opacity=".3" stroke-dasharray="4 3"/>');
+        if (s.pass > 0) {
+          if (fading) out.push('<polygon points="' + (x - pw / 2) + ',' + (DAMY + 6) + ' ' + (x + pw / 2) + ',' + (DAMY + 6) + ' ' + (x + aw / 2) + ',' + (BED - 40) + ' ' + (x - aw / 2) + ',' + (BED - 40) + '" fill="#2E7FD6"/>');
+          else out.push('<rect x="' + (x - pw / 2) + '" y="' + (DAMY + 6) + '" width="' + pw + '" height="' + (BED - 46 - DAMY) + '" fill="#2E7FD6"/>');
+        }
+      }
+      var arrW = s.arrives * PX;
+      if (arrW > 0) out.push('<rect x="' + (x - arrW / 2) + '" y="' + (BED - 40) + '" width="' + arrW + '" height="40" fill="#2E7FD6"/>');
+      // moving water: above the pond, and below the dam if anything runs on
+      var pondTop = s.pond > 0 ? DAMY - 10 - pd : DAMY - 8;
+      out.push('<line class="flow" x1="' + x + '" y1="' + (TOP + 4) + '" x2="' + x + '" y2="' + (s.hold === 0 ? BED - 8 : pondTop - 2) + '"/>');
+      if (s.hold >= 1 && s.pass > 0) out.push('<line class="flow" x1="' + x + '" y1="' + (DAMY + 8) + '" x2="' + x + '" y2="' + (BED - 8) + '"/>');
+      // the mill
+      if (s.milled) {
+        var mx = x + fw / 2 + 17, my = DAMY - 13;
+        out.push('<g class="wheel' + (afterYears ? ' turning' : '') + '"><circle cx="' + mx + '" cy="' + my + '" r="11" fill="none" stroke="#5A3E1E" stroke-width="3"/><line x1="' + (mx - 11) + '" y1="' + my + '" x2="' + (mx + 11) + '" y2="' + my + '" stroke="#5A3E1E" stroke-width="2.5"/><line x1="' + mx + '" y1="' + (my - 11) + '" x2="' + mx + '" y2="' + (my + 11) + '" stroke="#5A3E1E" stroke-width="2.5"/><line x1="' + (mx - 8) + '" y1="' + (my - 8) + '" x2="' + (mx + 8) + '" y2="' + (my + 8) + '" stroke="#5A3E1E" stroke-width="2"/><line x1="' + (mx - 8) + '" y1="' + (my + 8) + '" x2="' + (mx + 8) + '" y2="' + (my - 8) + '" stroke="#5A3E1E" stroke-width="2"/></g>');
+        if (!afterYears) labels.push(sign(x, DAMY + 24, 'mill'));
+        if (afterYears && s.work > 0) labels.push('<g class="fade-in">' + sign(x, DAMY + 42, S[id].work) + '</g>');
+      }
+      // swamp: after the years, beside the stream below the dam
+      if (afterYears && s.swamp > 0) {
+        var sw = 14 + s.swamp * 12, sx = x - fw / 2 - 12 - sw / 2, sy = DAMY + 70;
+        out.push('<g class="fade-in"><ellipse cx="' + sx + '" cy="' + sy + '" rx="' + (sw / 2) + '" ry="12" fill="#8B8A3C" stroke="#4E5A1E" stroke-width="1.5"/>');
+        for (var r = 0; r < s.swamp + 1; r++) { var rx = sx - sw / 2 + 6 + r * (sw - 12) / Math.max(1, s.swamp); out.push('<line class="reed" x1="' + rx + '" y1="' + (sy - 4) + '" x2="' + rx + '" y2="' + (sy - 18) + '"/>'); }
+        out.push('</g>');
+        labels.push('<g class="fade-in">' + sign(sx, sy + 26, 'swamp ' + s.swamp) + '</g>');
+      }
+      // labels, on signs
+      if (s.pond > 0) labels.push(sign(x, DAMY - 16 - pd, 'pond ' + s.pond));
+      if (s.hold >= 1 && afterYears) labels.push('<g class="fade-in">' + sign(x, DAMY + 24, S[id].trait) + '</g>');
+      if (fading) labels.push(sign(x, BED - 48, 'fades to half'));
+      // the spring
+      out.push('<ellipse cx="' + x + '" cy="' + (TOP - 2) + '" rx="' + (fw / 2 + 10) + '" ry="12" fill="#A9CFF2" stroke="#2E7FD6" stroke-width="2"/>');
+      labels.push('<rect x="' + (x - 26) + '" y="' + (TOP - 26) + '" width="52" height="18" rx="9" fill="#FFF9EC" stroke="#2A2420" stroke-width="1.5"/><text x="' + x + '" y="' + (TOP - 13) + '" font-size="12" fill="#2A2420" text-anchor="middle">' + nameOf(id) + ' ' + s.flow + '</text>');
+    });
+    $('valley').innerHTML = out.join('') + labels.join('');
+  }
+
+  function drawStart() {
+    var out = [];
+    out.push('<rect x="0" y="0" width="360" height="150" fill="#EAF4FF"/><path d="M0 40 Q60 10 120 34 T240 30 T360 40 V150 H0Z" fill="#7CB352"/><path d="M0 70 Q90 48 180 66 T360 64 V150 H0Z" fill="#8BC25E"/>');
+    out.push('<rect x="0" y="108" width="360" height="42" fill="#B9A77E"/><rect x="300" y="96" width="60" height="54" fill="#1F5FA8"/>');
+    out.push('<rect x="20" y="118" width="280" height="22" fill="#2E7FD6"/>');
+    [[70, 18, 1, 0], [150, 24, 2, 1], [235, 12, 0, 0]].forEach(function (p) {
+      var x = p[0], w = p[1], hold = p[2], mill = p[3];
+      out.push('<rect x="' + (x - w / 2) + '" y="30" width="' + w + '" height="' + (hold ? 36 : 90) + '" fill="#2E7FD6"/>');
+      if (hold) { out.push('<rect x="' + (x - w / 2 - 6) + '" y="46" width="' + (w + 12) + '" height="16" rx="5" fill="#A9CFF2" stroke="#2E7FD6" stroke-width="1.5"/><rect x="' + (x - w / 2 - 8) + '" y="62" width="' + (w + 16) + '" height="10" rx="3" fill="#A49B8C" stroke="#2A2420" stroke-width="1.5"/><rect x="' + (x - w / 4) + '" y="72" width="' + (w / 2) + '" height="48" fill="#2E7FD6"/>'); }
+      if (mill) out.push('<g class="wheel turning"><circle cx="' + (x + w / 2 + 16) + '" cy="52" r="9" fill="none" stroke="#5A3E1E" stroke-width="3"/><line x1="' + (x + w / 2 + 7) + '" y1="52" x2="' + (x + w / 2 + 25) + '" y2="52" stroke="#5A3E1E" stroke-width="2.5"/><line x1="' + (x + w / 2 + 16) + '" y1="43" x2="' + (x + w / 2 + 16) + '" y2="61" stroke="#5A3E1E" stroke-width="2.5"/></g>');
+      out.push('<line class="flow" x1="' + x + '" y1="32" x2="' + x + '" y2="130"/>');
+      out.push('<ellipse cx="' + x + '" cy="28" rx="' + (w / 2 + 10) + '" ry="10" fill="#A9CFF2" stroke="#2E7FD6" stroke-width="2"/>');
+    });
+    out.push('<ellipse cx="40" cy="96" rx="16" ry="7" fill="#8B8A3C" stroke="#4E5A1E" stroke-width="1.5"/><line class="reed" x1="34" y1="94" x2="34" y2="84"/><line class="reed" x1="44" y1="94" x2="44" y2="82"/>');
+    $('startpic').innerHTML = out.join('');
+  }
+
+  // ---------- the cards ----------
+  function renderCards() {
+    var v = valley(), list = ids(), st = settled(), html = '';
+    $('cards').className = 'cards' + (list.length === 4 ? ' n4' : '');
+    list.forEach(function (id) {
+      var s = st[id], fading = Mechanism.isFading(v, id);
+      var sum = s.hold === 0 ? 'Nothing held: all ' + s.flow + ' run on.' : s.dam + ' into the dam, ' + s.pond + ' in the pond, ' + s.pass + ' run' + (s.pass === 1 ? 's' : '') + ' on.';
+      if (fading) sum += ' Arrives ' + s.arrives + '.';
+      html += '<div class="sc" data-id="' + id + '"><div class="nm">' + S[id].name + '</div><div class="what">' + S[id].what + '</div><div class="runs">runs ' + s.flow + ' wide' + (fading ? ', fades to half' : '') + '</div>';
+      if (G.stage === 'settle') {
+        html += '<div class="stepper"><button data-act="minus" data-id="' + id + '" aria-label="hold one less"' + (s.hold === 0 ? ' disabled' : '') + '>−</button><div class="hv">hold<b>' + s.hold + '</b></div><button data-act="plus" data-id="' + id + '" aria-label="hold one more"' + (s.hold === s.flow ? ' disabled' : '') + '>+</button></div>';
+        html += '<div class="sum">' + sum + '</div>';
+        if (v.mills > 0) {
+          if (s.milled) html += '<button class="millbtn on" data-act="mill" data-id="' + id + '">Mill here. Tap to take it away</button>';
+          else if (s.pond > 0 && millsLeft() > 0) html += '<button class="millbtn" data-act="mill" data-id="' + id + '">Put the mill here</button>';
+          else if (s.pond > 0) html += '<div class="sum">No mill left for this pond: it will seep into a swamp.</div>';
+          else if (s.hold >= 1) html += '<div class="sum">No pond here, so nothing to mill.</div>';
+        }
+      } else {
+        html += '<div class="sum">hold ' + s.hold + ': ' + sum + (s.milled ? ' Mill here.' : '') + '</div>';
+      }
+      html += '</div>';
+    });
+    $('cards').innerHTML = html;
+  }
+
+  function renderRules() {
+    var v = valley(), txt = '';
+    if (G.stage === 'settle') {
+      txt += '<p class="rule"><b>' + v.note + '</b> The river will come <b>' + rangeWords(v) + ' wide</b>; nobody can tell which until it comes.</p>';
+      txt += '<p class="rule"><b>A spring that arrives wider than the river takes the river</b>, and nothing reaches the sea. As wide as the river is safe.</p>';
+      txt += '<p class="rule">+ holds one more back. The first held builds the dam, which becomes a trait of the grown-up; the rest waits in a pond. <b>A pond with no mill seeps into a swamp</b>, an ailment for life; a mill turns it into a work. What is held never reaches the sea.' + (v.mills > 0 ? ' Mills left to place: <b>' + millsLeft() + '</b>.' : '') + '</p>';
+    } else txt = '';
+    $('rules').innerHTML = txt;
+  }
+
+  function render() {
+    var v = valley();
+    $('topline').textContent = 'Valley ' + (G.i + 1) + ' of ' + Mechanism.valleyCount() + ' · ' + v.name;
+    $('doline').textContent = G.stage === 'settle' ? 'Settle each spring. Then the years pass; then the river comes.' : G.stage === 'years' ? 'The years have passed. Now let the river come.' : 'See who grew up, then go on.';
+    renderRules(); draw(); renderCards();
+    // while settling, the button sits under the cards; afterwards, under the report, with the cards below as a record
+    if (G.stage === 'settle') $('cards').after($('btns')); else $('cards').before($('btns'));
+    $('b-years').classList.toggle('hidden', G.stage !== 'settle');
+    $('b-river').classList.toggle('hidden', G.stage !== 'years');
+    $('b-next').classList.toggle('hidden', G.stage !== 'grown');
+    $('b-next').textContent = G.i + 1 < Mechanism.valleyCount() ? 'Next valley' : 'See who they all became';
+  }
+
+  function startValley(i) {
+    G.i = i; G.holds = {}; G.mills = []; G.stage = 'settle'; G.grown = null; G.R = null;
+    $('report').classList.add('hidden'); $('report2').classList.add('hidden'); $('grown').classList.add('hidden');
+    show('play'); render();
+  }
+
+  function yearsPass() {
+    var v = valley(), st = settled(), lines = [];
+    G.stage = 'years';
+    ids().forEach(function (id) {
+      var s = st[id], nm = S[id].name;
+      if (s.hold === 0) { lines.push('<p><span class="tag">' + nm + ':</span> no dam. All ' + s.flow + ' run on' + (Mechanism.isFading(v, id) ? ', and fade to ' + s.arrives + ' before the river comes' : '') + '.</p>'); return; }
+      var t = '<p><span class="tag">' + nm + ':</span> the dam hardened, built from the 1 it stopped, and became a trait of the grown-up: <b>' + S[id].trait + '</b>. ';
+      if (s.pond > 0 && s.milled) t += 'The mill turned the pond’s ' + s.pond + ' into <b>' + S[id].work + '</b>. ';
+      else if (s.pond > 0) t += 'The pond held ' + s.pond + ' and had nowhere to go. It seeped, and came up lower down as <b>a swamp, ' + s.pond + ' wide</b>. ';
+      else t += 'No pond. ';
+      t += (s.pass > 0 ? s.pass + ' run' + (s.pass === 1 ? 's' : '') + ' on' + (Mechanism.isFading(v, id) ? ', fading to ' + s.arrives : '') + '.' : 'Nothing runs on.') + '</p>';
+      lines.push(t);
+    });
+    var anySwamp = ids().some(function (id) { return st[id].swamp > 0; });
+    if (anySwamp) lines.push('<p class="big">Water held back with nowhere to go does not go away. It comes up again lower down.</p>');
+    $('report').innerHTML = lines.join(''); $('report').classList.remove('hidden');
+    render();
+    $('valley').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function riverComes() {
+    var v = valley(), st = settled();
+    G.R = Mechanism.riverDraw(v, G.seed, G.i);
+    var g = Mechanism.growUp(v, st, G.R);
+    G.grown = g; G.stage = 'grown';
+    var lines = ['<p><span class="tag">The river came ' + g.R + ' wide.</span> Drawn at random from ' + rangeWords(v) + '.</p>'];
+    var arr = ids().map(function (id) { return S[id].name + ' arrived ' + st[id].arrives; }).join(', ');
+    lines.push('<p>' + arr + '.</p>');
+    if (g.captured) lines.push('<p class="big">The ' + S[g.captured].name + ' arrived ' + st[g.captured].arrives + '; the river came ' + g.R + '. The ' + S[g.captured].name + ' took the river: all the water ran into the ' + S[g.captured].name + '\u2019s lake, and nothing reached the sea.</p>');
+    else lines.push('<p class="big">Nothing arrived wider than ' + g.R + '. The river reached the sea ' + g.toSea + ' wide: ' + g.R + ' plus everything that arrived. The width is how much of what the child wanted reached grown-up love; it is not a score.</p>');
+    $('report2').innerHTML = lines.join(''); $('report2').classList.remove('hidden');
+    // the grown-up
+    var who = '<div class="who">' + v.name + ' grew up</div>';
+    var ps = [];
+    if (g.traits.length) ps.push('<p><b>Traits:</b> ' + g.traits.map(function (id) { return S[id].trait; }).join(', ') + '.</p>');
+    if (g.works.length) ps.push('<p><b>Works:</b> ' + g.works.map(function (id) { return S[id].work; }).join('; ') + '.</p>');
+    if (g.swamps.length) ps.push('<p><b>Swamp' + (g.swamps.length > 1 ? 's' : '') + ':</b> ' + g.swamps.map(function (id) { return S[id].symptom + ' (the ' + S[id].name + ' pond, ' + st[id].swamp + ' wide)'; }).join('; ') + '.</p>');
+    if (g.captured) ps.push('<p><b>The river:</b> taken by the ' + S[g.captured].name + '. For ' + v.name + ', ' + S[g.captured].capture + '.</p>');
+    else ps.push('<p><b>The river:</b> ' + Mechanism.seaWords(g.toSea) + ', ' + g.toSea + ' wide.</p>');
+    ps.push('<p class="yard">This valley: ' + (g.captured ? 'the river was taken' : 'the river reached the sea') + ' · ' + (g.swamps.length === 0 ? 'no swamp' : g.swamps.length === 1 ? 'one swamp' : g.swamps.length + ' swamps') + '.</p>');
+    $('grown').innerHTML = who + ps.join(''); $('grown').classList.remove('hidden');
+    G.history.push({ valley: v, settled: st, grown: g });
+    render();
+    $('valley').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function nextValley() {
+    if (G.i + 1 < Mechanism.valleyCount()) startValley(G.i + 1); else showEnd();
+  }
+
+  var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  function words(n) { return n < WORDS.length ? WORDS[n] : String(n); }
+  function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function showEnd() {
+    var h = G.history, c = Mechanism.verdictCounts(h), k = Mechanism.engineerKind(h);
+    var takers = h.filter(function (x) { return x.grown.captured; }).map(function (x) { return 'the ' + S[x.grown.captured].name; });
+    var walls = 0, ponds = 0;
+    h.forEach(function (x) { Mechanism.springsOf(x.valley).forEach(function (id) { var s = x.settled[id]; if (s.swamp > 0) { ponds++; if (s.hold === s.flow) walls++; } }); });
+    var t = cap1(words(c.valleys)) + ' valleys grew up. ';
+    t += c.seas === c.valleys ? 'Every river reached the sea' : c.seas === 0 ? 'No river reached the sea' : cap1(words(c.seas)) + (c.seas === 1 ? ' river' : ' rivers') + ' reached the sea';
+    if (c.taken) t += '; ' + (c.taken === 1 ? 'one was taken, by ' : words(c.taken) + ' were taken, by ') + takers.join(' and ');
+    t += '. ';
+    t += c.swamps === 0 ? 'No swamp rose.' : (c.swamps === 1 ? 'One swamp rose' : cap1(words(c.swamps)) + ' swamps rose') + (walls === c.swamps ? (c.swamps === 1 ? ', behind a wall you built' : ', every one behind a wall you built') : walls > 0 ? ', ' + words(walls) + ' behind ' + (walls === 1 ? 'a wall' : 'walls') + ' you built' : ', behind dams you built') + '.';
+    $('verdict').textContent = t;
+    $('engineer').textContent = k.line;
+    var gal = '';
+    h.forEach(function (x, i) {
+      var v = x.valley, g = x.grown, st = x.settled;
+      gal += '<div class="g"><div class="who">' + (i + 1) + '. ' + v.name + '</div>';
+      gal += '<p>' + (g.captured ? 'The river was taken by the ' + S[g.captured].name + ': ' + S[g.captured].capture + '.' : cap1(Mechanism.seaWords(g.toSea)) + ', ' + g.toSea + ' wide.') + '</p>';
+      if (g.traits.length) gal += '<p>' + cap1(g.traits.map(function (id) { return S[id].trait; }).join(', ')) + '.</p>';
+      if (g.works.length) gal += '<p>Made: ' + g.works.map(function (id) { return S[id].work; }).join('; ') + '.</p>';
+      if (g.swamps.length) gal += '<p>Ails them: ' + g.swamps.map(function (id) { return S[id].symptom; }).join('; ') + '. Behind the ' + g.swamps.map(function (id) { return S[id].name; }).join(' and ') + ' dam' + (g.swamps.length > 1 ? 's' : '') + ', the same water that, let run, would have taken the river.</p>';
+      gal += '</div>';
+    });
+    $('gallery').innerHTML = gal;
+    $('seedline').textContent = 'The river widths were drawn from the number ' + G.seed + '; the same number draws the same rivers. Play again draws new ones.';
+    show('end');
+  }
+
+  // ---------- wiring ----------
+  $('cards').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled || G.stage !== 'settle') return;
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-act'), v = valley();
+    if (act === 'plus') G.holds[id] = Math.min(v.flows[id], (G.holds[id] || 0) + 1);
+    if (act === 'minus') G.holds[id] = Math.max(0, (G.holds[id] || 0) - 1);
+    if (act === 'mill') { var at = G.mills.indexOf(id); if (at >= 0) G.mills.splice(at, 1); else if (millsLeft() > 0) G.mills.push(id); }
+    // a mill on a spring whose pond has gone away comes off
+    G.mills = G.mills.filter(function (m) { return (G.holds[m] || 0) >= 2; });
+    render();
+  });
+  $('b-play').addEventListener('click', function () { G.seed = pickSeed(); G.history = []; startValley(0); });
+  $('b-years').addEventListener('click', yearsPass);
+  $('b-river').addEventListener('click', riverComes);
+  $('b-next').addEventListener('click', nextValley);
+  $('b-again').addEventListener('click', function () { G.seed = 1000 + Math.floor(Math.random() * 9000); G.history = []; startValley(0); });
+  function openHelp(from) { G.back = from; show('helpscreen'); }
+  function openAbout(from) { G.back = from; show('aboutscreen'); }
+  $('b-help0').addEventListener('click', function () { openHelp('start'); });
+  $('b-help1').addEventListener('click', function () { openHelp('play'); });
+  $('b-help2').addEventListener('click', function () { openHelp('end'); });
+  $('b-help3').addEventListener('click', function () { openHelp('end'); });
+  $('b-about0').addEventListener('click', function () { openAbout('start'); });
+  $('b-about1').addEventListener('click', function () { openAbout('end'); });
+  $('b-helpback').addEventListener('click', function () { show(G.back); });
+  $('b-aboutback').addEventListener('click', function () { show(G.back); });
+  drawStart();
+  window.__G = G; // for the scripted browser session only
+})();
+</script>
+</body>
+</html>
