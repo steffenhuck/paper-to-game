@@ -84,6 +84,8 @@ footer.sig a{color:#C9B58C;text-decoration:none}
 .log p{margin:3px 0;font-size:15px}
 /* sticky main button */
 .sticky{position:sticky;bottom:8px;z-index:2}
+#b-out{margin-top:0}
+.barlog:empty{display:none}
 /* the fire stage */
 #s-fire .stagebox{border:2px solid var(--ink);background:#E9C88A;margin:8px 0 0;overflow:hidden}
 #stage{display:block;width:100%;height:auto}
@@ -176,8 +178,11 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
     <div class="chips" id="chips"></div>
     <button class="btn" id="b-order">CHOOSE WHO GETS A DRINK</button>
     <div class="barlog" id="barLog"></div>
+    <p class="small" id="outWarn" style="margin:14px 0 4px;text-align:center"></p>
+    <button class="btn red" id="b-out">I’M DONE AT THE BAR: STEP OUTSIDE</button>
   </div>
   <p class="rule hidden" id="rule"><b>How a pro picks his target:</b> he never wastes his bullet on a man who is going down anyway. Of the other two men, he shoots the one less likely to go down anyway. A man goes down anyway if someone else’s bullet hits him, or his whiskey knocks him over. Sometimes the pros could aim in more than one sensible way. Then the dice choose.</p>
+  <p class="small hidden" id="backBar" style="text-align:center;margin:6px 0"><a href="#" id="b-back">Changed your mind? Go back to the bar.</a> The drinks already bought stay bought.</p>
   <div class="sticky"><button class="btn red" id="b-draw">STEP OUTSIDE</button></div>
   <div class="voice hidden" id="reveal">
     <h3>Who is aiming at whom</h3>
@@ -246,7 +251,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
       <li><b>A drink for yourself</b> you always drink.</li>
       <li><b>A drink for a pro</b> he may refuse. The more glasses a man already has in him, the likelier he says yes. The button shows the chance. A refused drink is lost.</li>
       <li>In some towns the pros won’t touch a drop before noon. There the only glass you can buy is your own.</li>
-      <li>When you are done, press STEP OUTSIDE. You cannot go back to the bar.</li>
+      <li>When you are done, press STEP OUTSIDE at the bottom of the bar. If you picked a man but did not buy his drink, the game asks you first. Out on the street you can still go back to the bar, until you press LOCK IN.</li>
     </ul>
     <h3>In the street</h3>
     <ul>
@@ -636,7 +641,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
     });
     $('barLog').innerHTML = '';
     $('bar').classList.remove('hidden'); $('rule').classList.add('hidden'); $('reveal').classList.add('hidden');
-    $('b-draw').classList.remove('hidden');
+    $('b-draw').classList.add('hidden'); $('backBar').classList.add('hidden'); $('outWarn').textContent = ''; S.outArmed = false;
     $('do').textContent = 'You are at the bar. Buy drinks if you want to, then step outside.';
     renderCards(); renderBar(); renderAim();
     window.scrollTo(0, 0);
@@ -655,6 +660,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
   function toggle(k) {
     if (k === 3) { var all = S.sel[0] && S.sel[1] && S.sel[2]; S.sel = [!all, !all, !all]; }
     else S.sel[k] = !S.sel[k];
+    S.outArmed = false; $('outWarn').textContent = '';
     renderBar();
   }
   function renderBar() {
@@ -704,10 +710,31 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
     S.sel = [false, false, false];
     renderCards(); renderBar();
   }
+  // Leaving the bar: the button sits below the buy button, so a tap meant for BUY cannot land on it. If men are picked but the drink is not
+  // bought, the first tap only warns.
+  function tryOut() {
+    if (S.phase !== 'bar') return;
+    if (selection().length && ordersLeft() > 0 && !S.outArmed) {
+      S.outArmed = true;
+      $('outWarn').innerHTML = '<b>You picked ' + selection().map(function (i) { return i === 2 ? 'yourself' : town().pros[i].name; }).join(' and ') + ' but have not bought that drink yet.</b> Press the BUY button above to buy it, or press STEP OUTSIDE again to leave without it.';
+      return;
+    }
+    goStreet();
+  }
+  function goBar() {
+    if (S.phase !== 'street') return;
+    S.phase = 'bar'; S.aim = -1; S.outArmed = false; $('outWarn').textContent = '';
+    $('bar').classList.remove('hidden'); $('rule').classList.add('hidden'); $('backBar').classList.add('hidden'); $('b-draw').classList.add('hidden');
+    $('scene').innerHTML = STORY[town().name].open(town()).map(function (x) { return '<p>' + x + '</p>'; }).join('');
+    $('do').textContent = 'You are back at the bar. Buy drinks if you want to, then step outside.';
+    for (var i = 0; i < 2; i++) { $('pro' + i).classList.remove('target'); $('pro' + i).querySelector('.pick').textContent = ''; }
+    renderBar();
+    $('bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   function goStreet() {
     if (S.phase !== 'bar') return;
-    S.phase = 'street';
-    $('bar').classList.add('hidden'); $('rule').classList.remove('hidden');
+    S.phase = 'street'; S.sel = [false, false, false];
+    $('bar').classList.add('hidden'); $('rule').classList.remove('hidden'); $('backBar').classList.remove('hidden'); $('b-draw').classList.remove('hidden');
     $('scene').innerHTML = STORY[town().name].fight.map(function (x) { return '<p>' + x + '</p>'; }).join('');
     $('do').textContent = 'Tap the one man you will shoot. Then press LOCK IN.';
     for (var i = 0; i < 2; i++) $('pro' + i).querySelector('.pick').textContent = 'TAP TO SHOOT ' + town().pros[i].name.toUpperCase();
@@ -747,6 +774,7 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
   function draw() {
     if (S.aim < 0) return;
     S.phase = 'reveal';
+    $('backBar').classList.add('hidden');
     var tw = town(), R = M.resolve(tw, S.add, S.aim, M.townRng(seed, S.t)), A = R.arrangement;
     S.R = R; S.A = A;
     var nm = [tw.pros[0].name, tw.pros[1].name, 'you'], me = pct(A.guns[2].beta);
@@ -1059,7 +1087,9 @@ table.plan tr.best td{background:rgba(217,146,31,.28);font-weight:700}
 
   $('b-start').addEventListener('click', newGame);
   $('b-again').addEventListener('click', function () { seed = Math.floor(Math.random() * 90000) + 1000; newGame(); });
-  $('b-draw').addEventListener('click', function () { if (S.phase === 'bar') goStreet(); else draw(); });
+  $('b-draw').addEventListener('click', function () { if (S.phase === 'street') draw(); });
+  $('b-out').addEventListener('click', tryOut);
+  $('b-back').addEventListener('click', function (e) { e.preventDefault(); goBar(); });
   $('b-order').addEventListener('click', order);
   $('b-fire').addEventListener('click', fire);
   $('b-next').addEventListener('click', next);
