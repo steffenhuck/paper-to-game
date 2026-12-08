@@ -225,3 +225,19 @@ The paper has no numbers, so the check is of the mechanism against the paper's q
 
 **Checked.** Build, calibration, the scripted session with longer waits for the water, frames taken during the animations (the river growing, the trickle, the swamp rising, the lake swelling), and a fourth cold read of this build (`cold-read.txt`). Asked what it was building, the fourth reader said "dams, ponds and mills, by name, on the cards under the picture". After it the rule says that a dam is built from the 1 it stops, and the years report no longer repeats under the river's.
 
+
+## 22. One press, one outcome, 8 December 2026
+
+**The complaint**, after an independent read of the build in a separate session: the game felt fiddly, and the feedback unclear; a valley was broken into too many screens (build, years, river, next) and three boxes said where the water ended. The read agreed and went further: the years screen showed nothing the player did not already know (every word on it followed from the dams and mills set), the one random event was the river, the yardstick line was buried at the bottom of the third box, and the number the whole decision turns on (how wide each spring arrives at the bed, against the river's range) was in the cards' prose and not in the picture.
+
+**Rebuilt.** One press per valley: *Let the years pass* runs the years and the river as one animation (ponds seep, dams get their names, mills make their work, swamps rise; then the river draws itself and reaches the sea or stops at a lake), and then one outcome card appears, with a headline in three words or so: *Clean. The water reached the sea, and there is no swamp.* / *A lake at the Rocking Spring. Nothing reached the sea.* / *The water reached the sea, but a swamp rose below the Lapping Spring dam.* Under it: the river's width against its range, what the lake or the sea came to, one sentence per dam (its name; its mill's work or its swamp), the lesson line when a swamp rose, and, when the valley was not clean, whether any keeper could have done better (`bestSettlement`, now on screen for the first time: "This valley could have been left clean" / "No keeper could have left this valley clean: the best anyone could do here is a swamp 1 wide" / "No keeper could have done better here"). The cards disappear after the press; the picture is the record. The rule block is full on valley 1 and two lines from valley 2 on.
+
+**The picture** now carries the decision: a sign at the foot of each stream says how wide it arrives at the river bed ("2 wide"), against the bed's own sign ("the river will come 2 or 3 wide"); the top pill carries only the spring's name. A fading stream is marked "fading" where it narrows. The empty bed with its dashed range stays drawn until the river covers it.
+
+**Language.** The author found "runs 3 wide" too compressed for the reader in mind (a smart teenager). Cards now say *Its stream is 3 wide.* and, in full sentences, what the dam does: *The dam stops 2: the first 1 built the dam, 1 more waits in a pond behind it. 1 runs on down to the river bed.* The stepper reads *dam stops 2*. How to play rewritten to match, with the single press.
+
+**The end screen** adds one line under the verdict: of everything the springs gave, how much reached the sea (the rest built dams, turned mills, seeped or pooled), so that a dam has a visible cost without the width becoming a score. Each gallery entry opens with its one-word end (clean / a lake / a swamp).
+
+**Unchanged.** The mechanism, the valleys, the calibration (18/18), the reveal screen, About.
+
+**Checked.** Build; the scripted session (`shots.js` now presses once and waits for the water; `session-log.txt`); screenshots at phone width, including a frame taken mid-animation (`screenshot-v*-years.png`), the outcome cards (`screenshot-v*-river*.png`), the end and the reveal. No overflow; the only console error is the analytics script, which the sandbox blocks.
