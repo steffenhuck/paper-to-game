@@ -168,3 +168,5 @@ What changed:
 - **Cold read 3** (a different agent, this build): the finding again; the head's sum followed in the reader's own words ("fair price plus safety money"); a NaN on the knock screen, the Ledger card clipping its last row, an overstating verdict, "middling family" undefined on the Why screen. Fixed with the builder's review only; report in `cold-read.txt`.
 
 What was given up: the head's two near-certain R&H figures are hit only roughly; the safety money's size is asserted on screen rather than shown as a sum. Both are in the author note.
+
+After the author's second read, three surface changes with no change to the mechanism: the pitch picks which voice you talk to; every door opens and a family signs or not; the price label gives the range rather than the starting tag. Listed in `cold-read.txt`.

@@ -40,6 +40,7 @@ p{margin:6px 0}
 .hazard b{font-weight:600}
 .stamp{display:inline-block;transform:rotate(-3deg);border:2.5px solid var(--red);color:var(--red);font-family:'Alfa',serif;font-size:12px;letter-spacing:.1em;padding:1px 6px;border-radius:4px;margin:0 4px 0 0;text-transform:uppercase;vertical-align:1px}
 .rule{font-size:15px;color:var(--ink);margin:5px 0 0;line-height:1.26}
+.rule + .rule{margin-top:3px}
 .label{font-family:'Alfa',serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:7px 0 4px}
 .pitches{display:flex;gap:8px}
 .pitch{flex:1;border:2px solid var(--ink);border-radius:6px;background:#fff8e8;padding:0;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);position:relative;overflow:hidden;min-height:130px;transition:transform .12s}
@@ -78,10 +79,10 @@ p{margin:6px 0}
 .house svg{width:100%;height:100%;display:block}
 .house .door{fill:#3a2a1e;transition:fill .25s}
 .house .win{fill:#5a5048;transition:fill .25s}
-.house.open .door{fill:var(--mustard)}
-.house.open .win{fill:#FFE27A}
+.house.heard .door{fill:var(--mustard)}
+.house.heard .win{fill:#FFE27A}
 .house .sold{opacity:0;transition:opacity .25s}
-.house.open .sold{opacity:1}
+.house.signed .sold{opacity:1}
 .result{font-family:'Alfa',serif;font-size:22px;line-height:1.15;margin:8px 0 2px;color:var(--red)}
 .strip{display:flex;gap:4px;margin:6px 0 0;align-items:flex-end}
 .col{flex:1;text-align:center;min-width:0}
@@ -142,11 +143,12 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
   <div class="townname" id="townName">Lightning Hollow</div>
   <div id="hazard"></div>
   <div id="knockPhase">
-    <p class="rule" id="ruleLine">Behind each door: a <b>head</b> that does sums and a <b>gut</b> that feels; your pitch picks which one talks. Families differ: the keenest pays a third more than the middle family of the ten, the least keen a third less. A door opens if that family would pay your price.</p>
+    <p class="rule" id="ruleLine">Behind each door: a <b>head</b> that does sums and a <b>gut</b> that feels. Your pitch picks which one you talk to.</p>
+    <p class="rule">Families differ: the keenest pays a third more than the middle family of the ten, the least keen a third less. A family signs if it would pay your price.</p>
     <div class="label">Your pitch · tap one</div>
     <div class="pitches">
-      <button class="pitch" id="pitchLedger"><div class="face" id="ledgerFace"></div><div class="cap"><b>The Ledger</b>Odds and crowns, typed. The head talks.</div></button>
-      <button class="pitch" id="pitchPicture"><div class="face" id="pictureFace"></div><div class="cap" id="picCap"><b>The Picture</b>The bad thing, painted. The gut talks.</div></button>
+      <button class="pitch" id="pitchLedger"><div class="face" id="ledgerFace"></div><div class="cap"><b>The Ledger</b>Odds and crowns, typed. You talk to the head.</div></button>
+      <button class="pitch" id="pitchPicture"><div class="face" id="pictureFace"></div><div class="cap" id="picCap"><b>The Picture</b>The bad thing, painted. You talk to the gut.</div></button>
     </div>
     <div class="label" id="priceLabel">Your price · a policy</div>
     <div class="tagrow">
@@ -197,10 +199,10 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
   <div class="aim">Sell the policy in six towns and bring home the most crowns.</div>
   <ol>
     <li>Each town shows one bad thing, how many houses a year it happens to, what it costs to put right, and what the policy pays: the cost, up to 20 crowns. The last town sells a raffle ticket instead: 20 crowns if it wins.</li>
-    <li>Tap a pitch. <b>The Ledger</b> is a typed sheet of the odds and the crowns; it lets the head do the talking. <b>The Picture</b> shows the bad thing; it lets the gut do the talking.</li>
-    <li>Set your price with − and +, from 1 to 20 crowns. The tag starts at 10 in every town. Head office pays the claims; you only sell.</li>
-    <li>Tap <b>Knock on ten doors</b>. Each door opens if that family would pay your price. What you earn is your price times the doors that opened. Families differ: the keenest pays a third more than the middle family of the ten, the least keen a third less.</li>
-    <li>Tap <b>Why? Hear them think</b>. The head's price and the gut's price appear as two bars. The head's price is a sum: the fair price (the odds times what the policy pays) plus safety money, what a careful family adds to be rid of a risk. The gut's price comes from the picture alone and asks neither the odds nor the cost. Under the Ledger the head talks, under the Picture the gut: a middling family pays the talking voice's price, the keenest a third more, the least keen a third less. A strip keeps every town's two prices.</li>
+    <li>Tap a pitch. <b>The Ledger</b> is a typed sheet of the odds and the crowns: you talk to the head. <b>The Picture</b> shows the bad thing: you talk to the gut.</li>
+    <li>Set your price with − and +, from 1 to 20 crowns. The tag is back at 10 in every town. Head office pays the claims; you only sell.</li>
+    <li>Tap <b>Knock on ten doors</b>. Every door opens and hears the pitch; a family signs if it would pay your price. What you earn is your price times the families that signed. Families differ: the keenest pays a third more than the middle family of the ten, the least keen a third less.</li>
+    <li>Tap <b>Why? Hear them think</b>. The head's price and the gut's price appear as two bars. The head's price is a sum: the fair price (the odds times what the policy pays) plus safety money, what a careful family adds to be rid of a risk. The gut's price comes from the picture alone and asks neither the odds nor the cost. Under the Ledger you talk to the head, under the Picture to the gut: the middle family of the ten pays the price of the voice you talk to, the keenest a third more, the least keen a third less. A strip keeps every town's two prices.</li>
     <li>Six towns, one knock each. At the end the case is counted against the best any seller could have done, town by town.</li>
   </ol>
   <button class="btn" id="btnBackHow">Back</button>
@@ -289,18 +291,18 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     state.pitch = null; state.price = C.PRICE_START; state.phase = 'knock';
     $('caseTop').textContent = total() + ' crowns';
     $('topline').textContent = 'Town ' + (state.i + 1) + ' of ' + T.length;
-    $('doline').textContent = 'Pick a pitch and a price, then knock.';
+    $('doline').textContent = (state.i ? 'The tag is back at 10. ' : '') + 'Pick a pitch and a price, then knock.';
     $('townName').textContent = t.name;
     var h = '<p class="hazard"><b>' + t.thing + ':</b> ' + t.what + '. ';
     h += (t.kind === 'ticket' ? '<b>' + t.oddsText.charAt(0).toUpperCase() + t.oddsText.slice(1) + '</b>. ' : 'It happens to <b>' + t.oddsText + '</b> and costs <b>' + t.cost + ' crowns</b> to put right. ');
     h += (t.kind === 'ticket' ? 'The ticket pays <b>' + C.COVER + ' crowns</b> if it wins.' : (t.cost > C.COVER ? 'The policy pays <b>' + M.coverOf(t) + ' of it</b>.' : 'The policy pays <b>all of it</b>.')) + '</p>';
-    if (t.near) h += '<p class="hazard"><span class="stamp">This week</span> The water is at the step already. Same odds as ever, but it is this week, not someday.</p>';
+    if (t.near) h += '<p class="hazard"><span class="stamp">This week</span> The water is at the step. Same odds as ever, but this week, not someday.</p>';
     if (t.kind === 'ticket') h += '<p class="hazard small">No bad thing here: today you sell a raffle ticket, and the Picture shows the prize.</p>';
     $('hazard').innerHTML = h;
     $('ledgerFace').innerHTML = ledgerSheet(t);
     $('pictureFace').innerHTML = picture(t.key);
-    $('picCap').innerHTML = t.kind === 'ticket' ? '<b>The Picture</b>The prize, painted. The gut talks.' : '<b>The Picture</b>The bad thing, painted. The gut talks.';
-    $('priceLabel').textContent = (t.kind === 'ticket' ? 'Your price · a ticket' : 'Your price · a policy') + ' · starts at 10 each town';
+    $('picCap').innerHTML = t.kind === 'ticket' ? '<b>The Picture</b>The prize, painted. You talk to the gut.' : '<b>The Picture</b>The bad thing, painted. You talk to the gut.';
+    $('priceLabel').textContent = (t.kind === 'ticket' ? 'Your price · a ticket' : 'Your price · a policy') + ' · 1 to 20 crowns';
     $('pitchLedger').className = 'pitch'; $('pitchPicture').className = 'pitch';
     $('priceNum').textContent = state.price;
     $('btnKnock').disabled = true;
@@ -312,7 +314,7 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     $('pitchLedger').className = 'pitch ' + (p === 'ledger' ? 'on' : 'off');
     $('pitchPicture').className = 'pitch ' + (p === 'picture' ? 'on' : 'off');
     $('btnKnock').disabled = false;
-    $('doline').textContent = (p === 'ledger' ? 'The Ledger is out. ' : 'The Picture is out. ') + 'Set your price, then knock.';
+    $('doline').textContent = (p === 'ledger' ? 'The Ledger is out: you talk to the head. ' : 'The Picture is out: you talk to the gut. ') + 'Set your price, then knock.';
   }
   function setPrice(d) {
     state.price = Math.max(C.PRICE_MIN, Math.min(C.PRICE_MAX, state.price + d));
@@ -333,25 +335,28 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
     state.current = r; state.phase = 'doors';
     $('knockPhase').classList.add('hidden');
     var dp = $('doorPhase'); dp.classList.remove('hidden'); dp.classList.add('fade');
-    $('doline').textContent = 'You knocked with ' + pitchName(state.pitch) + ' at ' + crowns(state.price) + '. Ten doors.';
+    $('doline').textContent = 'You knock with ' + pitchName(state.pitch) + ' at ' + crowns(state.price) + '. Ten doors open.';
     var st = $('street'); st.innerHTML = '';
     var cells = [];
     for (var k = 0; k < C.HOUSES; k++) { var d = document.createElement('div'); d.className = 'house'; d.innerHTML = houseSvg(); st.appendChild(d); cells.push(d); }
     $('resultLine').textContent = ''; $('doorSum').innerHTML = ''; $('btnWhy').disabled = true;
     var order = []; for (var i = C.HOUSES - 1; i >= 0; i--) order.push(i);
-    order.forEach(function (idx, n) { setTimeout(function () { if (r.doors[idx].open) cells[ORDER[idx]].classList.add('open'); }, 200 + n * 180); });
+    var OPEN_STEP = 130, SIGN_AT = 200 + C.HOUSES * OPEN_STEP + 500, SIGN_STEP = 150;
+    order.forEach(function (idx, n) { setTimeout(function () { cells[ORDER[idx]].classList.add('heard'); }, 200 + n * OPEN_STEP); });
+    setTimeout(function () { $('doline').textContent = 'Every door is open and hears the pitch. Who signs?'; }, SIGN_AT - 400);
+    order.forEach(function (idx, n) { setTimeout(function () { if (r.doors[idx].open) cells[ORDER[idx]].classList.add('signed'); else cells[ORDER[idx]].classList.remove('heard'); }, SIGN_AT + n * SIGN_STEP); });
     setTimeout(function () {
       state.results.push(r);
-      $('resultLine').textContent = (r.sold === 0 ? 'No door opened.' : r.sold === C.HOUSES ? 'Every door opened.' : r.sold + ' of 10 doors opened.') + ' ' + crowns(r.earned) + '.';
+      $('resultLine').textContent = (r.sold === 0 ? 'Nobody signed.' : r.sold === C.HOUSES ? 'All ten signed.' : r.sold + ' of 10 signed.') + ' ' + crowns(r.earned) + '.';
       var keen = M.familyPays(t, r.value, sh[C.HOUSES - 1]), least = M.familyPays(t, r.value, sh[0]);
-      $('doorSum').innerHTML = r.sold + ' doors × ' + crowns(state.price) + ' = <b>' + crowns(r.earned) + '</b>. ' +
+      $('doorSum').innerHTML = r.sold + ' signed × ' + crowns(state.price) + ' = <b>' + crowns(r.earned) + '</b>. ' +
         (r.sold === 0 ? 'Even the keenest family here stops at ' + aboutH(keen) + ', under your ' + state.price + '.' :
-         r.sold === C.HOUSES ? 'Even the least keen family here would pay ' + aboutH(least) + ', so all ten paid your ' + state.price + '.' :
-         'The ' + (C.HOUSES - r.sold) + ' that stayed shut would pay less than ' + state.price + ' for it; the keenest would have paid ' + aboutH(keen) + '.');
+         r.sold === C.HOUSES ? 'Even the least keen family here would pay ' + aboutH(least) + ', so all ten signed at your ' + state.price + '.' :
+         'The ' + (C.HOUSES - r.sold) + ' that did not sign would pay less than ' + state.price + ' for it; the keenest would have paid ' + aboutH(keen) + '.');
       $('caseTop').textContent = total() + ' crowns';
       $('doline').textContent = (r.sold === 0 ? 'Nothing sold here.' : r.earned + ' crowns go in the case.') + ' Now hear why.';
       $('btnWhy').disabled = false;
-    }, 200 + C.HOUSES * 180 + 300);
+    }, SIGN_AT + C.HOUSES * SIGN_STEP + 300);
   }
   function why() {
     var r = state.current, t = T[state.i]; state.phase = 'voices';
@@ -375,8 +380,8 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
         ? 'Fair price: ' + oddsShort + ' of ' + r.cover + ' crowns is ' + fairWords(r.fair) + '. Safety money: none, there is nothing to lose. <b>Head: ' + (r.head < 0.25 ? 'next to nothing' : aboutH(r.head)) + '.</b>'
         : 'Fair price: ' + oddsShort + ' of the ' + r.cover + ' crowns the policy pays is ' + fairWords(r.fair) + '. Safety money, what a careful family adds to be rid of a ' + t.cost + '-crown hole (most when the hole is deep and the odds are even, next to nothing at one in thousands): ' + safetyWords(capped ? M.headRaw(t) - r.fair : r.safety) + '. <b>Head: ' + (r.head < 0.25 ? 'next to nothing' : aboutH(r.head)) + (capped ? ', the most anyone pays for a policy that pays ' + r.cover : '') + '.</b>';
       var gutLine = ' The gut sizes up the picture and asks neither the odds nor the cost: ' + GUTWORDS[t.key].replace('!', '') + ', <b>' + aboutH(r.gut) + '</b>.';
-      $('blendSum').innerHTML = headLine + gutLine + '<br>Under ' + pitchName(state.pitch) + ' the <b>' + loud + '</b> talks, so the middle family of the ten pays what the ' + loud + ' says: <b>' + aboutH(r.value) + '</b>. ' +
-        'The keenest family pays a third more, ' + (aboutH(keen) === aboutH(r.value) ? 'still ' : '') + aboutH(keen).replace(' crowns', '').replace(' crown', '') + (keen >= r.cover ? ' (never more than the ' + r.cover + ' the policy pays)' : '') + '; the least keen a third less, ' + (aboutH(M.familyPays(t, r.value, M.shares()[0])) === aboutH(r.value) ? 'still ' : '') + aboutH(M.familyPays(t, r.value, M.shares()[0])) + '. A door opens if that family would pay your price.';
+      $('blendSum').innerHTML = headLine + gutLine + '<br>Under ' + pitchName(state.pitch) + ' you talked to the <b>' + loud + '</b>, so the middle family of the ten pays what the ' + loud + ' says: <b>' + aboutH(r.value) + '</b>. ' +
+        'The keenest family pays a third more, ' + (aboutH(keen) === aboutH(r.value) ? 'still ' : '') + aboutH(keen).replace(' crowns', '').replace(' crown', '') + (keen >= r.cover ? ' (never more than the ' + r.cover + ' the policy pays)' : '') + '; the least keen a third less, ' + (aboutH(M.familyPays(t, r.value, M.shares()[0])) === aboutH(r.value) ? 'still ' : '') + aboutH(M.familyPays(t, r.value, M.shares()[0])) + '. A family signs if it would pay your price.';
       $('btnNext').disabled = false;
       $('doline').textContent = 'Head ' + half(r.head < 0.25 ? 0 : r.head).replace(/^0$/, 'next to nothing') + ', gut ' + half(r.gut) + '. ' + (state.i + 1 < T.length ? 'On to the next town.' : 'Now count the case.');
       $('btnNext').textContent = state.i + 1 < T.length ? 'Next town' : 'Count the case';
@@ -404,20 +409,20 @@ h3{font-family:'Alfa',serif;font-weight:400;font-size:17px;margin:12px 0 2px;col
         wrongVoice = state.results.filter(function (r) { return r.pitch !== M.louder(r.town); }).length, line;
     line = 'The best any seller could bring home from these six towns is ' + best + '. ';
     if (short === 0) line += 'You are that seller.';
-    else if (far === 0) line += 'You sold to the talking voice in every town, and your prices came within a few crowns of the best.';
+    else if (far === 0) line += 'You talked to the right voice in every town, and your prices came within a few crowns of the best.';
     else {
       var priced = far - wrongVoice, how;
-      if (wrongVoice && priced) how = wrongVoice + (wrongVoice === 1 ? ' town' : ' towns') + ' sold to the voice that was not talking, the rest at a price that shut too many doors';
-      else if (wrongVoice) how = (far === 1 ? '' : 'each ') + 'sold to the voice that was not talking';
-      else how = (far === 1 ? '' : 'each ') + 'at a price that shut too many doors';
+      if (wrongVoice && priced) how = wrongVoice + (wrongVoice === 1 ? ' town' : ' towns') + ' talked to the wrong voice, the rest at a price too few would sign at';
+      else if (wrongVoice) how = (far === 1 ? '' : 'each ') + 'talked to the wrong voice';
+      else how = (far === 1 ? '' : 'each ') + 'at a price too few would sign at';
       line += 'You fell short in ' + (far === 6 ? 'every town' : far === 1 ? 'one town' : far + ' of the six towns') + ': ' + how + (short > far ? '; the other' + (short - far === 1 ? ' town was' : ' towns were') + ' a few crowns off the best.' : '.');
     }
     $('verdictBest').textContent = line;
     var out = '';
     state.results.forEach(function (r) {
       var v = M.townVerdict(r), t = r.town;
-      out += '<div class="townv"><b>' + t.name + '</b> · ' + t.oddsText + (t.near ? ', this week' : '') + '. Head ' + half(v.head < 0.25 ? 0 : v.head).replace(/^0$/, 'next to nothing') + ', gut ' + half(v.gut) + ': the <b>' + voiceName(v.louder) + '</b> was the louder voice. ';
-      out += 'You showed ' + pitchName(v.pitch) + ' at ' + v.price + ': ' + v.sold + ' doors, ' + crowns(v.earned) + '. ';
+      out += '<div class="townv"><b>' + t.name + '</b> · ' + t.oddsText + (t.near ? ', this week' : '') + '. Head ' + half(v.head < 0.25 ? 0 : v.head).replace(/^0$/, 'next to nothing') + ', gut ' + half(v.gut) + ': the <b>' + voiceName(v.louder) + '</b> was the voice to talk to. ';
+      out += 'You showed ' + pitchName(v.pitch) + ' at ' + v.price + ': ' + v.sold + ' signed, ' + crowns(v.earned) + '. ';
       if (v.earned >= v.best) out += '<span class="ok">The best possible here.</span>';
       else if (v.right) out += '<span class="ok">Right voice.</span> ' + (v.price > v.bestPrice ? 'A lower price' : 'A higher price') + ' (' + v.bestPrice + ') would have brought ' + v.best + '.';
       else out += '<span class="no">Wrong voice.</span> ' + pitchName(v.bestPitch).replace('the ', 'The ') + ' at ' + v.bestPrice + ' would have brought ' + v.best + '.';
