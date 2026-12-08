@@ -93,7 +93,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   <h1 class="title">Freud's Waterworks</h1>
   <svg class="pic" viewBox="0 0 360 150" aria-hidden="true" id="startpic"></svg>
   <p class="acts">Hold back a spring.<br>Place a mill.<br>Let the years pass.</p>
-  <p class="aim">Let no spring take the river, and leave no swamp.</p>
+  <p class="aim">Bring the water to the sea. Leave no lake and no swamp.</p>
   <button class="btn" id="b-play">Play</button>
   <div class="row2">
     <button class="btn quiet" id="b-help0">How to play</button>
@@ -107,7 +107,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   <button class="help" id="b-help1" aria-label="How to play">?</button>
   <p class="topline" id="topline"></p>
   <p class="do" id="doline"></p>
-  <p class="aimline">Let no spring take the river, and leave no swamp.</p>
+  <p class="aimline">Bring the water to the sea. Leave no lake and no swamp.</p>
   <div id="rules"></div>
   <svg class="pic" viewBox="0 0 360 254" id="valley"></svg>
   <div id="report2" class="report hidden"></div>
@@ -124,23 +124,38 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
 <!-- END -->
 <section id="end" class="screen hidden">
   <button class="help" id="b-help2" aria-label="How to play">?</button>
-  <p class="topline">Six valleys grew up</p>
-  <div id="verdict" class="verdict"></div>
-  <p id="engineer" class="rule"></p>
-  <div class="claim">
-    <h3>What Freud's paper says</h3>
-    <p>Grown-up wanting is not born whole. It is put together in childhood from several springs: the mouth, the eye, the muscles, the love of being rocked and thrown. Each can be let run, held back, or put to work.</p>
-    <p>A dam does not make the water go away. What is held back with nowhere to go comes up again, lower down, as an ailment. Freud's phrase: the ailment is the negative of the vice. One spring; two settings.</p>
-    <p>A spring left to run can take the whole river, and then it is the whole of what the grown-up wants.</p>
-    <p>Pictures, answers, songs, character: these are milled from the same water, and the river is thinner by what the mill takes.</p>
-    <p>And the dams themselves (shame, disgust, pity) are built from the water they stop. That is where the virtues come from.</p>
+  <div id="end1">
+    <p class="topline">Six valleys, after the years</p>
+    <div id="verdict" class="verdict"></div>
+    <p id="engineer" class="rule"></p>
+    <div id="gallery" class="gal"></div>
+    <button class="btn" id="b-reveal">The valleys were children</button>
   </div>
-  <div id="gallery" class="gal"></div>
-  <p class="small" id="seedline"></p>
-  <button class="btn" id="b-again">Play again, with new rivers</button>
-  <div class="row2">
-    <button class="btn quiet" id="b-help3">How to play</button>
-    <button class="btn quiet" id="b-about1">About</button>
+  <div id="end2" class="hidden">
+    <p class="topline">What the valleys were</p>
+    <div class="verdict">Each valley was a child growing up. The springs were what the child wanted. The river was grown-up love, and the sea was where all the wanting was meant to go.</div>
+    <div class="claim">
+      <h3>The springs</h3>
+      <p><b>The Lapping Spring</b> was the mouth: sucking, kissing, eating, drinking, smoking. <b>The Glass Spring</b> was the eye: looking, and being looked at. <b>The Rough Spring</b> was the muscles: wrestling, grabbing, mastering, hurting. <b>The Rocking Spring</b> was the love of being rocked, swung and thrown, and of trains.</p>
+      <p>A dam was shame, disgust, pity or fear, and each dam became a trait of the grown-up. A mill turned wanting into something else: pictures, songs, answers. A swamp was an ailment for life. A lake was one wanting grown so large that it became the whole of wanting.</p>
+    </div>
+    <div id="revealgal" class="gal"></div>
+    <p id="engineer2" class="rule"></p>
+    <div class="claim">
+      <h3>What Freud's paper says</h3>
+      <p>Grown-up wanting is not born whole. It is put together in childhood from several springs: the mouth, the eye, the muscles, the love of being rocked and thrown. Each can be let run, held back, or put to work.</p>
+      <p>A dam does not make the water go away. What is held back with nowhere to go comes up again, lower down, as an ailment. Freud's phrase: the ailment is the negative of the vice. One spring; two settings.</p>
+      <p>A spring left to run can take the whole river, and then it is the whole of what the grown-up wants.</p>
+      <p>Pictures, answers, songs, character: these are milled from the same water, and the river is thinner by what the mill takes.</p>
+      <p>And the dams themselves (shame, disgust, pity) are built from the water they stop. That is where the virtues come from.</p>
+      <p class="small">The game makes three sharp ends of what Freud describes as degrees: a spring pools into a lake or it does not, where he has everything from a lingering to a fixation; a pond swamps or it does not, where he has ailments of every weight; and a lake takes the whole river, where he allows a river that still runs, thinner.</p>
+    </div>
+    <p class="small" id="seedline"></p>
+    <button class="btn" id="b-again">Play again, with new rivers</button>
+    <div class="row2">
+      <button class="btn quiet" id="b-help3">How to play</button>
+      <button class="btn quiet" id="b-about1">About</button>
+    </div>
   </div>
   <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
 </section>
@@ -148,18 +163,20 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
 <!-- HELP -->
 <section id="helpscreen" class="screen page hidden">
   <h2>How to play</h2>
-  <p><b>Let no spring take the river, and leave no swamp.</b></p>
-  <p>A valley is a child growing up. There are six. Each has two, three or four springs at the top: Mouth, Eye, Grip, Swing. A spring is a thing the child wants, and its blue stream is as wide as the wanting is strong: a stream that "runs 3" is 3 wide.</p>
-  <p>At the bottom is the river, which is grown-up love. It comes when the child grows up. Before it comes, the screen tells you only how wide it might be ("2 or 3 wide"); the width is drawn when it comes, and nobody can tell it in advance.</p>
-  <h3>The one rule that can take the river</h3>
-  <p>When the river comes, every spring's water runs into it. If any one spring arrives wider than the river, that spring takes the river: all the water runs into that spring's lake, and nothing reaches the sea. A spring exactly as wide as the river does not take it.</p>
+  <p><b>Bring the water to the sea. Leave no lake and no swamp.</b></p>
+  <p>You keep six valleys. Each has two, three or four springs at the top: the Lapping Spring, the Glass Spring, the Rough Spring, the Rocking Spring. Each spring runs down as a blue stream, and the stream is as wide as the spring is strong: a spring that "runs 3 wide" is 3 wide.</p>
+  <p>At the bottom is the river bed, and beyond it the sea. The river comes after the years have passed. Before it comes, the screen tells you only how wide it might be ("2 or 3 wide"); its width is drawn when it comes, and nobody can tell it in advance.</p>
+  <h3>Where the water can end</h3>
+  <p><b>The sea.</b> When the river comes, every spring's water runs into it and the river carries it all to the sea. The river at the sea is as wide as the river plus everything that arrived.</p>
+  <p><b>A lake.</b> If any one spring arrives wider than the river, the river cannot carry it. That spring pools into a lake, and the river turns into the lake too. Nothing reaches the sea. A spring exactly as wide as the river is safe.</p>
+  <p><b>A swamp.</b> Water you hold back behind a dam waits in a pond. A pond with no mill has nowhere to go: it seeps, and comes up again lower down as a swamp, as wide as the pond was.</p>
   <h3>What your hands do</h3>
-  <p><b>Hold back a spring.</b> Under each spring is a card with − and +. Each + holds back one more of the spring's width behind a dam. The first one held goes into the dam itself. The rest waits behind the dam in a pond. What is not held runs on to the river. The card says the sum: "1 into the dam, 1 in the pond, 2 run on."</p>
-  <p><b>Place a mill.</b> Some valleys have a mill, or two. "Put the mill here" on a card sets the mill on that spring's pond. A mill puts pond water to work: it turns out pictures, songs, answers, or an engine driver's cap. A mill needs a pond to turn; on a card with no pond there is nothing to mill. Tap the button again to take the mill away.</p>
-  <p><b>Let the years pass.</b> The dams harden and each gives the grown-up a trait. Each mill turns and makes its work. A pond with no mill has nowhere to go: it seeps, and comes up again lower down as a swamp. A swamp is as wide as the pond was, and it is something that ails the grown-up for life.</p>
-  <p><b>The river comes.</b> Its width is drawn. If no spring arrives wider, the river reaches the sea, as wide as the river plus everything that arrived. If one does, it takes the river.</p>
-  <p>A spring marked "fades to half" runs fierce early and arrives at half of what runs on (rounded up) by the time the river comes. What it held in a pond does not fade.</p>
-  <p>After each valley you see who grew up: their traits, their works, their swamps named as the ailments they are, and whether a river reached the sea. After six valleys, the verdict. The sixth valley is drawn anew each game. Every valley starts with every spring let run and no mill placed.</p>
+  <p><b>Hold back a spring.</b> Under each spring is a card with − and +. Each + holds back one more of the spring's width behind a dam. The first one held builds the dam itself. The rest waits behind the dam in a pond. What is not held runs on to the river. The card says the sum: "1 into the dam, 1 in the pond, 2 run on."</p>
+  <p><b>Place a mill.</b> Some valleys have a mill, or two. "Put the mill here" on a card sets the mill on that spring's pond. A mill puts the pond's water to work, and a pond with a mill makes no swamp. A mill needs a pond to turn; on a card with no pond there is nothing to mill. Tap the button again to take the mill away.</p>
+  <p><b>Let the years pass.</b> The dams harden. Each mill turns and makes its work. Each pond without a mill seeps into a swamp.</p>
+  <p><b>The river comes.</b> Its width is drawn. If no spring arrives wider, the water reaches the sea. If one does, it pools into a lake and takes the river.</p>
+  <p>A spring marked "fades to half" runs fierce early and arrives at half of what runs on (rounded up) by the time the river comes. What it holds in a pond does not fade.</p>
+  <p>After each valley you see where its water ended. After six valleys, the verdict, and then what the valleys were. The sixth valley is drawn anew each game. Every valley starts with every spring let run and no mill placed.</p>
   <button class="btn" id="b-helpback">Back</button>
 </section>
 
@@ -171,17 +188,18 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
 <p>Three essays. The first takes the sexual aberrations of adults (inversion, fetishism, looking and showing, cruelty and submission) and argues that they are not degenerations but the ordinary components of everyone's sexuality, grown exclusive and fixed; that the same components live on in neurotics, dammed and turned into symptoms, so that "the neurosis is the negative of the perversion"; and that the sexual impulse is therefore not one thing but a bundle of partial impulses, each rising from a zone of the body (mouth, anus, genitals, skin, eye) or from a component like cruelty or looking. The second essay says these components are already active in children (thumbsucking is the model), that they find their pleasure on the child's own body, and that in the quiet years between about five and puberty, shame, disgust and pity are built up as dams, at the cost of that same childhood sexuality, partly by education and partly on their own; what is not dammed can be diverted (sublimated) into curiosity, art and character. The third essay says puberty's task is to bring all the components under the rule of the genital zone, each now supplying a little of the way (fore-pleasure) toward one aim; if the genital zone is weak the strongest component runs on as a perversion; if a component is repressed it returns as a symptom; and sublimation feeds culture. A summary lists what disturbs the development: constitution, repression, sublimation, prematurity, the order and timing of the components ("harsh masters do not rule long"), adhesion, and accident.</p>
 <p>Freud's own picture is hydraulic. The libido, he writes, behaves like a stream whose main bed is dammed and which fills the side channels; its roads are "communicating pipes"; shame, loathing and morality are "psychic dams"; sublimation is a deviation of the water to other aims. This game takes him at his word and makes the picture the world.</p>
 <h2>What the game does with it</h2>
-<p>A valley is a child. Its springs are four of the paper's components: Mouth (the lip zone: sucking, kissing, eating, drinking, smoking), Eye (looking and being looked at), Grip (muscle, mastery, cruelty), Swing (rocking, swinging, trains, thrills). The sea is grown-up love under the rule of the genital zone; the river is the genital zone's own strength, which the paper says can be known only when it shows itself. You are the valley's keeper through the quiet years, the role the paper gives to education and to the organism itself. A dam is shame, disgust, pity or fear; the first unit it holds builds the dam and becomes a trait (the paper's reaction formation). A pond with no outlet seeps into a swamp: repression that returns as a symptom. A mill is sublimation. A spring that arrives wider than the river takes it: the strongest component running on as a perversion. A fading spring is the paper's temporal factor.</p>
+<p>On the play screens the game speaks only of water. A valley has springs; at its foot is the sea; a river comes down the valley once the years have passed, and nobody can say in advance how wide. You settle each spring: hold some of it back behind a dam, put a mill on the pond behind the dam, or let it run. The water can end in three places. It reaches the sea. It pools into a lake: a spring that arrives wider than the river takes the river into itself, and nothing reaches the sea. Or it seeps into a swamp: a pond with no mill. Only this page and the last screen of the game, after the six valleys are done, say what the water stood for.</p>
+<p>A valley is a child; its springs are four of the paper's components. The Lapping Spring is the mouth (sucking, kissing, eating, drinking, smoking); the Glass Spring is the eye (looking and being looked at); the Rough Spring is the muscles (wrestling, grabbing, mastering, hurting); the Rocking Spring is the love of being rocked, swung and thrown (and of trains). The sea is grown-up love under the rule of the genital zone; the river is the genital zone's own strength, which the paper says can be known only when it shows itself. You are the valley's keeper through the quiet years, the role the paper gives to education and to the organism itself. A dam is shame, disgust, pity or fear; the first unit it holds builds the dam and becomes a trait (the paper's reaction formation). A swamp is repression that returns as a symptom. A mill is sublimation. A lake is the strongest component running on as a perversion and becoming the whole of wanting. A fading spring is the paper's temporal factor.</p>
 <p>The six valleys are six constitutions from the paper's list: a strong oral component; a strong looking component with a gift for sublimation; a constitutionally weak genital zone; a fierce early component that fades; two strong components against a river nobody can guess; and one drawn at random.</p>
 <h2>Mechanism kind: toy</h2>
-<p>The game runs a model built to illustrate the paper's argument, in the paper's own image, with every number the game's. It <b>demonstrates</b> that the argument can run as a water system: holding a spring back with no outlet produces a swamp of what was held; a spring let run can take the river; a mill makes a work and sends nothing to the river; the same spring, held or let run, becomes a swamp or takes the river. It <b>assumes or invents</b>: the units of width; that a dam takes exactly one unit and gives a trait; that a swamp is exactly the size of the pond; the mill and its scarcity (one or two a valley); the rule that a spring takes the river when it arrives wider, and not when it is as wide; the river's range and its random draw; the halving of a fading spring; the six constitutions and their names; the names of the works and ailments where the paper gives none (the Mouth's songs; the Swing's capture). The <b>paper establishes</b> a clinical argument from the author's own cases and reading: that the sexual impulse is composed of partial impulses from erogenous zones; that infantile sexuality exists and is polymorphous; that shame, disgust and pity are built in latency at the cost of that sexuality; that repression is not suspension and returns as symptom; that sublimation diverts the same energy to other aims; that the neurosis is the negative of the perversion; that normal adult sexuality is the subordination of the components under the genital zone. It establishes no quantity, and a simulated valley is evidence for none of it.</p>
+<p>The game runs a model built to illustrate the paper's argument, in the paper's own image, with every number the game's. It <b>demonstrates</b> that the argument can run as a water system: holding a spring back with no outlet produces a swamp of what was held; a spring let run can pool into a lake and take the river with it; a mill makes a work and sends nothing to the river; the same spring, held or let run, becomes a swamp or a lake. It <b>assumes or invents</b>: the units of width; that a dam takes exactly one unit and gives a trait; that a swamp is exactly the size of the pond; the mill and its scarcity (one or two a valley); the rule that a spring pools into a lake when it arrives wider than the river, and not when it is as wide; the river's range and its random draw; the halving of a fading spring; the six constitutions and their names; the names of the works and ailments where the paper gives none (the Lapping Spring's songs; the Rocking Spring's lake). The <b>paper establishes</b> a clinical argument from the author's own cases and reading: that the sexual impulse is composed of partial impulses from erogenous zones; that infantile sexuality exists and is polymorphous; that shame, disgust and pity are built in latency at the cost of that sexuality; that repression is not suspension and returns as symptom; that sublimation diverts the same energy to other aims; that the neurosis is the negative of the perversion; that normal adult sexuality is the subordination of the components under the genital zone. It establishes no quantity, and a simulated valley is evidence for none of it. The game also makes sharp what the paper has as a matter of degree: in the paper a component lingers or fixates by degrees, a repression returns in symptoms of every weight, and a perversion can leave a thinner normal sexuality running beside it; in the game a spring pools into a lake or it does not, a pond swamps whole or not at all, and a lake takes the whole river.</p>
 <ul>
 <li><b>In the paper:</b> every rule the valley runs on, in words; the ailments named for the mouth (the lump in the throat, vomiting after thumbsucking is repressed), the eye (the tormenting desire to see) and the swing (nausea and anxiety on trains); the works hinted for the eye (beauty, art), the grip (knowledge, which works with the energy of mastery and looking) and the swing (every boy wants to drive the engine); the traits as reaction formations (loathing, shame, pity; fear listed beside them).</li>
-<li><b>In this game's world:</b> every number; the certain-swamp-or-coin dilemmas, which follow from the game's scarcity of mills and its river ranges; the Mouth's songs; the Swing's capture; the engineer's verdict.</li>
+<li><b>In this game's world:</b> every number; the certain-swamp-or-coin dilemmas, which follow from the game's scarcity of mills and its river ranges; the Lapping Spring's songs; the Rocking Spring's lake; the three sharp ends (sea, lake, swamp) where the paper has degrees; the engineer's verdict.</li>
 <li><b>Not in either:</b> that any child's components can be counted, that a dam costs one unit, that a symptom is the size of what was repressed, that sublimation is rationed.</li>
 </ul>
 <h2>What is left out</h2>
-<p>The anal zone, the paper's third erogenous zone: its fates would run exactly as the four springs' do. Object-finding and the incest barrier, the two streams of tenderness and sensuality at puberty, inversion and bisexuality, the castration complex and the children's theories of birth, the chemical theory of excitement, the differentiation of man and woman: read, not played. Seduction and prematurity as accidents: not played, because an accident that lands after you commit is noise and one announced in advance is a number. The analyst's backward reading of a symptom to its spring: one line on the verdict screen.</p>
+<p>The anal zone, the paper's third erogenous zone: its fates would run exactly as the four springs' do. Object-finding and the incest barrier, the two streams of tenderness and sensuality at puberty, inversion and bisexuality, the castration complex and the children's theories of birth, the chemical theory of excitement, the differentiation of man and woman: read, not played. Seduction and prematurity as accidents: not played, because an accident that lands after you commit is noise and one announced in advance is a number. The analyst's backward reading of a symptom to its spring: the last screen, which tells the player what each valley's water was.</p>
 <h2>The design memo</h2>
 <p>The memo, the mechanism file with every rule tagged to its place in the paper, the calibration check and the ways-of-playing table are in the game's folder in the <a href="https://github.com/steffenhuck/paper-to-game/tree/main/freud">paper-to-game repository</a>.</p>
 
@@ -199,46 +217,51 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
 var CONFIG = {
   DAM_BUCKETS: 1,          // invented: the dam is built from one bucket of the water it stops (II, "Reaction Formation and Sublimation", p.24: the dams are built "at the cost of the infantile sexuality itself")
   FADE_DIVISOR: 2,         // invented: a fading spring arrives at half, rounded up (Summary, "Temporal Factors", p.48–49: "Harsh masters do not rule long")
-  CAPTURE_STRICT: true,    // paper: a component wider than the genital river takes it; equal does not (III, p.37 primacy of the genital zone; Summary p.47: "the strongest of the other sexual components continues its activity as a perversion"). Strict ">" chosen from the numbers table (memo §9).
+  CAPTURE_STRICT: true,    // paper: a component wider than the genital river pools into a lake and takes the river; equal does not (III, p.37 primacy of the genital zone; Summary p.47: "the strongest of the other sexual components continues its activity as a perversion"). Strict ">" chosen from the numbers table (memo §9).
   SPRINGS: {               // the four partial impulses played; the paper's anal zone is left out (memo §14)
-    mouth: { name: 'Mouth', what: 'sucking, kissing, eating, drinking, smoking',      // II, "Thumbsucking", p.24–25
-             dam: 'loathing', trait: 'fastidious',                                     // I, p.11: loathing is the force that stands in the way of the lip-zone's aims
-             work: 'songs',                                                            // invented: the paper gives the mouth no sublimation
-             symptom: 'a throat that closes and a stomach that turns',                 // II, p.25: "hysterical globus, choking sensations, and vomiting" in former thumbsuckers
-             capture: 'kissing, sucking and smoking are the whole of wanting' },       // II, p.25: habitual kissers, drinkers, smokers
-    eye:   { name: 'Eye',   what: 'looking, and being looked at',                      // I, "Touching and Looking", p.12–13
-             dam: 'shame', trait: 'modest',                                            // I, p.13: shame is the force opposed to the peeping mania
-             work: 'pictures',                                                         // I, p.12–13: looking turned to the form of the body is the artistic sublimation; "beauty"
-             symptom: 'a tormenting itch to see what they must not look at',           // II, p.29: the repressed curiosity "remains as a tormenting desire"
-             capture: 'to look, and to be looked at, is the whole of wanting' },       // I, p.13: voyeurs and exhibitionists
-    grip:  { name: 'Grip',  what: 'wrestling, grabbing, mastering, hurting',           // II, p.29 cruelty and mastery; p.33 fighting and wrestling as a source of excitement
-             dam: 'pity', trait: 'gentle',                                             // II, p.29: the capacity for sympathy develops late and restrains the impulse to mastery
-             work: 'a shelf of answers',                                               // II, p.29: the desire for knowledge works with the energy of mastery and of looking
-             symptom: 'a cruelty that turned inward and gnaws',                        // I, p.13: masochism as sadism turned against one's own person
-             capture: 'to overpower, or be overpowered, is the whole of wanting' },    // I, p.13: sadism and masochism
-    swing: { name: 'Swing', what: 'rocking, swinging, being thrown, trains, thrills',  // II, "Mechanical Excitation", p.32
-             dam: 'fear', trait: 'steady',                                             // I, p.14: fear listed with shame and loathing among the resistances
-             work: "an engine driver's cap",                                           // II, p.32: all boys want to become conductors and drivers
-             symptom: 'sick and afraid on every train',                                // II, p.32: nausea, exhaustion and anxiety on railway journeys after repression
-             capture: 'the thrill of being thrown is the whole of wanting' }           // invented: the paper names no perversion of motion
+    // name/short/water: the valley's words, all the player sees until the reveal. stands/what/dam/trait/work/symptom/capture: the paper's, told at the reveal.
+    mouth: { name: 'Lapping Spring', short: 'Lapping', water: 'a slow spring that laps at its banks',
+             stands: 'the mouth', what: 'sucking, kissing, eating, drinking, smoking',                // II, "Thumbsucking", p.24–25
+             dam: 'disgust', trait: 'fastidious',                                                       // I, p.11: loathing is the force that stands in the way of the lip-zone's aims
+             work: 'songs',                                                                             // invented: the paper gives the mouth no sublimation
+             symptom: 'a throat that closes and a stomach that turns',                                  // II, p.25: "hysterical globus, choking sensations, and vomiting" in former thumbsuckers
+             capture: 'kissing, sucking and smoking are the whole of wanting' },                        // II, p.25: habitual kissers, drinkers, smokers
+    eye:   { name: 'Glass Spring', short: 'Glass', water: 'a clear spring you can see the bottom of',
+             stands: 'the eye', what: 'looking, and being looked at',                                   // I, "Touching and Looking", p.12–13
+             dam: 'shame', trait: 'modest',                                                             // I, p.13: shame is the force opposed to the peeping mania
+             work: 'pictures',                                                                          // I, p.12–13: looking turned to the form of the body is the artistic sublimation; "beauty"
+             symptom: 'a tormenting itch to see what they must not look at',                            // II, p.29: the repressed curiosity "remains as a tormenting desire"
+             capture: 'to look, and to be looked at, is the whole of wanting' },                        // I, p.13: voyeurs and exhibitionists
+    grip:  { name: 'Rough Spring', short: 'Rough', water: 'a fast spring that tears at its banks',
+             stands: 'the muscles', what: 'wrestling, grabbing, mastering, hurting',                     // II, p.29 cruelty and mastery; p.33 fighting and wrestling as a source of excitement
+             dam: 'pity', trait: 'gentle',                                                              // II, p.29: the capacity for sympathy develops late and restrains the impulse to mastery
+             work: 'a shelf of answers',                                                                // II, p.29: the desire for knowledge works with the energy of mastery and of looking
+             symptom: 'a cruelty that turned inward and gnaws',                                         // I, p.13: masochism as sadism turned against one's own person
+             capture: 'to overpower, or be overpowered, is the whole of wanting' },                     // I, p.13: sadism and masochism
+    swing: { name: 'Rocking Spring', short: 'Rocking', water: 'a spring that comes in surges, rising and falling',
+             stands: 'the love of being rocked, swung and thrown', what: 'rocking, swinging, being thrown, trains, thrills', // II, "Mechanical Excitation", p.32
+             dam: 'fear', trait: 'steady',                                                              // I, p.14: fear listed with shame and loathing among the resistances
+             work: "an engine driver's cap",                                                            // II, p.32: all boys want to become conductors and drivers
+             symptom: 'sick and afraid on every train',                                                 // II, p.32: nausea, exhaustion and anxiety on railway journeys after repression
+             capture: 'the thrill of being thrown is the whole of wanting' }                            // invented: the paper names no perversion of motion
   },
   ORDER: ['mouth', 'eye', 'grip', 'swing'],
   // The five fixed valleys. flows: buckets per spring (0 = dry, not drawn); river: [lo, hi] the river's width at puberty, drawn uniformly;
   // mills: how many mills this valley has; fading: springs that arrive at half. Each valley is one constitution or factor from the paper (memo §11).
   VALLEYS: [
-    { name: 'Lotte', flows: { mouth: 3, eye: 1 },             river: [2, 3], mills: 0, fading: [],       // invented: a strong oral component; the rules
+    { name: 'Reedholm', child: 'Lotte', flows: { mouth: 3, eye: 1 },             river: [2, 3], mills: 0, fading: [],       // invented: a strong oral component; the rules
       note: 'This valley has no mill.' },
-    { name: 'Berti', flows: { eye: 4, grip: 3 },              river: [2, 3], mills: 1, fading: [],       // invented: a strong looking component and a gift (one mill)
+    { name: 'Hollowdale', child: 'Berti', flows: { eye: 4, grip: 3 },              river: [2, 3], mills: 1, fading: [],       // invented: a strong looking component and a gift (one mill)
       note: 'This valley has one mill.' },
-    { name: 'Resi',  flows: { mouth: 3, swing: 3 },           river: [1, 2], mills: 1, fading: [],       // Summary p.47: constitutional weakness of the genital zone; invented sizes
+    { name: 'Thinwater', child: 'Resi', flows: { mouth: 3, swing: 3 },           river: [1, 2], mills: 1, fading: [],       // Summary p.47: constitutional weakness of the genital zone; invented sizes
       note: 'The river will come thin. One mill for two springs.' },
-    { name: 'Mitzi', flows: { grip: 4, swing: 3, eye: 1 },    river: [2, 3], mills: 1, fading: ['grip'], // Summary p.48–49: temporal factors; the fierce early stream fades
-      note: 'One mill. The Grip runs fierce and early: by the time the river comes it will have faded to half (rounded up). What it holds in a pond does not fade.' },
-    { name: 'Poldi', flows: { mouth: 4, grip: 4 },            river: [1, 3], mills: 1, fading: [],       // invented: two strong components, a river nobody can guess; nothing clean
+    { name: 'Highcombe', child: 'Mitzi', flows: { grip: 4, swing: 3, eye: 1 },    river: [2, 3], mills: 1, fading: ['grip'], // Summary p.48–49: temporal factors; the fierce early stream fades
+      note: 'One mill. The Rough Spring runs fierce and early: by the time the river comes it will have faded to half (rounded up). What it holds in a pond does not fade.' },
+    { name: 'Twinwell', child: 'Poldi', flows: { mouth: 4, grip: 4 },            river: [1, 3], mills: 1, fading: [],       // invented: two strong components, a river nobody can guess; nothing clean
       note: 'Two wide springs and one mill.' }
   ],
   RANDOM: {                 // the sixth valley, drawn from the seed (invented throughout)
-    name: 'Fritzi',          // the sixth child, drawn anew each game
+    name: 'Farholm', child: 'Fritzi',   // the sixth valley, drawn anew each game
     springs: [2, 4],        // how many springs run
     flow: [1, 5],           // buckets per running spring
     riverLo: [1, 2],        // the range's low end
@@ -246,7 +269,7 @@ var CONFIG = {
     mills: [0, 2],
     fadeChance: 0.35        // chance that the widest spring is a fading one
   },
-  SEA_WORDS: [[0, 'no river reached the sea'], [1, 'a thread of a river reached the sea'], [3, 'a fair river reached the sea'], [6, 'a wide river reached the sea'], [9, 'a broad river reached the sea']] // invented: words for widths
+  SEA_WORDS: [[0, 'nothing reached the sea'], [1, 'a thread reached the sea'], [3, 'a fair river reached the sea'], [6, 'a wide river reached the sea'], [9, 'a broad river reached the sea']] // invented: words for widths
 };
 
 // ---- random numbers: mulberry32, seeded, so every draw is replayable from the seed shown on screen ----
@@ -286,7 +309,7 @@ function randomValley(seed) {
   if (r() < R.fadeChance && flows[widest] >= 2) fading = [widest];
   var note = 'This valley is drawn anew each game. ' + (mills === 0 ? 'It has no mill.' : mills === 1 ? 'One mill.' : 'Two mills.');
   if (fading.length) note += ' The ' + CONFIG.SPRINGS[fading[0]].name + ' runs fierce and early: by the time the river comes it will have faded to half (rounded up). What it holds in a pond does not fade.';
-  return { name: R.name, flows: flows, river: [lo, hi], mills: mills, fading: fading, note: note, random: true };
+  return { name: R.name, child: R.child, flows: flows, river: [lo, hi], mills: mills, fading: fading, note: note, random: true };
 }
 
 function valleyAt(index, seed) {
@@ -402,13 +425,13 @@ function engineerKind(history) {
       if (s.milled) milled++;
     });
   });
-  if (n === 0) return { kind: 'quiet', line: 'There was nothing to decide.' };
-  if (walls / n >= 0.5) return { kind: 'walls', line: 'You built walls more than anything: the harsh master. Freud expected swamps from that, and said harsh masters do not rule long.' };
-  if (opens / n >= 0.5) return { kind: 'open', line: 'You mostly let the springs run: the permissive keeper. Freud expected one of them to take the river, and said the strongest component does, when the river cannot carry it.' };
-  if (milled / n >= 0.5) return { kind: 'mills', line: 'You put the water to work wherever you could: the mill-builder. Freud called that sublimation, the source of art and character, and said it costs the river what it takes.' };
-  if ((justEnough + less) / n >= 0.5 && less > justEnough) return { kind: 'gambler', line: 'You held back less than the narrowest river asked, and let the river decide: the gambler. Freud said the strongest spring takes the river when the river cannot carry it, and that nobody can know its width in advance.' };
-  if (more > justEnough) return { kind: 'cautious', line: 'You held back more than the narrowest river asked, and some of it had nowhere to go: the cautious keeper. Freud said what is held back without an outlet comes up again as an ailment.' };
-  return { kind: 'weirs', line: 'You held each spring about as much as the river needed and no more: the weir-builder (a weir is a low dam that lets most of the water through). That is the settlement Freud called normal, and he thought it the hardest to come by.' };
+  if (n === 0) return { kind: 'quiet', line: 'There was nothing to decide.', freud: '' };
+  if (walls / n >= 0.5) return { kind: 'walls', line: 'You built walls more than anything: the keeper who holds everything back.', freud: 'Freud expected swamps from the harsh master, and said harsh masters do not rule long.' };
+  if (opens / n >= 0.5) return { kind: 'open', line: 'You mostly let the springs run: the keeper who holds nothing back.', freud: 'Freud expected one spring to take the river, and said the strongest component does, when the river cannot carry it.' };
+  if (milled / n >= 0.5) return { kind: 'mills', line: 'You put the water to work wherever you could: the mill-builder.', freud: 'Freud called that sublimation, the source of art and character, and said it costs the river what it takes.' };
+  if ((justEnough + less) / n >= 0.5 && less > justEnough) return { kind: 'gambler', line: 'You held back less than the narrowest river asked, and let the river decide: the gambler.', freud: 'Freud said the strongest spring takes the river when the river cannot carry it, and that nobody can know the river\u2019s width in advance.' };
+  if (more > justEnough) return { kind: 'cautious', line: 'You held back more than the narrowest river asked, and some of it had nowhere to go: the cautious keeper.', freud: 'Freud said what is held back without an outlet comes up again as an ailment.' };
+  return { kind: 'weirs', line: 'You held each spring about as much as the river needed and no more: the weir-builder (a weir is a low dam that lets most of the water through).', freud: 'That is the settlement Freud called normal, and he thought it the hardest to come by.' };
 }
 
 function verdictCounts(history) {
@@ -459,14 +482,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     out.push('<path d="M0 100 Q90 70 180 96 T360 92 V' + H + ' H0Z" fill="#8BC25E"/>');
     out.push('<rect x="0" y="' + (BED - 40) + '" width="360" height="' + (H - BED + 40) + '" fill="#B9A77E"/>'); // the river bed, sand
     out.push('<rect x="' + SEA_X + '" y="' + (BED - 56) + '" width="56" height="' + (H - BED + 56) + '" rx="6" fill="#1F5FA8"/><path d="M' + SEA_X + ' ' + (BED - 42) + ' q7 -5 14 0 t14 0 t14 0 t14 0" stroke="#fff" stroke-opacity=".6" fill="none" stroke-width="2"/><text x="' + (SEA_X + 28) + '" y="' + (BED + 12) + '" font-size="14" fill="#fff" text-anchor="middle">sea</text>');
-    out.push('<text x="8" y="14" font-size="11" fill="#2A2420">springs: what this child wants</text>');
+    out.push('<text x="8" y="14" font-size="11" fill="#2A2420">the springs</text>');
     var labels = [];
     // river bed with its range, or the river itself
     if (!g) {
       var lo = v.river[0] * PX, hi = v.river[1] * PX;
       out.push('<rect x="20" y="' + (BED - hi / 2) + '" width="' + (SEA_X - 20) + '" height="' + hi + '" fill="none" stroke="#2E7FD6" stroke-width="1.5" stroke-dasharray="4 4"/>');
       out.push('<rect x="20" y="' + (BED - lo / 2) + '" width="' + (SEA_X - 20) + '" height="' + lo + '" fill="#A9CFF2" fill-opacity=".5" stroke="#2E7FD6" stroke-width="1.5" stroke-dasharray="4 4"/>');
-      labels.push('<text x="24" y="' + (BED + hi / 2 + 14) + '" font-size="11" fill="#2A2420">the river: grown-up love. It will come ' + rangeWords(v) + ' wide</text>');
+      labels.push('<text x="24" y="' + (BED + hi / 2 + 14) + '" font-size="11" fill="#2A2420">the river bed: the river will come ' + rangeWords(v) + ' wide</text>');
     } else {
       var R = g.R, x = 20, w = R, cap = g.captured;
       list.forEach(function (id) {
@@ -474,7 +497,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
         out.push('<rect x="' + x + '" y="' + (BED - w * PX / 2) + '" width="' + (xs - x) + '" height="' + (w * PX) + '" fill="#2E7FD6" class="fade-in"/>');
         if (cap === id) {
           out.push('<ellipse cx="' + xs + '" cy="' + (BED - 4) + '" rx="' + (48 + st[id].arrives * 4) + '" ry="' + (14 + w * 2) + '" fill="#2E7FD6" class="fade-in"/>');
-          labels.push('<text x="' + xs + '" y="' + (BED + 2) + '" font-size="11" fill="#fff" text-anchor="middle">the ' + nameOf(id) + "'s lake</text>");
+          labels.push('<text x="' + xs + '" y="' + (BED + 2) + '" font-size="12" fill="#fff" text-anchor="middle">lake</text>');
           x = xs; w = 0;
         } else { x = xs; w += st[id].arrives; }
       });
@@ -531,7 +554,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
       if (fading) labels.push(sign(x, BED - 48, 'fades to half'));
       // the spring
       out.push('<ellipse cx="' + x + '" cy="' + (TOP - 2) + '" rx="' + (fw / 2 + 10) + '" ry="12" fill="#A9CFF2" stroke="#2E7FD6" stroke-width="2"/>');
-      labels.push('<rect x="' + (x - 26) + '" y="' + (TOP - 26) + '" width="52" height="18" rx="9" fill="#FFF9EC" stroke="#2A2420" stroke-width="1.5"/><text x="' + x + '" y="' + (TOP - 13) + '" font-size="12" fill="#2A2420" text-anchor="middle">' + nameOf(id) + ' ' + s.flow + '</text>');
+      labels.push('<rect x="' + (x - 31) + '" y="' + (TOP - 26) + '" width="62" height="18" rx="9" fill="#FFF9EC" stroke="#2A2420" stroke-width="1.5"/><text x="' + x + '" y="' + (TOP - 13) + '" font-size="11.5" fill="#2A2420" text-anchor="middle">' + S[id].short + ' ' + s.flow + '</text>');
     });
     $('valley').innerHTML = out.join('') + labels.join('');
   }
@@ -561,7 +584,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
       var s = st[id], fading = Mechanism.isFading(v, id);
       var sum = s.hold === 0 ? 'Nothing held: all ' + s.flow + ' run on.' : s.dam + ' into the dam, ' + s.pond + ' in the pond, ' + s.pass + ' run' + (s.pass === 1 ? 's' : '') + ' on.';
       if (fading) sum += ' Arrives ' + s.arrives + '.';
-      html += '<div class="sc" data-id="' + id + '"><div class="nm">' + S[id].name + '</div><div class="what">' + S[id].what + '</div><div class="runs">runs ' + s.flow + ' wide' + (fading ? ', fades to half' : '') + '</div>';
+      html += '<div class="sc" data-id="' + id + '"><div class="nm">' + S[id].name + '</div><div class="what">' + S[id].water + '</div><div class="runs">runs ' + s.flow + ' wide' + (fading ? ', fades to half' : '') + '</div>';
       if (G.stage === 'settle') {
         html += '<div class="stepper"><button data-act="minus" data-id="' + id + '" aria-label="hold one less"' + (s.hold === 0 ? ' disabled' : '') + '>−</button><div class="hv">hold<b>' + s.hold + '</b></div><button data-act="plus" data-id="' + id + '" aria-label="hold one more"' + (s.hold === s.flow ? ' disabled' : '') + '>+</button></div>';
         html += '<div class="sum">' + sum + '</div>';
@@ -583,8 +606,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     var v = valley(), txt = '';
     if (G.stage === 'settle') {
       txt += '<p class="rule"><b>' + v.note + '</b> The river will come <b>' + rangeWords(v) + ' wide</b>; nobody can tell which until it comes.</p>';
-      txt += '<p class="rule"><b>A spring that arrives wider than the river takes the river</b>, and nothing reaches the sea. As wide as the river is safe.</p>';
-      txt += '<p class="rule">+ holds one more back. The first held builds the dam, which becomes a trait of the grown-up; the rest waits in a pond. <b>A pond with no mill seeps into a swamp</b>, an ailment for life; a mill turns it into a work. What is held never reaches the sea.' + (v.mills > 0 ? ' Mills left to place: <b>' + millsLeft() + '</b>.' : '') + '</p>';
+      txt += '<p class="rule"><b>A spring that arrives wider than the river pools into a lake</b>, and the river turns into it: nothing reaches the sea. As wide as the river is safe.</p>';
+      txt += '<p class="rule">+ holds one more back. The first held builds the dam; the rest waits in a pond. <b>A pond with no mill seeps into a swamp</b>; a mill turns it into work. What is held never reaches the sea.' + (v.mills > 0 ? ' Mills left to place: <b>' + millsLeft() + '</b>.' : '') + '</p>';
     } else txt = '';
     $('rules').innerHTML = txt;
   }
@@ -592,14 +615,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
   function render() {
     var v = valley();
     $('topline').textContent = 'Valley ' + (G.i + 1) + ' of ' + Mechanism.valleyCount() + ' · ' + v.name;
-    $('doline').textContent = G.stage === 'settle' ? 'Settle each spring. Then the years pass; then the river comes.' : G.stage === 'years' ? 'The years have passed. Now let the river come.' : 'See who grew up, then go on.';
+    $('doline').textContent = G.stage === 'settle' ? 'Settle each spring. Then the years pass; then the river comes.' : G.stage === 'years' ? 'The years have passed. Now let the river come.' : 'See where the water ended, then go on.';
     renderRules(); draw(); renderCards();
     // while settling, the button sits under the cards; afterwards, under the report, with the cards below as a record
     if (G.stage === 'settle') $('cards').after($('btns')); else $('cards').before($('btns'));
     $('b-years').classList.toggle('hidden', G.stage !== 'settle');
     $('b-river').classList.toggle('hidden', G.stage !== 'years');
     $('b-next').classList.toggle('hidden', G.stage !== 'grown');
-    $('b-next').textContent = G.i + 1 < Mechanism.valleyCount() ? 'Next valley' : 'See who they all became';
+    $('b-next').textContent = G.i + 1 < Mechanism.valleyCount() ? 'Next valley' : 'See all six valleys';
   }
 
   function startValley(i) {
@@ -614,8 +637,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     ids().forEach(function (id) {
       var s = st[id], nm = S[id].name;
       if (s.hold === 0) { lines.push('<p><span class="tag">' + nm + ':</span> no dam. All ' + s.flow + ' run on' + (Mechanism.isFading(v, id) ? ', and fade to ' + s.arrives + ' before the river comes' : '') + '.</p>'); return; }
-      var t = '<p><span class="tag">' + nm + ':</span> the dam hardened, built from the 1 it stopped, and became a trait of the grown-up: <b>' + S[id].trait + '</b>. ';
-      if (s.pond > 0 && s.milled) t += 'The mill turned the pond’s ' + s.pond + ' into <b>' + S[id].work + '</b>. ';
+      var t = '<p><span class="tag">' + nm + ':</span> the dam hardened, built from the 1 it stopped, and the valley gave it a name: <b>' + S[id].trait + '</b>. ';
+      if (s.pond > 0 && s.milled) t += 'The mill turned the pond’s ' + s.pond + ' into <b>work</b>: ' + S[id].work + '. ';
       else if (s.pond > 0) t += 'The pond held ' + s.pond + ' and had nowhere to go. It seeped, and came up lower down as <b>a swamp, ' + s.pond + ' wide</b>. ';
       else t += 'No pond. ';
       t += (s.pass > 0 ? s.pass + ' run' + (s.pass === 1 ? 's' : '') + ' on' + (Mechanism.isFading(v, id) ? ', fading to ' + s.arrives : '') + '.' : 'Nothing runs on.') + '</p>';
@@ -636,18 +659,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     var lines = ['<p><span class="tag">The river came ' + g.R + ' wide.</span> Drawn at random from ' + rangeWords(v) + '.</p>'];
     var arr = ids().map(function (id) { return S[id].name + ' arrived ' + st[id].arrives; }).join(', ');
     lines.push('<p>' + arr + '.</p>');
-    if (g.captured) lines.push('<p class="big">The ' + S[g.captured].name + ' arrived ' + st[g.captured].arrives + '; the river came ' + g.R + '. The ' + S[g.captured].name + ' took the river: all the water ran into the ' + S[g.captured].name + '\u2019s lake, and nothing reached the sea.</p>');
-    else lines.push('<p class="big">Nothing arrived wider than ' + g.R + '. The river reached the sea ' + g.toSea + ' wide: ' + g.R + ' plus everything that arrived. The width is how much of what the child wanted reached grown-up love; it is not a score.</p>');
+    if (g.captured) lines.push('<p class="big">The ' + S[g.captured].name + ' arrived ' + st[g.captured].arrives + '; the river came ' + g.R + '. The ' + S[g.captured].name + ' pooled into a lake, and the river turned into it. Nothing reached the sea.</p>');
+    else lines.push('<p class="big">Nothing arrived wider than ' + g.R + '. The water reached the sea ' + g.toSea + ' wide: ' + g.R + ' plus everything that arrived. The width is how much of the valley’s water reached the sea; it is not a score.</p>');
     $('report2').innerHTML = lines.join(''); $('report2').classList.remove('hidden');
     // the grown-up
-    var who = '<div class="who">' + v.name + ' grew up</div>';
+    var who = '<div class="who">' + v.name + ', after the years</div>';
     var ps = [];
-    if (g.traits.length) ps.push('<p><b>Traits:</b> ' + g.traits.map(function (id) { return S[id].trait; }).join(', ') + '.</p>');
-    if (g.works.length) ps.push('<p><b>Works:</b> ' + g.works.map(function (id) { return S[id].work; }).join('; ') + '.</p>');
-    if (g.swamps.length) ps.push('<p><b>Swamp' + (g.swamps.length > 1 ? 's' : '') + ':</b> ' + g.swamps.map(function (id) { return S[id].symptom + ' (the ' + S[id].name + ' pond, ' + st[id].swamp + ' wide)'; }).join('; ') + '.</p>');
-    if (g.captured) ps.push('<p><b>The river:</b> taken by the ' + S[g.captured].name + '. For ' + v.name + ', ' + S[g.captured].capture + '.</p>');
-    else ps.push('<p><b>The river:</b> ' + Mechanism.seaWords(g.toSea) + ', ' + g.toSea + ' wide.</p>');
-    ps.push('<p class="yard">This valley: ' + (g.captured ? 'the river was taken' : 'the river reached the sea') + ' · ' + (g.swamps.length === 0 ? 'no swamp' : g.swamps.length === 1 ? 'one swamp' : g.swamps.length + ' swamps') + '.</p>');
+    if (g.traits.length) ps.push('<p><b>Dams:</b> ' + g.traits.map(function (id) { return 'on the ' + S[id].name; }).join(', ') + '.</p>');
+    if (g.works.length) ps.push('<p><b>Work:</b> ' + g.works.map(function (id) { return st[id].work + ' from the ' + S[id].name + ' pond'; }).join('; ') + '.</p>');
+    if (g.swamps.length) ps.push('<p><b>Swamp' + (g.swamps.length > 1 ? 's' : '') + ':</b> ' + g.swamps.map(function (id) { return 'below the ' + S[id].name + ' dam, ' + st[id].swamp + ' wide'; }).join('; ') + '.</p>');
+    if (g.captured) ps.push('<p><b>The water:</b> a lake at the ' + S[g.captured].name + '. Nothing reached the sea.</p>');
+    else ps.push('<p><b>The water:</b> ' + Mechanism.seaWords(g.toSea) + ', ' + g.toSea + ' wide.</p>');
+    ps.push('<p class="yard">This valley: ' + (g.captured ? 'a lake' : 'the water reached the sea') + ' · ' + (g.swamps.length === 0 ? 'no swamp' : g.swamps.length === 1 ? 'one swamp' : g.swamps.length + ' swamps') + '.</p>');
     $('grown').innerHTML = who + ps.join(''); $('grown').classList.remove('hidden');
     G.history.push({ valley: v, settled: st, grown: g });
     render();
@@ -663,28 +686,49 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
   function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function showEnd() {
     var h = G.history, c = Mechanism.verdictCounts(h), k = Mechanism.engineerKind(h);
-    var takers = h.filter(function (x) { return x.grown.captured; }).map(function (x) { return 'the ' + S[x.grown.captured].name; });
-    var walls = 0, ponds = 0;
-    h.forEach(function (x) { Mechanism.springsOf(x.valley).forEach(function (id) { var s = x.settled[id]; if (s.swamp > 0) { ponds++; if (s.hold === s.flow) walls++; } }); });
-    var t = cap1(words(c.valleys)) + ' valleys grew up. ';
-    t += c.seas === c.valleys ? 'Every river reached the sea' : c.seas === 0 ? 'No river reached the sea' : cap1(words(c.seas)) + (c.seas === 1 ? ' river' : ' rivers') + ' reached the sea';
-    if (c.taken) t += '; ' + (c.taken === 1 ? 'one was taken, by ' : words(c.taken) + ' were taken, by ') + takers.join(' and ');
+    var lakes = h.filter(function (x) { return x.grown.captured; }).map(function (x) { return 'at the ' + S[x.grown.captured].name + ' in ' + x.valley.name; });
+    var walls = 0;
+    h.forEach(function (x) { Mechanism.springsOf(x.valley).forEach(function (id) { var s = x.settled[id]; if (s.swamp > 0 && s.hold === s.flow) walls++; }); });
+    var t = cap1(words(c.valleys)) + ' valleys. ';
+    t += c.seas === c.valleys ? 'In every one the water reached the sea' : c.seas === 0 ? 'In none did the water reach the sea' : 'In ' + words(c.seas) + ' the water reached the sea';
+    if (c.taken) t += '; ' + (c.taken === 1 ? 'one lake, ' : words(c.taken) + ' lakes, ') + lakes.join(' and ');
     t += '. ';
-    t += c.swamps === 0 ? 'No swamp rose.' : (c.swamps === 1 ? 'One swamp rose' : cap1(words(c.swamps)) + ' swamps rose') + (walls === c.swamps ? (c.swamps === 1 ? ', behind a wall you built' : ', every one behind a wall you built') : walls > 0 ? ', ' + words(walls) + ' behind ' + (walls === 1 ? 'a wall' : 'walls') + ' you built' : ', behind dams you built') + '.';
+    t += c.swamps === 0 ? 'No swamp.' : (c.swamps === 1 ? 'One swamp' : cap1(words(c.swamps)) + ' swamps') + (walls === c.swamps ? (c.swamps === 1 ? ', behind a wall you built' : ', every one behind a wall you built') : walls > 0 ? ', ' + words(walls) + ' behind ' + (walls === 1 ? 'a wall' : 'walls') + ' you built' : ', behind dams you built') + '.';
     $('verdict').textContent = t;
     $('engineer').textContent = k.line;
     var gal = '';
     h.forEach(function (x, i) {
       var v = x.valley, g = x.grown, st = x.settled;
       gal += '<div class="g"><div class="who">' + (i + 1) + '. ' + v.name + '</div>';
-      gal += '<p>' + (g.captured ? 'The river was taken by the ' + S[g.captured].name + ': ' + S[g.captured].capture + '.' : cap1(Mechanism.seaWords(g.toSea)) + ', ' + g.toSea + ' wide.') + '</p>';
-      if (g.traits.length) gal += '<p>' + cap1(g.traits.map(function (id) { return S[id].trait; }).join(', ')) + '.</p>';
-      if (g.works.length) gal += '<p>Made: ' + g.works.map(function (id) { return S[id].work; }).join('; ') + '.</p>';
-      if (g.swamps.length) gal += '<p>Ails them: ' + g.swamps.map(function (id) { return S[id].symptom; }).join('; ') + '. Behind the ' + g.swamps.map(function (id) { return S[id].name; }).join(' and ') + ' dam' + (g.swamps.length > 1 ? 's' : '') + ', the same water that, let run, would have taken the river.</p>';
+      gal += '<p>' + (g.captured ? 'A lake at the ' + S[g.captured].name + '; nothing reached the sea.' : cap1(Mechanism.seaWords(g.toSea)) + ', ' + g.toSea + ' wide.') + '</p>';
+      if (g.traits.length) gal += '<p>Dams on ' + g.traits.map(function (id) { return 'the ' + S[id].name; }).join(' and ') + '.</p>';
+      if (g.works.length) gal += '<p>Work from ' + g.works.map(function (id) { return 'the ' + S[id].name + ' pond'; }).join(' and ') + '.</p>';
+      if (g.swamps.length) gal += '<p>Swamp below ' + g.swamps.map(function (id) { return 'the ' + S[id].name + ' dam (' + st[id].swamp + ' wide)'; }).join(' and ') + '. ' + g.swamps.map(function (id) {
+        var open = Mechanism.isFading(v, id) ? Math.ceil(st[id].flow / Mechanism.CONFIG.FADE_DIVISOR) : st[id].flow;
+        return open > g.R ? 'Let run, the ' + S[id].name + ' would have arrived ' + open + ' against a river of ' + g.R + ': a lake.' : 'Let run, the ' + S[id].name + ' would have arrived ' + open + ' against a river of ' + g.R + ', and reached the sea.';
+      }).join(' ') + '</p>';
       gal += '</div>';
     });
     $('gallery').innerHTML = gal;
+    var rg = '';
+    h.forEach(function (x, i) {
+      var v = x.valley, g = x.grown, st = x.settled;
+      rg += '<div class="g"><div class="who">' + (i + 1) + '. ' + v.name + ' was ' + v.child + '</div>';
+      Mechanism.springsOf(v).forEach(function (id) {
+        var s = st[id], sp = S[id], line = 'The ' + sp.name + ' was ' + sp.stands + '. ';
+        if (s.trait) line += 'Its dam was ' + sp.dam + ': ' + v.child + ' is ' + sp.trait + '. ';
+        if (s.work > 0) line += 'Its mill made ' + sp.work + '. ';
+        if (s.swamp > 0) line += 'Its swamp: ' + sp.symptom + '. ';
+        if (g.captured === id) line += 'Its lake: for ' + v.child + ', ' + sp.capture + '. ';
+        rg += '<p>' + line + '</p>';
+      });
+      rg += '<p>' + (g.captured ? 'Grown-up love never came: the lake has it all.' : 'Grown-up love: ' + Mechanism.seaWords(g.toSea).replace(' reached the sea', '') + '.') + '</p>';
+      rg += '</div>';
+    });
+    $('revealgal').innerHTML = rg;
+    $('engineer2').textContent = k.line + ' ' + k.freud;
     $('seedline').textContent = 'The river widths were drawn from the number ' + G.seed + '; the same number draws the same rivers. Play again draws new ones.';
+    $('end1').classList.remove('hidden'); $('end2').classList.add('hidden');
     show('end');
   }
 
@@ -703,6 +747,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
   $('b-years').addEventListener('click', yearsPass);
   $('b-river').addEventListener('click', riverComes);
   $('b-next').addEventListener('click', nextValley);
+  $('b-reveal').addEventListener('click', function () { $('end1').classList.add('hidden'); $('end2').classList.remove('hidden'); window.scrollTo(0, 0); });
   $('b-again').addEventListener('click', function () { G.seed = 1000 + Math.floor(Math.random() * 9000); G.history = []; startValley(0); });
   function openHelp(from) { G.back = from; show('helpscreen'); }
   function openAbout(from) { G.back = from; show('aboutscreen'); }

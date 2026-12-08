@@ -61,7 +61,11 @@ const path = require('path');
   }
   await shot('end');
   await page.screenshot({ path: 'screenshot-end-full.png', fullPage: true });
-  log.push('\nEND: ' + await text('#end'));
+  log.push('\nEND: ' + await text('#end1'));
+  await page.click('#b-reveal'); await page.waitForTimeout(300);
+  await shot('reveal');
+  await page.screenshot({ path: 'screenshot-reveal-full.png', fullPage: true });
+  log.push('\nREVEAL: ' + await text('#end2'));
   // retry
   await page.click('#b-again'); await page.waitForTimeout(300);
   log.push('RETRY: ' + await text('#topline') + ' holds=' + await page.evaluate(() => JSON.stringify(window.__G.holds)));

@@ -7,46 +7,51 @@
 var CONFIG = {
   DAM_BUCKETS: 1,          // invented: the dam is built from one bucket of the water it stops (II, "Reaction Formation and Sublimation", p.24: the dams are built "at the cost of the infantile sexuality itself")
   FADE_DIVISOR: 2,         // invented: a fading spring arrives at half, rounded up (Summary, "Temporal Factors", p.48–49: "Harsh masters do not rule long")
-  CAPTURE_STRICT: true,    // paper: a component wider than the genital river takes it; equal does not (III, p.37 primacy of the genital zone; Summary p.47: "the strongest of the other sexual components continues its activity as a perversion"). Strict ">" chosen from the numbers table (memo §9).
+  CAPTURE_STRICT: true,    // paper: a component wider than the genital river pools into a lake and takes the river; equal does not (III, p.37 primacy of the genital zone; Summary p.47: "the strongest of the other sexual components continues its activity as a perversion"). Strict ">" chosen from the numbers table (memo §9).
   SPRINGS: {               // the four partial impulses played; the paper's anal zone is left out (memo §14)
-    mouth: { name: 'Mouth', what: 'sucking, kissing, eating, drinking, smoking',      // II, "Thumbsucking", p.24–25
-             dam: 'loathing', trait: 'fastidious',                                     // I, p.11: loathing is the force that stands in the way of the lip-zone's aims
-             work: 'songs',                                                            // invented: the paper gives the mouth no sublimation
-             symptom: 'a throat that closes and a stomach that turns',                 // II, p.25: "hysterical globus, choking sensations, and vomiting" in former thumbsuckers
-             capture: 'kissing, sucking and smoking are the whole of wanting' },       // II, p.25: habitual kissers, drinkers, smokers
-    eye:   { name: 'Eye',   what: 'looking, and being looked at',                      // I, "Touching and Looking", p.12–13
-             dam: 'shame', trait: 'modest',                                            // I, p.13: shame is the force opposed to the peeping mania
-             work: 'pictures',                                                         // I, p.12–13: looking turned to the form of the body is the artistic sublimation; "beauty"
-             symptom: 'a tormenting itch to see what they must not look at',           // II, p.29: the repressed curiosity "remains as a tormenting desire"
-             capture: 'to look, and to be looked at, is the whole of wanting' },       // I, p.13: voyeurs and exhibitionists
-    grip:  { name: 'Grip',  what: 'wrestling, grabbing, mastering, hurting',           // II, p.29 cruelty and mastery; p.33 fighting and wrestling as a source of excitement
-             dam: 'pity', trait: 'gentle',                                             // II, p.29: the capacity for sympathy develops late and restrains the impulse to mastery
-             work: 'a shelf of answers',                                               // II, p.29: the desire for knowledge works with the energy of mastery and of looking
-             symptom: 'a cruelty that turned inward and gnaws',                        // I, p.13: masochism as sadism turned against one's own person
-             capture: 'to overpower, or be overpowered, is the whole of wanting' },    // I, p.13: sadism and masochism
-    swing: { name: 'Swing', what: 'rocking, swinging, being thrown, trains, thrills',  // II, "Mechanical Excitation", p.32
-             dam: 'fear', trait: 'steady',                                             // I, p.14: fear listed with shame and loathing among the resistances
-             work: "an engine driver's cap",                                           // II, p.32: all boys want to become conductors and drivers
-             symptom: 'sick and afraid on every train',                                // II, p.32: nausea, exhaustion and anxiety on railway journeys after repression
-             capture: 'the thrill of being thrown is the whole of wanting' }           // invented: the paper names no perversion of motion
+    // name/short/water: the valley's words, all the player sees until the reveal. stands/what/dam/trait/work/symptom/capture: the paper's, told at the reveal.
+    mouth: { name: 'Lapping Spring', short: 'Lapping', water: 'a slow spring that laps at its banks',
+             stands: 'the mouth', what: 'sucking, kissing, eating, drinking, smoking',                // II, "Thumbsucking", p.24–25
+             dam: 'disgust', trait: 'fastidious',                                                       // I, p.11: loathing is the force that stands in the way of the lip-zone's aims
+             work: 'songs',                                                                             // invented: the paper gives the mouth no sublimation
+             symptom: 'a throat that closes and a stomach that turns',                                  // II, p.25: "hysterical globus, choking sensations, and vomiting" in former thumbsuckers
+             capture: 'kissing, sucking and smoking are the whole of wanting' },                        // II, p.25: habitual kissers, drinkers, smokers
+    eye:   { name: 'Glass Spring', short: 'Glass', water: 'a clear spring you can see the bottom of',
+             stands: 'the eye', what: 'looking, and being looked at',                                   // I, "Touching and Looking", p.12–13
+             dam: 'shame', trait: 'modest',                                                             // I, p.13: shame is the force opposed to the peeping mania
+             work: 'pictures',                                                                          // I, p.12–13: looking turned to the form of the body is the artistic sublimation; "beauty"
+             symptom: 'a tormenting itch to see what they must not look at',                            // II, p.29: the repressed curiosity "remains as a tormenting desire"
+             capture: 'to look, and to be looked at, is the whole of wanting' },                        // I, p.13: voyeurs and exhibitionists
+    grip:  { name: 'Rough Spring', short: 'Rough', water: 'a fast spring that tears at its banks',
+             stands: 'the muscles', what: 'wrestling, grabbing, mastering, hurting',                     // II, p.29 cruelty and mastery; p.33 fighting and wrestling as a source of excitement
+             dam: 'pity', trait: 'gentle',                                                              // II, p.29: the capacity for sympathy develops late and restrains the impulse to mastery
+             work: 'a shelf of answers',                                                                // II, p.29: the desire for knowledge works with the energy of mastery and of looking
+             symptom: 'a cruelty that turned inward and gnaws',                                         // I, p.13: masochism as sadism turned against one's own person
+             capture: 'to overpower, or be overpowered, is the whole of wanting' },                     // I, p.13: sadism and masochism
+    swing: { name: 'Rocking Spring', short: 'Rocking', water: 'a spring that comes in surges, rising and falling',
+             stands: 'the love of being rocked, swung and thrown', what: 'rocking, swinging, being thrown, trains, thrills', // II, "Mechanical Excitation", p.32
+             dam: 'fear', trait: 'steady',                                                              // I, p.14: fear listed with shame and loathing among the resistances
+             work: "an engine driver's cap",                                                            // II, p.32: all boys want to become conductors and drivers
+             symptom: 'sick and afraid on every train',                                                 // II, p.32: nausea, exhaustion and anxiety on railway journeys after repression
+             capture: 'the thrill of being thrown is the whole of wanting' }                            // invented: the paper names no perversion of motion
   },
   ORDER: ['mouth', 'eye', 'grip', 'swing'],
   // The five fixed valleys. flows: buckets per spring (0 = dry, not drawn); river: [lo, hi] the river's width at puberty, drawn uniformly;
   // mills: how many mills this valley has; fading: springs that arrive at half. Each valley is one constitution or factor from the paper (memo §11).
   VALLEYS: [
-    { name: 'Lotte', flows: { mouth: 3, eye: 1 },             river: [2, 3], mills: 0, fading: [],       // invented: a strong oral component; the rules
+    { name: 'Reedholm', child: 'Lotte', flows: { mouth: 3, eye: 1 },             river: [2, 3], mills: 0, fading: [],       // invented: a strong oral component; the rules
       note: 'This valley has no mill.' },
-    { name: 'Berti', flows: { eye: 4, grip: 3 },              river: [2, 3], mills: 1, fading: [],       // invented: a strong looking component and a gift (one mill)
+    { name: 'Hollowdale', child: 'Berti', flows: { eye: 4, grip: 3 },              river: [2, 3], mills: 1, fading: [],       // invented: a strong looking component and a gift (one mill)
       note: 'This valley has one mill.' },
-    { name: 'Resi',  flows: { mouth: 3, swing: 3 },           river: [1, 2], mills: 1, fading: [],       // Summary p.47: constitutional weakness of the genital zone; invented sizes
+    { name: 'Thinwater', child: 'Resi', flows: { mouth: 3, swing: 3 },           river: [1, 2], mills: 1, fading: [],       // Summary p.47: constitutional weakness of the genital zone; invented sizes
       note: 'The river will come thin. One mill for two springs.' },
-    { name: 'Mitzi', flows: { grip: 4, swing: 3, eye: 1 },    river: [2, 3], mills: 1, fading: ['grip'], // Summary p.48–49: temporal factors; the fierce early stream fades
-      note: 'One mill. The Grip runs fierce and early: by the time the river comes it will have faded to half (rounded up). What it holds in a pond does not fade.' },
-    { name: 'Poldi', flows: { mouth: 4, grip: 4 },            river: [1, 3], mills: 1, fading: [],       // invented: two strong components, a river nobody can guess; nothing clean
+    { name: 'Highcombe', child: 'Mitzi', flows: { grip: 4, swing: 3, eye: 1 },    river: [2, 3], mills: 1, fading: ['grip'], // Summary p.48–49: temporal factors; the fierce early stream fades
+      note: 'One mill. The Rough Spring runs fierce and early: by the time the river comes it will have faded to half (rounded up). What it holds in a pond does not fade.' },
+    { name: 'Twinwell', child: 'Poldi', flows: { mouth: 4, grip: 4 },            river: [1, 3], mills: 1, fading: [],       // invented: two strong components, a river nobody can guess; nothing clean
       note: 'Two wide springs and one mill.' }
   ],
   RANDOM: {                 // the sixth valley, drawn from the seed (invented throughout)
-    name: 'Fritzi',          // the sixth child, drawn anew each game
+    name: 'Farholm', child: 'Fritzi',   // the sixth valley, drawn anew each game
     springs: [2, 4],        // how many springs run
     flow: [1, 5],           // buckets per running spring
     riverLo: [1, 2],        // the range's low end
@@ -54,7 +59,7 @@ var CONFIG = {
     mills: [0, 2],
     fadeChance: 0.35        // chance that the widest spring is a fading one
   },
-  SEA_WORDS: [[0, 'no river reached the sea'], [1, 'a thread of a river reached the sea'], [3, 'a fair river reached the sea'], [6, 'a wide river reached the sea'], [9, 'a broad river reached the sea']] // invented: words for widths
+  SEA_WORDS: [[0, 'nothing reached the sea'], [1, 'a thread reached the sea'], [3, 'a fair river reached the sea'], [6, 'a wide river reached the sea'], [9, 'a broad river reached the sea']] // invented: words for widths
 };
 
 // ---- random numbers: mulberry32, seeded, so every draw is replayable from the seed shown on screen ----
@@ -94,7 +99,7 @@ function randomValley(seed) {
   if (r() < R.fadeChance && flows[widest] >= 2) fading = [widest];
   var note = 'This valley is drawn anew each game. ' + (mills === 0 ? 'It has no mill.' : mills === 1 ? 'One mill.' : 'Two mills.');
   if (fading.length) note += ' The ' + CONFIG.SPRINGS[fading[0]].name + ' runs fierce and early: by the time the river comes it will have faded to half (rounded up). What it holds in a pond does not fade.';
-  return { name: R.name, flows: flows, river: [lo, hi], mills: mills, fading: fading, note: note, random: true };
+  return { name: R.name, child: R.child, flows: flows, river: [lo, hi], mills: mills, fading: fading, note: note, random: true };
 }
 
 function valleyAt(index, seed) {
@@ -210,13 +215,13 @@ function engineerKind(history) {
       if (s.milled) milled++;
     });
   });
-  if (n === 0) return { kind: 'quiet', line: 'There was nothing to decide.' };
-  if (walls / n >= 0.5) return { kind: 'walls', line: 'You built walls more than anything: the harsh master. Freud expected swamps from that, and said harsh masters do not rule long.' };
-  if (opens / n >= 0.5) return { kind: 'open', line: 'You mostly let the springs run: the permissive keeper. Freud expected one of them to take the river, and said the strongest component does, when the river cannot carry it.' };
-  if (milled / n >= 0.5) return { kind: 'mills', line: 'You put the water to work wherever you could: the mill-builder. Freud called that sublimation, the source of art and character, and said it costs the river what it takes.' };
-  if ((justEnough + less) / n >= 0.5 && less > justEnough) return { kind: 'gambler', line: 'You held back less than the narrowest river asked, and let the river decide: the gambler. Freud said the strongest spring takes the river when the river cannot carry it, and that nobody can know its width in advance.' };
-  if (more > justEnough) return { kind: 'cautious', line: 'You held back more than the narrowest river asked, and some of it had nowhere to go: the cautious keeper. Freud said what is held back without an outlet comes up again as an ailment.' };
-  return { kind: 'weirs', line: 'You held each spring about as much as the river needed and no more: the weir-builder (a weir is a low dam that lets most of the water through). That is the settlement Freud called normal, and he thought it the hardest to come by.' };
+  if (n === 0) return { kind: 'quiet', line: 'There was nothing to decide.', freud: '' };
+  if (walls / n >= 0.5) return { kind: 'walls', line: 'You built walls more than anything: the keeper who holds everything back.', freud: 'Freud expected swamps from the harsh master, and said harsh masters do not rule long.' };
+  if (opens / n >= 0.5) return { kind: 'open', line: 'You mostly let the springs run: the keeper who holds nothing back.', freud: 'Freud expected one spring to take the river, and said the strongest component does, when the river cannot carry it.' };
+  if (milled / n >= 0.5) return { kind: 'mills', line: 'You put the water to work wherever you could: the mill-builder.', freud: 'Freud called that sublimation, the source of art and character, and said it costs the river what it takes.' };
+  if ((justEnough + less) / n >= 0.5 && less > justEnough) return { kind: 'gambler', line: 'You held back less than the narrowest river asked, and let the river decide: the gambler.', freud: 'Freud said the strongest spring takes the river when the river cannot carry it, and that nobody can know the river\u2019s width in advance.' };
+  if (more > justEnough) return { kind: 'cautious', line: 'You held back more than the narrowest river asked, and some of it had nowhere to go: the cautious keeper.', freud: 'Freud said what is held back without an outlet comes up again as an ailment.' };
+  return { kind: 'weirs', line: 'You held each spring about as much as the river needed and no more: the weir-builder (a weir is a low dam that lets most of the water through).', freud: 'That is the settlement Freud called normal, and he thought it the hardest to come by.' };
 }
 
 function verdictCounts(history) {
