@@ -378,8 +378,8 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
     ids().forEach(function (id) {
       var s = st[id], nm = S[id].name;
       if (s.hold === 0) { lines.push('<p><span class="tag">' + nm + ':</span> no dam. All ' + s.flow + ' run on' + (Mechanism.isFading(v, id) ? ', and fade to ' + s.arrives + ' before the river comes' : '') + '.</p>'); return; }
-      var t = '<p><span class="tag">' + nm + ':</span> the dam hardened, built from the 1 it stopped. ';
-      if (s.pond > 0 && s.milled) t += 'The mill turned the pond’s ' + s.pond + ' into <b>work</b>. ';
+      var t = '<p><span class="tag">' + nm + ':</span> the dam hardened, built from the 1 it stopped, and the valley gave it a name: <b>' + S[id].trait + '</b>. ';
+      if (s.pond > 0 && s.milled) t += 'The mill turned the pond’s ' + s.pond + ' into <b>work</b>: ' + S[id].work + '. ';
       else if (s.pond > 0) t += 'The pond held ' + s.pond + ' and had nowhere to go. It seeped, and came up lower down as <b>a swamp, ' + s.pond + ' wide</b>. ';
       else t += 'No pond. ';
       t += (s.pass > 0 ? s.pass + ' run' + (s.pass === 1 ? 's' : '') + ' on' + (Mechanism.isFading(v, id) ? ', fading to ' + s.arrives : '') + '.' : 'Nothing runs on.') + '</p>';
@@ -444,7 +444,10 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
       gal += '<p>' + (g.captured ? 'A lake at the ' + S[g.captured].name + '; nothing reached the sea.' : cap1(Mechanism.seaWords(g.toSea)) + ', ' + g.toSea + ' wide.') + '</p>';
       if (g.traits.length) gal += '<p>Dams on ' + g.traits.map(function (id) { return 'the ' + S[id].name; }).join(' and ') + '.</p>';
       if (g.works.length) gal += '<p>Work from ' + g.works.map(function (id) { return 'the ' + S[id].name + ' pond'; }).join(' and ') + '.</p>';
-      if (g.swamps.length) gal += '<p>Swamp below ' + g.swamps.map(function (id) { return 'the ' + S[id].name + ' dam (' + st[id].swamp + ' wide)'; }).join(' and ') + ': the same water that, let run, would have made a lake.</p>';
+      if (g.swamps.length) gal += '<p>Swamp below ' + g.swamps.map(function (id) { return 'the ' + S[id].name + ' dam (' + st[id].swamp + ' wide)'; }).join(' and ') + '. ' + g.swamps.map(function (id) {
+        var open = Mechanism.isFading(v, id) ? Math.ceil(st[id].flow / Mechanism.CONFIG.FADE_DIVISOR) : st[id].flow;
+        return open > g.R ? 'Let run, the ' + S[id].name + ' would have arrived ' + open + ' against a river of ' + g.R + ': a lake.' : 'Let run, the ' + S[id].name + ' would have arrived ' + open + ' against a river of ' + g.R + ', and reached the sea.';
+      }).join(' ') + '</p>';
       gal += '</div>';
     });
     $('gallery').innerHTML = gal;
