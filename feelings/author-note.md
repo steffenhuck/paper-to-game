@@ -1,4 +1,4 @@
-# Loewenstein's Sample Case — note for the author
+# Knock, Knock, Loewenstein — note for the author
 
 1. **Look first** at `screenshot-town1-knock.png` (Lightning Hollow as the stranger meets it: the fire, its cost, the odds, the rule, the two pitch cards, the tag), `screenshot-town3-doors.png` (the storm: a 30-crown roof the policy covers to 20, all ten doors open at 12) and `screenshot-town4-voices-full.png` (Riverbend: the head's sum, fair price plus safety money, against a gut of 10½; the strip of towns with the gut flat and the head climbing), then `screenshot-end-full.png` (the verdict: the case against the best possible, each town in words, the paper's four dollar figures).
 
