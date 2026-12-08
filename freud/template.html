@@ -35,18 +35,20 @@ p{margin:6px 0}
 .rule b{font-weight:800}
 .pic{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;background:#EAF4FF;margin:6px 0 6px}
 .cards{display:flex;gap:6px;margin:0 0 6px}
-.cards.n4{flex-wrap:wrap}
-.cards.n4 .sc{flex:0 0 calc(50% - 3px)}
+.cards.n3,.cards.n4{flex-wrap:wrap}
+.cards.n3 .sc,.cards.n4 .sc{flex:0 0 calc(50% - 3px)}
 .sc{flex:1;border:2px solid var(--ink);border-radius:12px;background:#FFF9EC;padding:6px 6px 7px;min-width:0}
 .sc .nm{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;line-height:1.1;color:var(--water)}
 .sc .what{font-size:11.5px;line-height:1.2;color:var(--muted);margin:1px 0 3px}
 .sc .runs{font-size:13.5px;font-weight:700;margin:0 0 4px}
+.build{display:block;width:100%;margin:2px 0 0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;border:2px solid var(--ink);border-radius:20px;background:var(--sun);padding:8px 4px;cursor:pointer;color:var(--ink);line-height:1.1;min-height:40px}
+.build:active{background:#d99c22}
 .stepper{display:flex;align-items:center;gap:4px;margin:2px 0}
-.stepper button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--page);font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px;color:var(--ink);cursor:pointer;padding:0;line-height:1;flex:0 0 40px}
+.stepper button{height:40px;border-radius:20px;border:2px solid var(--ink);background:var(--page);font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;color:var(--ink);cursor:pointer;padding:0 6px;line-height:1;flex:0 0 auto;min-width:52px}
 .stepper button:active{background:var(--sun)}
 .stepper button[disabled]{opacity:.3}
-.stepper .hv{flex:1;text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;line-height:1.05}
-.stepper .hv b{display:block;font-size:22px}
+.stepper .hv{flex:1;text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px;line-height:1.05}
+.stepper .hv b{display:block;font-size:20px}
 .sum{font-size:12.5px;line-height:1.25;margin:3px 0 0}
 .millbtn{display:block;width:100%;margin:5px 0 0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13.5px;border:2px solid var(--ink);border-radius:20px;background:var(--page);padding:5px 4px;cursor:pointer;color:var(--ink);line-height:1.1}
 .millbtn.on{background:var(--stone);color:#fff}
@@ -80,8 +82,20 @@ p{margin:6px 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 .reed{stroke:#4E5A1E;stroke-width:2;stroke-linecap:round}
 svg text{font-family:'Fredoka',sans-serif;font-weight:600}
-.fade-in{animation:appear .6s ease-out}
+.fade-in{animation:appear .6s ease-out both}
 @keyframes appear{from{opacity:0}to{opacity:1}}
+.grow{transform-box:fill-box;transform-origin:left center;animation:growx 1s linear both}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.swell{transform-box:fill-box;transform-origin:center;animation:swell .7s ease-out both}
+@keyframes swell{from{transform:scale(0)}to{transform:scale(1)}}
+.rise{transform-box:fill-box;transform-origin:center top;animation:rise .8s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.seep{animation:seep 1.2s ease-in both}
+@keyframes seep{from{fill:#A9CFF2}to{fill:#8B8A3C}}
+.trickle{stroke:#8B8A3C;stroke-width:3;fill:none;stroke-dasharray:4 6;stroke-linecap:round;animation:run 1.2s linear infinite}
+.ripple{animation:ripple .5s ease-in-out 3 both}
+@keyframes ripple{50%{transform:translateY(-3px);stroke-opacity:1}}
+@media (prefers-reduced-motion:reduce){.grow,.swell,.rise,.seep,.ripple,.fade-in{animation-duration:1ms!important;animation-delay:0ms!important}.flow,.trickle,.wheel.turning{animation:none}}
 </style>
 </head>
 <body>
@@ -92,7 +106,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   <p class="kicker">A game from a paper by Sigmund Freud</p>
   <h1 class="title">Freud's Waterworks</h1>
   <svg class="pic" viewBox="0 0 360 150" aria-hidden="true" id="startpic"></svg>
-  <p class="acts">Hold back a spring.<br>Place a mill.<br>Let the years pass.</p>
+  <p class="acts">Build a dam.<br>Build a mill.<br>Let the years pass.</p>
   <p class="aim">Bring the water to the sea. Leave no lake and no swamp.</p>
   <button class="btn" id="b-play">Play</button>
   <div class="row2">
@@ -171,8 +185,8 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   <p><b>A lake.</b> If any one spring arrives wider than the river, the river cannot carry it. That spring pools into a lake, and the river turns into the lake too. Nothing reaches the sea. A spring exactly as wide as the river is safe.</p>
   <p><b>A swamp.</b> Water you hold back behind a dam waits in a pond. A pond with no mill has nowhere to go: it seeps, and comes up again lower down as a swamp, as wide as the pond was.</p>
   <h3>What your hands do</h3>
-  <p><b>Hold back a spring.</b> Under each spring is a card with − and +. Each + holds back one more of the spring's width behind a dam. The first one held builds the dam itself. The rest waits behind the dam in a pond. What is not held runs on to the river. The card says the sum: "1 into the dam, 1 in the pond, 2 run on."</p>
-  <p><b>Place a mill.</b> Some valleys have a mill, or two. "Put the mill here" on a card sets the mill on that spring's pond. A mill puts the pond's water to work, and a pond with a mill makes no swamp. A mill needs a pond to turn; on a card with no pond there is nothing to mill. Tap the button again to take the mill away.</p>
+  <p><b>Build a dam.</b> Under each spring is a card. "Build a dam" builds one across that spring; it stops 1 of the spring's width, and the rest runs on. "Raise" makes the dam hold one more; what a raised dam holds beyond its first 1 waits behind it in a pond. "Lower" takes one back, and "remove" takes the dam away. The card says the sum: "1 built the dam, 1 waits in a pond behind it; 2 run on."</p>
+  <p><b>Build a mill.</b> Some valleys have a mill to build, or two. "Build a mill on the pond" sets it on that spring's pond. A mill puts the pond's water to work, and a pond with a mill makes no swamp. A mill needs a pond to turn; behind a dam with no pond there is nothing for a mill. Tap the button again to take the mill away.</p>
   <p><b>Let the years pass.</b> The dams harden. Each mill turns and makes its work. Each pond without a mill seeps into a swamp.</p>
   <p><b>The river comes.</b> Its width is drawn. If no spring arrives wider, the water reaches the sea. If one does, it pools into a lake and takes the river.</p>
   <p>A spring marked "fades to half" runs fierce early and arrives at half of what runs on (rounded up) by the time the river comes. What it holds in a pond does not fade.</p>
@@ -218,11 +232,12 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   }
   function draw() {
     var v = valley(), list = ids(), st = settled(), n = list.length, g = G.grown, out = [];
+    var anim = !!G.anim, t = 0; // anim: the first drawing after a press; water then arrives over time, and t is the clock
+    function at(cls, delay, dur) { return anim ? ' class="' + cls + '" style="animation-delay:' + Math.round(delay) + 'ms' + (dur ? ';animation-duration:' + Math.round(dur) + 'ms' : '') + '"' : ''; }
     out.push('<rect x="0" y="0" width="360" height="' + H + '" fill="#EAF4FF"/>');
     out.push('<path d="M0 60 Q60 20 120 50 T240 46 T360 60 V' + H + ' H0Z" fill="#7CB352"/>');
     out.push('<path d="M0 100 Q90 70 180 96 T360 92 V' + H + ' H0Z" fill="#8BC25E"/>');
     out.push('<rect x="0" y="' + (BED - 40) + '" width="360" height="' + (H - BED + 40) + '" fill="#B9A77E"/>'); // the river bed, sand
-    out.push('<rect x="' + SEA_X + '" y="' + (BED - 56) + '" width="56" height="' + (H - BED + 56) + '" rx="6" fill="#1F5FA8"/><path d="M' + SEA_X + ' ' + (BED - 42) + ' q7 -5 14 0 t14 0 t14 0 t14 0" stroke="#fff" stroke-opacity=".6" fill="none" stroke-width="2"/><text x="' + (SEA_X + 28) + '" y="' + (BED + 12) + '" font-size="14" fill="#fff" text-anchor="middle">sea</text>');
     out.push('<text x="8" y="14" font-size="11" fill="#2A2420">the springs</text>');
     var labels = [];
     // river bed with its range, or the river itself
@@ -232,20 +247,23 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
       out.push('<rect x="20" y="' + (BED - lo / 2) + '" width="' + (SEA_X - 20) + '" height="' + lo + '" fill="#A9CFF2" fill-opacity=".5" stroke="#2E7FD6" stroke-width="1.5" stroke-dasharray="4 4"/>');
       labels.push('<text x="24" y="' + (BED + hi / 2 + 14) + '" font-size="11" fill="#2A2420">the river bed: the river will come ' + rangeWords(v) + ' wide</text>');
     } else {
-      var R = g.R, x = 20, w = R, cap = g.captured;
+      // the river draws itself from the left, widening at each spring's foot; at a lake it stops and the lake swells
+      var R = g.R, x = 20, w = R, cap = g.captured, msPerPx = 1800 / (SEA_X - 20), seaAt = -1;
       list.forEach(function (id) {
-        var xs = xOf(list.indexOf(id), n);
-        out.push('<rect x="' + x + '" y="' + (BED - w * PX / 2) + '" width="' + (xs - x) + '" height="' + (w * PX) + '" fill="#2E7FD6" class="fade-in"/>');
+        var xs = xOf(list.indexOf(id), n), d = (xs - x) * msPerPx;
+        out.push('<rect x="' + x + '" y="' + (BED - w * PX / 2) + '" width="' + (xs - x + 1.5) + '" height="' + (w * PX) + '" fill="#2E7FD6"' + at('grow', t, d) + '/>'); t += d;
         if (cap === id) {
-          out.push('<ellipse cx="' + xs + '" cy="' + (BED - 4) + '" rx="' + (48 + st[id].arrives * 4) + '" ry="' + (14 + w * 2) + '" fill="#2E7FD6" class="fade-in"/>');
-          labels.push('<text x="' + xs + '" y="' + (BED + 2) + '" font-size="12" fill="#fff" text-anchor="middle">lake</text>');
+          out.push('<ellipse cx="' + xs + '" cy="' + (BED - 4) + '" rx="' + (48 + st[id].arrives * 4) + '" ry="' + (14 + w * 2) + '" fill="#2E7FD6"' + at('swell', t) + '/>'); t += 700;
+          labels.push('<text x="' + xs + '" y="' + (BED + 2) + '" font-size="12" fill="#fff" text-anchor="middle"' + at('fade-in', t) + '>lake</text>');
           x = xs; w = 0;
         } else { x = xs; w += st[id].arrives; }
       });
-      if (!cap) out.push('<rect x="' + x + '" y="' + (BED - w * PX / 2) + '" width="' + (SEA_X - x) + '" height="' + (w * PX) + '" fill="#2E7FD6" class="fade-in"/>');
-
-      labels.push('<text x="24" y="' + (BED + 36) + '" font-size="11" fill="#2A2420">the river came ' + R + ' wide' + (cap ? '' : '; ' + g.toSea + ' wide at the sea') + '</text>');
+      if (!cap) { var d2 = (SEA_X - x) * msPerPx; out.push('<rect x="' + x + '" y="' + (BED - w * PX / 2) + '" width="' + (SEA_X - x) + '" height="' + (w * PX) + '" fill="#2E7FD6"' + at('grow', t, d2) + '/>'); t += d2; seaAt = t; t += 600; }
+      labels.push('<text x="24" y="' + (BED + 36) + '" font-size="11" fill="#2A2420"' + at('fade-in', t) + '>the river came ' + R + ' wide' + (cap ? '' : '; ' + g.toSea + ' wide at the sea') + '</text>');
     }
+    // the sea, which ripples when the water reaches it
+    out.push('<rect x="' + SEA_X + '" y="' + (BED - 56) + '" width="56" height="' + (H - BED + 56) + '" rx="6" fill="#1F5FA8"/><path d="M' + SEA_X + ' ' + (BED - 42) + ' q7 -5 14 0 t14 0 t14 0 t14 0" stroke="#fff" stroke-opacity=".6" fill="none" stroke-width="2"' + (g && seaAt >= 0 ? at('ripple', seaAt) : '') + '/><text x="' + (SEA_X + 28) + '" y="' + (BED + 12) + '" font-size="14" fill="#fff" text-anchor="middle">sea</text>');
+    var yearsAnim = anim && G.stage === 'years', ty = 0;
     // springs and streams
     list.forEach(function (id, k) {
       var x = xOf(k, n), s = st[id], fw = s.flow * PX, pw = s.pass * PX, aw = s.arrives * PX, fading = Mechanism.isFading(v, id);
@@ -258,7 +276,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
         out.push('<polygon points="' + (x - fw / 2) + ',' + (BED - 110) + ' ' + (x + fw / 2) + ',' + (BED - 110) + ' ' + (x + aw / 2) + ',' + (BED - 40) + ' ' + (x - aw / 2) + ',' + (BED - 40) + '" fill="#2E7FD6"/>');
       }
       if (s.pond > 0) {
-        out.push('<rect x="' + (x - fw / 2 - 6) + '" y="' + (DAMY - 10 - pd) + '" width="' + (fw + 12) + '" height="' + (pd + 10) + '" rx="6" fill="' + (afterYears && !s.milled ? '#8B8A3C' : '#A9CFF2') + '" stroke="#2E7FD6" stroke-width="1.5"/>');
+        out.push('<rect x="' + (x - fw / 2 - 6) + '" y="' + (DAMY - 10 - pd) + '" width="' + (fw + 12) + '" height="' + (pd + 10) + '" rx="6" fill="' + (afterYears && !s.milled ? '#8B8A3C' : '#A9CFF2') + '" stroke="#2E7FD6" stroke-width="1.5"' + (yearsAnim && !s.milled ? at('seep', 200) : '') + '/>');
       }
       if (s.hold >= 1) {
         out.push('<rect x="' + (x - fw / 2 - 8) + '" y="' + (DAMY - 6) + '" width="' + (fw + 16) + '" height="12" rx="3" fill="#A49B8C" stroke="#2A2420" stroke-width="1.5"/>');
@@ -279,25 +297,38 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
         var mx = x + fw / 2 + 17, my = DAMY - 13;
         out.push('<g class="wheel' + (afterYears ? ' turning' : '') + '"><circle cx="' + mx + '" cy="' + my + '" r="11" fill="none" stroke="#5A3E1E" stroke-width="3"/><line x1="' + (mx - 11) + '" y1="' + my + '" x2="' + (mx + 11) + '" y2="' + my + '" stroke="#5A3E1E" stroke-width="2.5"/><line x1="' + mx + '" y1="' + (my - 11) + '" x2="' + mx + '" y2="' + (my + 11) + '" stroke="#5A3E1E" stroke-width="2.5"/><line x1="' + (mx - 8) + '" y1="' + (my - 8) + '" x2="' + (mx + 8) + '" y2="' + (my + 8) + '" stroke="#5A3E1E" stroke-width="2"/><line x1="' + (mx - 8) + '" y1="' + (my + 8) + '" x2="' + (mx + 8) + '" y2="' + (my - 8) + '" stroke="#5A3E1E" stroke-width="2"/></g>');
         if (!afterYears) labels.push(sign(x, DAMY + 24, 'mill'));
-        if (afterYears && s.work > 0) labels.push('<g class="fade-in">' + sign(x, DAMY + 42, S[id].work) + '</g>');
+        if (afterYears && s.work > 0) labels.push('<g' + at('fade-in', 500) + '>' + sign(x, DAMY + 42, S[id].work) + '</g>');
       }
       // swamp: after the years, beside the stream below the dam
       if (afterYears && s.swamp > 0) {
         var sw = 14 + s.swamp * 12, sx = x - fw / 2 - 12 - sw / 2, sy = DAMY + 70;
-        out.push('<g class="fade-in"><ellipse cx="' + sx + '" cy="' + sy + '" rx="' + (sw / 2) + '" ry="12" fill="#8B8A3C" stroke="#4E5A1E" stroke-width="1.5"/>');
+        // the held water trickles out of the pond's corner and comes up below as a swamp
+        out.push('<g' + at('fade-in', 900) + '><path class="trickle" d="M' + (x - fw / 2 - 4) + ' ' + (DAMY - 4) + ' Q' + (sx - 4) + ' ' + (DAMY + 20) + ' ' + sx + ' ' + (sy - 14) + '"/></g>');
+        out.push('<g' + at('rise', 1500) + '><ellipse cx="' + sx + '" cy="' + sy + '" rx="' + (sw / 2) + '" ry="12" fill="#8B8A3C" stroke="#4E5A1E" stroke-width="1.5"/>');
         for (var r = 0; r < s.swamp + 1; r++) { var rx = sx - sw / 2 + 6 + r * (sw - 12) / Math.max(1, s.swamp); out.push('<line class="reed" x1="' + rx + '" y1="' + (sy - 4) + '" x2="' + rx + '" y2="' + (sy - 18) + '"/>'); }
         out.push('</g>');
-        labels.push('<g class="fade-in">' + sign(sx, sy + 26, 'swamp ' + s.swamp) + '</g>');
+        labels.push('<g' + at('fade-in', 2200) + '>' + sign(sx, sy + 26, 'swamp ' + s.swamp) + '</g>');
+        ty = Math.max(ty, 2400);
       }
       // labels, on signs
       if (s.pond > 0) labels.push(sign(x, DAMY - 16 - pd, 'pond ' + s.pond));
-      if (s.hold >= 1 && afterYears) labels.push('<g class="fade-in">' + sign(x, DAMY + 24, S[id].trait) + '</g>');
+      if (s.hold >= 1 && afterYears) { labels.push('<g' + at('fade-in', 400) + '>' + sign(x, DAMY + 24, S[id].trait) + '</g>'); ty = Math.max(ty, 900); }
       if (fading) labels.push(sign(x, BED - 48, 'fades to half'));
       // the spring
       out.push('<ellipse cx="' + x + '" cy="' + (TOP - 2) + '" rx="' + (fw / 2 + 10) + '" ry="12" fill="#A9CFF2" stroke="#2E7FD6" stroke-width="2"/>');
       labels.push('<rect x="' + (x - 31) + '" y="' + (TOP - 26) + '" width="62" height="18" rx="9" fill="#FFF9EC" stroke="#2A2420" stroke-width="1.5"/><text x="' + x + '" y="' + (TOP - 13) + '" font-size="11.5" fill="#2A2420" text-anchor="middle">' + S[id].short + ' ' + s.flow + '</text>');
     });
     $('valley').innerHTML = out.join('') + labels.join('');
+    G.animMs = anim ? (G.stage === 'years' ? ty : t) : 0; // how long the water takes; the words wait for it
+  }
+  // the report and the button come once the water has arrived
+  function afterWater(idList) {
+    idList.concat(['btns']).forEach(function (i) { $(i).classList.add('hidden'); $(i).classList.remove('fade-in'); });
+    clearTimeout(G.timer);
+    G.timer = setTimeout(function () {
+      idList.concat(['btns']).forEach(function (i) { $(i).classList.remove('hidden'); $(i).classList.add('fade-in'); });
+      G.timer = setTimeout(function () { idList.concat(['btns']).forEach(function (i) { $(i).classList.remove('fade-in'); }); }, 700);
+    }, G.animMs + 150);
   }
 
   function drawStart() {
@@ -320,23 +351,25 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   // ---------- the cards ----------
   function renderCards() {
     var v = valley(), list = ids(), st = settled(), html = '';
-    $('cards').className = 'cards' + (list.length === 4 ? ' n4' : '');
+    $('cards').className = 'cards' + (list.length === 4 ? ' n4' : list.length === 3 ? ' n3' : '');
     list.forEach(function (id) {
       var s = st[id], fading = Mechanism.isFading(v, id);
-      var sum = s.hold === 0 ? 'Nothing held: all ' + s.flow + ' run on.' : s.dam + ' into the dam, ' + s.pond + ' in the pond, ' + s.pass + ' run' + (s.pass === 1 ? 's' : '') + ' on.';
+      var runs = s.pass > 0 ? s.pass + ' run' + (s.pass === 1 ? 's' : '') + ' on.' : 'nothing runs on.';
+      var sum = s.hold === 0 ? 'No dam: all ' + s.flow + ' run on.' : s.pond === 0 ? '1 built the dam; ' + runs : '1 built the dam, ' + s.pond + ' wait' + (s.pond === 1 ? 's' : '') + ' in a pond behind it; ' + runs;
       if (fading) sum += ' Arrives ' + s.arrives + '.';
       html += '<div class="sc" data-id="' + id + '"><div class="nm">' + S[id].name + '</div><div class="what">' + S[id].water + '</div><div class="runs">runs ' + s.flow + ' wide' + (fading ? ', fades to half' : '') + '</div>';
       if (G.stage === 'settle') {
-        html += '<div class="stepper"><button data-act="minus" data-id="' + id + '" aria-label="hold one less"' + (s.hold === 0 ? ' disabled' : '') + '>−</button><div class="hv">hold<b>' + s.hold + '</b></div><button data-act="plus" data-id="' + id + '" aria-label="hold one more"' + (s.hold === s.flow ? ' disabled' : '') + '>+</button></div>';
+        if (s.hold === 0) html += '<button class="build" data-act="plus" data-id="' + id + '">Build a dam</button>';
+        else html += '<div class="stepper"><button data-act="minus" data-id="' + id + '" aria-label="' + (s.hold === 1 ? 'take the dam away' : 'lower the dam') + '">− ' + (s.hold === 1 ? 'remove' : 'lower') + '</button><div class="hv">dam holds<b>' + s.hold + '</b></div><button data-act="plus" data-id="' + id + '" aria-label="raise the dam"' + (s.hold === s.flow ? ' disabled' : '') + '>+ raise</button></div>';
         html += '<div class="sum">' + sum + '</div>';
         if (v.mills > 0) {
-          if (s.milled) html += '<button class="millbtn on" data-act="mill" data-id="' + id + '">Mill here. Tap to take it away</button>';
-          else if (s.pond > 0 && millsLeft() > 0) html += '<button class="millbtn" data-act="mill" data-id="' + id + '">Put the mill here</button>';
-          else if (s.pond > 0) html += '<div class="sum">No mill left for this pond: it will seep into a swamp.</div>';
-          else if (s.hold >= 1) html += '<div class="sum">No pond here, so nothing to mill.</div>';
+          if (s.milled) html += '<button class="millbtn on" data-act="mill" data-id="' + id + '">A mill on the pond. Tap to take it away</button>';
+          else if (s.pond > 0 && millsLeft() > 0) html += '<button class="millbtn" data-act="mill" data-id="' + id + '">Build a mill on the pond</button>';
+          else if (s.pond > 0) html += '<div class="sum">No mill left to build: this pond will seep into a swamp.</div>';
+          else if (s.hold >= 1) html += '<div class="sum">No pond behind this dam, so nothing for a mill.</div>';
         }
       } else {
-        html += '<div class="sum">hold ' + s.hold + ': ' + sum + (s.milled ? ' Mill here.' : '') + '</div>';
+        html += '<div class="sum">' + sum + (s.milled ? ' A mill on the pond.' : '') + '</div>';
       }
       html += '</div>';
     });
@@ -348,7 +381,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
     if (G.stage === 'settle') {
       txt += '<p class="rule"><b>' + v.note + '</b> The river will come <b>' + rangeWords(v) + ' wide</b>; nobody can tell which until it comes.</p>';
       txt += '<p class="rule"><b>A spring that arrives wider than the river pools into a lake</b>, and the river turns into it: nothing reaches the sea. As wide as the river is safe.</p>';
-      txt += '<p class="rule">+ holds one more back. The first held builds the dam; the rest waits in a pond. <b>A pond with no mill seeps into a swamp</b>; a mill turns it into work. What is held never reaches the sea.' + (v.mills > 0 ? ' Mills left to place: <b>' + millsLeft() + '</b>.' : '') + '</p>';
+      txt += '<p class="rule"><b>A dam stops 1.</b> Raise it, and the rest it holds waits in a pond behind it. <b>A pond with no mill seeps into a swamp</b>; a mill turns it into work. What a dam holds never reaches the sea.' + (v.mills > 0 ? ' Mills left to build: <b>' + millsLeft() + '</b>.' : '') + '</p>';
     } else txt = '';
     $('rules').innerHTML = txt;
   }
@@ -356,10 +389,10 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   function render() {
     var v = valley();
     $('topline').textContent = 'Valley ' + (G.i + 1) + ' of ' + Mechanism.valleyCount() + ' · ' + v.name;
-    $('doline').textContent = G.stage === 'settle' ? 'Settle each spring. Then the years pass; then the river comes.' : G.stage === 'years' ? 'The years have passed. Now let the river come.' : 'See where the water ended, then go on.';
+    $('doline').textContent = G.stage === 'settle' ? 'Build dams where you must, mills where you can. Then the years pass; then the river comes.' : G.stage === 'years' ? 'The years have passed. Now let the river come.' : 'See where the water ended, then go on.';
     renderRules(); draw(); renderCards();
     // while settling, the button sits under the cards; afterwards, under the report, with the cards below as a record
-    if (G.stage === 'settle') $('cards').after($('btns')); else $('cards').before($('btns'));
+    if (G.stage === 'settle') { if ($('cards').nextElementSibling !== $('btns')) $('cards').after($('btns')); } else if ($('cards').previousElementSibling !== $('btns')) $('cards').before($('btns'));
     $('b-years').classList.toggle('hidden', G.stage !== 'settle');
     $('b-river').classList.toggle('hidden', G.stage !== 'years');
     $('b-next').classList.toggle('hidden', G.stage !== 'grown');
@@ -368,6 +401,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
 
   function startValley(i) {
     G.i = i; G.holds = {}; G.mills = []; G.stage = 'settle'; G.grown = null; G.R = null;
+    clearTimeout(G.timer); $('btns').classList.remove('hidden');
     $('report').classList.add('hidden'); $('report2').classList.add('hidden'); $('grown').classList.add('hidden');
     show('play'); render();
   }
@@ -387,8 +421,9 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
     });
     var anySwamp = ids().some(function (id) { return st[id].swamp > 0; });
     if (anySwamp) lines.push('<p class="big">Water held back with nowhere to go does not go away. It comes up again lower down.</p>');
-    $('report').innerHTML = lines.join(''); $('report').classList.remove('hidden');
-    render();
+    $('report').innerHTML = lines.join('');
+    G.anim = true; render(); G.anim = false;
+    afterWater(['report']);
     $('valley').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -402,7 +437,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
     lines.push('<p>' + arr + '.</p>');
     if (g.captured) lines.push('<p class="big">The ' + S[g.captured].name + ' arrived ' + st[g.captured].arrives + '; the river came ' + g.R + '. The ' + S[g.captured].name + ' pooled into a lake, and the river turned into it. Nothing reached the sea.</p>');
     else lines.push('<p class="big">Nothing arrived wider than ' + g.R + '. The water reached the sea ' + g.toSea + ' wide: ' + g.R + ' plus everything that arrived. The width is how much of the valley’s water reached the sea; it is not a score.</p>');
-    $('report2').innerHTML = lines.join(''); $('report2').classList.remove('hidden');
+    $('report2').innerHTML = lines.join('');
     // the grown-up
     var who = '<div class="who">' + v.name + ', after the years</div>';
     var ps = [];
@@ -412,9 +447,10 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
     if (g.captured) ps.push('<p><b>The water:</b> a lake at the ' + S[g.captured].name + '. Nothing reached the sea.</p>');
     else ps.push('<p><b>The water:</b> ' + Mechanism.seaWords(g.toSea) + ', ' + g.toSea + ' wide.</p>');
     ps.push('<p class="yard">This valley: ' + (g.captured ? 'a lake' : 'the water reached the sea') + ' · ' + (g.swamps.length === 0 ? 'no swamp' : g.swamps.length === 1 ? 'one swamp' : g.swamps.length + ' swamps') + '.</p>');
-    $('grown').innerHTML = who + ps.join(''); $('grown').classList.remove('hidden');
+    $('grown').innerHTML = who + ps.join('');
     G.history.push({ valley: v, settled: st, grown: g });
-    render();
+    G.anim = true; render(); G.anim = false;
+    afterWater(['report2', 'grown']);
     $('valley').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
