@@ -1,4 +1,4 @@
-// Calibration check for Loewenstein's Sample Case: mechanism.js against the paper's cited numbers (Rottenstreich & Hsee 1999, as reported on p. 20 of the PDF),
+// Calibration check for Knock, Knock, Loewenstein: mechanism.js against the paper's cited numbers (Rottenstreich & Hsee 1999, as reported on p. 20 of the PDF),
 // and the paper's qualitative claims where it gives no number. Exit code 1 on any failure; build.py refuses to build then.
 var M = require('./mechanism.js'), C = M.CONFIG, fails = 0, n = 0;
 function check(name, got, want, tol) { n++; var ok = Math.abs(got - want) <= tol; if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + name + ': got ' + got.toFixed(2) + ', want ' + want + ' (tol ' + tol + ')'); }

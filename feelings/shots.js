@@ -7,7 +7,7 @@ const path = require('path');
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/ERR_TUNNEL|count\.js|goatcounter/.test(m.text())) errors.push('console: ' + m.text()); });
-  await page.goto('file://' + path.resolve('loewensteins-sample-case.html'));
+  await page.goto('file://' + path.resolve('knock-knock-loewenstein.html'));
   await page.waitForTimeout(400);
   const shot = async (name, full) => { await page.screenshot({ path: 'screenshot-' + name + '.png', fullPage: !!full }); };
   const noHScroll = async () => { const w = await page.evaluate(() => document.documentElement.scrollWidth); if (w > 380) errors.push('horizontal scroll: ' + w); };

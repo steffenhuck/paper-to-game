@@ -1,4 +1,4 @@
-// Loewenstein's Sample Case — the mechanism. The single source of truth: every rule that moves a number on screen lives here.
+// Knock, Knock, Loewenstein — the mechanism. The single source of truth: every rule that moves a number on screen lives here.
 // Runs unchanged in Node (require) and in the browser (inlined by build.py). No DOM, no randomness.
 // Built from Loewenstein, Weber, Hsee & Welch (2001), Risk as Feelings, Psychological Bulletin 127(2):267–286.
 (function (root, factory) {

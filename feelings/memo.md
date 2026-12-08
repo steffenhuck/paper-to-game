@@ -1,4 +1,4 @@
-# Loewenstein's Sample Case — design memo
+# Knock, Knock, Loewenstein — design memo
 
 Game built from Loewenstein, Weber, Hsee & Welch (2001), *Risk as Feelings*. The paper is the authority where the two disagree.
 
