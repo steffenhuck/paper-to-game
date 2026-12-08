@@ -381,7 +381,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
     if (G.stage === 'settle') {
       txt += '<p class="rule"><b>' + v.note + '</b> The river will come <b>' + rangeWords(v) + ' wide</b>; nobody can tell which until it comes.</p>';
       txt += '<p class="rule"><b>A spring that arrives wider than the river pools into a lake</b>, and the river turns into it: nothing reaches the sea. As wide as the river is safe.</p>';
-      txt += '<p class="rule"><b>A dam stops 1.</b> Raise it, and the rest it holds waits in a pond behind it. <b>A pond with no mill seeps into a swamp</b>; a mill turns it into work. What a dam holds never reaches the sea.' + (v.mills > 0 ? ' Mills left to build: <b>' + millsLeft() + '</b>.' : '') + '</p>';
+      txt += '<p class="rule"><b>A dam stops 1</b>, and is built from the 1 it stops. Raise it, and the rest it holds waits in a pond behind it. <b>A pond with no mill seeps into a swamp</b>; a mill turns it into work. What a dam holds never reaches the sea.' + (v.mills > 0 ? ' Mills left to build: <b>' + millsLeft() + '</b>.' : '') + '</p>';
     } else txt = '';
     $('rules').innerHTML = txt;
   }
@@ -449,6 +449,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
     ps.push('<p class="yard">This valley: ' + (g.captured ? 'a lake' : 'the water reached the sea') + ' · ' + (g.swamps.length === 0 ? 'no swamp' : g.swamps.length === 1 ? 'one swamp' : g.swamps.length + ' swamps') + '.</p>');
     $('grown').innerHTML = who + ps.join('');
     G.history.push({ valley: v, settled: st, grown: g });
+    $('report').classList.add('hidden');
     G.anim = true; render(); G.anim = false;
     afterWater(['report2', 'grown']);
     $('valley').scrollIntoView({ behavior: 'smooth', block: 'start' });

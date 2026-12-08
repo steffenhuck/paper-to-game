@@ -223,5 +223,5 @@ The paper has no numbers, so the check is of the mechanism against the paper's q
 
 **Found on the way.** A valley with three springs overflowed the phone's width once the card buttons carried words; three cards now wrap two to a row, as four do. Moving the action button in the page on every press restarted its fade, so it is moved only when its place changes.
 
-**Checked.** Build, calibration, the scripted session with longer waits for the water, frames taken during the animations (the river growing, the trickle, the swamp rising, the lake swelling), and a fourth cold read of this build (`cold-read.txt`).
+**Checked.** Build, calibration, the scripted session with longer waits for the water, frames taken during the animations (the river growing, the trickle, the swamp rising, the lake swelling), and a fourth cold read of this build (`cold-read.txt`). Asked what it was building, the fourth reader said "dams, ponds and mills, by name, on the cards under the picture". After it the rule says that a dam is built from the 1 it stops, and the years report no longer repeats under the river's.
 
