@@ -27,7 +27,7 @@ const path = require('path');
     if (i === 2) { await shot('town3-set'); }
     if (i === 3) { await shot('town4-set-full', true); }
     if (i === 5) { await shot('town6-set-full', true); }
-    await page.click('#btnKnock'); await page.waitForTimeout(2600);
+    await page.click('#btnKnock'); await page.waitForTimeout(3900);
     await shot('town' + (i + 1) + '-doors'); await noHScroll();
     console.log('--- town', i + 1, pitch, price, '\n', await text('doline'), '\n', await text('resultLine'), '|', await text('doorSum'));
     await page.click('#btnWhy'); await page.waitForTimeout(2400);
