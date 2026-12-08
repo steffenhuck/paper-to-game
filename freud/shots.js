@@ -48,11 +48,11 @@ const path = require('path');
     for (const id of p.mills) { await page.click('button[data-act="mill"][data-id="' + id + '"]'); await page.waitForTimeout(60); }
     await shot('v' + (i + 1) + '-settle-set');
     log.push('CARDS SET: ' + await text('#cards'));
-    await page.click('#b-years'); await page.waitForTimeout(700);
+    await page.click("#b-years"); await page.waitForTimeout(2800);
     await shot('v' + (i + 1) + '-years');
     await page.screenshot({ path: 'screenshot-v' + (i + 1) + '-years-full.png', fullPage: true });
     log.push('YEARS: ' + await text('#report'));
-    await page.click('#b-river'); await page.waitForTimeout(700);
+    await page.click("#b-river"); await page.waitForTimeout(3200);
     await shot('v' + (i + 1) + '-river');
     await page.screenshot({ path: 'screenshot-v' + (i + 1) + '-river-full.png', fullPage: true });
     log.push('RIVER: ' + await text('#report2'));
