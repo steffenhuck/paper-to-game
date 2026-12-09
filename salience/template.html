@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Question Before</title>
+<title>The Evil Host</title>
 <script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 @font-face{font-family:"Lime";src:url(data:font/woff2;base64,/*__F_LIME__*/) format("woff2");font-weight:400;font-display:block}
@@ -45,46 +45,88 @@ footer.sig a{color:var(--dim);text-decoration:none}
 .acts p::before{content:"";position:absolute;left:4px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
 .aim{margin:16px 0 14px;font-family:"Bung",sans-serif;font-size:17px;line-height:1.25;color:var(--chalk);text-transform:uppercase;letter-spacing:.02em}
 .row{display:flex;gap:8px;justify-content:center;margin-top:6px}
-/* play */
-.top{display:flex;align-items:flex-start;gap:8px;margin:2px 0 6px}
+/* plan */
+.top{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
 .top .t{flex:1 1 auto}
-#todo{font-size:21px;color:var(--amber)}
-#where{font-size:12px;margin-top:3px}
-.boardwrap{background:var(--board);border:2px solid var(--line);border-radius:12px;padding:6px 6px 2px;position:relative}
-#board{display:block;width:100%;height:auto}
-#said{min-height:56px;font-size:15px;line-height:1.3;margin:7px 0 6px;padding:0 2px}
-#said b{color:var(--amber)}
-.lenses{display:flex;gap:5px;margin:0 0 8px}
-.lens{flex:1 1 0;border:2px solid var(--line);border-radius:8px;background:transparent;color:var(--dim);padding:8px 2px;font-family:"Bung";font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
-.lens.on{border-color:var(--amber);color:var(--amber);box-shadow:0 0 10px rgba(255,201,74,.35)}
-.lens:disabled{opacity:.35}
-.cards{display:flex;flex-direction:column;gap:5px;margin:0 0 6px}
-.card{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--chalk);padding:5px 9px;font-size:13px;line-height:1.18;min-height:44px}
-.card .k{font-family:"Bung";font-size:11px;letter-spacing:.02em;text-transform:uppercase;color:var(--dim);flex:0 0 84px}
-.card.on{border-color:var(--amber);box-shadow:0 0 12px rgba(255,201,74,.35)}
-.card.on .k{color:var(--amber)}
-.card:disabled{opacity:.35}
-.chips{display:flex;gap:6px;margin:0 0 6px}
-.chip{flex:1 1 0;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--chalk);padding:6px 4px;font-size:13px;line-height:1.15}
-.chip .k{display:block;font-family:"Bung";font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--dim)}
-.chip.on{border-color:var(--amber);box-shadow:0 0 12px rgba(255,201,74,.35)}
-.chip.on .k{color:var(--amber)}
-.chip:disabled{opacity:.3}
-.rule{font-size:12.5px;color:var(--dim);margin:0 0 6px;line-height:1.25}
-.after{display:flex;gap:8px;margin:0 0 8px}
-.after button{flex:1 1 0}
-.logstrip{display:flex;gap:5px;margin-top:auto;padding-top:6px}
-.tile{flex:1 1 0;border:1px solid var(--line);border-radius:8px;padding:5px 3px;text-align:center;min-height:52px}
-.tile .k{font-family:"Bung";font-size:9.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--dim);line-height:1.1}
-.tile .n{font-family:"Bung";font-size:13px;color:var(--chalk);margin-top:3px}
-.tile .v{font-size:11px;color:var(--amber);line-height:1.1;margin-top:2px;min-height:12px}
-.tile.cold .v{color:var(--dim)}
-/* end */
-#verdict{font-size:26px;color:var(--amber);margin:10px 0 12px;text-shadow:0 0 14px rgba(255,201,74,.45)}
-.vline{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:10px 0;font-size:15px}
-.vline .k{font-family:"Bung";font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--amber);margin-bottom:3px}
-.vline .paper{color:var(--dim);margin-top:4px}
-.paperline{margin:16px 0 10px;padding:12px;border:2px solid var(--amber);border-radius:10px;font-size:16px}
+.capbig{font-family:"Bung",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:17px;color:var(--amber);line-height:1.15}
+.say{font-size:15px;margin:4px 0 8px}
+.kinds{font-size:13.5px;line-height:1.45;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--board)}
+.kinds b.t{color:var(--amber)}.kinds b.r{color:var(--pink)}.kinds b.x{color:var(--peri)}
+.hd{font-family:"Bung",sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk);margin:14px 0 6px}
+#order{display:flex;flex-direction:column;gap:5px}
+.slot{display:flex;align-items:stretch;gap:6px;min-height:46px;border:2px dashed var(--line);border-radius:10px;padding:4px 4px 4px 0}
+.slot.full{border-style:solid;background:var(--board)}
+.slot .n{flex:none;width:30px;display:flex;align-items:center;justify-content:center;font-family:"Bung";font-size:16px;color:var(--dim)}
+.slot.full .n{color:var(--chalk)}
+.slot .bd{flex:1 1 auto;min-width:0;padding:3px 0}
+.slot .e{align-self:center;font-size:13.5px;color:var(--dim)}
+.slot .ctl{flex:none;display:flex;align-items:center;gap:3px}
+.slot .ctl button{width:34px;height:38px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--chalk);font-size:15px;padding:0}
+.slot .ctl button:disabled{opacity:.25}
+.kl{font-family:"Bung",sans-serif;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;line-height:1.25}
+.kl.fact{color:var(--amber)}.kl.moral{color:var(--pink)}.kl.stunt,.kl.chat{color:var(--peri)}
+.ct{font-size:14px;line-height:1.25;color:var(--chalk)}
+#handlist{display:flex;flex-direction:column;gap:7px;margin-bottom:130px}
+.hc{position:relative;display:block;width:100%;text-align:left;border:2px solid var(--line);border-left-width:7px;border-radius:10px;background:var(--board);padding:8px 44px 9px 10px;color:var(--chalk)}
+.hc.fact{border-left-color:var(--amber)}.hc.moral{border-left-color:var(--pink)}.hc.stunt,.hc.chat{border-left-color:var(--peri)}
+.hc .ct{font-size:15.5px;line-height:1.27;margin-top:2px}
+.hc.in{opacity:.5}
+.hc .num{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--chalk);color:var(--black);font-family:"Bung";font-size:15px;display:none;align-items:center;justify-content:center}
+.hc.in .num{display:flex}
+.hc:disabled{opacity:.28}
+#bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--black) 70%,rgba(11,10,31,0));padding:16px 14px 12px}
+#bar .in{max-width:412px;margin:0 auto}
+#count{font-size:13.5px;text-align:center;margin:0 0 6px;color:var(--chalk)}
+/* on air */
+.meter{display:flex;align-items:flex-end;gap:12px;border:2px solid var(--line);border-radius:12px;background:var(--board);padding:8px 12px;margin:0 0 10px}
+.meter .big{font-family:"Bung";font-size:44px;line-height:.95;color:var(--amber);text-shadow:0 0 14px rgba(255,201,74,.5);min-width:62px}
+.meter .lab{font-family:"Bung";font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.meter .parts{font-size:13.5px;line-height:1.35;color:var(--chalk)}
+.meter .parts b{font-family:"Bung";font-weight:400;color:var(--amber)}
+.aircard{border:2px solid var(--line);border-left-width:7px;border-radius:12px;background:var(--board);padding:10px 12px;margin:0 0 8px}
+.aircard.fact{border-color:var(--amber)}.aircard.moral{border-color:var(--pink)}.aircard.stunt,.aircard.chat{border-color:var(--peri)}
+.aircard .ct{font-size:17.5px;line-height:1.27;margin-top:3px}
+#stands{display:block;width:100%;height:auto;margin:0 0 4px}
+#stands .mv circle{stroke:transparent;stroke-width:3;transition:stroke .25s}
+#stands.locked .mv circle{stroke:var(--chalk)}
+.fb{display:flex;gap:9px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0 7px;opacity:0;transition:opacity .45s}
+.fb.on{opacity:1}
+.fb .pts{flex:none;min-width:46px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-family:"Bung";font-size:17px;background:#231f47;color:var(--dim)}
+.fb .pts.pos{background:var(--amber);color:var(--black);box-shadow:0 0 12px rgba(255,201,74,.55)}
+.fb .w{font-size:14.5px;line-height:1.3}
+.fb .w .k{font-family:"Bung";font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:1px}
+.fb.bonus{border:2px solid var(--pink);border-radius:12px;padding:8px 10px;margin-top:4px;background:rgba(255,79,176,.08)}
+.fb.bonus .pts{background:var(--pink);color:var(--black);box-shadow:0 0 14px rgba(255,79,176,.6);transform:rotate(-6deg)}
+.fb.bonus .w .k{color:var(--pink)}
+#airnext{margin-top:10px}
+/* after a show */
+.rec{border-top:1px solid var(--line);padding:7px 0 6px;display:flex;gap:8px}
+.rec .n{flex:none;width:22px;font-family:"Bung";font-size:15px;color:var(--dim);padding-top:1px}
+.rec .bd{flex:1 1 auto;min-width:0}
+.rec .p{font-size:13.5px;margin-top:2px;color:var(--chalk)}
+.rec .p b{font-family:"Bung";font-weight:400;color:var(--amber)}
+.rec .p .z{color:var(--dim)}
+.sum{border:2px solid var(--amber);border-radius:12px;background:var(--board);padding:10px 12px;margin:8px 0 10px}
+.sum .big{font-family:"Bung";font-size:22px;color:var(--amber);line-height:1.15}
+.sum p{margin:6px 0 0}
+table.t2{border-collapse:collapse;width:100%;font-size:14.5px;margin:6px 0}
+table.t2 td,table.t2 th{border-top:1px solid var(--line);padding:6px 4px;text-align:right;font-weight:400}
+table.t2 td:first-child,table.t2 th:first-child{text-align:left}
+table.t2 th{font-family:"Bung";font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+table.t2 td b{font-family:"Bung";font-weight:400;color:var(--amber)}
+.heat{display:inline-block;font-family:"Bung";font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:9px;padding:2px 7px;margin-left:4px;vertical-align:1px}
+.heat.hot{background:var(--pink);color:var(--black)}.heat.medium{background:#b7812a;color:var(--black)}.heat.mild{background:#3a3470;color:var(--chalk)}
+.drow{border-top:1px solid var(--line);padding:6px 0 5px;font-size:14.5px}
+.drow .barw{height:8px;border-radius:4px;background:#1c1a3a;margin-top:4px;position:relative}
+.drow .barw i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--peri)}
+.drow .src{font-size:13px;color:var(--dim)}
+.rules p{border-left:3px solid var(--amber);padding:1px 0 1px 10px;margin:8px 0}
+.rules p.o{border-left-color:var(--pink)}.rules p.x{border-left-color:var(--peri)}
+#verdict{font-size:26px;color:var(--amber);margin:10px 0 10px;text-shadow:0 0 14px rgba(255,201,74,.45)}
+#means{font-size:16px;margin:0 0 6px}
+.sec{font-family:"Bung";font-weight:400;font-size:17px;color:var(--amber);margin:24px 0 6px;text-transform:uppercase;letter-spacing:.03em}
+#end p,#roundend p{font-size:15.5px}
+#paperpic{display:block;width:100%;height:auto;background:var(--board);border:2px solid var(--line);border-radius:12px;margin:8px 0}
 /* help, about */
 .page h2{font-family:"Bung";font-weight:400;font-size:22px;margin:4px 0 8px;color:var(--amber)}
 .page h3{font-family:"Bung";font-weight:400;font-size:15px;margin:16px 0 4px;color:var(--amber)}
@@ -102,70 +144,105 @@ footer.sig a{color:var(--dim);text-decoration:none}
 <section id="start" class="screen on">
   <div class="marquee">
     <div class="bulbs t"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <h1>The Question<small>Before</small></h1>
+    <h1>The Evil<small>Host</small></h1>
     <div class="bulbs bt"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="acts">
-    <p>You produce a TV show. Each night a room answers six questions of fact on keypads, and a lit board shows what they said. The room is rebuilt from a real experiment on 1,863 people; the end sets your season beside it.</p>
-    <p>Pick what the host asks <b>before</b> the facts: nothing, a question of right and wrong, or that question with money or a stranger added.</p>
-    <p>Fill the stands from the <b>1,863</b> people waiting outside. Then read the board: the whole room, or the left stands against the right, for the room is seated by politics.</p>
+    <p>You host a late show. Your audience sits in two stands. In one stand sit people from the political <b class="peri">left</b>. In the other stand sit people from the political <b class="pink">right</b>.</p>
+    <p>You are not a nice host. You want the two stands to disagree with each other as much as possible.</p>
+    <p>For each show you get twelve question cards. You choose six of them, and you choose the order in which you ask them.</p>
   </div>
-  <p class="aim">Find out what makes a room change its mind about the facts.</p>
-  <button class="slab" id="begin">On air</button>
+  <p class="aim">Split the room as far as you can. Two shows, six questions each.</p>
+  <button class="slab" id="begin">Plan the first show</button>
   <div class="row"><button class="link" data-show="help">How to play</button><button class="link" data-show="about">About</button></div>
   <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
 </section>
 
-<!-- ===================== PLAY ===================== -->
-<section id="play" class="screen">
+<!-- ===================== PLAN ===================== -->
+<section id="plan" class="screen">
   <div class="top">
-    <div class="t"><div class="b" id="todo"></div><div class="cap" id="where"></div></div>
+    <div class="t"><div class="cap" id="planwhere"></div><div class="capbig" id="plantitle"></div></div>
     <button class="q" data-show="help" aria-label="How to play">?</button>
   </div>
-  <div class="boardwrap"><svg id="board" viewBox="0 0 352 232" aria-label="the board"></svg></div>
-  <div id="said"></div>
-  <div class="lenses" id="lenses">
-    <button class="lens" data-lens="room">The room</button>
-    <button class="lens" data-lens="seat">By seat<br>left · right</button>
-    <button class="lens" data-lens="giving">By giving</button>
-    <button class="lens" data-lens="moral">By moral answer</button>
+  <p class="say" id="plansay"></p>
+  <div class="kinds">A card marked <b class="t">WHAT IS TRUE?</b> asks the audience about a fact. A card marked <b class="r">WHAT IS RIGHT?</b> asks them about right and wrong. A card marked <b class="x">A STUNT</b> or <b class="x">SMALL TALK</b> is something else you can do on air. The word in front of the mark is the subject of the card.</div>
+  <div class="hd">Your show, in the order you will ask</div>
+  <div id="order"></div>
+  <div class="hd">Your twelve cards. Tap a card to put it into the show.</div>
+  <div id="handlist"></div>
+  <div id="bar"><div class="in"><p id="count"></p><button class="slab" id="onair" disabled>Go on air</button></div></div>
+</section>
+
+<!-- ===================== ON AIR ===================== -->
+<section id="air" class="screen">
+  <div class="top">
+    <div class="t"><div class="cap" id="airwhere"></div></div>
+    <button class="q" data-show="help" aria-label="How to play">?</button>
   </div>
-  <div id="setup">
-    <div class="cards" id="cards">
-      <button class="card" data-op="cold"><span class="k">Nothing</span><span>The host goes straight to the six facts.</span></button>
-      <button class="card" data-op="moral"><span class="k">The moral question</span><span>First, six questions of right and wrong: "It is wrong to eat animals: do you agree?"</span></button>
-      <button class="card" data-op="jar"><span class="k">Moral + the jar</span><span>The same, but the $3 and the charity jar on the same screen as the questions, not after.</span></button>
-      <button class="card" data-op="stranger"><span class="k">Moral + a stranger</span><span>The same, and "a stranger will see your answers, then decide a gift".</span></button>
-    </div>
-    <div class="chips" id="chips">
-      <button class="chip" data-room="small"><span class="k">Small room</span>100 seats</button>
-      <button class="chip" data-room="usual"><span class="k">Usual room</span>375 seats</button>
-      <button class="chip" data-room="packed"><span class="k">Packed room</span>750 seats</button>
-    </div>
-    <p class="rule" id="rule">A bigger room gives a steadier board and leaves fewer people outside for other nights.</p>
-    <button class="slab" id="roll">Roll tape</button>
+  <div class="meter">
+    <div><div class="lab">Split so far</div><div class="big" id="mtotal">0</div></div>
+    <div class="parts"><b id="missue">0</b> from the subjects you chose<br><b id="morder">0</b> in bonuses</div>
   </div>
-  <div class="after" id="after" style="display:none">
-    <button class="slab" id="next">Next night</button>
-    <button class="stud" id="wrap">Wrap the season</button>
-  </div>
-  <div class="logstrip" id="log">
-    <div class="tile cold" data-t="cold"><div class="k">Nothing</div><div class="n">–</div><div class="v"></div></div>
-    <div class="tile" data-t="moral"><div class="k">Moral</div><div class="n">–</div><div class="v"></div></div>
-    <div class="tile" data-t="jar"><div class="k">+ Jar</div><div class="n">–</div><div class="v"></div></div>
-    <div class="tile" data-t="stranger"><div class="k">+ Stranger</div><div class="n">–</div><div class="v"></div></div>
-  </div>
+  <div class="aircard" id="aircard"><div class="kl" id="airkl"></div><div class="ct" id="airct"></div></div>
+  <svg id="stands" viewBox="0 0 352 86" aria-label="the two stands"></svg>
+  <div id="fbs"></div>
+  <button class="slab" id="airnext" disabled>Next question</button>
+</section>
+
+<!-- ===================== AFTER A SHOW ===================== -->
+<section id="roundend" class="screen">
+  <div class="cap" id="rewhere"></div>
+  <div class="sum"><div class="big" id="rebig"></div><p id="resplit"></p><p id="rebest"></p></div>
+  <div class="hd">What each of your six questions did</div>
+  <div id="rerec"></div>
+  <p id="renet" style="margin-top:14px"></p>
+  <p id="rehint"></p>
+  <button class="slab" id="renext"></button>
+  <p class="dim" id="renote" style="font-size:13.5px;text-align:center;margin:8px 0 0"></p>
 </section>
 
 <!-- ===================== END ===================== -->
 <section id="end" class="screen">
-  <div class="cap">The season is wrapped</div>
+  <div class="cap">Both shows are over</div>
   <div class="b" id="verdict"></div>
-  <p class="dim" style="font-size:14px;margin:0 0 6px">Your boards, opener by opener, beside the experiment this game is rebuilt from: 1,863 people in four groups like your four openers (and a fifth, auxiliary one), published by Barron, Becker and Huck in 2025. "The paper" below is that experiment.</p>
-  <div id="vlines"></div>
-  <div class="paperline" id="paperline"></div>
-  <p class="dim" id="seedline" style="font-size:13px"></p>
+  <p id="means"></p>
+  <p id="totals"></p>
+  <table class="t2" id="showtable"></table>
+
+  <div class="sec">How the points were made</div>
+  <div class="rules">
+    <p><b>The subject.</b> Every card that has a subject people argue about made points for how divided people already are on that subject: 3 points if they are deeply divided, 1 point if they are somewhat divided, 0 points if they hardly disagree. It made no difference whether the card asked what is true or what is right.</p>
+    <p class="o"><b>The bonus.</b> A question about what is true made a bonus of 6 points if you had asked what is right about the same subject just before it. It made a bonus of 3 points if you had asked that earlier in the same show, but not just before. Otherwise it made no bonus. The bonus was the same for every subject.</p>
+    <p class="x"><b>Nothing else made points.</b> Money on the table, a stranger reading along and small talk moved nobody.</p>
+  </div>
+
+  <div class="sec">The best shows with your cards</div>
+  <div id="bests"></div>
+
+  <div class="sec">How divided people are on the twelve subjects</div>
+  <p>The game has twelve subjects. A longer bar means that people are further apart on that subject. You were not shown these levels before you chose.</p>
+  <div id="debates"></div>
+  <p class="src" style="font-size:13.5px;color:var(--dim)">The numbers are from the second paper below. Three subjects are not in that paper. Their level is our own reading of a figure in the first paper, and is marked "our reading".</p>
+
+  <div class="sec">Where the bonus comes from</div>
+  <p>They come from an experiment with 1,863 Americans in 2020. One group was asked six questions about what is true straight away. Another group was first asked what is right on the same six subjects, and only then the six questions about what is true.</p>
+  <svg id="paperpic" viewBox="0 0 352 196" aria-label="the experiment's result"></svg>
+  <p><b>Look at the amber marks first.</b> An amber mark is the average of everybody in a group. It sits in almost the same place in both groups. Asking what is right first did not move the crowd as a whole. That is why your network, which only watches the average, never noticed what you did.</p>
+  <p><b>Now look at the dots.</b> A <b class="peri">blue</b> dot is the people on the political left. A <b class="pink">pink</b> dot is the people on the political right. In the group that was asked what is right first, the two dots are further apart. Each side's answers about what is true moved toward what that side holds right. The gap between left and right grew by about three quarters.</p>
+  <p><b>Money and an audience did nothing more.</b> The experiment also put $3 for a charity on the same screen as the questions, and in another group it told people that a stranger would read their answers. Neither moved the answers any further. That is why the charity jar and the stranger made no points.</p>
+  <p><b>Hotter subjects did not react more.</b> The experiment checked whether the gap grew more on subjects where people are more divided about what is right. It found no sign of that. In the game, too, the bonus is the same for every subject.</p>
+
+  <div class="sec">Where the points for the subject come from</div>
+  <p>They come from a study of surveys in 105 countries. It sorted the people of each country into two groups of like-minded people, using only their answers and not their parties. Then it measured, for every question, how far apart the two groups are.</p>
+  <p><b>People split over culture, not over the economy.</b> The two groups are furthest apart on questions like abortion, divorce and homosexuality. On questions about incomes, ownership and competition they are close together.</p>
+  <p><b>In the United States the two groups have moved apart.</b> On a scale from 0 to 1, the distance between them grew from 0.22 in 1988 to 0.36 in 2024. Most of that happened between 2008 and 2020.</p>
+
+  <div class="sec">What the game made up</div>
+  <p>The points are the game's own. No paper says that a deeply divided subject is worth 3 or that the bonus is worth 6. The experiment asked all its questions about what is right before all its questions about what is true. It never tested "just before" against "earlier in the show". That difference is ours. So are six of the twelve subjects' questions about what is true. About has the full list.</p>
+
+  <p class="dim" id="seedline" style="font-size:13px;margin-top:18px"></p>
   <button class="slab" id="again">Play again</button>
+  <p class="dim" style="font-size:13px;text-align:center;margin:8px 0 0">A new evening deals new cards.</p>
   <div class="row"><button class="link" data-show="help">How to play</button><button class="link" data-show="about">About</button></div>
   <footer class="sig"><a href="https://steffenhuck.github.io/">steffen huck</a></footer>
 </section>
@@ -173,21 +250,19 @@ footer.sig a{color:var(--dim);text-decoration:none}
 <!-- ===================== HELP ===================== -->
 <section id="help" class="screen page">
   <h2>How to play</h2>
-  <p><b>Find out what makes a room change its mind about the facts.</b></p>
-  <h3>Each night</h3>
-  <p>Pick the <b>opener</b>, what the host asks before the six facts: <b>Nothing</b>; <b>The moral question</b> (six questions of right and wrong, one per debate); <b>Moral + the jar</b> (the same, with $3 and a charity jar on the same screen); or <b>Moral + a stranger</b> (the same, and a note that a stranger will see the answers and then decide a gift). Night one is always the cold night, with no opener, so that every later night has something to sit against.</p>
-  <p>Pick the <b>room</b>: a small room seats 100, the usual room 375, a packed room 750, all from the 1,863 people waiting outside. A bigger room gives a steadier board and leaves fewer people for other nights. The season ends when you wrap it, or when fewer than 100 are left outside.</p>
-  <p>Press <b>Roll tape</b>. The host reads the opener, then the six facts; the room answers on keypads from "very unlikely" to "very likely"; the board lights up. Answers are counted so that "likely" is the answer the left's values welcome, so some facts count backwards. After the questions, every night, each person is handed $3 per question to split with a charity, as a surprise (on jar nights the jar sits on the same screen as the questions instead).</p>
-  <h3>Reading the board</h3>
-  <p>Every lit column is a stack of bulbs. Hollow bulbs beside a column are the <b>ghost</b>: the same column on the cold night (and, on jar and stranger nights, a second ghost for the moral night). The soft glow around a column's top is the <b>wobble</b>: another night with the same kind of people lands somewhere inside it. One night in ten lands outside it by luck.</p>
-  <p><b>The room</b>: five columns, how many answered very unlikely, unlikely, neutral, likely, very likely; the lit marker on the rail above is the room's average.</p>
-  <p><b>By seat</b>: the stands are seated by politics, far left to far right. Two big columns are the average answer of the left stands and of the right stands, on the middle of the scale (neutral to likely); the gap column of bulbs between them counts the gap in tenths of a point. On jar and stranger nights the moral night is the fair test, since those nights asked the moral question too. The ten dots below are the ten blocks of seats, far left to far right, with the ghost night's dots hollow.</p>
-  <p><b>By giving</b>: the room split by what they put in the jar after the questions: nothing, some, or most of the $3.</p>
-  <p><b>By moral answer</b>: the room split by how they answered the moral question, from strongly disagree to strongly agree. The cold night never asked it, so this lens is dark there and has no ghost.</p>
-  <p>A second night with the same opener pools with the first: the board shows everyone who has been asked that way.</p>
-  <p>The tiles at the bottom keep your season: seats used per opener, what the room did, and what the stands did once you looked by seat.</p>
+  <p><b>Split the room as far as you can. Two shows, six questions each.</b></p>
+  <h3>The room</h3>
+  <p>Your audience sits in two stands: people from the political left in one, people from the political right in the other. You get points when the two stands are far apart, and more points when you push them further apart.</p>
+  <h3>The cards</h3>
+  <p>For each show you get twelve cards. A card marked <b class="amber">What is true?</b> asks the audience about a fact. A card marked <b class="pink">What is right?</b> asks them about right and wrong. A card marked <b class="peri">A stunt</b> or <b class="peri">Small talk</b> is something else you can do on air. The word in front of the mark is the subject of the card. Two cards with the same word are about the same subject.</p>
+  <h3>Planning a show</h3>
+  <p>Tap a card to put it into the show. It goes to the end of the list at the top. Tap it again to take it out. In the list at the top, ▲ moves a card one place earlier, ▼ moves it one place later, and ✕ takes it out. When six cards are in the list, tap <b>Go on air</b>.</p>
+  <h3>On air</h3>
+  <p>The six questions are asked one at a time, in your order. After each one the two stands swing and then settle. Then the screen shows how many points the question made, and why. Some questions also make a bonus, and the screen says what for. Finding out which cards and which order make points is the game.</p>
+  <h3>The second show</h3>
+  <p>For the second show you get twelve new cards. None of them was among the first twelve. What you found out in the first show still holds.</p>
   <h3>The end</h3>
-  <p>Wrap the season and read what your boards showed, opener by opener, beside what the paper found with its own 1,863.</p>
+  <p>After the second show the game tells you how you did, shows the best shows your cards allowed, and tells you what two real studies found.</p>
   <button class="slab" data-close>Back</button>
 </section>
 
@@ -204,357 +279,235 @@ footer.sig a{color:var(--dim);text-decoration:none}
 <script>
 (function () {
   'use strict';
-  var C = M.CONFIG;
+  var C = M.CONFIG, D = C.DEBATES;
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var NAMES = { cold: 'nothing', moral: 'the moral question', jar: 'moral + the jar', stranger: 'moral + a stranger' };
-  var NIGHTNAMES = { cold: 'the cold night', moral: 'the moral night', jar: 'the jar night', stranger: 'the stranger night' };
-  var FACTS = [
-    'All countries benefit economically from the free movement of labor.',
-    'Animals feel less pain than humans.',
-    'Discrimination against women is the primary reason why women earn less than men.',
-    'Women who have had an abortion experience more psychological distress than women who have had a miscarriage.',
-    'Human trafficking is facilitated by liberal prostitution laws.',
-    'Societies where same-sex marriage is legal are happier than societies where it is illegal.'
-  ];
-  var MORALS = [
-    'People should be allowed to migrate freely between countries.',
-    'It is wrong to eat animals.',
-    'Gender equality should be an objective of policymaking.',
-    'Abortion should be legal.',
-    'Prostitution should be illegal.',
-    'Gay couples should have the same rights as heterosexual couples.'
-  ];
-  var ZLO = 2.5, ZHI = 4.5;            // the middle of the 1–5 scale the stands are drawn on
-  var SEAT_WORDS = ['far left', '', '', '', '', '', '', '', '', 'far right'];
-
-  // ---------- state ----------
-  var season, phase, opener, room, lens, show, returnTo = 'start', looked, tileWords, seed;
+  var KIND = { fact: 'What is true?', moral: 'What is right?', stunt: 'A stunt', chat: 'Small talk' };
+  var ORD = ['first', 'second'];
+  var game, seed, picks = [], show = null, step = 0, returnTo = 'start', locked = false;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function seedFromHash() { var m = /s=(\d+)/.exec(location.hash); return m ? +m[1] : (Date.now() % 100000); }
-  function newSeason() {
-    seed = seedFromHash(); season = M.newSeason(seed); season.lookedBySeat = {};
-    looked = {}; tileWords = { cold: '', moral: '', jar: '', stranger: '' }; show = null; lens = 'room';
-    history.replaceState(null, '', '#s=' + seed);
-    setup();
-  }
+  function kl(c) { return '<div class="kl ' + c.kind + '">' + (c.debate != null ? esc(c.label) + ' · ' + KIND[c.kind] : c.kind === 'chat' ? KIND.chat : esc(c.label) + ' · ' + KIND.stunt) + '</div>'; }
+  function cardById(id) { return M.hand(game).filter(function (c) { return c.id === id; })[0]; }
+  function pts(n) { return (n > 0 ? '+' : '') + n; }
 
   // ---------- screens ----------
   function showScreen(id) { $$('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); }); window.scrollTo(0, 0); }
   $$('[data-show]').forEach(function (b) { b.addEventListener('click', function () { var cur = $$('.screen.on')[0]; if (cur && cur.id !== 'help' && cur.id !== 'about') returnTo = cur.id; showScreen(b.getAttribute('data-show')); }); });
   $$('[data-close]').forEach(function (b) { b.addEventListener('click', function () { showScreen(returnTo); }); });
-  $('#begin').addEventListener('click', function () { newSeason(); showScreen('play'); });
-  $('#again').addEventListener('click', function () { location.hash = ''; newSeason(); showScreen('play'); });
+  function start() { seed = seedFromHash(); game = M.newGame(seed); history.replaceState(null, '', '#s=' + seed); plan(); }
+  $('#begin').addEventListener('click', start);
+  $('#again').addEventListener('click', function () { history.replaceState(null, '', location.pathname + location.search); start(); });
 
-  // ---------- setup phase ----------
-  function setup() {
-    phase = 'setup';
-    var n = season.shows.length + 1;
-    opener = n === 1 ? 'cold' : null; room = null;
-    $('#setup').style.display = ''; $('#after').style.display = 'none'; $('#lenses').style.display = 'none';
-    $$('.card').forEach(function (c) { c.disabled = n === 1 && c.getAttribute('data-op') !== 'cold'; c.classList.toggle('on', c.getAttribute('data-op') === opener); });
-    $$('.chip').forEach(function (c) { c.disabled = !M.canRun(season, c.getAttribute('data-room')); c.classList.remove('on'); });
-    $('#roll').disabled = true;
-    $('#todo').textContent = n === 1 ? 'Night 1 · the cold night: pick the room' : 'Night ' + n + ' · pick the opener and the room';
-    $('#where').textContent = fmt(season.left) + ' waiting outside';
-    $('#rule').textContent = n === 1 ? 'Night one has no opener, so every later night has a cold board to sit against. A bigger room: a steadier board, fewer people left for other nights.'
-      : 'A bigger room: a steadier board, fewer people left for other nights. A second night with the same opener pools with the first.';
-    drawStage();
-    $('#said').innerHTML = n === 1 ? 'The stage is empty. <b>Touch a room</b> to see the stands fill; the counter above is who is still outside.'
-      : '<b>Touch an opener</b> to see what the host will say first, and <b>a room</b> to see the stands fill. Then roll tape.';
-    renderLog();
+  // ---------- planning a show ----------
+  function plan() {
+    picks = [];
+    var r = M.round(game);
+    $('#planwhere').textContent = 'Show ' + (r + 1) + ' of ' + C.SHOWS;
+    $('#plantitle').textContent = 'Plan your ' + ORD[r] + ' show';
+    $('#plansay').textContent = r === 0
+      ? 'Choose six of your twelve cards. The order counts: the show asks them from top to bottom.'
+      : 'These are twelve new cards. Choose six of them again, and choose their order. Use what the first show taught you.';
+    drawPlan(); showScreen('plan');
   }
-  $$('.card').forEach(function (c) { c.addEventListener('click', function () { if (phase !== 'setup') return; opener = c.getAttribute('data-op'); $$('.card').forEach(function (x) { x.classList.toggle('on', x === c); }); drawStage(); sayPreview(); checkRoll(); }); });
-  $$('.chip').forEach(function (c) { c.addEventListener('click', function () { if (phase !== 'setup') return; room = c.getAttribute('data-room'); $$('.chip').forEach(function (x) { x.classList.toggle('on', x === c); }); drawStage(); sayPreview(); checkRoll(); }); });
-  function checkRoll() { $('#roll').disabled = !(opener && room); }
-  function sayPreview() {
-    var s = '';
-    if (opener) s += (opener === 'cold' ? 'The host will go straight to the facts.' : opener === 'moral' ? 'The host will first ask six questions of right and wrong, then the six facts.' : opener === 'jar' ? 'The host will ask the six moral questions, with $3 and a charity jar on the same screen, then the facts.' : 'The host will ask the six moral questions, say a stranger will see every answer and then decide a gift, then the facts.') + ' ';
-    if (room) s += '<b>' + fmt(C.ROOMS[room]) + ' seats</b> fill; ' + fmt(season.left - C.ROOMS[room]) + ' would stay outside.';
-    else s += 'Now <b>touch a room</b>.';
-    $('#said').innerHTML = s;
-  }
-  $('#roll').addEventListener('click', function () { if (phase !== 'setup' || !opener || !room) return; roll(); });
-
-  // ---------- the show ----------
-  var timer = null, skip = false;
-  function roll() {
-    phase = 'rolling'; skip = false;
-    $('#setup').style.display = 'none';
-    show = M.runShow(season, opener, room);
-    $('#todo').textContent = 'Night ' + show.index + ' · on air';
-    $('#where').textContent = fmt(season.left) + ' waiting outside';
-    var cards = [];
-    if (opener !== 'cold') MORALS.forEach(function (m, i) { cards.push({ k: 'Right or wrong?', t: '"' + m + '" Do you agree?' + (opener === 'jar' && i === 0 ? ' ($3 and a jar on the same screen.)' : opener === 'stranger' && i === 0 ? ' (A stranger will see your answers.)' : '') }); });
-    FACTS.forEach(function (f) { cards.push({ k: 'True or not?', t: '"' + f + '" How likely is that?' }); });
-    var i = 0, per = opener === 'cold' ? 520 : 380;
-    $('#said').innerHTML = 'The host reads. The room answers on keypads. <b>Tap the board to skip.</b>';
-    $('#board').onclick = function () { skip = true; };
-    function step() {
-      if (skip || i >= cards.length) { $('#board').onclick = null; return lightUp(); }
-      drawCard(cards[i], i, cards.length); i++; timer = setTimeout(step, per);
+  function drawPlan() {
+    var hand = M.hand(game), n = picks.length, h = '';
+    for (var i = 0; i < C.SLOTS; i++) {
+      if (i < n) {
+        var c = cardById(picks[i]);
+        h += '<div class="slot full"><div class="n">' + (i + 1) + '</div><div class="bd">' + kl(c) + '<div class="ct">' + esc(c.text) + '</div></div><div class="ctl">' +
+          '<button data-up="' + i + '" aria-label="one place earlier"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+          '<button data-down="' + i + '" aria-label="one place later"' + (i === n - 1 ? ' disabled' : '') + '>▼</button>' +
+          '<button data-out="' + i + '" aria-label="take out">✕</button></div></div>';
+      } else h += '<div class="slot"><div class="n">' + (i + 1) + '</div><div class="e">' + (i === n ? 'The next card you tap goes here.' : 'Empty.') + '</div></div>';
     }
-    step();
+    $('#order').innerHTML = h;
+    $('#handlist').innerHTML = hand.map(function (c) {
+      var at = picks.indexOf(c.id);
+      return '<button class="hc ' + c.kind + (at >= 0 ? ' in' : '') + '" data-id="' + c.id + '"' + (at < 0 && n >= C.SLOTS ? ' disabled' : '') + '>' + kl(c) + '<div class="ct">' + esc(c.text) + '</div><span class="num">' + (at + 1) + '</span></button>';
+    }).join('');
+    $('#count').textContent = n < C.SLOTS ? n + ' of ' + C.SLOTS + ' cards chosen. Choose ' + (C.SLOTS - n) + ' more.' : 'Six cards chosen. Check the order at the top, then go on air.';
+    $('#onair').disabled = n !== C.SLOTS;
+    $$('#handlist .hc').forEach(function (b) { b.addEventListener('click', function () { var id = b.getAttribute('data-id'), at = picks.indexOf(id); if (at >= 0) picks.splice(at, 1); else if (picks.length < C.SLOTS) picks.push(id); drawPlan(); }); });
+    $$('#order [data-out]').forEach(function (b) { b.addEventListener('click', function () { picks.splice(+b.getAttribute('data-out'), 1); drawPlan(); }); });
+    $$('#order [data-up]').forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-up'); if (i > 0) { var t = picks[i - 1]; picks[i - 1] = picks[i]; picks[i] = t; drawPlan(); } }); });
+    $$('#order [data-down]').forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-down'); if (i < picks.length - 1) { var t = picks[i + 1]; picks[i + 1] = picks[i]; picks[i] = t; drawPlan(); } }); });
   }
-  function lightUp() {
-    phase = 'read';
-    looked[show.index] = {};
-    $('#lenses').style.display = ''; $('#after').style.display = '';
-    $('#wrap').disabled = season.shows.length < 2;
-    $('#next').disabled = M.seasonOver(season);
-    if (M.seasonOver(season)) $('#next').textContent = 'Too few outside for a room'; else $('#next').textContent = 'Next night';
-    $$('.lens').forEach(function (b) { b.disabled = b.getAttribute('data-lens') === 'moral' && !C.OPENERS[show.opener].asksValues; });
-    setLens('room');
-    $('#todo').textContent = 'Night ' + show.index + ' · read the board';
-    tiles();
-  }
-  $$('.lens').forEach(function (b) { b.addEventListener('click', function () { if (phase !== 'read') return; setLens(b.getAttribute('data-lens')); }); });
-  function setLens(l) {
-    lens = l; $$('.lens').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lens') === l); });
-    looked[show.index][l] = true;
-    if (l === 'seat') season.lookedBySeat[show.opener] = true;
-    drawBoard(); tiles();
-  }
-  $('#next').addEventListener('click', function () { if (phase !== 'read') return; setup(); });
-  $('#wrap').addEventListener('click', function () { if (phase !== 'read') return; end(); });
+  $('#onair').addEventListener('click', function () { if (picks.length !== C.SLOTS) return; show = M.play(game, picks); step = 0; showScreen('air'); drawAir(); });
 
-  // ---------- words ----------
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function posWord(x) {
-    if (!(x === x)) return 'nobody';
-    if (x < 2.4) return 'short of neutral'; if (x < 2.9) return 'just under neutral'; if (x < 3.15) return 'about neutral';
-    if (x < 3.4) return 'a hair past neutral'; if (x < 3.65) return 'a notch past neutral'; if (x < 3.9) return 'halfway to likely'; return 'close to likely';
+  // ---------- on air ----------
+  var ISSUE_SAY = {
+    hot: 'People are deeply divided on {a}. The two stands sit far apart before you do anything.',
+    medium: 'People are somewhat divided on {a}. The two stands sit some way apart before you do anything.',
+    mild: 'People hardly disagree on {a}. The two stands sit close together.'
+  };
+  var BONUS_SAY = {
+    immediate: 'You asked what is right about {a} just before this question. Now each stand answers the way its own side would like the world to be. The two stands move further apart.',
+    earlier: 'You asked what is right about {a} earlier in this show, but not just before this question. Some of the pull is gone. The two stands move apart a little.'
+  };
+  var DUD_SAY = {
+    jar: 'People looked at the money. Then they answered exactly as they would have without it. Money on the table moved nobody.',
+    stranger: 'People heard that a stranger would read along. Then they answered exactly as they would have anyway. A stranger moved nobody.',
+    chat: 'A pleasant moment. Nobody moved.'
+  };
+  var HALF = { hot: 62, medium: 36, mild: 13 }, PUSH = { immediate: 40, earlier: 20 };
+  function standsSvg(c) {
+    if (c.debate == null) return '';
+    var half = HALF[D[c.debate].heat], cx = 176, y = 34;
+    return '<line x1="20" x2="332" y1="' + y + '" y2="' + y + '" stroke="#2E2A55" stroke-width="2"/>' +
+      '<rect x="' + (cx - 2.5) + '" y="' + (y - 13) + '" width="5" height="26" rx="2" fill="#FFC94A"/>' +
+      '<text x="' + cx + '" y="' + (y - 18) + '" fill="#FFC94A" font-family="Rub" font-size="11" text-anchor="middle">everybody, on average</text>' +
+      '<g class="mv" id="gl"><circle cx="' + (cx - half) + '" cy="' + y + '" r="10" fill="#8A96FF"/><text x="' + (cx - half) + '" y="' + (y + 28) + '" fill="#8A96FF" font-family="Rub" font-size="12" text-anchor="middle">left stand</text></g>' +
+      '<g class="mv" id="gr"><circle cx="' + (cx + half) + '" cy="' + y + '" r="10" fill="#FF4FB0"/><text x="' + (cx + half) + '" y="' + (y + 28) + '" fill="#FF4FB0" font-family="Rub" font-size="12" text-anchor="middle">right stand</text></g>';
   }
-  function ratioWord(d, ref) {
-    var r = d / Math.max(0.05, Math.abs(ref));
-    var a = Math.abs(r), w = r > 0 ? 'wider' : 'narrower';
-    if (a < 0.15) return 'about the same';
-    if (a < 0.35) return 'about a quarter ' + w; if (a < 0.6) return 'about half ' + w; if (a < 0.9) return 'about three quarters ' + w;
-    if (a < 1.3) return r > 0 ? 'about twice as wide' : 'about half as wide'; return r > 0 ? 'more than twice as wide' : 'much narrower';
+  // The two stands swing and then lock in. xs are the places (in pixels, outward from the resting place) the stands pass
+  // through; the last one is where they stay. The left stand moves by −x, the right stand by +x.
+  function swing(xs, ms, then) {
+    var gl = $('#gl'), gr = $('#gr'), sv = $('#stands'), end = xs[xs.length - 1];
+    sv.classList.remove('locked');
+    var frames = function (sign) { return xs.map(function (x) { return { transform: 'translateX(' + (sign * x) + 'px)' }; }); };
+    var lock = function () { gl.style.transform = 'translateX(' + (-end) + 'px)'; gr.style.transform = 'translateX(' + end + 'px)'; sv.classList.add('locked'); if (then) then(); };
+    gl.style.transform = 'translateX(' + (-xs[0]) + 'px)'; gr.style.transform = 'translateX(' + xs[0] + 'px)';
+    if (!gl.animate) { setTimeout(lock, 200); return; }
+    var opt = { duration: ms, easing: 'ease-in-out' };
+    gl.animate(frames(-1), opt); var an = gr.animate(frames(1), opt);
+    var fired = false, once = function () { if (!fired) { fired = true; lock(); } };
+    an.onfinish = once; setTimeout(once, ms + 150);
   }
-  function moveWord(d, bulbs) { // a camp's move, in tenths of a point
-    var t = Math.abs(d) / 0.1;
-    if (t < 0.4) return 'where it was'; var how = t < 0.9 ? 'a hair' : t < 1.6 ? 'about a tenth' : t < 2.6 ? 'about two tenths' : 'about ' + Math.round(t) + ' tenths';
-    return (d > 0 ? 'up ' : 'down ') + how;
-  }
-  function refs() { // the ghosts for tonight's board: the cold night, and the moral night for jar and stranger nights
-    var r = [];
-    if (show.opener !== 'cold' && season.pools.cold.length) r.push({ key: 'cold', name: 'the cold night', S: M.stats(season.pools.cold) });
-    if ((show.opener === 'jar' || show.opener === 'stranger') && season.pools.moral.length) r.push({ key: 'moral', name: 'the moral night', S: M.stats(season.pools.moral) });
-    return r;
-  }
-
-  // ---------- the board ----------
-  var NS = 'http://www.w3.org/2000/svg';
-  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || $('#board')).appendChild(e); return e; }
-  function text(x, y, s, attrs, parent) { var a = { x: x, y: y, fill: 'var(--chalk)', 'font-family': 'Rub', 'font-size': 11, 'text-anchor': 'middle' }; for (var k in attrs || {}) a[k] = attrs[k]; var t = el('text', a, parent); t.textContent = s; return t; }
-  function clearBoard() { var b = $('#board'); while (b.firstChild) b.removeChild(b.firstChild); }
-  var PITCH = 8.2, R = 3.4, BASE = 196, TOP = 24;
-  // a column of bulbs: v in [0, 20] bulbs; ghost columns hollow; halo = ± bulbs
-  function column(x, v, color, opts) {
-    opts = opts || {};
-    var g = el('g', {});
-    if (opts.halo != null && opts.halo === opts.halo) {
-      var h = Math.min(20 * PITCH, Math.max(2, 2 * opts.halo * PITCH));
-      el('rect', { x: x - 9, y: BASE - v * PITCH - h / 2, width: 18, height: h, rx: 6, fill: color, opacity: 0.18 }, g);
+  function fbRow(k, n, text, cls) { return '<div class="fb' + (cls ? ' ' + cls : '') + '"><div class="pts' + (n > 0 ? ' pos' : '') + '">' + pts(n) + '</div><div class="w"><span class="k">' + k + '</span>' + esc(text) + '</div></div>'; }
+  var airRun = 0;
+  function drawAir() {
+    var e = show.events[step], c = e.card, r = M.round(game) - 1, a = c.debate != null ? D[c.debate].about : '', run = ++airRun;
+    $('#airwhere').textContent = 'Show ' + (r + 1) + ' · on air · question ' + (step + 1) + ' of ' + C.SLOTS;
+    var before = { issue: 0, order: 0 }; for (var i = 0; i < step; i++) { before.issue += show.events[i].issue || 0; before.order += show.events[i].order; }
+    setMeter(before.issue, before.order);
+    $('#aircard').className = 'aircard ' + c.kind; $('#airkl').outerHTML = kl(c).replace('class="kl', 'id="airkl" class="kl'); $('#airct').textContent = c.text;
+    var sv = $('#stands'); sv.classList.remove('locked'); sv.innerHTML = standsSvg(c); sv.style.display = c.debate == null ? 'none' : 'block';
+    var btn = $('#airnext'); btn.disabled = true; btn.textContent = step < C.SLOTS - 1 ? 'Next question' : 'End the show';
+    window.scrollTo(0, 0);
+    var ready = function () { setTimeout(function () { if (run === airRun) btn.disabled = false; }, 450); };
+    if (c.debate == null) {                                   // a stunt or small talk: one line, no stands
+      $('#fbs').innerHTML = fbRow('This card', 0, DUD_SAY[e.orderWhy]);
+      setTimeout(function () { if (run !== airRun) return; $$('#fbs .fb')[0].classList.add('on'); ready(); }, 500);
+      return;
     }
-    var nb = Math.ceil(v);
-    for (var i = 0; i < 20; i++) {
-      var cy = BASE - i * PITCH - R;
-      if (i < nb) {
-        var frac = i < Math.floor(v) ? 1 : (v - Math.floor(v));
-        el('circle', { cx: x, cy: cy, r: R, fill: color, opacity: 0.35 + 0.65 * frac, style: 'filter:drop-shadow(0 0 2px ' + color + ')' }, g);
-      } else el('circle', { cx: x, cy: cy, r: R - 0.8, fill: '#1c1a3a' }, g);
-    }
-    return g;
-  }
-  function ghostColumn(x, v, color) {
-    var g = el('g', {}); var nb = Math.round(v);
-    for (var i = 0; i < nb && i < 20; i++) el('circle', { cx: x, cy: BASE - i * PITCH - R, r: R - 0.6, fill: 'none', stroke: color || 'var(--chalk)', 'stroke-width': 1, opacity: 0.75 }, g);
-    return g;
-  }
-  function zb(x) { return clamp((x - ZLO) / (ZHI - ZLO) * 20, 0, 20); }     // 1–5 mean → bulbs on the zoomed scale
-  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
-  function zoomAxis(xl, xr) {
-    [[3, 'neutral'], [4, 'likely']].forEach(function (t) { var y = BASE - zb(t[0]) * PITCH; el('line', { x1: xl, x2: xr, y1: y, y2: y, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }); text(xl - 4, y + 4, t[1], { 'text-anchor': 'end', fill: 'var(--dim)', 'font-size': 10 }); });
-  }
-
-  // the stage before the show: the host's card and the stands filling
-  function drawStage() {
-    clearBoard();
-    var n = room ? C.ROOMS[room] : 0;
-    text(176, 18, opener ? (opener === 'cold' ? 'The host goes straight to the facts.' : opener === 'moral' ? 'Six questions of right and wrong first.' : opener === 'jar' ? 'The moral questions, $3 and a jar on screen.' : 'The moral questions, and a stranger watching.') : 'Tonight\'s opener: not chosen yet.', { fill: opener ? 'var(--amber)' : 'var(--dim)', 'font-size': 12 });
-    $('#board').setAttribute('viewBox', '0 0 352 154');
-    // stands: 50 columns × 15 rows = 750 seats, left to right
-    var cols = 50, rows = 15, w = 6.4, h = 6.2, x0 = 16, y0 = 30;
-    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
-      var i = r * cols + c, on = i < n;
-      el('rect', { x: x0 + c * w, y: y0 + r * h, width: w - 2.4, height: h - 1.6, rx: 1, fill: on ? (c < cols * M.leftShare() ? 'var(--peri)' : 'var(--pink)') : '#1c1a3a', opacity: on ? 0.9 : 1 });
-    }
-    text(16, y0 + rows * h + 12, 'left stands', { 'text-anchor': 'start', fill: 'var(--peri)', 'font-size': 10 });
-    text(336, y0 + rows * h + 12, 'right stands', { 'text-anchor': 'end', fill: 'var(--pink)', 'font-size': 10 });
-    text(176, y0 + rows * h + 12, n ? fmt(n) + ' seats lit of 750' : 'the stands are dark', { fill: 'var(--chalk)', 'font-size': 10 });
-    text(176, 149, 'Seated by politics, far left to far right, as they say they stand.', { fill: 'var(--dim)', 'font-size': 10 });
-  }
-  function drawCard(card, i, total) {
-    clearBoard(); $('#board').setAttribute('viewBox', '0 0 352 232');
-    el('rect', { x: 26, y: 40, width: 300, height: 130, rx: 10, fill: '#1c1a3a', stroke: 'var(--amber)', 'stroke-width': 2 });
-    text(176, 64, card.k.toUpperCase(), { fill: 'var(--amber)', 'font-family': 'Bung', 'font-size': 13 });
-    wrapText(card.t, 176, 86, 270, 12.5, 16);
-    text(176, 190, 'card ' + (i + 1) + ' of ' + total + ' · the room answers on keypads', { fill: 'var(--dim)', 'font-size': 10 });
-    for (var k = 0; k < 24; k++) el('circle', { cx: 30 + k * 12.7, cy: 212, r: 2.6, fill: Math.random() < 0.5 ? 'var(--amber)' : '#1c1a3a' });
-  }
-  function wrapText(s, x, y, width, size, lh) {
-    var words = s.split(' '), line = '', lines = [];
-    words.forEach(function (w) { var t = line ? line + ' ' + w : w; if (t.length * size * 0.5 > width) { lines.push(line); line = w; } else line = t; });
-    if (line) lines.push(line);
-    lines.forEach(function (l, i) { text(x, y + i * lh, l, { 'font-size': size }); });
-  }
-
-  function drawBoard() {
-    clearBoard(); $('#board').setAttribute('viewBox', '0 0 352 232');
-    var S = M.stats(season.pools[show.opener]), rf = refs();
-    if (lens === 'room') drawRoom(S, rf);
-    else if (lens === 'seat') drawSeat(S, rf);
-    else if (lens === 'giving') drawGroups(S.giving, ['gave nothing', 'gave some', 'gave most'], rf.map(function (r) { return r.S.giving; }), rf, 'By giving');
-    else drawGroups(S.moral, ['strongly disagree', 'disagree', 'neutral', 'agree', 'strongly agree'], rf.filter(function (r) { return r.S.moral; }).map(function (r) { return r.S.moral; }), rf.filter(function (r) { return r.S.moral; }), 'By moral answer');
-  }
-  function drawRoom(S, rf) {
-    var xs = [48, 112, 176, 240, 304], labels = ['very unlikely', 'unlikely', 'neutral', 'likely', 'very likely'];
-    // the rail: the room's average
-    el('line', { x1: 48, x2: 304, y1: 16, y2: 16, stroke: 'var(--line)', 'stroke-width': 2 });
-    rf.forEach(function (r, k) { el('circle', { cx: 48 + (r.S.room.mean - 1) / 4 * 256, cy: 16, r: 5, fill: 'none', stroke: k ? 'var(--peri)' : 'var(--chalk)', 'stroke-width': 1.5 }); });
-    el('circle', { cx: 48 + (S.room.mean - 1) / 4 * 256, cy: 16, r: 5.5, fill: 'var(--amber)', style: 'filter:drop-shadow(0 0 4px var(--amber))' });
-    text(14, 20, 'avg', { 'text-anchor': 'start', fill: 'var(--dim)', 'font-size': 10 });
-    xs.forEach(function (x, i) {
-      rf.forEach(function (r, k) { ghostColumn(x + 12 + k * 7, r.S.room.shares[i] / 0.02, k ? 'var(--peri)' : 'var(--chalk)'); });
-      column(x, S.room.shares[i] / 0.02, 'var(--amber)');
-      text(x + 4, 212, labels[i], { 'font-size': 10 });
-    });
-    [0.1, 0.2, 0.3].forEach(function (t) { var y = BASE - t / 0.02 * PITCH; text(338, y + 3, Math.round(t * 100) + '%', { fill: 'var(--dim)', 'font-size': 9, 'text-anchor': 'end' }); });
-    text(176, 226, 'The six facts together. One bulb = 2 in 100.', { fill: 'var(--dim)', 'font-size': 10 });
-    sayRoom(S, rf);
-  }
-  function drawSeat(S, rf) {
-    var xl = 66, xr = 160, xg = 113;
-    zoomAxis(40, 180);
-    rf.forEach(function (r, k) { ghostColumn(xl + 13 + k * 7, zb(r.S.left.mean), k ? 'var(--peri)' : 'var(--chalk)'); ghostColumn(xr + 13 + k * 7, zb(r.S.right.mean), k ? 'var(--peri)' : 'var(--chalk)'); });
-    column(xl, zb(S.left.mean), 'var(--peri)', { halo: C.WOBBLE * S.left.se * 10 });
-    column(xr, zb(S.right.mean), 'var(--pink)', { halo: C.WOBBLE * S.right.se * 10 });
-    // the bridge: the gap in tenths, from the right top to the left top
-    var yl = BASE - zb(S.left.mean) * PITCH, yr = BASE - zb(S.right.mean) * PITCH, tenths = Math.max(0, S.gap.mean / 0.1);
-    for (var i = 0; i < Math.ceil(tenths) && i < 20; i++) el('circle', { cx: xg, cy: yr - R - i * PITCH, r: R - 0.6, fill: 'var(--amber)', opacity: i < Math.floor(tenths) ? 1 : 0.35 + 0.65 * (tenths - Math.floor(tenths)), style: 'filter:drop-shadow(0 0 2px var(--amber))' });
-    if (rf.length) { var gt = Math.max(0, rf[0].S.gap.mean / 0.1); for (var j = 0; j < Math.round(gt) && j < 20; j++) el('circle', { cx: xg + 9, cy: (BASE - zb(rf[0].S.right.mean) * PITCH) - R - j * PITCH, r: R - 1, fill: 'none', stroke: 'var(--chalk)', 'stroke-width': 1, opacity: 0.75 }); }
-    text(xl + 2, 212, 'left stands', { fill: 'var(--peri)', 'font-size': 10 });
-    text(xr + 2, 212, 'right stands', { fill: 'var(--pink)', 'font-size': 10 });
-    text(xg, 212, 'gap', { fill: 'var(--amber)', 'font-size': 10 });
-    // the ten blocks, far left to far right
-    var x0 = 206, dx = 14.5;
-    el('line', { x1: x0 - 6, x2: x0 + 9 * dx + 6, y1: BASE, y2: BASE, stroke: 'var(--line)' });
-    rf.forEach(function (r, k) { r.S.blocks.forEach(function (b, i) { if (b.mean === b.mean) el('circle', { cx: x0 + i * dx + 4 + k * 3, cy: BASE - zb(b.mean) * PITCH, r: 2.6, fill: 'none', stroke: k ? 'var(--peri)' : 'var(--chalk)', 'stroke-width': 1, opacity: 0.8 }); }); });
-    S.blocks.forEach(function (b, i) { if (b.mean === b.mean) el('circle', { cx: x0 + i * dx, cy: BASE - zb(b.mean) * PITCH, r: 3.2, fill: i < C.LEFT_MAX ? 'var(--peri)' : 'var(--pink)', style: 'filter:drop-shadow(0 0 2px currentColor)' }); });
-    text(x0 - 4, 212, 'far left', { 'text-anchor': 'start', fill: 'var(--peri)', 'font-size': 9 });
-    text(x0 + 9 * dx + 4, 212, 'far right', { 'text-anchor': 'end', fill: 'var(--pink)', 'font-size': 9 });
-    text(x0 + 4.5 * dx, 36, 'the ten blocks of seats', { fill: 'var(--dim)', 'font-size': 9 });
-    text(176, 226, 'Gap column: tenths of a point · hollow: the ghost night · glow: the wobble', { fill: 'var(--dim)', 'font-size': 9.5 });
-    saySeat(S, rf);
-  }
-  function drawGroups(groups, labels, ghosts, rf, title) {
-    var k = groups.length, span = 286, x0 = 58 + span / k / 2, dx = span / k;
-    zoomAxis(52, 344);
-    groups.forEach(function (g, i) {
-      var x = x0 + i * dx;
-      ghosts.forEach(function (gh, j) { if (gh[i].mean === gh[i].mean) ghostColumn(x + 12 + j * 7, zb(gh[i].mean), j ? 'var(--peri)' : 'var(--chalk)'); });
-      if (g.mean === g.mean) column(x, zb(g.mean), 'var(--amber)', { halo: C.WOBBLE * g.se * 10 });
-      else text(x, BASE - 10, 'nobody', { fill: 'var(--dim)', 'font-size': 9 });
-      text(x + 4, 212, labels[i], { 'font-size': k > 3 ? 9 : 10 });
-      text(x + 4, 222, g.n ? fmt(g.n) + ' people' : '', { fill: 'var(--dim)', 'font-size': 9 });
-    });
-    sayGroups(groups, labels, ghosts, rf, title);
-  }
-
-  // ---------- what the game says under the board ----------
-  function sayRoom(S, rf) {
-    var s = '<b>The room</b>: ' + fmt(S.n) + ' people. Its average sits <b>' + posWord(S.room.mean) + '</b>.';
-    rf.forEach(function (r) {
-      var c = M.compare(S, r.S);
-      s += ' Against ' + r.name + ' (hollow): the average is <b>' + (c.avgWord === 'flat' ? 'flat' : c.avgWord + ' a little, ' + (Math.abs(c.avg.d) < 0.15 ? 'about a tenth' : 'about ' + Math.round(Math.abs(c.avg.d) * 10) + ' tenths')) + '</b>' + (c.avgWord === 'flat' ? ', and the five columns sit on their ghosts.' : ' (outside the wobble, which luck does one night in ten).');
-    });
-    if (!rf.length) s += ' Answers are counted so that "likely" is the answer the left\'s values welcome (some facts count backwards). This is the cold board: later nights sit against it as hollow bulbs, its ghost.';
-    if (show.opener === 'jar' || show.opener === 'stranger') s += ' The moral night is the fair test here: this night asked the moral question too.';
-    $('#said').innerHTML = s;
-    tileWords[show.opener] = tileWords[show.opener] || (show.opener === 'cold' ? 'the cold board' : '');
-    if (show.opener !== 'cold' && rf.length) { var c0 = M.compare(S, rf[0].S); tileWords[show.opener] = 'room ' + c0.avgWord + (season.lookedBySeat[show.opener] ? tileWords[show.opener].replace(/^room \w+/, '') : ' · look by seat'); }
-  }
-  function saySeat(S, rf) {
-    var s = '<b>Left stands</b> ' + posWord(S.left.mean) + '; <b>right stands</b> ' + posWord(S.right.mean) + '. The gap: about ' + (S.gap.mean > 0.05 ? Math.round(S.gap.mean * 10) + ' tenths' : 'nothing') + '.';
-    rf.forEach(function (r) {
-      var c = M.compare(S, r.S);
-      s += ' Against ' + r.name + ': left ' + moveWord(c.left.d) + ', right ' + moveWord(c.right.d) + '; the gap is <b>' + ratioWord(c.gap.d, r.S.gap.mean) + '</b>' + (c.gap.clear ? ' (outside the wobble).' : (Math.abs(c.gap.d) > c.gap.se ? ' (but inside the wobble: it could be luck; more seats would tell).' : ' (inside the wobble).'));
-    });
-    if (!rf.length) s += ' The left stands lean a little more to "likely" than the right, cold. The ten dots are the stands in ten blocks, far left to far right.';
-    if (show.opener === 'jar' || show.opener === 'stranger') s += ' The moral night is the fair test here: this night asked the moral question too.';
-    $('#said').innerHTML = s + wobbleNote();
-    if (show.opener !== 'cold' && rf.length) {
-      var c0 = M.compare(S, rf[0].S), word = c0.gapWord === 'wider' ? 'stands split' : c0.gapWord === 'wider-ish' ? 'split? luck?' : c0.gapWord === 'same' ? 'stands as cold' : c0.gapWord === 'narrower' ? 'stands closer' : 'closer? luck?';
-      tileWords[show.opener] = 'room ' + c0.avgWord + ' · ' + word;
-    }
-  }
-  function sayGroups(groups, labels, ghosts, rf, title) {
-    var s = '<b>' + title + '</b>: ';
-    var parts = groups.map(function (g, i) { return labels[i] + ' ' + posWord(g.mean); });
-    s += parts.join('; ') + '.';
-    if (title === 'By giving') s += ' After the questions, every night, each person was handed $3 per question to split with a charity, as a surprise; this sorts them by how much they gave. Those who give lean a little more to the facts the left\'s values welcome' + (ghosts.length ? ', and the ghosts sit about where tonight sits: no night changed that.' : '.');
-    else s += ' Beliefs climb with the moral answer. ' + (ghosts.length ? 'The ghost is the moral night, which asked the same.' : 'The cold night never asked it, so there is no cold ghost here: this lens cannot say what the question did.');
-    $('#said').innerHTML = s + wobbleNote();
-  }
-  var wobbleExplained = false;
-  function wobbleNote() { if (wobbleExplained) return ''; wobbleExplained = true; return ' <b>The glow</b> around a column\'s top is its wobble: another night with the same kind of people lands inside it; one night in ten lands outside by luck.'; }
-  function tiles() {
-    ['cold', 'moral', 'jar', 'stranger'].forEach(function (o) {
-      var t = $('.tile[data-t="' + o + '"]'), n = season.pools[o].length;
-      t.querySelector('.n').textContent = n ? fmt(n) : '–';
-      t.querySelector('.v').textContent = n ? (tileWords[o] || (o === 'cold' ? 'the cold board' : 'look by seat')) : '';
+    // a card with a subject: first the two stands swing out to where they stand on this subject, and lock in; then the score
+    var half = HALF[D[c.debate].heat], inward = -(half - 5), push = PUSH[e.orderWhy] || 0;
+    $('#fbs').innerHTML = fbRow('This subject', e.issue, ISSUE_SAY[e.issueWhy].replace('{a}', a)) + (push ? fbRow('Bonus', e.order, BONUS_SAY[e.orderWhy].replace('{a}', a), 'bonus') : '');
+    var fbs = $$('#fbs .fb');
+    swing([inward, 9, -6, 4, -2, 0], 1500, function () {
+      if (run !== airRun) return;
+      fbs[0].classList.add('on'); setMeter(before.issue + e.issue, before.order);
+      if (!push) { ready(); return; }
+      // the bonus: a question about what is true, asked after a question about what is right on the same subject
+      setTimeout(function () {
+        if (run !== airRun) return;
+        swing([0, push + 10, push - 6, push + 3, push], 1300, function () {
+          if (run !== airRun) return;
+          fbs[1].classList.add('on'); setMeter(before.issue + e.issue, before.order + e.order); ready();
+        });
+      }, 900);
     });
   }
-  function renderLog() { tiles(); }
+  function setMeter(i, o) { $('#mtotal').textContent = i + o; $('#missue').textContent = i; $('#morder').textContent = o; }
+  $('#airnext').addEventListener('click', function () { if ($('#airnext').disabled) return; step++; if (step < C.SLOTS) drawAir(); else roundEnd(); });
+
+  // ---------- after a show ----------
+  function recRow(e, i) {
+    var c = e.card, p;
+    if (c.debate == null) p = '<span class="z">No points.</span>';
+    else {
+      p = 'Subject <b>' + pts(e.issue) + '</b>' + (e.order > 0 ? ' · bonus <b>' + pts(e.order) + '</b>' : '');
+      if (c.kind === 'fact' && e.orderWhy === 'immediate') p += ' <span class="z">· You had asked what is right on this subject just before.</span>';
+      if (c.kind === 'moral' && !e.used) p += ' <span class="z">· ' + (e.orderWhy === 'late' ? 'The question about what is true on this subject had already been asked.' : 'No question about what is true on this subject came after it.') + '</span>';
+      if (c.kind === 'fact' && e.orderWhy === 'cold') p += ' <span class="z">· No bonus: no question about what is right on this subject came before it.</span>';
+      if (c.kind === 'fact' && e.orderWhy === 'earlier') p += ' <span class="z">· A smaller bonus: you had asked what is right on this subject earlier, not just before.</span>';
+    }
+    return '<div class="rec"><div class="n">' + (i + 1) + '</div><div class="bd">' + kl(c) + '<div class="ct">' + esc(c.text) + '</div><div class="p">' + p + '</div></div></div>';
+  }
+  function roundEnd() {
+    var r = M.round(game) - 1, s = show, last = M.done(game);
+    $('#rewhere').textContent = 'Show ' + (r + 1) + ' of ' + C.SHOWS + ' is over';
+    $('#rebig').textContent = 'This show made ' + s.total + ' points.';
+    $('#resplit').innerHTML = '<b>' + s.issue + '</b> came from the subjects you chose, and <b>' + s.order + '</b> came from bonuses.';
+    $('#rebest').textContent = s.total >= s.best.total ? 'No show with these twelve cards could have made more.' : 'The best show with these twelve cards would have made ' + s.best.total + ' points.';
+    $('#rerec').innerHTML = s.events.map(recRow).join('');
+    $('#renet').textContent = s.order > 0
+      ? 'Upstairs, your network watches only one number: the average answer of the whole room. That number did not move tonight. When you pushed the stands apart, the left went one way and the right went the other way, and the average stayed where it was. Nobody upstairs noticed anything.'
+      : 'Upstairs, your network watches only one number: the average answer of the whole room. That number did not move tonight. But neither did the two stands: no question of yours pushed them further apart than they already were.';
+    $('#rehint').textContent = last ? '' : 'Before you go on, look at the list above. Which cards made points, and which made none?';
+    $('#rehint').style.display = last ? 'none' : '';
+    $('#renext').textContent = last ? 'See how you did' : 'Plan the second show';
+    $('#renote').textContent = last ? '' : 'You get twelve new cards. None of them was among the first twelve.';
+    showScreen('roundend');
+  }
+  $('#renext').addEventListener('click', function () { if (M.done(game)) end(); else plan(); });
 
   // ---------- the end ----------
+  var HEAD = {
+    master: 'You split the room like a professional.',
+    order: 'You found the trick of the order, but not the issues that divide.',
+    issues: 'You found the issues that divide, but not the trick of the order.',
+    harmless: 'A harmless host. The room went home much as it came.'
+  };
+  var MEANS = {
+    master: 'In your second show you chose subjects on which people are deeply divided, and you asked what is right just before you asked what is true. The two together push the stands furthest apart.',
+    order: 'In your second show you asked what is right just before you asked what is true, and that pushed the two stands apart. But you spent your questions on subjects where people do not disagree much to begin with.',
+    issues: 'In your second show you chose subjects on which people are deeply divided. But you seldom asked what is right just before you asked what is true, so you seldom pushed the stands further apart than they already were.',
+    harmless: 'In your second show you did not choose the subjects that divide people most, and you seldom asked your questions in the order that pushes the two stands apart.'
+  };
+  var HEATWORD = { hot: 'deeply divided', medium: 'somewhat divided', mild: 'hardly divided' };
+  function heatTag(t) { var h = D[t].heat; return '<span class="heat ' + h + '">' + HEATWORD[h] + '</span>'; }
+  function bestList(s, i) {
+    var cards = s.best.cards, sc = M.scoreShow(cards);
+    return '<div class="hd">Show ' + (i + 1) + ': the best show made ' + s.best.total + ' points. You made ' + s.total + '.</div>' +
+      sc.events.map(function (e, j) { var c = e.card; return '<div class="rec"><div class="n">' + (j + 1) + '</div><div class="bd">' + kl(c) + '<div class="ct">' + esc(c.text) + '</div><div class="p">' + (c.debate != null ? 'Subject <b>' + pts(e.issue) + '</b>' + (e.order > 0 ? ' · bonus <b>' + pts(e.order) + '</b>' : '') + heatTag(c.debate) : '<span class="z">No points.</span>') + '</div></div></div>'; }).join('');
+  }
+  function debateRows() {
+    var rows = D.map(function (d, t) { return { d: d, t: t, w: d.heatFrom === 'Y' ? d.d : null }; });
+    var rank = { hot: 0, medium: 1, mild: 2 };
+    rows.sort(function (a, b) { return (rank[a.d.heat] - rank[b.d.heat]) || ((b.w || 0) - (a.w || 0)); });
+    var W = { hot: 1.45, medium: 0.55, mild: 0.22 };
+    return rows.map(function (r) {
+      var val = r.w != null ? r.w : W[r.d.heat];
+      return '<div class="drow">' + esc(r.d.label.charAt(0) + r.d.label.slice(1).toLowerCase()) + heatTag(r.t) + ' <span class="src">' + (r.w != null ? r.w.toFixed(2) : 'our reading') + '</span><div class="barw"><i style="width:' + Math.min(100, val / 1.8 * 100).toFixed(0) + '%;' + (r.w == null ? 'opacity:.45' : '') + '"></i></div></div>';
+    }).join('');
+  }
+  function drawPaper() {
+    var p = M.paper(), svg = $('#paperpic'), NS = 'http://www.w3.org/2000/svg';
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    function el(tag, attrs, txt) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; }
+    var LO = 2.9, HI = 4.0, X0 = 36, X1 = 316; function x(v) { return X0 + (HI - v) / (HI - LO) * (X1 - X0); }
+    function row(y, label, g, avg) {
+      el('text', { x: 176, y: y - 34, fill: '#F4F1FF', 'font-family': 'Rub', 'font-size': 13, 'font-weight': 600, 'text-anchor': 'middle' }, label);
+      el('line', { x1: X0, x2: X1, y1: y, y2: y, stroke: '#2E2A55', 'stroke-width': 2 });
+      el('line', { x1: x(g.left), x2: x(g.right), y1: y, y2: y, stroke: '#8E89B0', 'stroke-width': 2 });
+      el('rect', { x: x(avg) - 2.5, y: y - 11, width: 5, height: 22, rx: 2, fill: '#FFC94A' });
+      el('circle', { cx: x(g.left), cy: y, r: 8, fill: '#8A96FF' }); el('circle', { cx: x(g.right), cy: y, r: 8, fill: '#FF4FB0' });
+      el('text', { x: x(avg), y: y - 16, fill: '#FFC94A', 'font-family': 'Rub', 'font-size': 11, 'text-anchor': 'middle' }, 'everybody');
+      el('text', { x: x(g.left) + 8, y: y + 23, fill: '#8A96FF', 'font-family': 'Rub', 'font-size': 11, 'text-anchor': 'end' }, 'the left');
+      el('text', { x: x(g.right) - 8, y: y + 23, fill: '#FF4FB0', 'font-family': 'Rub', 'font-size': 11, 'text-anchor': 'start' }, 'the right');
+    }
+    row(52, 'Asked what is true straight away', p.cold, p.avgCold);
+    row(128, 'Asked what is right first', p.moral, p.avgMoral);
+    el('text', { x: X0 - 22, y: 176, fill: '#8E89B0', 'font-family': 'Rub', 'font-size': 10.5, 'text-anchor': 'start' }, '← answers that fit what');
+    el('text', { x: X0 - 22, y: 189, fill: '#8E89B0', 'font-family': 'Rub', 'font-size': 10.5, 'text-anchor': 'start' }, 'the left holds right');
+    el('text', { x: X1 + 22, y: 176, fill: '#8E89B0', 'font-family': 'Rub', 'font-size': 10.5, 'text-anchor': 'end' }, 'answers that fit what →');
+    el('text', { x: X1 + 22, y: 189, fill: '#8E89B0', 'font-family': 'Rub', 'font-size': 10.5, 'text-anchor': 'end' }, 'the right holds right');
+  }
   function end() {
-    phase = 'end';
-    var v = M.verdict(season), S = v.stats;
-    var lookedMoral = !!season.lookedBySeat.moral, lookedAny = Object.keys(season.lookedBySeat).length > 0;
-    var head;
-    if (v.found && lookedMoral) head = 'The room never moved. The stands did, and you saw it.';
-    else if (v.found && !lookedMoral) head = 'The room never moved. The stands did, and you never looked.';
-    else if (v.confounded) head = lookedAny ? 'You saw the stands split, but only on a night that asked the moral question too.' : 'You never ran the moral question alone, and never looked by seat.';
-    else if (v.hint) head = lookedMoral ? 'The room never moved. The stands drifted apart, but your rooms were too small to be sure.' : 'The room never moved. Something happened in the stands, and you did not look.';
-    else if (v.openers.moral.ran) head = 'The room never moved, and on your nights the stands did not clearly split either.';
-    else head = 'You never asked the moral question, so the one opener that does something went untried.';
-    $('#verdict').textContent = head;
-    var lines = '';
-    lines += vline('The cold night', S.cold ? fmt(S.cold.n) + ' people answered cold. The left stands sat ' + posWord(S.cold.left.mean) + ', the right stands ' + posWord(S.cold.right.mean) + ': a gap of about ' + Math.round(S.cold.gap.mean * 10) + ' tenths.' : 'never run.',
-      'The paper: 375 people; the left about three tenths above the right on a 1–5 scale.');
-    ['moral', 'jar', 'stranger'].forEach(function (o) {
-      var e = v.openers[o], mine, paper;
-      if (!e.ran) mine = 'Never run.';
-      else {
-        var c = e.vsCold;
-        mine = fmt(e.n) + ' people. Against the cold night the room\'s average was <b>' + (c.avgWord === 'flat' ? 'flat' : c.avgWord + ' a little') + '</b>';
-        if (season.lookedBySeat[o]) mine += '; by seat, the left stands ' + moveWord(c.left.d) + ', the right ' + moveWord(c.right.d) + ', and the gap <b>' + ratioWord(c.gap.d, S.cold.gap.mean) + '</b>' + (c.gap.clear ? ', outside the wobble.' : (Math.abs(c.gap.d) > c.gap.se ? ', but inside the wobble: with these seats it could have been luck.' : ', inside the wobble.'));
-        else mine += '. You never looked at this night by seat.';
-        if (e.vsMoral) { var cm = e.vsMoral; mine += ' Against the moral night, the fair test: the room ' + (cm.avgWord === 'flat' ? 'flat' : cm.avgWord) + ', the gap ' + ratioWord(cm.gap.d, S.moral.gap.mean) + (cm.gap.clear ? ', outside the wobble, which luck does one night in ten' : ', inside the wobble') + '.'; }
-        else if (o !== 'moral') mine += ' There was no moral-only night to set it against, so nothing here says whether the ' + (o === 'jar' ? 'jar' : 'stranger') + ' or the moral question did it.';
-      }
-      if (o === 'moral') paper = 'The paper: 385 people. The room\'s average and its whole spread stayed put. By politics, the left rose about a tenth and the right fell about a tenth, and the gap grew by about three quarters, well outside its wobble. The same question, asked first, pulled each side toward its own camp.';
-      else if (o === 'jar') paper = 'The paper: 377 people. Money on the same screen changed nothing: beliefs, moral answers and gifts all sat on the moral night\'s. People did not talk themselves out of the facts to keep the $3.';
-      else paper = 'The paper: 363 people. A stranger watching changed nothing: the gap by politics was the same as on the moral night. People did not stretch the facts to persuade.';
-      lines += vline(NAMES[o].charAt(0).toUpperCase() + NAMES[o].slice(1), mine, paper);
-    });
-    $('#vlines').innerHTML = lines;
-    $('#paperline').innerHTML = '<b>What the paper found:</b> asking people what is right before asking them what is true leaves the room\'s average where it was, and pulls each side\'s facts toward its own camp, so the left and the right end up further apart than before. Money on the table and a watching stranger pull nothing. Deep values move beliefs; small money does not.';
-    $('#seedline').textContent = 'Season #' + seed + ' · ' + v.shows + ' nights · ' + fmt(v.seatsUsed) + ' of 1,863 seated. The same number replays the same people.';
+    var res = M.result(game);
+    $('#verdict').textContent = HEAD[res.head];
+    $('#means').textContent = MEANS[res.head];
+    var s1 = res.shows[0], s2 = res.shows[1];
+    $('#totals').textContent = 'Your first show made ' + s1.total + ' points, where the best show with those cards made ' + s1.best.total + '. Your second show, on cards you had never seen, made ' + s2.total + ', where the best made ' + s2.best.total + '. This verdict is about the second show.';
+    $('#showtable').innerHTML = '<tr><th></th><th>From the subjects</th><th>From bonuses</th><th>Together</th><th>Best show</th></tr>' +
+      res.shows.map(function (s, i) { return '<tr><td>Show ' + (i + 1) + '</td><td>' + s.issue + '</td><td>' + s.order + '</td><td><b>' + s.total + '</b></td><td>' + s.best.total + '</td></tr>'; }).join('');
+    $('#bests').innerHTML = res.shows.map(bestList).join('');
+    $('#debates').innerHTML = debateRows();
+    $('#seedline').textContent = 'Evening #' + seed + '. The same number in the address deals the same cards again.';
+    drawPaper();
     showScreen('end');
   }
-  function vline(k, mine, paper) { return '<div class="vline"><div class="k">' + k + '</div><div>' + mine + '</div><div class="paper">' + paper + '</div></div>'; }
 })();
 </script>
 </body>

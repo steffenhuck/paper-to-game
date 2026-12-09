@@ -1,0 +1,35 @@
+// Screenshots of every screen at phone width. node shots.js [seed]
+var { chromium } = require('playwright'); var path = require('path');
+(async () => {
+  var seed = process.argv[2] || '7';
+  var browser = await chromium.launch(); var page = await browser.newPage({ viewport: { width: 380, height: 700 }, deviceScaleFactor: 1 });
+  var errors = []; page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  var url = 'file://' + path.resolve('the-no-thanks-box.html') + '#v=' + seed;
+  await page.goto(url); await page.waitForTimeout(400);
+  var shot = async (n, full) => { await page.screenshot({ path: 'screenshot-' + n + '.png', fullPage: !!full }); console.log('shot', n); };
+  await shot('start'); await shot('start-full', true);
+  await page.click('#b-start'); await page.waitForTimeout(300);
+  await shot('season1-unpainted');
+  await page.click('#signs button:nth-child(4)'); await page.click('#buttons button:nth-child(1)'); await page.waitForTimeout(200);
+  await shot('season1-painted');
+  await page.click('#b-open'); await page.waitForTimeout(2500); await shot('season1-running');
+  await page.waitForSelector('#b-next:not(.hidden)', { timeout: 20000 }); await shot('season1-rest'); await shot('season1-rest-full', true);
+  await page.click('#b-next'); await page.waitForTimeout(300);
+  await page.click('#signs button:nth-child(5)'); await page.click('#buttons button:nth-child(1)'); await page.click('#b-open');
+  await page.waitForSelector('#b-next:not(.hidden)', { timeout: 20000 }); await shot('season2-rest-full', true);
+  await page.click('#b-next'); await page.waitForTimeout(300);
+  await page.click('#signs button:nth-child(4)'); await page.click('#buttons button:nth-child(2)'); await page.waitForTimeout(200); await shot('season3-box-painted');
+  await page.click('#b-open'); await page.waitForTimeout(3000); await shot('season3-running');
+  await page.waitForSelector('#b-next:not(.hidden)', { timeout: 30000 }); await shot('season3-rest'); await shot('season3-rest-full', true);
+  await page.click('#b-next'); await page.waitForTimeout(300); await shot('season4-news'); await shot('season4-news-full', true);
+  await page.click('#b-help1'); await page.waitForTimeout(200); await shot('help-full', true); await page.click('#b-help-back'); await page.waitForTimeout(200);
+  await page.click('#signs button:nth-child(4)'); await page.click('#buttons button:nth-child(2)'); await page.click('#b-open');
+  await page.waitForSelector('#b-next:not(.hidden)', { timeout: 30000 }); await page.click('#b-next'); await page.waitForTimeout(300);
+  await page.click('#signs button:nth-child(4)'); await page.click('#buttons button:nth-child(2)'); await page.click('#b-open');
+  await page.waitForSelector('#b-next:not(.hidden)', { timeout: 30000 }); await shot('season5-rest-full', true);
+  await page.click('#b-next'); await page.waitForTimeout(300); await shot('after');
+  await page.click('#b-verdict'); await page.waitForTimeout(400); await shot('end'); await shot('end-full', true);
+  await page.click('#b-about1'); await page.waitForTimeout(200); await shot('about-full', true);
+  var sw = await page.evaluate(() => document.documentElement.scrollWidth); console.log('scrollWidth', sw, 'errors', errors);
+  await browser.close();
+})();
