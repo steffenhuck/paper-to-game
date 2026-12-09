@@ -50,11 +50,11 @@ p{margin:6px 0}
 .stepper .hv{flex:1;text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px;line-height:1.05}
 .stepper .hv b{display:block;font-size:20px}
 .sum{font-size:12.5px;line-height:1.28;margin:3px 0 0}
-.sum.risk{font-weight:700;border-radius:8px;padding:4px 6px;margin-top:5px}
-.sum.risk.sure{background:#F3D3C8;color:#7A2A12}
-.sum.risk.maybe{background:#FBE7B8;color:#6B4A00}
-.sum.risk.safe{background:#DCEFCF;color:#2E5A1A}
-.millbtn{display:block;width:100%;margin:5px 0 0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13.5px;border:2px solid var(--ink);border-radius:20px;background:var(--page);padding:5px 4px;cursor:pointer;color:var(--ink);line-height:1.1}
+.tl{display:flex;gap:6px;align-items:flex-start;margin:5px 0 0}
+.tl svg{flex:0 0 12px;width:12px;height:30px;margin-top:1px}
+.tl .t{font-size:12.5px;line-height:1.28}
+.tl .t b{font-weight:800}
+.millbtn{display:block;width:100%;margin:6px 0 0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13.5px;border:2px solid var(--ink);border-radius:20px;background:var(--sun);padding:5px 4px;cursor:pointer;color:var(--ink);line-height:1.1}
 .millbtn.on{background:var(--stone);color:#fff}
 .millbtn[disabled]{opacity:.35}
 .report{border:3px solid var(--ink);border-radius:14px;background:#FFF9EC;padding:9px 12px;margin:6px 0}
@@ -184,7 +184,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   <h2>How to play</h2>
   <p><b>Bring the water to the sea. Leave no lake and no swamp.</b></p>
   <p>You look after six valleys, one after the other. At the top of each valley are two, three or four springs: the Lapping Spring, the Glass Spring, the Rough Spring, the Rocking Spring. Each spring sends a blue stream down the valley. The stream is drawn as wide as the spring is strong, and the number on the sign at its foot says how wide it arrives at the river bed.</p>
-  <p>At the bottom of the valley is the river bed, and beyond it the sea. The river has not come yet. The picture tells you how wide it will flow ("2 or 3 wide"); nobody can tell in advance which it will be. The river's width is its strength: a river carries any stream up to its own width, and nothing wider. So a river that flows 2 wide can carry a stream 2 wide, but not one 3 wide. The sign at the foot of each stream is green when the river can carry it however wide it flows, yellow when that depends on how wide the river flows, and red when the stream is wider than any river that can flow here. Each card says the same in words.</p>
+  <p>At the bottom of the valley is the river bed, and beyond it the sea. The river has not come yet. The picture tells you how wide it will flow ("2 or 3 wide"); nobody can tell in advance which it will be. The river's width is its strength: a river carries any stream up to its own width, and nothing wider. So a river that flows 2 wide can carry a stream 2 wide, but not one 3 wide. Each card ends with two lines, each with a little traffic light: one for the water that runs on (green when the river can carry it however wide it flows, yellow when that depends on how wide the river flows, red when it is wider than any river that can flow here), and one for the water that is held (green when it builds the dam or turns a mill, red when it waits in a pond with no mill and will seep into a swamp). Two green lights, and the spring is settled. In some valleys not every light can be made green; the valley tells you afterwards whether any keeper could have done better.</p>
   <h3>Where the water can end</h3>
   <p><b>The sea.</b> If no stream arrives wider than the river, the river carries all of them to the sea. At the sea it is as wide as the river itself plus everything that arrived.</p>
   <p><b>A lake.</b> If any one stream arrives wider than the river, the river is not strong enough to carry it. That stream pools into a lake, the river turns into the lake too, and nothing reaches the sea. A stream exactly as wide as the river is fine.</p>
@@ -582,7 +582,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
       if (s.pond > 0) labels.push(sign(x, DAMY - 16 - pd, 'pond ' + s.pond));
       if (s.hold >= 1 && after) labels.push('<g' + at('fade-in', 400) + '>' + sign(x, DAMY + 24, S[id].trait) + '</g>');
       if (fading && s.pass > 0) labels.push(sign(x, BED - 82, 'fading'));
-      if (s.arrives > 0) labels.push(sign(x, BED - 50, s.arrives + ' wide', null, s.arrives > v.river[1] ? '#F3D3C8' : s.arrives > v.river[0] ? '#FBE7B8' : '#DCEFCF'));   // what arrives at the river bed: the number the river is measured against
+      if (s.arrives > 0) labels.push(sign(x, BED - 50, s.arrives + ' wide'));   // what arrives at the river bed: the number the river is measured against
       // the spring
       out.push('<ellipse cx="' + x + '" cy="' + (TOP - 2) + '" rx="' + (fw / 2 + 10) + '" ry="12" fill="#A9CFF2" stroke="#2E7FD6" stroke-width="2"/>');
       labels.push('<rect x="' + (x - 31) + '" y="' + (TOP - 26) + '" width="62" height="18" rx="9" fill="#FFF9EC" stroke="#2A2420" stroke-width="1.5"/><text x="' + x + '" y="' + (TOP - 13) + '" font-size="11.5" fill="#2A2420" text-anchor="middle">' + S[id].short + '</text>');
@@ -624,15 +624,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     if (s.pond === 0) return 'The dam stops 1 and is built from it. ' + onTo;
     return 'The dam stops ' + s.hold + ': the first 1 built the dam, ' + s.pond + ' more wait' + (s.pond === 1 ? 's' : '') + ' in a pond behind it. ' + onTo;
   }
-  // what the river can do with what arrives: the one thing the decision turns on
-  function riskClass(v, s) { return s.arrives > v.river[1] ? 'risk sure' : s.arrives > v.river[0] ? 'risk maybe' : 'risk safe'; }
-  function riskWords(v, s) {
-    var lo = v.river[0], hi = v.river[1], a = s.arrives;
-    if (a === 0) return 'Nothing arrives at the river bed, so there is nothing for the river to carry here.';
-    if (a > hi) return 'Arriving ' + a + ' wide, this is wider than any river that can flow here (' + rangeWords(v) + '). It will pool into a lake for certain.';
-    if (a > lo) return 'Arriving ' + a + ' wide, this is fine if the river flows ' + a + ' wide or more, but too wide for a river flowing ' + (a - 1 === lo ? lo : rangeWords({ river: [lo, a - 1] })) + ' wide: then it pools into a lake.';
-    return 'Arriving ' + a + ' wide, the river can carry this however wide it flows (' + rangeWords(v) + ').';
+  // a traffic light, stacked: red, yellow, green; one lamp lit
+  function light(which) {
+    var cols = { red: '#D9452B', yellow: '#E9B824', green: '#4E9A3A' }, order = ['red', 'yellow', 'green'], o = '<svg viewBox="0 0 12 30" aria-label="' + which + '"><rect x="0" y="0" width="12" height="30" rx="4" fill="#2A2420"/>';
+    order.forEach(function (c, i) { o += '<circle cx="6" cy="' + (6 + i * 9) + '" r="3.4" fill="' + (c === which ? cols[c] : '#4A433D') + '"/>'; });
+    return o + '</svg>';
   }
+  // the two lines every card ends with: where the water that runs on will end, and where the water that is held will end
+  function runsOnLine(v, s) {
+    var lo = v.river[0], hi = v.river[1], a = s.arrives;
+    if (a === 0) return ['green', '<b>What runs on:</b> nothing. The bed below the dam is dry.'];
+    if (a > hi) return ['red', '<b>What runs on:</b> ' + a + ' wide. Too wide for any river that can flow here (' + rangeWords(v) + '): a lake for certain.'];
+    if (a > lo) return ['yellow', '<b>What runs on:</b> ' + a + ' wide. Fine if the river flows ' + a + ' wide or more; too wide for a river flowing ' + (a - 1 === lo ? lo : rangeWords({ river: [lo, a - 1] })) + ' wide, and then a lake.'];
+    return ['green', '<b>What runs on:</b> ' + a + ' wide. The river can carry that however wide it flows (' + rangeWords(v) + ').'];
+  }
+  function heldLine(v, s) {
+    if (s.hold === 0) return ['green', '<b>What is held:</b> nothing, so no pond and no swamp.'];
+    if (s.pond === 0) return ['green', '<b>What is held:</b> 1, which built the dam. No pond, no swamp.'];
+    if (s.milled) return ['green', '<b>What is held:</b> ' + s.pond + ' in a pond. The mill turns it into work.'];
+    if (millsLeft() > 0) return ['red', '<b>What is held:</b> ' + s.pond + ' in a pond with no mill. It will seep into a swamp, ' + s.pond + ' wide.'];
+    return ['red', '<b>What is held:</b> ' + s.pond + ' in a pond with no mill, and no mill is left to build. It will seep into a swamp, ' + s.pond + ' wide.'];
+  }
+  function tl(pair) { return '<div class="tl">' + light(pair[0]) + '<div class="t">' + pair[1] + '</div></div>'; }
   function renderCards() {
     var v = valley(), L = ids(), st = settled(), html = '';
     $('cards').className = 'cards' + (L.length === 4 ? ' n4' : L.length === 3 ? ' n3' : '');
@@ -643,13 +656,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
       if (s.hold === 0) html += '<button class="build" data-act="plus" data-id="' + id + '">Build a dam</button>';
       else html += '<div class="stepper"><button data-act="minus" data-id="' + id + '" aria-label="' + (s.hold === 1 ? 'take the dam away' : 'lower the dam') + '">− ' + (s.hold === 1 ? 'remove' : 'lower') + '</button><div class="hv">dam stops<b>' + s.hold + '</b></div><button data-act="plus" data-id="' + id + '" aria-label="raise the dam"' + (s.hold === s.flow ? ' disabled' : '') + '>+ raise</button></div>';
       html += '<div class="sum">' + sumWords(s, fading) + '</div>';
-      html += '<div class="sum ' + riskClass(v, s) + '">' + riskWords(v, s) + '</div>';
-      if (v.mills > 0) {
-        if (s.milled) html += '<button class="millbtn on" data-act="mill" data-id="' + id + '">A mill stands on the pond. Tap to take it away</button>';
-        else if (s.pond > 0 && millsLeft() > 0) html += '<button class="millbtn" data-act="mill" data-id="' + id + '">Build a mill on the pond</button>';
-        else if (s.pond > 0) html += '<div class="sum">No mill is left to build. This pond will seep into a swamp.</div>';
-        else if (s.hold >= 1) html += '<div class="sum">Nothing waits behind this dam, so a mill would have nothing to turn.</div>';
-      }
+      html += tl(runsOnLine(v, s)) + tl(heldLine(v, s));
+      if (s.milled) html += '<button class="millbtn on" data-act="mill" data-id="' + id + '">A mill stands on the pond. Tap to take it away</button>';
+      else if (s.pond > 0 && millsLeft() > 0) html += '<button class="millbtn" data-act="mill" data-id="' + id + '">Build a mill on the pond</button>';
       html += '</div>';
     });
     $('cards').innerHTML = html;
@@ -764,6 +773,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
       gal += '<div class="g"><div class="who">' + (i + 1) + '. ' + v.name + ' <span>· ' + (clean ? 'clean' : g.captured ? 'a lake' : g.swamps.length === 1 ? 'a swamp' : words(g.swamps.length) + ' swamps') + '</span></div>';
       gal += '<p>' + (g.captured ? 'A lake at ' + the(g.captured) + '; nothing reached the sea.' : cap1(Mechanism.seaWords(g.toSea)) + ', ' + g.toSea + ' wide.') + '</p>';
       if (g.traits.length) gal += '<p>' + (g.traits.length === 1 ? 'A dam on ' : 'Dams on ') + list(g.traits.map(the)) + (g.works.length ? '; work from ' + list(g.works.map(function (id) { return the(id) + ' pond'; })) : '') + '.</p>';
+      if (!clean) { var bst = Mechanism.bestSettlement(v); if (!(bst.captureRate === 0 && bst.swamp === 0)) gal += '<p><i>No keeper could have left this valley clean.</i></p>'; }
       if (g.swamps.length) gal += '<p>Swamp below ' + list(g.swamps.map(function (id) { return the(id) + ' dam (' + st[id].swamp + ' wide)'; })) + '. ' + g.swamps.map(function (id) {
         var open = Mechanism.isFading(v, id) ? Math.ceil(st[id].flow / Mechanism.CONFIG.FADE_DIVISOR) : st[id].flow;
         return open > g.R ? 'Let run, ' + the(id) + ' would have arrived ' + open + ' wide against a river flowing ' + g.R + ' wide: a lake.' : 'Let run, ' + the(id) + ' would have arrived ' + open + ' wide against a river flowing ' + g.R + ' wide, and reached the sea.';
