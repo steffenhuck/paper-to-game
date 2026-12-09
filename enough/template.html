@@ -174,7 +174,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:28px;background:var(--red)
   <div id="fate" class="fate"></div>
   <div class="band" style="margin-top:12px">A town that cares more about politics is easier to tip under soft courts, and harder, then impossible, under hard ones.</div>
   <div class="turn" id="turn"></div>
-  <div class="cap" style="margin-top:14px">Your seven towns: the crowd that was enough, and the crowd you paid</div>
+  <div class="cap" style="margin-top:14px">Your seven towns: how many it took, and how many you paid</div>
   <svg id="map" viewBox="0 0 360 300"></svg>
   <button class="slab red" id="again" style="margin-top:14px">Play again</button>
   <div class="row"><button class="link" data-ov="about">About</button><button class="link" data-ov="help">How to play</button></div>
@@ -197,11 +197,11 @@ input[type=range]::-moz-range-thumb{width:24px;height:28px;background:var(--red)
     <li><b>Fear of the courts.</b> If they march and the march fails, the town's courts send them to jail: soft courts 20 days, middling 40, hard 80.</li>
     <li><b>Fear of the new order.</b> If they stay home and the march wins, the new order has no place for them: 100 days out in the cold.</li>
   </ul>
-  <p>How much the wish counts against the fears is the town's mood: <b>wishes weigh 1, fears weigh 19</b> means the town cares little about politics and fear decides almost everything; <b>wishes weigh 17, fears weigh 3</b> means the town cares only about politics and wishes decide almost everything.</p>
+  <p>How much the wish counts against the fears differs from town to town: <b>wishes weigh 1, fears weigh 19</b> means the town cares little about politics and fear decides almost everything; <b>wishes weigh 17, fears weigh 3</b> means the town cares only about politics and wishes decide almost everything.</p>
   <h3>The fear line</h3>
-  <p>A march is as likely to win as it is big: a crowd of 6 in 30 wins 6 times in 30. So the bigger yesterday's crowd, the smaller the risk of marching (the courts are less likely to win) and the bigger the risk of staying home (the new order is more likely to win). The red fear line shows where the two fears, weighed against wishes, split the row: everyone to its right marches today, everyone to its left stays home. The ledger under the picture shows the two risks for yesterday's crowd, in days.</p>
+  <p>A march is as likely to win as it is big: a crowd of 6 in 30 wins 6 times in 30. So the bigger yesterday's crowd, the smaller the risk of marching (the courts are less likely to win) and the bigger the risk of staying home (the new order is more likely to win). The red fear line shows where the two fears, weighed against wishes, split the row: everyone to its right marches today, everyone to its left stays home. The text under the picture gives the two risks for yesterday's crowd, in days.</p>
   <h3>Your move</h3>
-  <p>Drag the slider to choose how many to pay to march on day one; the people you would pay step into the square as you drag. You pay the keenest first, one coin each. Press <b>March</b>. From day two, everyone, paid or not, decides for themselves by the fear line. The days run until the crowd stops changing.</p>
+  <p>Drag the slider to choose how many to pay to march on day one; the people you would pay step into the square as you drag. You pay the people most opposed to the government first, one coin each. Press <b>March</b>. From day two, everyone, paid or not, decides for themselves by the fear line. The days run until the crowd stops changing.</p>
   <h3>What can happen</h3>
   <ul>
     <li><b>Thirty in the square:</b> the government falls. The movement gains 30 coins, minus what you paid.</li>
@@ -210,7 +210,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:28px;background:var(--red)
   </ul>
   <p>Paying nobody is a move too: press <b>Pay nobody · let it run</b> and see what the town does by itself. One move per town; the next town follows.</p>
   <h3>The end</h3>
-  <p>Seven towns, one move each, no retry. The reckoning compares what the movement gained with the best anyone can do, and shows for every town the crowd that was enough beside the crowd you paid.</p>
+  <p>Seven towns, one move each, no retry. The last screen shows what the movement gained, the most it could have gained, and for every town how many marchers it took beside how many you paid.</p>
   <div class="back" style="margin-top:14px"><button class="slab" data-close="help">Back to the game</button></div>
 </div></div>
 
@@ -233,10 +233,10 @@ var X0=14, X1=346, FIG_W=7, SQ_Y=60, HOME_Y=196;   // layout only
 function xOf(j){return X0+(X1-X0)*(j+0.5)/N;}
 function xVal(e){var lo=CONFIG.valueLo,hi=CONFIG.valueHi; var t=(e-lo)/(hi-lo); if(t<0)t=0; if(t>1)t=1; return X0+(X1-X0)*t;}
 // the four fate lines of mechanism.js, in the movement's words (the thresholds stay the mechanism's)
-var FATE={'The Marshal sends champagne.':'The movement has never been richer.',
-          'The Marshal pays you and forgets your name.':'The movement can pay its next bills.',
-          'The Marshal keeps most of what you cleared for his own cells.':'The movement is nearly broke.',
-          "The Marshal's own courts find a cell for you.":'The movement is broke.'};
+var FATE={'The Marshal sends champagne.':'The movement is well funded.',
+          'The Marshal pays you and forgets your name.':'The movement has some money.',
+          'The Marshal keeps most of what you cleared for his own cells.':'The movement is nearly out of money.',
+          "The Marshal's own courts find a cell for you.":'The movement is in debt.'};
 var seed=(function(){var m=/s=(\d+)/.exec(location.hash); return m?parseInt(m[1],10):(Date.now()%100000);})();
 var rng, ti, coins, results, busy=false, timers=[];
 function words(n){var w=['no','one','two','three','four','five','six','seven'];return w[n]||String(n);}
@@ -317,15 +317,15 @@ function fearWords(d){
 }
 function lineWords(tau,d){
   var fp=feelingsParts(towns[ti].sigma);
-  if(tau<=CONFIG.valueLo) return 'That is so strong that the fear line goes off the left end: everyone marches';
-  if(tau>CONFIG.valueHi) return 'That is so strong that the fear line goes off the right end: nobody marches';
-  return 'But each person also has their own wish. In this town wishes weigh '+fp.feelings+' against fear\'s '+fp.fear+'. The fear line lands inside the row: everyone to its right marches';
+  if(tau<=CONFIG.valueLo) return 'That outweighs every wish in this town, so the fear line is off the left end: everyone marches';
+  if(tau>CONFIG.valueHi) return 'That outweighs every wish in this town, so the fear line is off the right end: nobody marches';
+  return 'Each person also has their own wish. In this town wishes weigh '+fp.feelings+' against fear\'s '+fp.fear+'. The fear line is inside the row: everyone to its right marches';
 }
 function wentHome(d){
   if(d.count>d.crowdBefore) return ' '+(d.count-d.crowdBefore)+' joined: for them, fear outweighed their wish to keep the government.';
   if(d.count>=d.crowdBefore) return '';
   var n=d.crowdBefore-d.count;
-  return (days(d.fearStay)>days(d.fearMarch)?' Even so, ':' ')+n+' went home: their wish to keep the government outweighed the fear.';
+  return ' '+n+' went home: their wish to keep the government outweighed the fear.';
 }
 function go(){
   if(busy) return; busy=true;
@@ -336,7 +336,7 @@ function go(){
   coins-=n*CONFIG.price; $('purse').textContent=coins;
   $('dayt').textContent='DAY 1'; $('todo').textContent='Day one: your crowd marches';
   placeFigs(paid,paid); $('cnt').textContent=n+' in the square today';
-  $('said').innerHTML='<b>Day 1.</b> '+(n?('Your '+n+' marched: the '+(n===1?'person':n+' people')+' at the right end of the row, the most opposed to the government. '+n*CONFIG.price+' coin'+(n===1?'':'s')+' left the purse. Tonight everyone in town looks at the crowd and decides about tomorrow.'):'You paid nobody. Tonight everyone in town looks at an empty square and decides about tomorrow.');
+  $('said').innerHTML='<b>Day 1.</b> '+(n?('Your '+n+' marched: the '+(n===1?'person':n+' people')+' at the right end of the row, the most opposed to the government. '+n*CONFIG.price+' coin'+(n===1?'':'s')+' left the purse. Everyone in town now decides whether to march tomorrow.'):'You paid nobody. Everyone in town now decides whether to march tomorrow.');
   setWedge(null,'');
   D.slice(1).forEach(function(d,i){
     timers.push(setTimeout(function(){
@@ -353,17 +353,17 @@ function finish(cas,n,paid){
   var t=towns[ti], res=resolve(cas,rng), book=townResult(n,res.success), last=cas.days[cas.days.length-1];
   var dayN=last.day+1, s='', face=Math.floor(res.roll*N)+1;
   if(cas.status==='taken'){
-    s='<b>Day '+dayN+': all thirty in the square. The government fell.</b> The movement gains '+CONFIG.fee+' coins; you paid '+book.paid+', so the town is worth <b>'+(book.net>=0?'+':'')+book.net+' coins</b>.';
+    s='<b>Day '+dayN+': all thirty in the square. The government fell.</b> The movement gains '+CONFIG.fee+' coins. You paid '+book.paid+'. Net: <b>'+(book.net>=0?'+':'')+book.net+' coins</b>.';
     if(cas.fearMarchers>0) s+=' '+cas.fearMarchers+' of the thirty marched against their own wish, out of fear of the new order.';
     $('todo').textContent='The government fell · '+(book.net>=0?'+':'')+book.net;
   } else if(cas.status==='melted'){
-    s=(n?'<b>Day '+dayN+': nobody in the square. The crowd melted away.</b> Your '+n+' go to jail for '+days(t.rhoD)+' days each. The coins you paid are gone: <b>−'+book.paid+' coins</b>.':'<b>Day '+dayN+': nobody came to the square.</b> Nothing moved and nothing was spent.');
+    s=(n?'<b>Day '+dayN+': nobody in the square. The crowd melted away.</b> Your '+n+' go to jail for '+days(t.rhoD)+' days each. The coins you paid are gone: <b>−'+book.paid+' coins</b>.':'<b>Day '+dayN+': nobody came to the square.</b> Nobody marched. You paid nothing.');
     if(cas.fearStayers>0) s+=' '+cas.fearStayers+' who want the government gone are at home out of fear of the courts.';
-    if(n>=10&&cas.days.length>5) s+=' They went home one by one: each who left made the march look weaker, so the next feared the courts more.';
+    if(n>=10&&cas.days.length>5) s+=' The crowd shrank a few at a time. Each smaller crowd made jail more likely, so more went home the next day.';
     $('todo').textContent=n?'Crowd melted · −'+book.paid:'Nobody came · 0';
   } else {
-    s='<b>Day '+dayN+': the crowd stood still at '+cas.final+' of 30.</b> Nobody joined, nobody left. A crowd of '+cas.final+' in 30 brings the government down '+cas.final+' times in 30, so a die with thirty faces is rolled. It shows <b>'+face+'</b>, '+(res.success?cas.final+' or less: <b>the government fell.</b>':'more than '+cas.final+': <b>the government stands.</b>')+' '+(res.success?'The movement gains '+CONFIG.fee+' coins; you paid '+book.paid+', so the town is worth <b>'+(book.net>=0?'+':'')+book.net+' coins</b>.':'The '+cas.final+' in the square go to jail for '+days(t.rhoD)+' days each. '+(n?'The coins you paid are gone: <b>−'+book.paid+' coins</b>.':'Nothing was spent.'));
-    if(cas.final===ownCrowd(t)&&cas.fearMarchers+cas.fearStayers<=1) s+=' Almost nobody is there out of fear: the '+cas.final+' are the ten who want the government gone, and the one person nearest the middle of the row.';
+    s='<b>Day '+dayN+': the crowd stood still at '+cas.final+' of 30.</b> Nobody joined, nobody left. A crowd of '+cas.final+' in 30 brings the government down '+cas.final+' times in 30, so a die with thirty faces is rolled. It shows <b>'+face+'</b>, '+(res.success?cas.final+' or less: <b>the government fell.</b>':'more than '+cas.final+': <b>the government stands.</b>')+' '+(res.success?'The movement gains '+CONFIG.fee+' coins. You paid '+book.paid+'. Net: <b>'+(book.net>=0?'+':'')+book.net+' coins</b>.':'The '+cas.final+' in the square go to jail for '+days(t.rhoD)+' days each. '+(n?'The coins you paid are gone: <b>−'+book.paid+' coins</b>.':'Nothing was spent.'));
+    if(cas.final===ownCrowd(t)&&cas.fearMarchers+cas.fearStayers<=1) s+=' The '+cas.final+' are the ten who want the government gone and the one person nearest the middle of the row. Fear played almost no part.';
     $('todo').textContent=(res.success?'The government fell · ':'Government stands · ')+(book.net>=0?'+':'')+book.net;
   }
   $('todo').classList.add('ok');
@@ -382,9 +382,9 @@ $('again').addEventListener('click',function(){ seed=(seed*7+13)%100000; startGa
 function ending(){
   var fell=results.filter(function(r){return r.success;}).length, best=bestTotal();
   $('verd').textContent=(fell===0?'No government fell':fell===1?'One government fell':words(fell).charAt(0).toUpperCase()+words(fell).slice(1)+' governments fell');
-  $('verd2').innerHTML='Over seven towns the movement gained <b>'+coins+' coins</b>, after what you paid. The best anyone can do is about <b>'+Math.round(best)+'</b>: in each town, pay the smallest crowd that brings the government down, and pay nobody where no crowd does.';
+  $('verd2').innerHTML='The movement gained <b>'+coins+' coins</b> over seven towns, after what you paid. The most it could have gained is about <b>'+Math.round(best)+'</b>: the smallest crowd that works in each town, and nobody where no crowd works.';
   $('fate').textContent=FATE[fate(coins,best)]||'';
-  $('turn').innerHTML='<p><b>What your seven numbers mean.</b> In each town you found how many people it took to bring the government down, or that no crowd did. That number says how safe the government was. A government that falls to a handful of paid marchers is in danger. A government that no crowd can bring down is safe. The rest of this verdict reads your seven numbers that way. To tip a town is to bring its government down.</p><p>With soft courts, a town that cares more about politics is easier to tip. At some point it marches on its own. With hard courts, a town that cares more about politics is harder to tip. At some point no crowd can tip it. When people care about nothing but politics, the courts and the new order stop mattering. Only those who want the government gone march.</p><p>The paper this game is built on, named under About below, says the same thing about countries. More political salience, which means people caring more about politics, endangers a government whose safeguards are weak, like soft courts. It protects a government whose safeguards are strong, like hard courts. And the people who tip a town are not the ones who want it tipped. They are the people marching against their own wish, out of fear.</p>';
+  $('turn').innerHTML='<p><b>What your seven numbers mean.</b> In each town you found how many people it took to bring the government down, or that no crowd did. That number says how safe the government was. A government that falls to a handful of paid marchers is in danger. A government that no crowd can bring down is safe. To tip a town is to bring its government down.</p><p>With soft courts, a town that cares more about politics is easier to tip. At some point it marches on its own. With hard courts, a town that cares more about politics is harder to tip. At some point no crowd can tip it. When people care about nothing but politics, the courts and the new order stop mattering. Only those who want the government gone march.</p><p>The paper (see About) says the same about countries. More political salience, which means people caring more about politics, endangers a government whose safeguards are weak, like soft courts. It protects a government whose safeguards are strong, like hard courts. The government is brought down by people who do not want it brought down. They march because they are afraid.</p>';
   drawMap(); $('seedn').textContent='The die was rolled from seed '+seed+'. Add #s='+seed+' to the address to roll the same die again.';
   show('end');
 }
@@ -397,7 +397,7 @@ function drawMap(){
     s+='<text x="0" y="'+(y+20)+'" font-family="Osw" font-weight="700" font-size="11.5" fill="#17150F">'+(i+1)+' · '+courtsWord(t.rhoD).replace(' courts','').toUpperCase()+'</text>';
     s+='<text x="0" y="'+(y+32)+'" font-family="Bar" font-size="10.5" fill="#8A7340">'+moodWord(t.sigma).replace(' about politics','')+'</text>';
     s+='<rect x="'+bx0+'" y="'+(y+14)+'" width="'+(bx1-bx0)+'" height="10" fill="#E4D6B2"/>';
-    if(ft!==null){ s+='<rect x="'+bx(ft)+'" y="'+(y+14)+'" width="'+(bx1-bx(ft))+'" height="10" fill="#C8201A" opacity=".35"/><polygon points="'+bx(ft)+','+(y+26)+' '+(bx(ft)-5)+','+(y+33)+' '+(bx(ft)+5)+','+(y+33)+'" fill="#C8201A"/><text x="'+bx(ft)+'" y="'+(y+42)+'" text-anchor="'+(ft<4?'start':'middle')+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">'+ft+' enough</text>'; }
+    if(ft!==null){ s+='<rect x="'+bx(ft)+'" y="'+(y+14)+'" width="'+(bx1-bx(ft))+'" height="10" fill="#C8201A" opacity=".35"/><polygon points="'+bx(ft)+','+(y+26)+' '+(bx(ft)-5)+','+(y+33)+' '+(bx(ft)+5)+','+(y+33)+'" fill="#C8201A"/><text x="'+bx(ft)+'" y="'+(y+42)+'" text-anchor="'+(ft<4?'start':'middle')+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">'+ft+' was enough</text>'; }
     else if(own>0){ s+='<text x="'+(bx0+2)+'" y="'+(y+42)+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">'+own+' march on their own · falls '+own+' times in 30</text>'; }
     else { s+='<text x="'+(bx0+2)+'" y="'+(y+42)+'" font-family="Osw" font-weight="700" font-size="10" fill="#C8201A">no crowd stays: all go home</text>'; }
     s+='<rect x="'+(bx(r.n)-2.5)+'" y="'+(y+10)+'" width="5" height="18" fill="#17150F"/><text  x="'+(r.n>N-12?bx(r.n)-6:bx(r.n)+6)+'" y="'+(y+8)+'" text-anchor="'+(r.n>N-12?'end':'start')+'" font-family="Osw" font-weight="700" font-size="10" fill="#17150F">you paid '+r.n+' · '+(r.success?'it fell':r.status==='melted'?'melted':'it stands')+'</text>';
