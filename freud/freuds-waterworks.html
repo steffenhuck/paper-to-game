@@ -184,7 +184,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   <h2>How to play</h2>
   <p><b>Bring the water to the sea. Leave no lake and no swamp.</b></p>
   <p>You look after six valleys, one after the other. At the top of each valley are two, three or four springs: the Lapping Spring, the Glass Spring, the Rough Spring, the Rocking Spring. Each spring sends a blue stream down the valley. The stream is drawn as wide as the spring is strong, and the number on the sign at its foot says how wide it arrives at the river bed.</p>
-  <p>At the bottom of the valley is the river bed, and beyond it the sea. The river has not come yet. The picture tells you how wide it might come ("2 or 3 wide"); nobody can tell in advance which it will be. The river's width is its strength: a river carries any stream up to its own width, and nothing wider. So a river that comes 2 wide can carry a stream 2 wide, but not one 3 wide. The sign at the foot of each stream is green when the river can carry it however wide it comes, yellow when that depends on how wide the river comes, and red when the stream is wider than any river that can come. Each card says the same in words.</p>
+  <p>At the bottom of the valley is the river bed, and beyond it the sea. The river has not come yet. The picture tells you how wide it will flow ("2 or 3 wide"); nobody can tell in advance which it will be. The river's width is its strength: a river carries any stream up to its own width, and nothing wider. So a river that flows 2 wide can carry a stream 2 wide, but not one 3 wide. The sign at the foot of each stream is green when the river can carry it however wide it flows, yellow when that depends on how wide the river flows, and red when the stream is wider than any river that can flow here. Each card says the same in words.</p>
   <h3>Where the water can end</h3>
   <p><b>The sea.</b> If no stream arrives wider than the river, the river carries all of them to the sea. At the sea it is as wide as the river itself plus everything that arrived.</p>
   <p><b>A lake.</b> If any one stream arrives wider than the river, the river is not strong enough to carry it. That stream pools into a lake, the river turns into the lake too, and nothing reaches the sea. A stream exactly as wide as the river is fine.</p>
@@ -193,7 +193,7 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   <p><b>A dam.</b> Under each spring is a card. Tap "Build a dam" and a dam stands across that spring. A dam stops the first 1 of the stream and is built from it; the rest runs on. Tap "raise" and the dam stops one more; everything it stops beyond the first 1 waits behind it in a pond. "Lower" takes one back, and "remove" takes the dam away. The card says it in words: "The dam stops 2: the first 1 built the dam, 1 more waits in a pond behind it. 2 run on."</p>
   <p><b>A mill.</b> Some valleys have a mill to build, or two, and some have none. A mill stands on a pond. It puts the pond's water to work, and a pond with a mill makes no swamp. A dam that stops only 1 has no pond, so there is nothing for a mill to turn. Tap the mill button again to take the mill away.</p>
   <h3>Then the years pass</h3>
-  <p>One tap, and you watch. The dams harden, and the valley gives each one a name. Each mill turns and makes its work. Each pond without a mill seeps into a swamp. Then the river comes, as wide as it comes, and either carries the water to the sea or stops at a lake. The valley then tells you where its water ended, and whether any keeper could have done better.</p>
+  <p>One tap, and you watch. The dams harden, and the valley gives each one a name. Each mill turns and makes its work. Each pond without a mill seeps into a swamp. Then the river comes, flowing as wide as it flows, and either carries the water to the sea or stops at a lake. The valley then tells you where its water ended, and whether any keeper could have done better.</p>
   <p>A spring that "fades to half" runs strong early and arrives at only half of what runs on (rounded up) by the time the river comes. What it holds in a pond does not fade.</p>
   <p>After six valleys comes the verdict, and then what the valleys were. The sixth valley is drawn anew each game. Every valley starts with every spring let run and no mill built.</p>
   <button class="btn" id="b-helpback">Back</button>
@@ -519,7 +519,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
       out.push('<rect x="20" y="' + (BED - lo / 2) + '" width="' + (SEA_X - 20) + '" height="' + lo + '" fill="#A9CFF2" fill-opacity=".5" stroke="#2E7FD6" stroke-width="1.5" stroke-dasharray="4 4"/></g>');
     }
     if (!g) {
-      labels.push('<text x="24" y="' + (BED + hi / 2 + 14) + '" font-size="11" fill="#2A2420">the river bed: the river will come ' + rangeWords(v) + ' wide</text>');
+      labels.push('<text x="24" y="' + (BED + hi / 2 + 14) + '" font-size="11" fill="#2A2420">the river bed: the river will flow ' + rangeWords(v) + ' wide</text>');
     } else {
       // the river draws itself from the left, widening at each spring's foot; at a lake it stops and the lake swells
       var R = g.R, x = 20, w = R, cap = g.captured, msPerPx = 1500 / (SEA_X - 20);
@@ -533,7 +533,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
         } else { x = xs; w += st[id].arrives; }
       });
       if (!cap) { var d2 = (SEA_X - x) * msPerPx; out.push('<rect x="' + x + '" y="' + (BED - w * PX / 2) + '" width="' + (SEA_X - x) + '" height="' + (w * PX) + '" fill="#2E7FD6"' + at('grow', t, d2) + '/>'); t += d2; seaAt = t; t += 600; }
-      labels.push('<text x="24" y="' + (BED + 36) + '" font-size="11" fill="#2A2420"' + at('fade-in', t) + '>the river came ' + R + ' wide' + (cap ? '; it stopped at the lake' : ', and was ' + g.toSea + ' wide at the sea') + '</text>');
+      labels.push('<text x="24" y="' + (BED + 36) + '" font-size="11" fill="#2A2420"' + at('fade-in', t) + '>the river flowed ' + R + ' wide' + (cap ? ', and stopped at the lake' : ', and was ' + g.toSea + ' wide at the sea') + '</text>');
     }
     // the sea, which ripples when the water reaches it
     out.push('<rect x="' + SEA_X + '" y="' + (BED - 56) + '" width="56" height="' + (H - BED + 56) + '" rx="6" fill="#1F5FA8"/><path d="M' + SEA_X + ' ' + (BED - 42) + ' q7 -5 14 0 t14 0 t14 0 t14 0" stroke="#fff" stroke-opacity=".6" fill="none" stroke-width="2"' + (g && seaAt >= 0 ? at('ripple', seaAt) : '') + '/><text x="' + (SEA_X + 28) + '" y="' + (BED + 12) + '" font-size="14" fill="#fff" text-anchor="middle">sea</text>');
@@ -629,9 +629,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
   function riskWords(v, s) {
     var lo = v.river[0], hi = v.river[1], a = s.arrives;
     if (a === 0) return 'Nothing arrives at the river bed, so there is nothing for the river to carry here.';
-    if (a > hi) return 'Arriving ' + a + ' wide, this is wider than any river that can come (' + rangeWords(v) + '). It will pool into a lake for certain.';
-    if (a > lo) return 'Arriving ' + a + ' wide, this is fine if the river comes ' + a + ' wide or more, but wider than a river of ' + (a - 1 === lo ? lo : rangeWords({ river: [lo, a - 1] })) + ': then it pools into a lake.';
-    return 'Arriving ' + a + ' wide, the river can carry this however wide it comes (' + rangeWords(v) + ').';
+    if (a > hi) return 'Arriving ' + a + ' wide, this is wider than any river that can flow here (' + rangeWords(v) + '). It will pool into a lake for certain.';
+    if (a > lo) return 'Arriving ' + a + ' wide, this is fine if the river flows ' + a + ' wide or more, but too wide for a river flowing ' + (a - 1 === lo ? lo : rangeWords({ river: [lo, a - 1] })) + ' wide: then it pools into a lake.';
+    return 'Arriving ' + a + ' wide, the river can carry this however wide it flows (' + rangeWords(v) + ').';
   }
   function renderCards() {
     var v = valley(), L = ids(), st = settled(), html = '';
@@ -659,7 +659,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     var v = valley(), txt = '';
     if (G.stage === 'build') {
       var mills = v.mills > 0 ? ' Mills left to build: <b>' + millsLeft() + '</b>.' : '';
-      txt += '<p class="rule"><b>' + v.note + '</b> The river will come <b>' + rangeWords(v) + ' wide</b>; nobody knows which until it comes. The wider the river, the more it can carry: <b>a river carries any stream up to its own width, and nothing wider</b>.</p>';
+      txt += '<p class="rule"><b>' + v.note + '</b> The river will flow <b>' + rangeWords(v) + ' wide</b>; nobody knows which until it comes. The wider the river, the more it can carry: <b>a river carries any stream up to its own width, and nothing wider</b>.</p>';
       if (G.i === 0) {
         txt += '<p class="rule"><b>A lake.</b> If a spring arrives at the river bed wider than the river, the river cannot carry it: the spring pools into a lake, the river turns into the lake, and nothing reaches the sea. A spring exactly as wide as the river is fine.</p>';
         txt += '<p class="rule"><b>A dam</b> stops the first 1 of a spring and is built from it. Raise the dam, and whatever more it stops waits in a pond behind it. <b>A pond with no mill seeps into a swamp.</b> A mill turns the pond’s water into work instead.' + mills + '</p>';
@@ -714,7 +714,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     lines.push('<p class="head ' + (clean ? 'good' : 'bad') + '">' + head + '</p>');
     // the river
     var arrived = L.reduce(function (a, id) { return a + st[id].arrives; }, 0);
-    var r = '<span class="tag">The river came ' + g.R + ' wide</span> (it could have come ' + rangeWords(v) + '). ';
+    var r = '<span class="tag">The river flowed ' + g.R + ' wide</span> (it could have been ' + rangeWords(v) + '). ';
     if (g.captured) r += The(g.captured) + ' arrived ' + st[g.captured].arrives + ' wide, wider than the river, so it pooled into a lake and the river turned into the lake.';
     else r += 'No spring arrived wider than that, so the river carried everything to the sea. There it was ' + g.toSea + ' wide: its own ' + g.R + (arrived > 0 ? ', and the ' + arrived + ' that arrived from the springs.' : '; nothing arrived from the springs.');
     lines.push('<p>' + r + '</p>');
@@ -766,7 +766,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
       if (g.traits.length) gal += '<p>' + (g.traits.length === 1 ? 'A dam on ' : 'Dams on ') + list(g.traits.map(the)) + (g.works.length ? '; work from ' + list(g.works.map(function (id) { return the(id) + ' pond'; })) : '') + '.</p>';
       if (g.swamps.length) gal += '<p>Swamp below ' + list(g.swamps.map(function (id) { return the(id) + ' dam (' + st[id].swamp + ' wide)'; })) + '. ' + g.swamps.map(function (id) {
         var open = Mechanism.isFading(v, id) ? Math.ceil(st[id].flow / Mechanism.CONFIG.FADE_DIVISOR) : st[id].flow;
-        return open > g.R ? 'Let run, ' + the(id) + ' would have arrived ' + open + ' wide against a river of ' + g.R + ': a lake.' : 'Let run, ' + the(id) + ' would have arrived ' + open + ' wide against a river of ' + g.R + ', and reached the sea.';
+        return open > g.R ? 'Let run, ' + the(id) + ' would have arrived ' + open + ' wide against a river flowing ' + g.R + ' wide: a lake.' : 'Let run, ' + the(id) + ' would have arrived ' + open + ' wide against a river flowing ' + g.R + ' wide, and reached the sea.';
       }).join(' ') + '</p>';
       gal += '</div>';
     });
