@@ -184,10 +184,10 @@ svg text{font-family:'Fredoka',sans-serif;font-weight:600}
   <h2>How to play</h2>
   <p><b>Bring the water to the sea. Leave no lake and no swamp.</b></p>
   <p>You look after six valleys, one after the other. At the top of each valley are two, three or four springs: the Lapping Spring, the Glass Spring, the Rough Spring, the Rocking Spring. Each spring sends a blue stream down the valley. The stream is drawn as wide as the spring is strong, and the number on the sign at its foot says how wide it arrives at the river bed.</p>
-  <p>At the bottom of the valley is the river bed, and beyond it the sea. The river has not come yet. The picture tells you how wide it might come ("2 or 3 wide"); nobody can tell in advance which it will be. The sign at the foot of each stream is green when the river can carry it however wide it comes, yellow when that depends on how wide the river comes, and red when the stream is wider than any river that can come. Each card says the same in words.</p>
+  <p>At the bottom of the valley is the river bed, and beyond it the sea. The river has not come yet. The picture tells you how wide it might come ("2 or 3 wide"); nobody can tell in advance which it will be. The river's width is its strength: a river carries any stream up to its own width, and nothing wider. So a river that comes 2 wide can carry a stream 2 wide, but not one 3 wide. The sign at the foot of each stream is green when the river can carry it however wide it comes, yellow when that depends on how wide the river comes, and red when the stream is wider than any river that can come. Each card says the same in words.</p>
   <h3>Where the water can end</h3>
   <p><b>The sea.</b> If no stream arrives wider than the river, the river carries all of them to the sea. At the sea it is as wide as the river itself plus everything that arrived.</p>
-  <p><b>A lake.</b> If any one stream arrives wider than the river, the river cannot carry it. That stream pools into a lake, the river turns into the lake too, and nothing reaches the sea. A stream exactly as wide as the river is fine.</p>
+  <p><b>A lake.</b> If any one stream arrives wider than the river, the river is not strong enough to carry it. That stream pools into a lake, the river turns into the lake too, and nothing reaches the sea. A stream exactly as wide as the river is fine.</p>
   <p><b>A swamp.</b> Water you hold back behind a dam waits in a pond. A pond with no mill has nowhere to go. It seeps away and comes up again lower down as a swamp, as wide as the pond was.</p>
   <h3>What you build</h3>
   <p><b>A dam.</b> Under each spring is a card. Tap "Build a dam" and a dam stands across that spring. A dam stops the first 1 of the stream and is built from it; the rest runs on. Tap "raise" and the dam stops one more; everything it stops beyond the first 1 waits behind it in a pond. "Lower" takes one back, and "remove" takes the dam away. The card says it in words: "The dam stops 2: the first 1 built the dam, 1 more waits in a pond behind it. 2 run on."</p>
@@ -659,7 +659,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Mechanism;
     var v = valley(), txt = '';
     if (G.stage === 'build') {
       var mills = v.mills > 0 ? ' Mills left to build: <b>' + millsLeft() + '</b>.' : '';
-      txt += '<p class="rule"><b>' + v.note + '</b> The river will come <b>' + rangeWords(v) + ' wide</b>. Nobody knows which until it comes.</p>';
+      txt += '<p class="rule"><b>' + v.note + '</b> The river will come <b>' + rangeWords(v) + ' wide</b>; nobody knows which until it comes. The wider the river, the more it can carry: <b>a river carries any stream up to its own width, and nothing wider</b>.</p>';
       if (G.i === 0) {
         txt += '<p class="rule"><b>A lake.</b> If a spring arrives at the river bed wider than the river, the river cannot carry it: the spring pools into a lake, the river turns into the lake, and nothing reaches the sea. A spring exactly as wide as the river is fine.</p>';
         txt += '<p class="rule"><b>A dam</b> stops the first 1 of a spring and is built from it. Raise the dam, and whatever more it stops waits in a pond behind it. <b>A pond with no mill seeps into a swamp.</b> A mill turns the pond’s water into work instead.' + mills + '</p>';
