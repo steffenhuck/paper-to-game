@@ -105,6 +105,7 @@ footer.sig{text-align:center;font-size:12px;opacity:.7;margin-top:18px}
 .rules h3{font-size:12px;margin-bottom:3px}
 .rules p{margin:3px 0}
 /* record */
+.scene{width:100%;height:auto;display:block;margin:0 0 8px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
 .cards .paper{padding:9px 7px 6px}
 .cards h3{font-size:12px}
@@ -158,10 +159,10 @@ footer.sig{text-align:center;font-size:12px;opacity:.7;margin-top:18px}
   </svg>
   <ul class="acts">
     <li>You read real diaries: who did how much housework, in thousands of German homes.</li>
-    <li>You set a wind-up couple: who has had more practice at each chore, whose job custom says it is.</li>
-    <li>You turn the key and watch their day unroll under the real one.</li>
+    <li>You tune a clockwork couple: who has more experience at each chore, and whose job tradition says it is.</li>
+    <li>You turn the key and watch their simulated day unroll under the real one.</li>
   </ul>
-  <div class="aim">Build a couple whose days match the real diaries, page after page, before your keys run out.</div>
+  <div class="aim">Tune your clockwork couple so their simulated days match the real-world diaries, page after page, before your keys run out.</div>
   <button class="btn key" id="go">Open the diaries</button>
   <p style="text-align:center"><button class="link" data-open="help">How to play</button> <button class="link" data-open="about">About</button></p>
   <footer class="sig">Built from the paper.</footer>
@@ -174,7 +175,7 @@ footer.sig{text-align:center;font-size:12px;opacity:.7;margin-top:18px}
 <section class="screen" id="bench">
   <div class="top"><span class="pg" id="pgno"></span><span class="keys" id="keys"></span><button class="q" data-open="help" aria-label="How to play">?</button></div>
   <div class="todo" id="todo"></div>
-  <div class="legend" id="legend"><span><i class="sw r"></i>real homes</span><span><i class="sw h"></i>your clockwork her</span><span><i class="sw m"></i>him</span></div>
+  <div class="legend" id="legend"><span><i class="sw r"></i>real diary</span><span><i class="sw h"></i>simulated: her</span><span><i class="sw m"></i>him</span></div>
   <div id="diary"></div>
   <div id="set">
     <div class="tabs" id="tabs"></div>
@@ -186,11 +187,11 @@ footer.sig{text-align:center;font-size:12px;opacity:.7;margin-top:18px}
   </div>
   <div class="said" id="said" style="display:none"></div>
   <div class="rules">
-    <h3>How the clockwork decides</h3>
-    <p><b>1.</b> A chore goes to whoever gets a load of it done cheaper: hours a load × what their hour costs (their pay, plus custom if they would rather not). Same cost: they split it.</p>
-    <p><b>2.</b> The doer keeps at it for: how much the home cares ÷ what their hour costs. (Each extra hour matters less than the last; they stop when the next one is not worth it.)</p>
-    <p><b>Pay.</b> His hour earns 4 coins. Hers earns 2 on page 1, and 4 on pages 2 and 3.</p>
-    <p><b>Kept.</b> A page is kept when her hours and his are each within 20 minutes of the real page, and each chore is done mostly by whoever does it in real homes.</p>
+    <h3>How the couple decides</h3>
+    <p><b>Who does the chore.</b> It goes to whoever can complete one load more cheaply: hours per load × hourly cost. Hourly cost is their hourly pay, plus the tradition penalty if the chore goes against tradition. Same cost: they split it.</p>
+    <p><b>How long they spend.</b> The chosen partner works on it for household priority ÷ hourly cost. (Each extra hour matters less than the last; they stop when the next one is not worth it.)</p>
+    <p><b>Pay.</b> His hourly pay is 4 coins. Hers is 2 on page 1, and 4 on pages 2 and 3.</p>
+    <p><b>Solved.</b> A page is solved when both partners’ simulated hours are within 20 minutes of the real diary, and each chore is done mostly by the partner who mostly handles it in real homes (across all couples in the diaries: cook, clean and shop are hers, fix is his).</p>
   </div>
 </section>
 
@@ -201,18 +202,25 @@ footer.sig{text-align:center;font-size:12px;opacity:.7;margin-top:18px}
 
 <div class="over" id="help"><div class="wrap">
   <h2>How to play</h2>
-  <p><b>Build a couple whose days match the real diaries, page after page, before your keys run out.</b></p>
-  <ol>
-    <li>A real diary page shows how many hours of housework she and he did on a weekday. Real hours are always drawn as dark hatching on white.</li>
-    <li>Your clockwork couple has four chores: cook, clean, shop and fix. Each chore has a switch with five stops, from HER to HIM.</li>
-    <li>On the PRACTICE tab a switch says who has had more practice at the chore. One stop: a load takes them 2 hours instead of 3. Two stops: 1 hour.</li>
-    <li>On the CUSTOM tab a switch says whose job custom says it is. The other one would rather not: their hour at it costs 1 coin more (one stop) or 4 coins more (two stops).</li>
-    <li>Turn the key. It uses one of your eight keys. The couple's day unrolls in colour under the real one: teal for her, orange for him.</li>
-    <li>The clockwork follows two rules. A chore goes to whoever gets a load done cheaper: hours a load × what their hour costs. Then the doer keeps at it for: how much the home cares ÷ what their hour costs.</li>
-    <li>A page is kept when her hours and his are each within 20 minutes of the real page, and each chore is done mostly by whoever does it in real homes. Keep a page and the next real page arrives. Your couple must go on keeping the old pages too.</li>
-    <li>On page 2 her pay rises to match his. On page 3 a baby arrives and a BABY tab appears: tick the chores a child makes the home care more about.</li>
-    <li>When all three pages are kept, or the keys are gone, you see the house you built.</li>
-  </ol>
+  <p><b>Tune your clockwork couple so their simulated days match the real-world diaries, page after page, before your keys run out.</b></p>
+  <h3>The target</h3>
+  <p>Each diary page shows how many hours of weekday housework she and he actually do, drawn as dark hatched bars.</p>
+  <h3>The controls</h3>
+  <p>Your clockwork couple has four chores: cook, clean, shop and fix. Each chore has a 5-step switch running from HER to HIM.</p>
+  <p><b>Experience tab (speed).</b> Sets who has more experience at each chore. A baseline load takes 3 hours. Moving the switch one step toward a partner cuts their time to 2 hours; two steps cuts it to 1 hour.</p>
+  <p><b>Custom tab (tradition).</b> Sets whose job social norms say each chore is. Doing a chore against tradition carries an extra effort penalty on top of the regular hourly cost of their time: +1 coin an hour (one step away) or +4 coins an hour (two steps away).</p>
+  <h3>Turn the key</h3>
+  <p>Uses 1 of your 8 keys to wind up the couple. Their simulated hours unroll in color below the real diary: teal for her, orange for him.</p>
+  <h3>How the couple decides</h3>
+  <p><b>Who does the chore.</b> It goes to whoever can complete one load more cheaply: hours per load × hourly cost.</p>
+  <p><b>How long they spend.</b> The chosen partner works on it for household priority ÷ hourly cost.</p>
+  <h3>Solving a page</h3>
+  <p>A page is solved when both partners’ simulated hours are within 20 minutes of the real diary, and each chore is done mostly by the partner who mostly handles it in real homes. Solving a page unlocks the next. Because habits and norms carry over, your settings must go on solving the earlier pages too.</p>
+  <h3>What changes on later pages</h3>
+  <p><b>Page 2.</b> Her hourly pay rises to match his.</p>
+  <p><b>Page 3.</b> A baby arrives and a BABY tab appears: tick the chores that become higher priority when a child joins the household.</p>
+  <h3>Ending the game</h3>
+  <p>Once all three pages are solved, or your keys run out, you see the house you built.</p>
   <button class="btn" data-close="help">Back</button>
 </div></div>
 
@@ -220,15 +228,17 @@ footer.sig{text-align:center;font-size:12px;opacity:.7;margin-top:18px}
   <h2>About</h2>
   <p><b>The paper.</b> Jonas Jessen, Sebastian Schweighofer-Kodritsch, Felix Weinhardt and Jan Berkes, “Separate Housework Spheres”, working paper, version of 1 December 2026. An earlier version is IZA Discussion Paper No. 17134 (2024): <a href="https://docs.iza.org/dp17134.pdf">docs.iza.org/dp17134.pdf</a>. Game built from this paper; the paper is the authority where the two disagree.</p>
   <h3>What kind of mechanism this is</h3>
-  <p><b>Ported.</b> The clockwork runs the paper’s own household model (its Section 4 and Appendix A): two partners, each choosing hours of paid work and housework; a chore can be done by either; each extra hour of a chore matters less than the last. The paper has two household goods. The game cuts the daily one into cook, clean and shop so that you decide which chores belong together.</p>
+  <p><b>Ported.</b> The clockwork runs the paper’s own household model (its Section 4 and Appendix A): two partners, each choosing hours of paid work and housework (the “simulated” hours); a chore can be done by either; each extra hour of a chore matters less than the last. The paper has two household goods. The game cuts the daily one into cook, clean and shop so that you decide which chores belong together.</p>
   <p><b>The game demonstrates</b> how this model behaves: once each partner has chores the other stays out of, his housework does not answer to her pay, her hours, or a baby; with every chore open to both, it does.</p>
-  <p><b>The game assumes</b> the model’s form and numbers picked for play: a day of 10 hours for job and housework, pay of 4 and 2 coins, how much the home cares about each chore, how big “a bit more practice” and “would rather not” are, the 20 minutes within which a page counts as kept, and an even split when both can do a chore at the same cost (the model itself does not say who does it then).</p>
-  <p><b>The paper establishes</b> the diary facts by measurement, and proves that its model can produce them. It does not show that real couples decide this way, and it does not say whether the split comes from practice, from custom, or from something else.</p>
+  <p><b>The game assumes</b> the model’s form and numbers picked for play: a day of 10 hours for paid work and housework, hourly pay of 4 and 2 coins, the household priority of each chore, how big “a bit more experience” and the tradition penalty are, the 20 minutes within which a page counts as solved, and an even split when both can do a chore at the same cost (the model itself does not say who does it then).</p>
+  <p><b>The paper establishes</b> the diary facts by measurement, and proves that its model can produce them. It does not show that real couples decide this way, and it does not say whether the split comes from experience, from custom, or from something else.</p>
   <h3>The real pages</h3>
-  <p>Hatched bars are the paper’s numbers. Hours by type of home are read by eye off its Figure 2 (East Germany 1985/90, West Germany 1991/92) and rounded to five minutes; the bench holds your couple against the average of the two countries. Minutes by chore are from its Table 2. The baby page is the both-full-time page plus the change the paper measures around first births in a German panel (its Figure 6), not that panel’s own levels. These are comparisons between homes, not experiments: the paper does not claim that a job for her causes the change in any one home.</p>
+  <p>Hatched bars are the paper’s numbers, with one exception noted below. Hours by type of home are read by eye off its Figure 2 (GDR 1985/90, West Germany 1991/92) and rounded to five minutes; the bench holds your couple against the average of the two countries. The paper sorts homes by how much paid work each partner does, not by what they earn: page 1 is its male-breadwinner homes, where he does most of the paid work. In the game, her lower hourly pay is what makes the clockwork couple divide paid work that way. “GDR” is the German Democratic Republic, socialist East Germany, where a full-time job was in effect expected of every adult.</p>
+  <p><b>The chore chart on page 1 is an estimate.</b> The paper gives minutes by chore for all couples together (its Table 2), and daily against now-and-then housework by type of home (its Figure A.4). The chart spreads the page-1 hours (her 6 h 15, him 1 h 20) over the four chores so that they add up to those totals, keep Figure A.4’s daily and now-and-then amounts within ten minutes, and keep Table 2’s proportions among the daily chores. No table in the paper prints these eight numbers. In these homes she does about as much fixing and gardening as he does; across all couples it is mostly his, and that is the test a page has to pass. The baby page is the both-full-time page plus the change the paper measures around first births in a German panel (its Figure 6), not that panel’s own levels. These are comparisons between homes, not experiments: the paper does not claim that a job for her causes the change in any one home.</p>
   <h3>What was simplified</h3>
-  <p>FIX stands for repairs, building and the garden together; the paper finds the garden roughly shared. Real homes are not perfectly split: real men do some daily chores and real women some fixing. Leisure, weekends, childcare itself, and homes where she earns most are left out, as in the paper’s model or sample. The seventeen other countries are named, not played.</p>
-  <p>“Practice” and “custom” are this game’s words for the paper’s two sources of the split: being more productive at a chore, and finding the other partner’s chore costly to do. The paper also mentions preferences and learned skills, and does not choose among them.</p>
+  <p>FIX stands for repairs, building and the garden together; the paper finds the garden roughly shared. Real homes are not perfectly split: real men do some daily chores and real women some fixing. Leisure, weekends, childcare itself, and homes where she does most of the paid work are left out, as in the paper’s model or sample. The seventeen other countries are named, not played.</p>
+  <p>The drawings on top of the real pages are ours. The armchair and television stand for the paper’s finding that men have more leisure than women in 26 of its 27 surveys.</p>
+  <p>“Experience” and “custom” (tradition, social norms) are this game’s words for the paper’s two sources of the split: being more productive at a chore, and finding the other partner’s chore costly to do. The paper also mentions preferences and learned skills, and does not choose among them.</p>
   <p>Fonts: Paytone One, Grandstander (SIL OFL).</p>
 
   <button class="btn" data-close="about">Back</button>
@@ -256,7 +266,7 @@ var CONFIG = {
                          // fix 6: 6/4 = 1.5 h for him (Fig. 2 men, read off: 68 to 112 min). Split of the daily 12 into 5/5/2 follows Table 2's minutes for cooking, cleaning, shopping
   babyFactor: 1.5,       // a child raises gamma_1 (fn. 18): daily care 12 -> 18, so +1.5 h at equal pay; Fig. 6 Panel C, women's routine housework about 1.5 -> 3 h (read off the figure)
   // ---- the two sources of specialisation (Sec. 4.1), as the player's switches ----
-  loadHours: { plain: 3, some: 2, much: 1 },  // our choice: hours a load of a chore takes (1 / productivity c_ik). "A bit more practice" 3 -> 2, "much more" 3 -> 1
+  loadHours: { plain: 3, some: 2, much: 1 },  // our choice: hours a load of a chore takes (1 / productivity c_ik). "A bit more experience" 3 -> 2, "much more" 3 -> 1
   mind: { some: 1, much: 4 },                 // our choice: custom's cost rho_ik in coins an hour, for the partner whose chore custom says it is not
   // ---- the record: real diaries, minutes of housework per weekday ----
   real: {                // Fig. 2 diamonds (means), read off the figure by eye; the pooled page is the plain mean of the two countries
@@ -264,10 +274,17 @@ var CONFIG = {
     east: { A: { her: 370, him: 95 }, B: { her: 180, him: 112 } }   // GDR 1985/90
   },
   realBaby: { her: 90, him: 0 },   // change after the first child, minutes a day: Fig. 6 Panel C (SOEP), read off: routine +1.5 h for women, flat for men; non-routine flat for both
-  realChores: {          // Table 2, minutes per weekday, mean of the GDR and West German columns; "fix" is the non-routine total (fixing, building, gardening, livestock)
+  realChoresAll: {       // Table 2 (typeset), minutes per weekday, ALL couples, mean of the GDR and West German columns; "fix" is the non-routine total (fixing, building, gardening, livestock)
     cook: { her: 83, him: 15 }, clean: { her: 99, him: 10 }, shop: { her: 35, him: 16 }, fix: { her: 34, him: 63 }
   },
-  realMostly: { cook: 'her', clean: 'her', shop: 'her', fix: 'him' },  // Table 2: who spends more minutes on it, in both countries
+  realMostly: { cook: 'her', clean: 'her', shop: 'her', fix: 'him' },  // Table 2, all couples: who spends more minutes on it, in both countries
+  realChoresA: {         // CONSTRUCTED for the page-1 chart (revision 2, asked for by the authors): male-breadwinner homes only, both countries averaged,
+                         // so that the chores add up to the page's bars (her 375, him 80 after rounding). The paper does not report chores by household type.
+                         // Routine vs non-routine by type: Fig. A.4 diamonds, read off by eye (women routine 305 GDR / 335 West, non-routine 60 / 35;
+                         // men routine 35 / 30, non-routine 60 / 35). The routine total is split into cook / clean / shop in Table 2's proportions
+                         // ("other" routine folded in), rounded to 5 minutes.
+    cook: { her: 125, him: 10 }, clean: { her: 150, him: 10 }, shop: { her: 50, him: 15 }, fix: { her: 50, him: 45 }
+  },
   // ---- the game ----
   tolerance: 20,         // our choice: a page is kept when her and his housework are each within 20 minutes of the real page
   keys: 8                // our choice: wind-ups in a game (tuned in memo section 18)
@@ -277,14 +294,14 @@ var EPS = 1e-9;
 function round5(m) { return Math.round(m / 5) * 5; }
 
 function blank() {
-  var s = { practice: {}, custom: {}, baby: {} };
-  CONFIG.chores.forEach(function (k) { s.practice[k] = 0; s.custom[k] = 0; s.baby[k] = false; });
+  var s = { experience: {}, custom: {}, baby: {} };
+  CONFIG.chores.forEach(function (k) { s.experience[k] = 0; s.custom[k] = 0; s.baby[k] = false; });
   return s;
 }
 function copy(s) { return JSON.parse(JSON.stringify(s)); }
 
 // A switch leans from -2 (far towards her) to +2 (far towards him).
-function loadHoursOf(lean) {            // practice: the one it leans to needs fewer hours a load
+function loadHoursOf(lean) {            // experience: the one it leans to needs fewer hours a load
   var L = CONFIG.loadHours, q = Math.abs(lean) === 2 ? L.much : Math.abs(lean) === 1 ? L.some : L.plain;
   return { her: lean < 0 ? q : L.plain, him: lean > 0 ? q : L.plain };
 }
@@ -294,7 +311,7 @@ function mindOf(lean) {                 // custom: the one it leans away from mi
 }
 
 var REGIMES = {
-  A:   { payHer: CONFIG.payHerLow,  law: 0, baby: false },   // he earns most: her pay is half his, no rule about hours
+  A:   { payHer: CONFIG.payHerLow,  law: 0, baby: false },   // he does most of the paid work: her pay is half his, no rule about hours (the paper sorts homes by paid work, not earnings; in the model low pay is what makes her paid hours few)
   B:   { payHer: CONFIG.payHerHigh, law: 0, baby: false },   // both full-time: her pay equals his
   C:   { payHer: CONFIG.payHerHigh, law: 0, baby: true  },   // the same home after the first child
   LAW: { payHer: CONFIG.payHerLow,  law: CONFIG.lawHours, baby: false }  // the GDR: low pay for her, and a law that everyone works full-time
@@ -308,7 +325,7 @@ function solve(setting, regimeName) {
   var R = REGIMES[regimeName], C = CONFIG;
   var capHer = C.T - R.law, capHim = C.T - R.law;
   var rows = C.chores.map(function (k) {
-    var lh = loadHoursOf(setting.practice[k]), mi = mindOf(setting.custom[k]);
+    var lh = loadHoursOf(setting.experience[k]), mi = mindOf(setting.custom[k]);
     var care = C.care[k] * (R.baby && setting.baby[k] ? C.babyFactor : 1);
     return { chore: k, care: care, loadHer: lh.her, loadHim: lh.him, mindHer: mi.her, mindHim: mi.him,
              hourHer: R.payHer + mi.her, hourHim: C.payHim + mi.him };
@@ -393,17 +410,17 @@ function turnPage(game) { game.page += 1; }
 // The free first run: the couple with nothing between them but pay. Costs no key.
 function firstRun() { return judge(blank(), 'A'); }
 
-// The paper's couple: daily chores hers, the occasional one his, by practice (comparative advantage, A.3.1).
+// The paper's couple: daily chores hers, the occasional one his, by experience (comparative advantage, A.3.1).
 function paperCouple() {
   var s = blank();
-  CONFIG.daily.forEach(function (k) { s.practice[k] = -2; s.baby[k] = true; });
-  s.practice.fix = 2;
+  CONFIG.daily.forEach(function (k) { s.experience[k] = -2; s.baby[k] = true; });
+  s.experience.fix = 2;
   return s;
 }
-// The twin: every practice switch moved to custom and every custom switch to practice (the paper's two sources, A.3.1 and A.3.2).
+// The twin: every experience switch moved to custom and every custom switch to experience (the paper's two sources, A.3.1 and A.3.2).
 function twin(setting) {
   var t = copy(setting);
-  CONFIG.chores.forEach(function (k) { t.practice[k] = setting.custom[k]; t.custom[k] = setting.practice[k]; });
+  CONFIG.chores.forEach(function (k) { t.experience[k] = setting.custom[k]; t.custom[k] = setting.experience[k]; });
   return t;
 }
 // Everything the end screen shows about a couple.
@@ -415,7 +432,7 @@ function report(setting) {
   out.heMoves = out.pages.B.himMin - out.pages.A.himMin;       // how much more he does when her pay matches his
   out.sheMoves = out.pages.A.herMin - out.pages.B.herMin;
   out.babyHer = out.pages.C.herMin - out.pages.B.herMin; out.babyHim = out.pages.C.himMin - out.pages.B.himMin;
-  out.usesPractice = CONFIG.chores.some(function (k) { return setting.practice[k] !== 0; });
+  out.usesExperience = CONFIG.chores.some(function (k) { return setting.experience[k] !== 0; });
   out.usesCustom = CONFIG.chores.some(function (k) { return setting.custom[k] !== 0; });
   var tw = twin(setting); out.twin = { pages: {}, same: true };
   PAGES.forEach(function (n) {
@@ -438,7 +455,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API; else 
 var M = window.MECH, C = M.CONFIG;
 var FAST = /[?&]fast/.test(location.search);
 var NAMES = { cook: 'COOK', clean: 'CLEAN', shop: 'SHOP', fix: 'FIX' };
-var PAGE_T = { A: 'HE EARNS MOST', B: 'BOTH FULL-TIME', C: 'AFTER THE BABY', LAW: 'BY LAW' };
+var PAGE_T = { A: 'HE HAS THE MAIN JOB', B: 'BOTH FULL-TIME', C: 'AFTER THE BABY', LAW: 'BY LAW' };
 var PAGE_S = { A: 'her pay 2, his 4', B: 'her pay 4, his 4', C: 'her pay 4, his 4, and a child' };
 var G, S, tab, phase, lastPages, shown, timer = null;
 function $(id) { return document.getElementById(id); }
@@ -461,33 +478,74 @@ function card(title, sub, p) {
     '<div class="ln only-real"><span class="who him">HIM</span><div class="bars"><div class="real" style="width:' + pct(p.him) * 1.5 + '%"></div></div><span class="n">' + fmtR(p.him) + '</span></div></div>';
 }
 
+// ---------- scenes on top of the real pages ----------
+function scene(i) {
+  var K = '#1C2A4A', B = 104, st = ' stroke="' + K + '" stroke-width="2" stroke-linejoin="round"';
+  function doll(w, x, s) { s = s || 34; return '<use href="#i-doll-' + w + '" x="' + x + '" y="' + (B - s * 1.5) + '" width="' + s + '" height="' + s * 1.5 + '"/>'; }
+  function ic(k, x, y, s) { return '<use href="#i-' + k + '" x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '"/>'; }
+  function cap(t, x) { return '<text x="' + x + '" y="123" text-anchor="middle" font-family="Paytone" font-size="9.5" letter-spacing=".4" fill="' + K + '">' + t + '</text>'; }
+  function factory(x) {
+    var h = '<rect x="' + (x + 62) + '" y="' + (B - 72) + '" width="12" height="44" fill="#F0672B"' + st + '/>';
+    h += '<circle cx="' + (x + 72) + '" cy="' + (B - 80) + '" r="5" fill="#FFFDF6"' + st + '/><circle cx="' + (x + 83) + '" cy="' + (B - 88) + '" r="7" fill="#FFFDF6"' + st + '/>';
+    h += '<path d="M' + x + ' ' + B + 'V' + (B - 36) + 'l16 -12v12l16 -12v12l16 -12v12h36V' + B + 'z" fill="#D9A521"' + st + '/>';
+    [8, 28, 48].forEach(function (d) { h += '<rect x="' + (x + d) + '" y="' + (B - 26) + '" width="12" height="10" fill="#FFFDF6" stroke="' + K + '" stroke-width="1.5"/>'; });
+    return h + '<rect x="' + (x + 68) + '" y="' + (B - 22) + '" width="11" height="22" fill="' + K + '"/>';
+  }
+  function room(x, w) { return '<rect x="' + x + '" y="28" width="' + w + '" height="' + (B - 28) + '" fill="#F5EBD3"' + st + '/><path d="M' + (x - 6) + ' 28h' + (w + 12) + '" stroke="#F0672B" stroke-width="6" stroke-linecap="round"/><path d="M' + (x - 6) + ' 28h' + (w + 12) + '" stroke="' + K + '" stroke-width="1.5" transform="translate(0 4)"/>'; }
+  function armchair(x) { return '<rect x="' + (x - 4) + '" y="' + (B - 50) + '" width="42" height="50" rx="9" fill="#D9A521"' + st + '/>' + doll('him', x) +
+    '<rect x="' + (x - 8) + '" y="' + (B - 24) + '" width="11" height="24" rx="4" fill="#D9A521"' + st + '/><rect x="' + (x + 31) + '" y="' + (B - 24) + '" width="11" height="24" rx="4" fill="#D9A521"' + st + '/>'; }
+  function tv(x) { return '<path d="M' + (x + 9) + ' ' + (B - 38) + 'l-6 -10M' + (x + 15) + ' ' + (B - 38) + 'l6 -10M' + (x + 6) + ' ' + B + 'l4 -14M' + (x + 20) + ' ' + B + 'l-4 -14" stroke="' + K + '" stroke-width="2" stroke-linecap="round"/>' +
+    '<rect x="' + x + '" y="' + (B - 38) + '" width="26" height="24" rx="4" fill="' + K + '"/><rect x="' + (x + 3.5) + '" y="' + (B - 34.5) + '" width="19" height="14" rx="3" fill="#1E8C8C" stroke="#FFFDF6" stroke-width="1.2"/>'; }
+  function plus(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#D9A521"' + st + '/><path d="M' + (x - 4) + ' ' + y + 'h8M' + x + ' ' + (y - 4) + 'v8" stroke="' + K + '" stroke-width="2.4" stroke-linecap="round"/>'; }
+  var alt = ['He is at his job in a factory. She is at home with the pot, the broom and the shopping.', 'By day both are at work. In the evening she cooks while he sits in front of the television.', 'A baby in a cot. More cooking and cleaning for her. He sits in his armchair as before.'][i];
+  var h = '<svg class="scene" viewBox="0 0 340 130" role="img" aria-label="' + alt + '"><rect x="1.5" y="1.5" width="337" height="127" rx="10" fill="#FFFDF6" stroke="' + K + '" stroke-width="2"/>';
+  if (i === 0) {
+    h += factory(16) + doll('him', 110, 36) + cap('HE: PAID WORK', 86);
+    h += '<path d="M170 10v110" stroke="' + K + '" stroke-width="1.5" stroke-dasharray="5 5"/>';
+    h += '<path d="M184 56L252 22l68 34z" fill="#F0672B"' + st + '/><rect x="192" y="56" width="120" height="48" fill="#F5EBD3"' + st + '/>';
+    h += ic('cook', 197, 76, 28) + doll('her', 232, 31) + ic('clean', 266, 60, 26) + ic('shop', 284, 80, 24) + cap('SHE: THE HOUSEWORK', 252);
+  } else if (i === 1) {
+    h += factory(12) + doll('her', 98) + doll('him', 133) + cap('DAY: BOTH AT WORK', 86);
+    h += '<path d="M170 10v110" stroke="' + K + '" stroke-width="1.5" stroke-dasharray="5 5"/>';
+    h += room(184, 144) + ic('cook', 188, 74, 30) + doll('her', 216) + armchair(262) + tv(300) + cap('EVENING: HER SECOND SHIFT', 256);
+  } else {
+    h += room(14, 312) + ic('cook', 20, 70, 34) + plus(52, 70) + doll('her', 62) + ic('clean', 108, 68, 34) + plus(140, 70);
+    // cot and baby
+    h += '<path d="M168 ' + B + 'v-8M210 ' + B + 'v-8" stroke="' + K + '" stroke-width="2.4" stroke-linecap="round"/><circle cx="178" cy="' + (B - 36) + '" r="8" fill="#FFFDF6"' + st + '/><circle cx="175.500" cy="' + (B - 37) + '" r="1.2" fill="' + K + '"/><circle cx="180.500" cy="' + (B - 37) + '" r="1.2" fill="' + K + '"/>' +
+      '<path d="M186 ' + (B - 30) + 'q12 -8 24 0v4h-24z" fill="#D9A521"' + st + '/><rect x="164" y="' + (B - 30) + '" width="50" height="22" rx="3" fill="#FFFDF6"' + st + '/><path d="M174 ' + (B - 30) + 'v22M184 ' + (B - 30) + 'v22M194 ' + (B - 30) + 'v22M204 ' + (B - 30) + 'v22" stroke="' + K + '" stroke-width="1.4"/>';
+    h += '<path d="M176 ' + (B - 50) + 'C166 36,140 34,128 48" fill="none" stroke="' + K + '" stroke-width="2" stroke-dasharray="4 3"/><path d="M121 43l12 3l-9 9z" fill="' + K + '"/>';
+    h += armchair(238) + tv(290) + cap('A BABY: MORE COOKING AND CLEANING FOR HER', 170);
+  }
+  return h + '</svg>';
+}
+
 // ---------- record screens ----------
 function record(i) {
-  var w = C.real.west, e = C.real.east, h = '';
+  var w = C.real.west, e = C.real.east, h = '', ra = M.realPage('A');
   if (i === 0) {
-    h += '<h2>Real diaries · page 1</h2><p>Thousands of German couples wrote down their whole day. This is housework on a weekday, in homes where <b>he earns most of the money</b>.</p>';
-    h += '<div class="cards">' + card('West Germany', '1991/92', w.A) + card('East Germany', '1985/90', e.A) + '</div>';
+    h += scene(0) + '<h2>Real diaries · page 1</h2><p>Thousands of couples in West Germany and the GDR (socialist East Germany) wrote down their whole day. This is housework on a weekday, in homes where <b>he does most of the paid work</b>.</p>';
+    h += '<div class="cards">' + card('West Germany', '1991/92', w.A) + card('GDR', '1985/90', e.A) + '</div>';
     h += '<p class="big">Two countries. Nearly the same page.</p>';
-    h += '<div class="paper"><h3>Who did which chore</h3><div class="sub" style="font-size:11px;opacity:.8">minutes a weekday, all couples, both countries</div>';
-    C.chores.forEach(function (k) { var r = C.realChores[k];
+    h += '<div class="paper"><h3>Who did which chore</h3><div class="sub" style="font-size:11px;opacity:.8">minutes a weekday in these same homes, both countries together: her ' + fmtR(ra.her) + ', him ' + fmtR(ra.him) + '</div>';
+    C.chores.forEach(function (k) { var r = C.realChoresA[k];
       h += '<div class="chore-real"><div class="chn">' + icon(k) + (k === 'fix' ? 'FIX' : NAMES[k]) + '</div><div>' +
-        '<div class="ln only-real"><span class="who her">HER</span><div class="bars"><div class="real" style="width:' + r.her * 0.9 + '%"></div></div><span class="nums">' + r.her + ' min</span></div>' +
-        '<div class="ln only-real"><span class="who him">HIM</span><div class="bars"><div class="real" style="width:' + r.him * 0.9 + '%"></div></div><span class="nums">' + r.him + ' min</span></div></div></div>'; });
-    h += '<p style="font-size:12px;margin:4px 0 0">FIX is repairs, building and the garden: jobs that can wait. The other three come round every day.</p></div>';
+        '<div class="ln only-real"><span class="who her">HER</span><div class="bars"><div class="real" style="width:' + r.her * 0.6 + '%"></div></div><span class="nums">' + r.her + ' min</span></div>' +
+        '<div class="ln only-real"><span class="who him">HIM</span><div class="bars"><div class="real" style="width:' + r.him * 0.6 + '%"></div></div><span class="nums">' + r.him + ' min</span></div></div></div>'; });
+    h += '<p style="font-size:12px;margin:4px 0 0">FIX is repairs, building and the garden: jobs that can wait. The other three come round every day. Nearly all her hours are daily chores; more than half of his are fixing. (The split by chore is our estimate from the paper’s tables; see About.)</p></div>';
     h += '<p>Can you build a couple that lives like this?</p><button class="btn key" id="rec-go">Meet the clockwork couple</button>';
   } else if (i === 1) {
-    h += '<h2>Real diaries · page 2</h2><p>Now the homes where <b>both work full-time</b>. In the West by choice. In the East by law: nearly every woman had a full-time job.</p>';
-    h += '<div class="cards">' + card('West Germany', '1991/92', w.B) + card('East Germany', '1985/90', e.B) + '</div>';
+    h += scene(1) + '<h2>Real diaries · page 2</h2><p>Now the homes where <b>both work full-time</b>. In West Germany by choice. In the GDR it was the rule: nearly every woman was expected to hold a full-time job.</p>';
+    h += '<div class="cards">' + card('West Germany', '1991/92', w.B) + card('GDR', '1985/90', e.B) + '</div>';
     h += '<p class="big">She does about three hours less than on page 1. He does about twenty minutes more.</p>';
     h += '<p>Your couple gets the same change: <b>her pay rises to match his</b>, 4 coins an hour. Nothing else changes. Your switches stay where you left them.</p>';
-    h += '<p>Will your couple still match? It has to keep page 1 as well.</p><button class="btn key" id="rec-go">Back to the bench</button>';
+    h += '<p>Will your couple still match? It has to go on solving page 1 as well.</p><button class="btn key" id="rec-go">Back to the bench</button>';
   } else {
     var b = M.realPage('B'), c = M.realPage('C');
-    h += '<h2>Real diaries · page 3</h2><p><b>The first child arrives.</b> German couples were asked every year, before and after. (Time with the child itself is not counted here. This is housework only.)</p>';
+    h += scene(2) + '<h2>Real diaries · page 3</h2><p><b>The first child arrives.</b> German couples were asked every year, before and after. (Time with the child itself is not counted here. This is housework only.)</p>';
     h += '<div class="paper"><h3>Before</h3>' + realLn('her', b.her, 1.5) + realLn('him', b.him, 1.5) + '<h3 style="margin-top:6px">After</h3>' + realLn('her', c.her, 1.5) + realLn('him', c.him, 1.5) + '</div>';
     h += '<p class="big">Her daily chores: about an hour and a half more, every day, for years. His: no change.</p>';
     h += '<p>Fixing did not change for either of them.</p>';
-    h += '<p>The bench has a new tab, <b>BABY</b>. Tick the chores a child makes the home care more about. Then see where the extra hours fall.</p><button class="btn key" id="rec-go">Back to the bench</button>';
+    h += '<p>The bench has a new tab, <b>BABY</b>. Tick the chores that become higher priority when a child joins the household. Then see where the extra hours fall.</p><button class="btn key" id="rec-go">Back to the bench</button>';
   }
   $('record').innerHTML = h; show('record');
   $('rec-go').onclick = function () { if (i === 0) { phase = 'demo'; } else { phase = 'set'; if (i === 2) tab = 'baby'; } lastPages = null; bench(); };
@@ -505,11 +563,11 @@ function pageRow(name, idx, page, upto, done) {
   var real = M.realPage(name), n = C.chores.length;
   if (upto === undefined) upto = n;
   var st = '';
-  if (page && done) st = '<span class="stamp ' + (page.kept ? 'kept">KEPT' : 'off">NOT KEPT') + '</span>';
+  if (page && done) st = '<span class="stamp ' + (page.kept ? 'kept">SOLVED' : 'off">NOT SOLVED') + '</span>';
   function ln(who) {
     var t = page ? page.rows.slice(0, upto).reduce(function (a, r) { return a + r[who] * 60; }, 0) : null;
     return '<div class="ln"><span class="who ' + who + '">' + (who === 'her' ? 'HER' : 'HIM') + '</span><div class="bars"><div class="real" style="width:' + pct(real[who]) + '%"></div>' + tinBar(who, page, upto) + '</div>' +
-      '<span class="nums"><span class="r">real ' + fmtR(real[who]) + '</span><br><span class="t" data-t="' + name + '-' + who + '">' + (t === null ? 'yours ?' : 'yours ' + fmt(t)) + '</span></span></div>';
+      '<span class="nums"><span class="r">real ' + fmtR(real[who]) + '</span><br><span class="t" data-t="' + name + '-' + who + '">' + (t === null ? 'sim ?' : 'sim ' + fmt(t)) + '</span></span></div>';
   }
   return '<div class="pgrow" data-page="' + name + '"><div class="pgt"><b>' + (idx + 1) + ' · ' + PAGE_T[name] + '</b><span>' + PAGE_S[name] + '</span>' + st + '</div>' + ln('her') + ln('him') + '</div>';
 }
@@ -523,22 +581,22 @@ function drawDiary(anim) {
   $('diary').innerHTML = h;
 }
 function readout(k) {
-  if (tab === 'practice') { var l = M.loadHoursOf(S.practice[k]); return 'a load takes: <b class="her">her ' + l.her + ' h</b> · <b class="him">him ' + l.him + ' h</b>'; }
+  if (tab === 'experience') { var l = M.loadHoursOf(S.experience[k]); return 'hours per load: <b class="her">her ' + l.her + ' h</b> · <b class="him">him ' + l.him + ' h</b>'; }
   if (tab === 'custom') { var m = M.mindOf(S.custom[k]);
-    if (!m.her && !m.him) return 'nobody minds doing it';
-    return m.him ? 'custom says hers: <b class="him">his hour at it costs ' + m.him + ' coin' + (m.him > 1 ? 's' : '') + ' more</b>' : 'custom says his: <b class="her">her hour at it costs ' + m.her + ' coin' + (m.her > 1 ? 's' : '') + ' more</b>'; }
-  return 'the home cares: ' + C.care[k] + (S.baby[k] ? ' → <b>' + num(C.care[k] * C.babyFactor) + '</b> coins' : ' coins');
+    if (!m.her && !m.him) return 'no tradition either way';
+    return m.him ? 'tradition says hers: <b class="him">his hourly cost +' + m.him + ' coin' + (m.him > 1 ? 's' : '') + '</b>' : 'tradition says his: <b class="her">her hourly cost +' + m.her + ' coin' + (m.her > 1 ? 's' : '') + '</b>'; }
+  return 'household priority: ' + C.care[k] + (S.baby[k] ? ' → <b>' + num(C.care[k] * C.babyFactor) + '</b> coins' : ' coins');
 }
 function drawRows() {
-  var tabs = [['practice', 'Practice'], ['custom', 'Custom']]; if (G.page >= 2) tabs.push(['baby', 'Baby']);
+  var tabs = [['experience', 'Experience'], ['custom', 'Custom']]; if (G.page >= 2) tabs.push(['baby', 'Baby']);
   $('tabs').innerHTML = tabs.map(function (t) { return '<button class="tab' + (tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('');
-  $('tabsay').innerHTML = tab === 'practice' ? 'Who has had more practice at it? Lean the switch their way: a load of the chore takes them 2 hours, or 1, instead of 3.'
-    : tab === 'custom' ? 'Whose job does custom say it is? Lean the switch their way: the other one would rather not, and their hour at it costs 1 coin more, or 4.'
-    : 'Which chores does a child make the home care more about? A ticked chore counts half as much again.';
+  $('tabsay').innerHTML = tab === 'experience' ? 'Who has more experience at each chore? A load takes 3 hours. One step toward a partner cuts their time to 2 hours; two steps, to 1 hour.'
+    : tab === 'custom' ? 'Whose job do social norms say each chore is? Doing it against tradition costs extra effort: +1 coin an hour (one step away) or +4 (two steps away).'
+    : 'Which chores become higher priority when a child joins the household? A ticked chore’s priority rises by half.';
   var h = '';
   C.chores.forEach(function (k) {
     h += '<div class="ch" data-chore="' + k + '"><div class="chn">' + icon(k) + NAMES[k] + '</div>';
-    if (tab === 'baby') h += '<div><button class="tick' + (S.baby[k] ? ' on' : '') + '" data-baby="' + k + '">' + (S.baby[k] ? '✓ the baby adds to this' : 'the baby adds to this?') + '</button></div>';
+    if (tab === 'baby') h += '<div><button class="tick' + (S.baby[k] ? ' on' : '') + '" data-baby="' + k + '">' + (S.baby[k] ? '✓ higher priority with a baby' : 'higher priority with a baby?') + '</button></div>';
     else { h += '<div class="stops"><span class="e her">HER</span>';
       [-2, -1, 0, 1, 2].forEach(function (v) { h += '<button class="stop s' + Math.abs(v) + (v < 0 ? ' l' : v > 0 ? ' r' : ' c') + (S[tab][k] === v ? ' on' : '') + '" data-k="' + k + '" data-v="' + v + '" aria-label="' + NAMES[k] + ' ' + v + '"><i></i></button>'; });
       h += '<span class="e him">HIM</span></div>'; }
@@ -555,16 +613,16 @@ function bench() {
   drawDiary();
   if (phase === 'demo') {
     $('set').style.display = 'none'; $('said').style.display = 'block';
-    $('todo').textContent = 'Turn the key and watch the couple’s day.';
+    $('todo').textContent = 'Turn the key and watch the couple’s simulated day.';
     $('said').innerHTML = '<div style="display:flex;gap:6px;align-items:flex-end"><svg width="40" height="60" viewBox="0 0 40 60" style="flex:none"><use href="#i-doll-her"/></svg><svg width="40" height="60" viewBox="0 0 40 60" style="flex:none"><use href="#i-doll-him"/></svg>' +
-      '<p style="margin:0">This couple is clockwork. So far only one thing differs between them: <b>pay</b>. His hour at a job earns 4 coins, hers 2. Each has 10 hours a day for job and housework.</p></div>' +
-      '<p>The home cares about four chores. The clockwork gives each chore to whoever gets a load of it done cheaper.</p>' +
+      '<p style="margin:0">This couple is clockwork. So far only one thing differs between them: <b>pay</b>. He earns 4 coins an hour at his job, she earns 2. Each has 10 hours a day for paid work and housework.</p></div>' +
+      '<p>The household has four chores. Each chore goes to whoever can complete one load more cheaply.</p>' +
       '<button class="btn key" id="demo">Turn the key<small>this first one is free</small></button>';
     $('demo').onclick = function () { runWind(true); };
   } else if (phase === 'set') {
     $('set').style.display = 'block'; $('said').style.display = 'none';
-    $('todo').textContent = G.page === 0 ? 'Set the switches so their day matches real page 1. Then turn the key.'
-      : G.page === 1 ? 'Her pay now equals his. Keep page 1 and match page 2.' : 'A baby. Use the BABY tab. Keep all 3 pages.';
+    $('todo').textContent = G.page === 0 ? 'Set the switches so their simulated day matches real page 1. Then turn the key.'
+      : G.page === 1 ? 'Her pay now equals his. Keep page 1 solved and solve page 2.' : 'A baby. Use the BABY tab. Solve all 3 pages.';
     drawRows();
   }
 }
@@ -574,8 +632,8 @@ function sumLine(r, page) {
   var cm = r.loadHim + ' h × ' + (r.mindHim ? '(' + hm + '+' + r.mindHim + ')' : hm) + ' = ' + num(r.costHim);
   var who = r.doer === 'her' ? '<b class="her">hers</b>' : r.doer === 'him' ? '<b class="him">his</b>' : '<b>same cost: split</b>';
   var hrs;
-  if (r.doer === 'her') hrs = num(r.care) + ' ÷ ' + num(r.hourHer) + ' → ' + fmt(r.her * 60);
-  else if (r.doer === 'him') hrs = num(r.care) + ' ÷ ' + num(r.hourHim) + ' → ' + fmt(r.him * 60);
+  if (r.doer === 'her') hrs = 'priority ' + num(r.care) + ' ÷ ' + num(r.hourHer) + ' → ' + fmt(r.her * 60);
+  else if (r.doer === 'him') hrs = 'priority ' + num(r.care) + ' ÷ ' + num(r.hourHim) + ' → ' + fmt(r.him * 60);
   else hrs = 'half the loads each → her ' + fmt(r.her * 60) + ', him ' + fmt(r.him * 60);
   return '<li><b>' + NAMES[r.chore] + '</b> · a load costs her ' + cf + ' coins, him ' + cm + ' → ' + who + '. Hours: ' + hrs + '.</li>';
 }
@@ -593,24 +651,24 @@ function why(page, name) {
   var groups = {};
   page.wrongChores.forEach(function (k) { var r = page.rows.filter(function (x) { return x.chore === k; })[0], key = r.doer + '>' + C.realMostly[k]; (groups[key] = groups[key] || []).push(k); });
   Object.keys(groups).forEach(function (key) { var g = groups[key], d = key.split('>')[0], m = key.split('>')[1], many = g.length > 1;
-    bits.push(list(g) + (many ? ' are ' : ' is ') + (d === 'split' ? 'split' : d === 'her' ? 'hers' : 'his') + ', and in real homes ' + (many ? 'they are' : 'it is') + ' mostly ' + (m === 'her' ? 'hers' : 'his')); });
+    bits.push(list(g) + (many ? ' are ' : ' is ') + (d === 'split' ? 'split' : d === 'her' ? 'hers' : 'his') + ', and across the real diaries ' + (many ? 'they are' : 'it is') + ' mostly ' + (m === 'her' ? 'hers' : 'his')); });
   return bits.join('; ') + '.';
 }
 function insight(pages, demo) {
   var cur = pages[pages.length - 1], name = cur.regime, out = [];
   var split = cur.rows.filter(function (r) { return r.doer === 'split'; }).map(function (r) { return r.chore; });
   var fx = cur.rows[3], leant = fx.loadHim < fx.loadHer || fx.mindHer > 0;
-  if (name === 'A' && fx.doer === 'her' && leant) out.push('You leaned FIX his way, but her load is still the cheaper one: ' + num(fx.costHer) + ' coins against his ' + num(fx.costHim) + '. Her hour costs half of his, so a small lean is not enough.');
-  else if (name === 'A' && cur.himMin < 1) out.push('Her hour is the cheap one, 2 coins against his 4. So every chore fell to her, and he did none.');
+  if (name === 'A' && fx.doer === 'her' && leant) out.push('You leaned FIX his way, but her load is still the cheaper one: ' + num(fx.costHer) + ' coins against his ' + num(fx.costHim) + '. Her hourly cost is half of his, so one step is not enough.');
+  else if (name === 'A' && cur.himMin < 1) out.push('Her hourly cost is the low one, 2 coins against his 4. So every chore fell to her, and he did none.');
   if (split.length) out.push('Same cost for both on ' + list(split) + '. Nothing decides who does ' + (split.length > 1 ? 'them' : 'it') + ', so the clockwork splits ' + (split.length > 1 ? 'them' : 'it') + ' down the middle.');
   if (name === 'B') { var a = pages[0];
     if (cur.himMin - a.himMin > C.tolerance) out.push('When her pay rose he went from ' + fmt(a.himMin) + ' to ' + fmt(cur.himMin) + '. Real men: ' + fmtR(M.realPage('A').him) + ' to ' + fmtR(M.realPage('B').him) + '.');
-    if (cur.kept && a.kept) out.push('Look at his two ribbons: ' + fmt(a.himMin) + ' on page 1, ' + fmt(cur.himMin) + ' on page 2. She dropped ' + fmt(a.herMin - cur.herMin) + ' and he did not move. He does only his own chore, and nothing about that chore changed.'); }
+    if (cur.kept && a.kept) out.push('Look at his two simulated bars: ' + fmt(a.himMin) + ' on page 1, ' + fmt(cur.himMin) + ' on page 2. She dropped ' + fmt(a.herMin - cur.herMin) + ' and he did not move. He does only his own chore, and nothing about that chore changed.'); }
   if (name === 'C') { var b = pages[1], dh = cur.herMin - b.herMin, dm = cur.himMin - b.himMin;
     if (!cur.kept && dh < 1 && dm < 1) out.push('Nothing is ticked on the BABY tab yet, so this day is the same as page 2.');
     else if (dm > C.tolerance) out.push('The baby gave him ' + fmt(dm) + ' more a day. Real fathers: no change.');
     else if (!cur.kept && dh < C.realBaby.her - C.tolerance) out.push('The baby added ' + fmt(dh) + ' to her day. Real mothers: about 1 h 30.');
-    if (cur.kept) out.push('All of the baby’s hours landed on her: ' + fmt(b.herMin) + ' became ' + fmt(cur.herMin) + '. Her job shrank from ' + fmt(b.herJobMin) + ' to ' + fmt(cur.herJobMin) + ' a day. His day did not change at all.'); }
+    if (cur.kept) out.push('All of the baby’s hours landed on her: ' + fmt(b.herMin) + ' became ' + fmt(cur.herMin) + '. Her paid work shrank from ' + fmt(b.herJobMin) + ' to ' + fmt(cur.herJobMin) + ' a day. His day did not change at all.'); }
   return out;
 }
 function runWind(demo) {
@@ -620,7 +678,7 @@ function runWind(demo) {
   lastPages = pages; phase = 'anim';
   $('keys').innerHTML = keysHTML();
   $('set').style.display = 'none'; $('said').style.display = 'block';
-  $('todo').textContent = 'Watch their day unroll, chore by chore.';
+  $('todo').textContent = 'Watch their simulated day unroll, chore by chore.';
   $('said').innerHTML = '<div class="run" id="run"></div>';
   window.scrollTo(0, 0);
   var n = C.chores.length, newest = pages.length - 1;
@@ -642,9 +700,9 @@ function result(res, demo) {
   var pages = res.pages, cur = pages[pages.length - 1], h = '';
   $('todo').textContent = 'Read what happened.';
   pages.forEach(function (p, i) {
-    h += '<p class="hd">Page ' + (i + 1) + ': ' + (p.kept ? 'kept.' : 'not kept.') + '</p>';
+    h += '<p class="hd">Page ' + (i + 1) + ': ' + (p.kept ? 'solved.' : 'not solved.') + '</p>';
     if (!p.kept) h += '<p>Your couple: ' + why(p) + '</p>';
-    else h += '<p>Her ' + fmt(p.herMin) + ', him ' + fmt(p.himMin) + '. Real: ' + fmtR(p.real.her) + ' and ' + fmtR(p.real.him) + '.</p>';
+    else h += '<p>Her ' + fmt(p.herMin) + ', him ' + fmt(p.himMin) + '. Real: ' + fmtR(p.real.her) + ' and ' + fmtR(p.real.him) + '. Paid work: her ' + fmt(p.herJobMin) + ', him ' + fmt(p.himJobMin) + '.</p>';
   });
   insight(pages, demo).forEach(function (t) { h += '<p><b>' + t + '</b></p>'; });
   h += '<h3 style="margin-top:8px">The sums, page ' + pages.length + '</h3><ul class="sums">' + cur.rows.map(function (r) { return sumLine(r, cur); }).join('') + '</ul>';
@@ -685,13 +743,13 @@ function housePlan(rep) {
 function end() {
   var rep = M.report(S), P = rep.pages, plan = housePlan(rep), h = '', all = rep.kept === 3;
   var head, sub;
-  if (all) { head = 'Your couple keeps all three pages.'; sub = 'It took a wall through the house: the daily chores closed to him, the fixing closed to her.'; }
+  if (all) { head = 'Your couple solves all three pages.'; sub = 'It took a wall through the house: the daily chores closed to him, the fixing closed to her.'; }
   else if (!P.A.kept) { head = P.A.himMin < 1 ? 'In your couple she does everything.' : 'Your couple never matched the first page.'; sub = 'Real men do about an hour and twenty minutes a day, most of it fixing and the garden.'; }
-  else if (!P.B.kept) { head = rep.heMoves > C.tolerance ? 'When her pay rose, your man did more. Real men hardly move.' : 'Your couple lost the page where both work full-time.'; sub = 'In real homes she does three hours less and he does about twenty minutes more.'; }
+  else if (!P.B.kept) { head = rep.heMoves > C.tolerance ? 'When her pay rose, your man did more. Real men hardly move.' : 'Your couple did not solve the page where both work full-time.'; sub = 'In real homes she does three hours less and he does about twenty minutes more.'; }
   else { head = rep.babyHim > C.tolerance ? 'Your baby gave him chores too. Real babies give them to her.' : 'Your baby’s chores did not fall where real ones do.'; sub = 'In real homes the first child adds about an hour and a half a day to her housework and nothing to his.'; }
   h += '<h2 id="verdict">' + head + '</h2><p>' + sub + '</p>';
   h += plan.svg;
-  var wallOf = rep.usesPractice && rep.usesCustom ? 'practice and custom' : rep.usesPractice ? 'practice' : rep.usesCustom ? 'custom' : 'nothing';
+  var wallOf = rep.usesExperience && rep.usesCustom ? 'experience and custom' : rep.usesExperience ? 'experience' : rep.usesCustom ? 'custom' : 'nothing';
   h += '<p class="mini"><b>The house you built</b>, on the day both work full-time. ' +
     (plan.her.length ? 'Hers alone: ' + list(plan.her).toLowerCase() + '. ' : '') + (plan.him.length ? 'His alone: ' + list(plan.him).toLowerCase() + '. ' : '') +
     (plan.mid.length ? 'On the doorstep, split between them: ' + list(plan.mid).toLowerCase() + '. ' : '') +
@@ -701,17 +759,17 @@ function end() {
   h += '</table>';
   h += '<div class="sec paper"><h3>What the paper found</h3>' +
     '<p>Housework comes in two kinds. The daily kind, cooking, cleaning and shopping, is big and hard to put off, and it is mostly hers. The now-and-then kind, fixing and building, is small, and it is mostly his.</p>' +
-    '<p>When she works full-time she does about three hours less. He does about twenty minutes more. East and West Germany kept the same pages. In 27 diary surveys from Germany and 17 other countries, for every hour less that she does, he does under five minutes more.</p>' +
+    '<p>When she works full-time she does about three hours less. He does about twenty minutes more. West Germany and the GDR show the same pages. In 27 diary surveys from Germany and 17 other countries, for every hour less that she does, he does under five minutes more.</p>' +
     '<p>The first child adds about an hour and a half a day to her side, and nothing to his. Mothers’ earnings fall by more than half. Fathers’ do not move.</p>' +
     '<p>It starts early. Teenage girls already do about 60% more daily chores than boys.</p></div>';
   h += '<div class="sec"><h3>You and the paper</h3><p>From page 1 to page 2 your man’s housework changed by <b>' + fmt(Math.abs(rep.heMoves)) + '</b>' + (rep.heMoves < -0.5 ? ' (down)' : '') + ', while she dropped ' + fmt(Math.max(0, rep.sheMoves)) + '. In the diaries: about twenty minutes, while she dropped about three hours. In the paper’s model, once each has a kind of chore to themselves: none at all. ' +
-    (all ? 'Yours did what the model does, and for the same reason: his hours answer only to his own chore.' : 'A couple with a wall keeps the pages: cook, clean and shop leaning to her, by practice or by custom, even one stop; fix leaning to him, two stops.') + '</p></div>';
-  if (rep.usesPractice || rep.usesCustom) {
-    h += '<div class="sec"><h3>The same house, built the other way</h3><p>Move every PRACTICE switch you set to CUSTOM, and every CUSTOM switch to PRACTICE. ' +
+    (all ? 'Yours did what the model does, and for the same reason: his hours answer only to his own chore.' : 'A couple with a wall solves the pages: cook, clean and shop leaning to her, by experience or by custom, even one step; fix leaning to him, two steps.') + '</p></div>';
+  if (rep.usesExperience || rep.usesCustom) {
+    h += '<div class="sec"><h3>The same house, built the other way</h3><p>Move every EXPERIENCE switch you set to CUSTOM, and every CUSTOM switch to EXPERIENCE. ' +
       (rep.twin.same ? 'That couple’s three days come out the same as yours, to the minute.' : 'That couple’s days come out differently: ' + M.PAGES.map(function (n, i) { return 'page ' + (i + 1) + ' her ' + fmt(rep.twin.pages[n].herMin) + ', him ' + fmt(rep.twin.pages[n].himMin); }).join('; ') + '.') +
-      ' A wall of practice and a wall of custom can keep the same diary. The diaries cannot tell which one real homes have. The paper says so, and does not choose.</p></div>';
+      ' A wall of experience and a wall of custom can match the same diaries. The diaries cannot tell which one real homes have. The paper says so, and does not choose.</p></div>';
   }
-  if (!rep.lawOutside) h += '<div class="sec"><h3>Your couple in East Germany</h3><p>Give her half his pay again, and add the East’s rule that everyone works at least 7 hours. Your couple: her <b>' + fmt(P.LAW.herMin) + '</b>, him <b>' + fmt(P.LAW.himMin) + '</b>. Real East German homes where both worked full-time: ' + fmtR(C.real.east.B.her) + ' and ' + fmtR(C.real.east.B.him) + '.' + (all ? ' The law did to her day what equal pay did, and nothing to his.' : '') + '</p></div>';
+  if (!rep.lawOutside) h += '<div class="sec"><h3>Your couple in the GDR</h3><p>Give her half his pay again, and add the GDR’s rule that everyone holds a full-time job: at least 7 hours of paid work a day. Your couple: her <b>' + fmt(P.LAW.herMin) + '</b>, him <b>' + fmt(P.LAW.himMin) + '</b>. Real GDR homes where both worked full-time: ' + fmtR(C.real.east.B.her) + ' and ' + fmtR(C.real.east.B.him) + '.' + (all ? ' The rule did to her day what equal pay did, and nothing to his.' : '') + '</p></div>';
   h += '<div class="sec"><h3>What this does not say</h3><p>Whether the wall is fair, or good for either of them. The model shows how the hours fall once the chores are split. Where the split comes from, and whether it holds anyone back, the paper leaves open.</p></div>';
   h += '<p class="mini">You used ' + G.winds + ' of ' + C.keys + ' keys.</p>';
   h += '<button class="btn key" id="again" style="margin-top:10px">Build another couple</button>';
@@ -721,7 +779,7 @@ function end() {
 }
 
 // ---------- wiring ----------
-function start() { G = M.newGame(); S = M.blank(); tab = 'practice'; phase = 'start'; lastPages = null; show('start'); }
+function start() { G = M.newGame(); S = M.blank(); tab = 'experience'; phase = 'start'; lastPages = null; show('start'); }
 document.addEventListener('click', function (ev) {
   var t = ev.target.closest('button'); if (!t) return;
   if (t.dataset.open) { $(t.dataset.open).classList.add('on'); return; }

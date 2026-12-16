@@ -28,10 +28,10 @@ for (const reg of ['A', 'B', 'LAW']) {
 }
 
 console.log('== 2. Lemma 1, conditions (3) and (4), for the paper\'s couple and its custom twin, per chore ==');
-for (const [name, S] of [['practice', P], ['custom', M.twin(P)]]) for (const reg of ['A', 'B', 'LAW']) {
+for (const [name, S] of [['experience', P], ['custom', M.twin(P)]]) for (const reg of ['A', 'B', 'LAW']) {
   const R = M.REGIMES[reg], ML = C.T - R.law; let good = true;
   for (const k of C.chores) {
-    const lh = M.loadHoursOf(S.practice[k]), mi = M.mindOf(S.custom[k]);
+    const lh = M.loadHoursOf(S.experience[k]), mi = M.mindOf(S.custom[k]);
     const cf = 1 / lh.her, cm = 1 / lh.him, wf = R.payHer, wm = C.payHim;
     if (C.daily.includes(k)) { // (3), her sphere, chore by chore: max{beta1/M_L, w_f+rho_f1} <= (c_f1/c_m1)(w_m+rho_m1)
       if (!(Math.max(beta1 / ML, wf + mi.her) <= (cf / cm) * (wm + mi.him) + 1e-12)) good = false;
@@ -64,17 +64,17 @@ function kkt(S, reg) {   // independent of solve(): checks the first-order condi
 { let worst = 0, count = 0; const L = [-2, -1, 0, 1, 2];
   for (const a of L) for (const b of L) for (const c of L) for (const d of L)
     for (const e of L) for (const f of L) for (const g of L) for (const h of L) {
-      const S = M.blank(); [a, b, c, d].forEach((v, i) => S.practice[C.chores[i]] = v); [e, f, g, h].forEach((v, i) => S.custom[C.chores[i]] = v);
+      const S = M.blank(); [a, b, c, d].forEach((v, i) => S.experience[C.chores[i]] = v); [e, f, g, h].forEach((v, i) => S.custom[C.chores[i]] = v);
       for (const reg of ['A', 'B', 'LAW']) { worst = Math.max(worst, kkt(S, reg)); count++; }
       S.baby = { cook: true, clean: true, shop: true, fix: (a + e) % 2 === 0 }; worst = Math.max(worst, kkt(S, 'C')); count++;
     }
-  ok(worst < 1e-6, `${count} days checked (625 practice x 625 custom settings, 4 regimes): largest Kuhn-Tucker violation ${worst.toExponential(2)}; ${outside} law-days flagged outside the solver (his day over-full), none in the other regimes`);
+  ok(worst < 1e-6, `${count} days checked (625 experience x 625 custom settings, 4 regimes): largest Kuhn-Tucker violation ${worst.toExponential(2)}; ${outside} law-days flagged outside the solver (his day over-full), none in the other regimes`);
 }
 
 console.log('== 4. One sphere: with nothing between them he responds (Lemma 2) ==');
 { const B0 = M.blank(), a = M.solve(B0, 'A'), b = M.solve(B0, 'B'), l = M.solve(B0, 'LAW');
   ok(a.himMin === 0 && b.himMin > 0 && l.himMin > 0, `blank couple: his housework 0 -> ${b.himMin} (equal pay), ${l.himMin} (law): he is unresponsive only at zero`);
-  const S = M.blank(); S.practice.fix = 2; const a2 = M.solve(S, 'A'), b2 = M.solve(S, 'B');
+  const S = M.blank(); S.experience.fix = 2; const a2 = M.solve(S, 'A'), b2 = M.solve(S, 'B');
   ok(a2.himMin === 90 && b2.himMin > a2.himMin + C.tolerance, `only the repairs his, kitchen open: he moves ${a2.himMin} -> ${b2.himMin}`);
 }
 
@@ -86,7 +86,14 @@ console.log('== 5. The record in CONFIG against the paper\'s typeset numbers =='
   const ratio = (M.realPage('B').him - M.realPage('A').him) / (M.realPage('A').her - M.realPage('B').her);
   ok(ratio > 0 && ratio < 0.16, `pooled male response ratio ${ratio.toFixed(3)} inside Fig. 3's range (about 0.08 on average, 0.12 for West 1991)`);
   for (const pg of M.PAGES) { const j = M.judge(P, pg); ok(j.kept, `paper's couple keeps page ${pg}: her ${j.herMin} vs ${j.real.her}, him ${j.himMin} vs ${j.real.him}`); }
-  for (const k of C.chores) ok((C.realChores[k].her > C.realChores[k].him ? 'her' : 'him') === C.realMostly[k], `Table 2: ${k} mostly ${C.realMostly[k]}`);
+  for (const k of C.chores) ok((C.realChoresAll[k].her > C.realChoresAll[k].him ? 'her' : 'him') === C.realMostly[k], `Table 2 (all couples): ${k} mostly ${C.realMostly[k]}`);
+  { const A = M.realPage('A'), sh = sum(C.chores.map(k => C.realChoresA[k].her)), sm = sum(C.chores.map(k => C.realChoresA[k].him));
+    ok(sh === M.round5(A.her) && sm === M.round5(A.him), `page-1 chore chart adds up to the page's bars: her ${sh} = ${M.round5(A.her)}, him ${sm} = ${M.round5(A.him)}`);
+    const rH = sum(C.daily.map(k => C.realChoresA[k].her)), rM = sum(C.daily.map(k => C.realChoresA[k].him));
+    ok(near(rH, (305 + 335) / 2, 10) && near(C.realChoresA.fix.her, (60 + 35) / 2, 10) && near(rM, (35 + 30) / 2, 10) && near(C.realChoresA.fix.him, (60 + 35) / 2, 10),
+       'and its routine / non-routine split is within 10 min of the Fig. A.4 read-offs for male-breadwinner homes');
+    const t = C.realChoresAll, th = t.cook.her + t.clean.her + t.shop.her;
+    ok(C.daily.every(k => near(C.realChoresA[k].her / rH, t[k].her / th, 0.03)), 'and her daily chores keep Table 2\'s proportions (within 3 points)'); }
 }
 
 console.log('== 6. Which couples keep the pages (all 390,625 settings; baby as the paper has it, daily chores only) ==');
@@ -94,7 +101,7 @@ let keepers = [];
 { const L = [-2, -1, 0, 1, 2]; let keepA = 0, keepAB = 0;
   for (const a of L) for (const b of L) for (const c of L) for (const d of L)
     for (const e of L) for (const f of L) for (const g of L) for (const h of L) {
-      const S = M.blank(); [a, b, c, d].forEach((v, i) => S.practice[C.chores[i]] = v); [e, f, g, h].forEach((v, i) => S.custom[C.chores[i]] = v);
+      const S = M.blank(); [a, b, c, d].forEach((v, i) => S.experience[C.chores[i]] = v); [e, f, g, h].forEach((v, i) => S.custom[C.chores[i]] = v);
       const A = M.judge(S, 'A'); if (!A.kept) continue; keepA++;
       const B = M.judge(S, 'B'); if (!B.kept) continue; keepAB++; keepers.push(S);
     }
@@ -102,32 +109,32 @@ let keepers = [];
   ok(keepers.every(S => { const b = M.solve(S, 'B'); return b.rows.every(r => r.doer === C.realMostly[r.chore]); }),
      'every couple that keeps A and B has fully separate spheres at equal pay: daily chores hers alone, repairs his alone');
   ok(keepers.every(S => Math.abs(M.solve(S, 'B').himMin - M.solve(S, 'A').himMin) < 1e-9), 'and in every one of them his housework does not move at all between the two pages');
-  ok(keepers.every(S => { const T = M.blank(); T.practice = S.practice; T.custom = S.custom; C.daily.forEach(k => T.baby[k] = true); return M.judge(T, 'C').kept; }),
+  ok(keepers.every(S => { const T = M.blank(); T.experience = S.experience; T.custom = S.custom; C.daily.forEach(k => T.baby[k] = true); return M.judge(T, 'C').kept; }),
      'and every one of them keeps the baby page once the baby adds to the daily chores');
   ok(keepers.every(S => { const T = M.copy(S); C.chores.forEach(k => T.baby[k] = true); return !M.judge(T, 'C').kept; }),
      'and none keeps it if the baby adds to every chore (fn. 18: gamma_1, not beta)');
-  ok(keepers.some(S => C.chores.every(k => S.custom[k] === 0)) && keepers.some(S => C.chores.every(k => S.practice[k] === 0)),
-     'keepers exist by practice alone and by custom alone: the pages cannot tell the two sources apart (Sec. 4.1)');
+  ok(keepers.some(S => C.chores.every(k => S.custom[k] === 0)) && keepers.some(S => C.chores.every(k => S.experience[k] === 0)),
+     'keepers exist by experience alone and by custom alone: the pages cannot tell the two sources apart (Sec. 4.1)');
   ok(keepers.every(S => M.judge(S, 'LAW').kept), 'every keeper also keeps the both-full-time page under the GDR\'s law');
 }
 
 console.log('== 7. Does the discovery survive the designer\'s choices? ==');
 function withConfig(patch, fn) { const old = {}; for (const k in patch) { old[k] = C[k]; C[k] = patch[k]; } try { return fn(); } finally { for (const k in old) C[k] = old[k]; } }
 for (const [label, patch] of [
-  ['much practice = 1.2 h a load, some = 2.5', { loadHours: { plain: 3, some: 2.5, much: 1.2 } }],
+  ['much experience = 1.2 h a load, some = 2.5', { loadHours: { plain: 3, some: 2.5, much: 1.2 } }],
   ['custom 0.5 and 8 coins', { mind: { some: 0.5, much: 8 } }],
   ['tolerance 15 min (at 10 the stylised 6 h 00 itself misses the real 6 h 12)', { tolerance: 15 }], ['tolerance 30 min', { tolerance: 30 }],
   ['care split 4/6/2 and fix 6', { care: { cook: 4, clean: 6, shop: 2, fix: 6 } }],
   ['a day of 12 hours', { T: 12 }]]) {
   withConfig(patch, () => {
-    const Pc = M.paperCouple(), B0 = M.blank(), F = M.blank(); F.practice.fix = 2;
+    const Pc = M.paperCouple(), B0 = M.blank(), F = M.blank(); F.experience.fix = 2;
     const good = M.PAGES.every(p => M.judge(Pc, p).kept) && !M.judge(B0, 'A').kept && M.judge(F, 'A').kept && !M.judge(F, 'B').kept
       && M.PAGES.every(p => M.judge(M.twin(Pc), p).kept);
     ok(good, `${label}: paper's couple and twin keep all pages; blank fails page A; open kitchen keeps A and fails B`);
   });
 }
 { // the tie rule is ours: any split of a tied chore is an equilibrium. Even the split kindest to the page fails it on "mostly" unless she does more than half by luck;
-  const F = M.blank(); F.practice.fix = 2; const b = M.solve(F, 'B');
+  const F = M.blank(); F.experience.fix = 2; const b = M.solve(F, 'B');
   ok(b.rows.filter(r => r.doer === 'split').length === 3, 'open kitchen at equal pay: three chores tied, so the model does not say who does them (the game says this on screen)'); }
 
 console.log('== 8. Playing it in numbers: keys used by simple ways of playing (of ' + C.keys + ') ==');
@@ -135,23 +142,23 @@ function play(strategy) { const g = M.newGame(); let S = M.blank(), last = null;
   while (!g.over) { S = strategy(g, S, last); last = M.windUp(g, S); if (last.turned) M.turnPage(g); }
   return { keys: g.winds, kept: g.keptAll, page: g.page }; }
 const fromRecord = how => (g, S, last) => { S = M.copy(S);     // reads the chore picture, closes one side at a time, strength as given
-  const set = (k, v) => { if (how.layer === 'practice') S.practice[k] = v; else S.custom[k] = v; };
+  const set = (k, v) => { if (how.layer === 'experience') S.experience[k] = v; else S.custom[k] = v; };
   if (g.page === 0) { if (!last) set('fix', how.first); else set('fix', 2); }
   if (g.page === 1) { if (how.kitchenAtOnce || (last && !last.turned)) C.daily.forEach(k => set(k, -how.kitchen)); else set('cook', -how.kitchen); }
   if (g.page === 2) { if (!last || last.turned) C.chores.forEach(k => S.baby[k] = how.babyAll); else { C.daily.forEach(k => S.baby[k] = true); S.baby.fix = false; } }
   return S; };
 const table = [
-  ['reads the chores, practice, strong at once', fromRecord({ layer: 'practice', first: 2, kitchen: 2, kitchenAtOnce: true, babyAll: false })],
-  ['practice, gentle first (a bit), one chore at a time', fromRecord({ layer: 'practice', first: 1, kitchen: 1, kitchenAtOnce: false, babyAll: true })],
+  ['reads the chores, experience, strong at once', fromRecord({ layer: 'experience', first: 2, kitchen: 2, kitchenAtOnce: true, babyAll: false })],
+  ['experience, gentle first (a bit), one chore at a time', fromRecord({ layer: 'experience', first: 1, kitchen: 1, kitchenAtOnce: false, babyAll: true })],
   ['custom, gentle first, baby adds to everything', fromRecord({ layer: 'custom', first: 1, kitchen: 1, kitchenAtOnce: true, babyAll: true })],
-  ['never touches the kitchen (only his chore)', (g, S) => { S = M.copy(S); S.practice.fix = 2; return S; }],
+  ['never touches the kitchen (only his chore)', (g, S) => { S = M.copy(S); S.experience.fix = 2; return S; }],
   ['fairness first: nothing between them, ever', (g, S) => S],
-  ['mirror: gives him the kitchen, her the repairs', (g, S) => { S = M.copy(S); C.daily.forEach(k => S.practice[k] = 2); S.practice.fix = -2; return S; }],
+  ['mirror: gives him the kitchen, her the repairs', (g, S) => { S = M.copy(S); C.daily.forEach(k => S.experience[k] = 2); S.experience.fix = -2; return S; }],
 ];
 for (const [label, st] of table) { const r = play(st); console.log(`      ${label}: ${r.kept ? 'kept all three with ' + r.keys + ' keys' : 'out of keys on page ' + (r.page + 1)}`); }
 { let seed = 7, rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, wins = 0, N = 2000;
   for (let i = 0; i < N; i++) { const r = play((g, S) => { S = M.copy(S); const k = C.chores[Math.floor(rnd() * 4)];
-      if (g.page === 2 && rnd() < 0.5) S.baby[k] = !S.baby[k]; else S.practice[k] = Math.floor(rnd() * 5) - 2; return S; }); if (r.kept) wins++; }
+      if (g.page === 2 && rnd() < 0.5) S.baby[k] = !S.baby[k]; else S.experience[k] = Math.floor(rnd() * 5) - 2; return S; }); if (r.kept) wins++; }
   console.log(`      random fiddler (one switch a key): keeps all three in ${wins} of ${N} games`);
   ok(wins < N * 0.05, 'the pages are not kept by fiddling'); }
 ok(play(table[0][1]).kept && play(table[1][1]).kept && play(table[2][1]).kept, 'the three ways of reading the record all finish inside the keys');

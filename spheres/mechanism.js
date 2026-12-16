@@ -19,7 +19,7 @@ var CONFIG = {
                          // fix 6: 6/4 = 1.5 h for him (Fig. 2 men, read off: 68 to 112 min). Split of the daily 12 into 5/5/2 follows Table 2's minutes for cooking, cleaning, shopping
   babyFactor: 1.5,       // a child raises gamma_1 (fn. 18): daily care 12 -> 18, so +1.5 h at equal pay; Fig. 6 Panel C, women's routine housework about 1.5 -> 3 h (read off the figure)
   // ---- the two sources of specialisation (Sec. 4.1), as the player's switches ----
-  loadHours: { plain: 3, some: 2, much: 1 },  // our choice: hours a load of a chore takes (1 / productivity c_ik). "A bit more practice" 3 -> 2, "much more" 3 -> 1
+  loadHours: { plain: 3, some: 2, much: 1 },  // our choice: hours a load of a chore takes (1 / productivity c_ik). "A bit more experience" 3 -> 2, "much more" 3 -> 1
   mind: { some: 1, much: 4 },                 // our choice: custom's cost rho_ik in coins an hour, for the partner whose chore custom says it is not
   // ---- the record: real diaries, minutes of housework per weekday ----
   real: {                // Fig. 2 diamonds (means), read off the figure by eye; the pooled page is the plain mean of the two countries
@@ -27,10 +27,17 @@ var CONFIG = {
     east: { A: { her: 370, him: 95 }, B: { her: 180, him: 112 } }   // GDR 1985/90
   },
   realBaby: { her: 90, him: 0 },   // change after the first child, minutes a day: Fig. 6 Panel C (SOEP), read off: routine +1.5 h for women, flat for men; non-routine flat for both
-  realChores: {          // Table 2, minutes per weekday, mean of the GDR and West German columns; "fix" is the non-routine total (fixing, building, gardening, livestock)
+  realChoresAll: {       // Table 2 (typeset), minutes per weekday, ALL couples, mean of the GDR and West German columns; "fix" is the non-routine total (fixing, building, gardening, livestock)
     cook: { her: 83, him: 15 }, clean: { her: 99, him: 10 }, shop: { her: 35, him: 16 }, fix: { her: 34, him: 63 }
   },
-  realMostly: { cook: 'her', clean: 'her', shop: 'her', fix: 'him' },  // Table 2: who spends more minutes on it, in both countries
+  realMostly: { cook: 'her', clean: 'her', shop: 'her', fix: 'him' },  // Table 2, all couples: who spends more minutes on it, in both countries
+  realChoresA: {         // CONSTRUCTED for the page-1 chart (revision 2, asked for by the authors): male-breadwinner homes only, both countries averaged,
+                         // so that the chores add up to the page's bars (her 375, him 80 after rounding). The paper does not report chores by household type.
+                         // Routine vs non-routine by type: Fig. A.4 diamonds, read off by eye (women routine 305 GDR / 335 West, non-routine 60 / 35;
+                         // men routine 35 / 30, non-routine 60 / 35). The routine total is split into cook / clean / shop in Table 2's proportions
+                         // ("other" routine folded in), rounded to 5 minutes.
+    cook: { her: 125, him: 10 }, clean: { her: 150, him: 10 }, shop: { her: 50, him: 15 }, fix: { her: 50, him: 45 }
+  },
   // ---- the game ----
   tolerance: 20,         // our choice: a page is kept when her and his housework are each within 20 minutes of the real page
   keys: 8                // our choice: wind-ups in a game (tuned in memo section 18)
@@ -40,14 +47,14 @@ var EPS = 1e-9;
 function round5(m) { return Math.round(m / 5) * 5; }
 
 function blank() {
-  var s = { practice: {}, custom: {}, baby: {} };
-  CONFIG.chores.forEach(function (k) { s.practice[k] = 0; s.custom[k] = 0; s.baby[k] = false; });
+  var s = { experience: {}, custom: {}, baby: {} };
+  CONFIG.chores.forEach(function (k) { s.experience[k] = 0; s.custom[k] = 0; s.baby[k] = false; });
   return s;
 }
 function copy(s) { return JSON.parse(JSON.stringify(s)); }
 
 // A switch leans from -2 (far towards her) to +2 (far towards him).
-function loadHoursOf(lean) {            // practice: the one it leans to needs fewer hours a load
+function loadHoursOf(lean) {            // experience: the one it leans to needs fewer hours a load
   var L = CONFIG.loadHours, q = Math.abs(lean) === 2 ? L.much : Math.abs(lean) === 1 ? L.some : L.plain;
   return { her: lean < 0 ? q : L.plain, him: lean > 0 ? q : L.plain };
 }
@@ -57,7 +64,7 @@ function mindOf(lean) {                 // custom: the one it leans away from mi
 }
 
 var REGIMES = {
-  A:   { payHer: CONFIG.payHerLow,  law: 0, baby: false },   // he earns most: her pay is half his, no rule about hours
+  A:   { payHer: CONFIG.payHerLow,  law: 0, baby: false },   // he does most of the paid work: her pay is half his, no rule about hours (the paper sorts homes by paid work, not earnings; in the model low pay is what makes her paid hours few)
   B:   { payHer: CONFIG.payHerHigh, law: 0, baby: false },   // both full-time: her pay equals his
   C:   { payHer: CONFIG.payHerHigh, law: 0, baby: true  },   // the same home after the first child
   LAW: { payHer: CONFIG.payHerLow,  law: CONFIG.lawHours, baby: false }  // the GDR: low pay for her, and a law that everyone works full-time
@@ -71,7 +78,7 @@ function solve(setting, regimeName) {
   var R = REGIMES[regimeName], C = CONFIG;
   var capHer = C.T - R.law, capHim = C.T - R.law;
   var rows = C.chores.map(function (k) {
-    var lh = loadHoursOf(setting.practice[k]), mi = mindOf(setting.custom[k]);
+    var lh = loadHoursOf(setting.experience[k]), mi = mindOf(setting.custom[k]);
     var care = C.care[k] * (R.baby && setting.baby[k] ? C.babyFactor : 1);
     return { chore: k, care: care, loadHer: lh.her, loadHim: lh.him, mindHer: mi.her, mindHim: mi.him,
              hourHer: R.payHer + mi.her, hourHim: C.payHim + mi.him };
@@ -156,17 +163,17 @@ function turnPage(game) { game.page += 1; }
 // The free first run: the couple with nothing between them but pay. Costs no key.
 function firstRun() { return judge(blank(), 'A'); }
 
-// The paper's couple: daily chores hers, the occasional one his, by practice (comparative advantage, A.3.1).
+// The paper's couple: daily chores hers, the occasional one his, by experience (comparative advantage, A.3.1).
 function paperCouple() {
   var s = blank();
-  CONFIG.daily.forEach(function (k) { s.practice[k] = -2; s.baby[k] = true; });
-  s.practice.fix = 2;
+  CONFIG.daily.forEach(function (k) { s.experience[k] = -2; s.baby[k] = true; });
+  s.experience.fix = 2;
   return s;
 }
-// The twin: every practice switch moved to custom and every custom switch to practice (the paper's two sources, A.3.1 and A.3.2).
+// The twin: every experience switch moved to custom and every custom switch to experience (the paper's two sources, A.3.1 and A.3.2).
 function twin(setting) {
   var t = copy(setting);
-  CONFIG.chores.forEach(function (k) { t.practice[k] = setting.custom[k]; t.custom[k] = setting.practice[k]; });
+  CONFIG.chores.forEach(function (k) { t.experience[k] = setting.custom[k]; t.custom[k] = setting.experience[k]; });
   return t;
 }
 // Everything the end screen shows about a couple.
@@ -178,7 +185,7 @@ function report(setting) {
   out.heMoves = out.pages.B.himMin - out.pages.A.himMin;       // how much more he does when her pay matches his
   out.sheMoves = out.pages.A.herMin - out.pages.B.herMin;
   out.babyHer = out.pages.C.herMin - out.pages.B.herMin; out.babyHim = out.pages.C.himMin - out.pages.B.himMin;
-  out.usesPractice = CONFIG.chores.some(function (k) { return setting.practice[k] !== 0; });
+  out.usesExperience = CONFIG.chores.some(function (k) { return setting.experience[k] !== 0; });
   out.usesCustom = CONFIG.chores.some(function (k) { return setting.custom[k] !== 0; });
   var tw = twin(setting); out.twin = { pages: {}, same: true };
   PAGES.forEach(function (n) {
